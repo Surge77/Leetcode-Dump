@@ -6,8 +6,7 @@
     "tools",
     "tools/verify",
     "tools/judge",
-    "tools/site",
-    "tools/backfill"
+    "tools/site"
   ],
   "pythonVersion": "3.11"
 }

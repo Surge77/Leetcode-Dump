@@ -41,6 +41,14 @@ class ApplyTest(unittest.TestCase):
         once = backfill.rebuild(self.text, SAMPLE, PATH, INDEX)
         self.assertEqual(backfill.rebuild(once, SAMPLE, PATH, INDEX), once)
 
+    def test_a_v1_prose_section_holding_code_is_kept(self):
+        variant = "## 🔹 Alternative Data Structures\n\n* A set.\n\n```python\nx = 1\n```\n"
+        text = self.text.replace("## 🔹 My Attempts", variant + "\n## 🔹 My Attempts", 1)
+        new = backfill.rebuild(text, SAMPLE, PATH, INDEX)
+        self.assertEqual(backfill.fences(new), backfill.fences(text))
+        self.assertIn(variant, new)
+        self.assertEqual(backfill.rebuild(new, SAMPLE, PATH, INDEX), new)
+
     def test_invalid_tags_fall_back_to_the_current_ones(self):
         entry = {**SAMPLE, "tags": ["not-a-tag"]}
         new = backfill.rebuild(self.text, entry, PATH, INDEX)

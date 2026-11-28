@@ -5,7 +5,8 @@
 For each note in the JSON it rebuilds the prose in the v2 order of LeetcodeTemplates/ActiveTemplate.md and keeps,
 byte for byte: the front matter's difficulty, the title/link/status lines, the Problem Statement, every section
 containing code (in its original order), any non-standard section, and the personal sections (Say It Out Loud,
-My Attempts). It replaces the v1 prose sections (Quick Breakdown … Complexity Analysis). Tags from the JSON are
+My Attempts). It replaces the v1 prose sections (Quick Breakdown … Complexity Analysis), except one that holds a
+code block (e.g. an Alternative Data Structures variant), which is kept with the code sections. Tags from the JSON are
 used when they are valid for the note's folder. Run build_index.py and verify.py afterwards.
 """
 import json
@@ -85,7 +86,8 @@ def rebuild(text, entry, path, index):
     statement = next((s for h, s in sections if h.startswith("Problem Statement")), None)
     if statement is None and entry.get("statement"):
         statement = section("Problem Statement", entry["statement"])
-    kept = [(h, s) for h, s in sections if not h.startswith(REPLACED + PERSONAL + ("Problem Statement",))]
+    kept = [(h, s) for h, s in sections
+            if not h.startswith(REPLACED + PERSONAL + ("Problem Statement",)) or (h.startswith(V1_PROSE) and fences(s))]
     code = [s for _, s in kept if "```" in s]
     extras = [s for _, s in kept if "```" not in s]
     say = by_name.get("Say It Out Loud") or section("Say It Out Loud", "*Yours to write.*")

@@ -121,7 +121,7 @@ class AttemptTest(unittest.TestCase):
     def test_the_reference_solution_is_accepted(self):
         verdict = attempt.check(139, self.code)
         self.assertTrue(verdict.passed, verdict.report)
-        self.assertEqual(verdict.checks, 2)
+        self.assertEqual(verdict.checks, 3)
 
     def test_a_wrong_solution_is_rejected_with_the_failing_example(self):
         wrong = self.code.replace("return dp[n]", "return not dp[n]")

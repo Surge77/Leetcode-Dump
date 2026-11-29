@@ -43,7 +43,7 @@ Practise one company: `python tools/review.py today --company google`.
 | [Tesla](#tesla) | 40 | 27 | 13 | 7 | 4 |
 | [Yahoo](#yahoo) | 30 | 22 | 10 | 0 | 0 |
 | [Rubrik](#rubrik) | 32 | 7 | 1 | 0 | 0 |
-| [Flipkart](#flipkart) | 93 | 66 | 20 | 9 | 7 |
+| [Flipkart](#flipkart) | 93 | 67 | 20 | 9 | 7 |
 | [PhonePe](#phonepe) | 92 | 51 | 11 | 8 | 6 |
 | [Paytm](#paytm) | 25 | 14 | 7 | 2 | 0 |
 | [Swiggy](#swiggy) | 35 | 27 | 9 | 1 | 1 |
@@ -52,8 +52,8 @@ Practise one company: `python tools/review.py today --company google`.
 | [Zoho](#zoho) | 120 | 92 | 36 | 9 | 6 |
 | [Zeta](#zeta) | 27 | 19 | 3 | 0 | 0 |
 | [Media.net](#medianet) | 39 | 13 | 4 | 5 | 4 |
-| [Sprinklr](#sprinklr) | 45 | 24 | 3 | 2 | 1 |
-| [Infosys](#infosys) | 120 | 75 | 31 | 60 | 48 |
+| [Sprinklr](#sprinklr) | 45 | 25 | 3 | 2 | 1 |
+| [Infosys](#infosys) | 120 | 76 | 31 | 60 | 49 |
 | [TCS](#tcs) | 120 | 96 | 44 | 60 | 48 |
 | [Accenture](#accenture) | 101 | 74 | 26 | 15 | 12 |
 | [Cognizant](#cognizant) | 51 | 31 | 14 | 8 | 5 |
@@ -1773,7 +1773,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 20 | [205. Isomorphic Strings](Arrays_and_Hashing/205.Isomorphic_Strings.md) | Easy |  | Review |
 | 21 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium |  | Review |
 | 22 | Odd Even Jump ([LeetCode](https://leetcode.com/problems/odd-even-jump/)) | Hard |  | Not in this repo |
-| 23 | Cherry Pickup II ([LeetCode](https://leetcode.com/problems/cherry-pickup-ii/)) | Hard |  | Not in this repo |
+| 23 | [1463. Cherry Pickup II](DP_Grid_and_Strings/1463.Cherry_Pickup_II.md) | Hard |  | Review |
 | 24 | [295. Find Median from Data Stream](Top_K_Elements/295.Find_Median_from_Data_Stream.md) | Hard |  | Review |
 | 25 | [149. Max Points on a Line](Math/149.Max_Points_on_a_Line.md) | Hard |  | Review |
 | 26 | [10. Regular Expression Matching](DP_Grid_and_Strings/10.Regular_Expression_Matching.md) | Hard |  | Review |

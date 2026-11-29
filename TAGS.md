@@ -954,7 +954,7 @@ DP 1-D. 30 problems.
 
 ## dp-2d
 
-DP 2-D. 13 problems.
+DP 2-D. 14 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
@@ -970,6 +970,7 @@ DP 2-D. 13 problems.
 | 1092 | [Shortest Common Supersequence](DP/1092.Shortest_Common_Supersequence.md) | Hard | DP | Review |
 | 1312 | [Minimum Insertion Steps to Make a String Palindrome](DP/1312.Minimum_Insertion_Steps_to_Make_a_String_Palindrome.md) | Hard | DP | Review |
 | 1335 | [Minimum Difficulty of a Job Schedule](DP/1335.Minimum_Difficulty_of_a_Job_Schedule.md) | Hard | DP | Review |
+| 1463 | [Cherry Pickup II](DP_Grid_and_Strings/1463.Cherry_Pickup_II.md) | Hard | DP Grid and Strings | Review |
 | 1547 | [Minimum Cost to Cut a Stick](DP/1547.Minimum_Cost_to_Cut_a_Stick.md) | Hard | DP | Review |
 
 ## dp-lis
@@ -1013,7 +1014,7 @@ DP: knapsack. 6 problems.
 
 ## dp-grid
 
-DP on grids. 9 problems.
+DP on grids. 10 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
@@ -1025,11 +1026,12 @@ DP on grids. 9 problems.
 | 931 | [Minimum Falling Path Sum](DP/931.Minimum_Falling_Path_Sum.md) | Medium | DP | Review |
 | 1277 | [Count Square Submatrices with All Ones](DP/1277.Count_Square_Submatrices_with_All_Ones.md) | Medium | DP | Review |
 | 329 | [Longest Increasing Path in a Matrix](DP_Grid_and_Strings/329.Longest_Increasing_Path_in_a_Matrix.md) | Hard | DP Grid and Strings | Review |
+| 1463 | [Cherry Pickup II](DP_Grid_and_Strings/1463.Cherry_Pickup_II.md) | Hard | DP Grid and Strings | Review |
 | 2328 | [Number of Increasing Paths in a Grid](DP_Grid_and_Strings/2328.Number_of_Increasing_Paths_in_a_Grid.md) | Hard | DP Grid and Strings | Review |
 
 ## dp-strings
 
-DP on strings. 13 problems.
+DP on strings. 14 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
@@ -1039,6 +1041,7 @@ DP on strings. 13 problems.
 | 131 | [Palindrome Partitioning](Backtracking/131.Palindrome_Partitioning.md) | Medium | Backtracking | Review |
 | 139 | [Word Break](DP/139.Word_Break.md) | Medium | DP | Review |
 | 516 | [Longest Palindromic Subsequence](DP_Advanced/516.Longest_Palindromic_Subsequence.md) | Medium | DP Advanced | Review |
+| 583 | [Delete Operation for Two Strings](DP_Grid_and_Strings/583.Delete_Operation_for_Two_Strings.md) | Medium | DP Grid and Strings | Review |
 | 1143 | [Longest Common Subsequence](DP_Grid_and_Strings/1143.Longest_Common_Subsequence.md) | Medium | DP Grid and Strings | Review |
 | 10 | [Regular Expression Matching](DP_Grid_and_Strings/10.Regular_Expression_Matching.md) | Hard | DP Grid and Strings | Review |
 | 44 | [Wildcard Matching](DP/44.Wildcard_Matching.md) | Hard | DP | Review |

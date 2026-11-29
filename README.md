@@ -16,11 +16,11 @@ Browsable version: <https://surge77.github.io/Leetcode-Dump/> (rebuilt from `mas
 <!-- generated:stats -->
 | | |
 |---|---|
-| LeetCode notes | 499 (108 easy, 278 medium, 113 hard) in 27 pattern folders |
-| Solved / to review | 89 / 410 |
+| LeetCode notes | 501 (108 easy, 279 medium, 114 hard) in 27 pattern folders |
+| Solved / to review | 89 / 412 |
 | Sheet coverage | NeetCode 150 150/150; LeetCode Top Interview 150 150/150; Striver A2Z DSA Sheet (LeetCode problems) 232/232; Grind 169 169/169; LeetCode 75 75/75 |
 | Infosys mock problems | 30 across 10 timed tests |
-| Automated checks | 1883 |
+| Automated checks | 1905 |
 <!-- /generated:stats -->
 
 ## Contents
@@ -29,6 +29,7 @@ Browsable version: <https://surge77.github.io/Leetcode-Dump/> (rebuilt from `mas
 |---|---|
 | `<Pattern>/` | One folder per pattern (27 in total), each with a `README.md` that explains the pattern and lists its problems easiest first. |
 | [`INDEX.md`](INDEX.md) | Every note, grouped by folder. Also by sheet ([`SHEETS.md`](SHEETS.md)), tag ([`TAGS.md`](TAGS.md)) and company ([`COMPANIES.md`](COMPANIES.md)). |
+| [`DP_Classics/`](DP_Classics/README.md) | Striver's DP series (DP 1-56) mapped lecture by lecture to notes, plus notes for its 16 GeeksforGeeks-only problems (0/1 knapsack, matrix chain multiplication, boolean parenthesization...). |
 | [`Infosys_SP_DSE/`](Infosys_SP_DSE/README.md) | Ten mock tests of original stdin/stdout problems, with reference solutions and an offline judge. |
 | [`Interview_Prep/`](Interview_Prep/README.md) | System design, low-level design, OOP, DBMS and OS, networks, SQL, language internals, behavioral questions. |
 | [`LeetcodeTemplates/`](LeetcodeTemplates/ActiveTemplate.md) | The note template. |

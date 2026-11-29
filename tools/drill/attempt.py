@@ -47,7 +47,7 @@ def load_harness():
 
 
 def keys_for(harness, number):
-    return [k for k in (number, f"{number}-official") if k in harness.CASES]
+    return [k for k in (number, f"{number}-official", f"{number}-max") if k in harness.CASES]
 
 
 def is_timeout(exc):

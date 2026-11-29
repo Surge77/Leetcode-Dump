@@ -10,6 +10,26 @@ Notes in this folder are not LeetCode problems, so the review drill (`tools/revi
 2. Read the note's Approach Ladder: Striver's order (recursion → memoization → tabulation → space optimization) is the same ladder.
 3. Lectures 14-24 (subsets and knapsack) and 48-54 (partition DP) are the two blocks that matter most for the Infosys SP/DSE medium and hard slots.
 
+## Which DP is it?
+
+Once a problem looks like DP (choices that overlap, and greedy fails on a small example), ask what a single step of
+the answer decides. That names the family and the lectures that teach it.
+
+```mermaid
+flowchart LR
+    S{"What does one<br>step decide?"}
+    S -->|"take or skip,<br>jump 1 or k"| A["1-D DP<br>DP 1-7"]
+    S -->|"a move in a grid<br>or triangle"| B["grid DP<br>DP 8-13"]
+    S -->|"pick items<br>within a limit"| K{"Can an item<br>be reused?"}
+    K -->|"no"| K1["0/1 knapsack<br>DP 14-19, 21"]
+    K -->|"yes"| K2["unbounded<br>knapsack<br>DP 20, 22-24"]
+    S -->|"compare two<br>strings"| C["LCS family<br>DP 25-34"]
+    S -->|"buy, sell<br>or hold"| D["stocks<br>DP 35-40"]
+    S -->|"extend an<br>increasing<br>subsequence"| E["LIS family<br>DP 41-47"]
+    S -->|"where to cut,<br>what goes last"| F["partition DP<br>DP 48-54"]
+    S -->|"largest block<br>of 1s"| G["rectangles<br>DP 55-56"]
+```
+
 ## The map
 
 | Lecture | Problem | Note |

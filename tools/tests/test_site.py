@@ -1,6 +1,8 @@
-"""Site staging (tools/site/build_site.py): link rewriting, home page, difficulty tags."""
+"""Site staging (tools/site/build_site.py): link rewriting, home page, difficulty tags, diagrams."""
+import re
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -52,6 +54,35 @@ class StageTest(unittest.TestCase):
             self.assertEqual(build_site.stage(repo, out), 2)
             self.assertEqual(sorted(p.relative_to(out).as_posix() for p in out.rglob("*.md")), ["DP/1.X.md", "index.md"])
             self.assertIn("[n](DP/1.X.md)", (out / "index.md").read_text(encoding="utf-8"))
+
+
+class MermaidTest(unittest.TestCase):
+    """GitHub draws ```mermaid fences by itself; the site draws them only when superfences declares the fence."""
+
+    FENCE = re.compile(r"```mermaid\r?\n.*?```", re.S)
+
+    def setUp(self):
+        self.sources = build_site.sources()
+        self.pages = [p for p in self.sources if "```mermaid" in p.read_text(encoding="utf-8")]
+
+    def test_the_diagram_pages_exist(self):
+        names = {p.relative_to(REPO).as_posix() for p in self.pages}
+        self.assertLessEqual({"Infosys_SP_DSE/README.md", "DP_Classics/README.md"}, names)
+
+    def test_the_site_config_declares_the_mermaid_fence(self):
+        config = tomllib.loads((REPO / "zensical.toml").read_text(encoding="utf-8"))
+        fences = config["project"]["markdown_extensions"]["pymdownx"]["superfences"].get("custom_fences", [])
+        mermaid = [f for f in fences if f.get("name") == "mermaid"]
+        self.assertEqual(len(mermaid), 1, "pages use Mermaid but zensical.toml does not declare the fence")
+        self.assertEqual(mermaid[0].get("class"), "mermaid")
+        self.assertEqual(mermaid[0].get("format"), "pymdownx.superfences.fence_code_format")
+
+    def test_staging_leaves_the_diagrams_untouched(self):
+        staged = {p.relative_to(REPO) for p in self.sources}
+        for page in self.pages:
+            text = page.read_text(encoding="utf-8")
+            out = build_site.rewrite_links(text, page.relative_to(REPO), staged, REPO)
+            self.assertEqual(self.FENCE.findall(text), self.FENCE.findall(out), page)
 
 
 if __name__ == "__main__":

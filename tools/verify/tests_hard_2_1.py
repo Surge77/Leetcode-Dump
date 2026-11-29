@@ -45,6 +45,13 @@ def _(h):
     examples(o, "getMoneyAmount", [((10,), 16), ((1,), 0), ((2,), 1)])
     for n in range(1, 13):  # every small n, so the upper-half shortcut is checked exhaustively
         assert b.getMoneyAmount(n) == o.getMoneyAmount(n), n
+    full = [[0] * 202 for _ in range(202)]  # unpruned minimax table for N = 200: full[lo][hi] is exact
+    for length in range(2, 201):
+        for lo in range(1, 202 - length):
+            hi = lo + length - 1
+            full[lo][hi] = min(k + max(full[lo][k - 1], full[k + 1][hi]) for k in range(lo, hi + 1))
+    for n in range(1, 201):  # the pruned DP's answer must match the full recurrence for every n
+        assert o.getMoneyAmount(n) == full[1][n], n
     timed_call(lambda: o.getMoneyAmount(200), 2)
 
 

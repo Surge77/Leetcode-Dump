@@ -85,6 +85,7 @@ def _(h):
     b, o = brute["Solution"](), opt["Solution"]()
 
     def check(skills, people, team):
+        assert all(isinstance(p, int) and 0 <= p < len(people) for p in team), (people, team)
         known = {s for p in team for s in people[p]}
         assert len(set(team)) == len(team) and known >= set(skills), (skills, people, team)
 

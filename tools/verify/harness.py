@@ -6,6 +6,7 @@ never drift away from code that actually works.
 """
 import contextlib
 import io
+import os
 import re
 import sys
 import textwrap
@@ -96,12 +97,32 @@ def case(key):
 GENERATED_DIRS = {".git", "site", "site_src", "practice", "exports"}  # copies or scratch output, never notes
 
 
+_NOTE_INDEX: dict = {}
+
+
+def _index_notes():
+    """{number: [paths]} for every numbered note, from one walk of the repo (generated copies skipped)."""
+    found: dict = {}
+    for root, dirs, files in os.walk(REPO):
+        dirs[:] = [d for d in dirs if d != ".git" and not (Path(root) == REPO and d in GENERATED_DIRS)]
+        for name in files:
+            number = name.split(".", 1)[0]
+            if name.endswith(".md") and number.isdigit():
+                found.setdefault(int(number), []).append(Path(root) / name)
+    return found
+
+
 def lc_path(num):
-    hits = [p for p in REPO.rglob(f"{num}.*.md") if p.relative_to(REPO).parts[0] not in GENERATED_DIRS
-            and ".git" not in p.parts]
-    if len(hits) != 1:
-        raise FileNotFoundError(f"{num}: expected 1 file, found {hits}")
-    return hits[0]
+    """The note file for problem `num`. The repo is walked once; a miss or a moved file walks it again."""
+    hits = []
+    for fresh in (not _NOTE_INDEX, True):
+        if fresh:
+            _NOTE_INDEX.clear()
+            _NOTE_INDEX.update(_index_notes())
+        hits = _NOTE_INDEX.get(int(num), [])
+        if len(hits) == 1 and hits[0].exists():
+            return hits[0]
+    raise FileNotFoundError(f"{num}: expected 1 file, found {hits}")
 
 
 def blocks_of(path):

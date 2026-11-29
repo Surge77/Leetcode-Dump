@@ -30,12 +30,17 @@ def sheets():
 
 
 def sheet_membership():
-    """{number: ["N150", "G169", …]} for every problem on a sheet."""
+    """{number: ["N150", "G169", …]} for every problem on a sheet, each sheet once per problem.
+
+    A sheet may list a problem under several topics (Striver's A2Z repeats 8), so this de-duplicates."""
     out = {}
     for name, sheet in sheets().items():
+        short = SHEET_SHORT.get(name, name)
         for topic in sheet["topics"]:
             for num in topic["problems"]:
-                out.setdefault(num, []).append(SHEET_SHORT.get(name, name))
+                tags = out.setdefault(num, [])
+                if short not in tags:
+                    tags.append(short)
     return out
 
 

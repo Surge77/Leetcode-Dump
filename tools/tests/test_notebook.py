@@ -108,6 +108,12 @@ class PagesTest(unittest.TestCase):
         for tag in {t for n in NOTES for t in n.tags}:
             self.assertIn(f"\n## {tag}\n", text)
 
+    def test_sheet_membership_lists_each_sheet_once(self):
+        membership = render.sheet_membership()
+        for number, tags in membership.items():
+            self.assertEqual(len(tags), len(set(tags)), (number, tags))
+        self.assertEqual(membership[78].count("A2Z"), 1)  # listed under two A2Z topics
+
     def test_company_lookup(self):
         data = {"companies": {"Google": {"all": ["two-sum"], "recent": ["lru-cache"]},
                               "Goldman Sachs": {"all": [], "recent": []}}}

@@ -2,7 +2,8 @@
 
 Practice material for the Infosys Specialist Programmer (SP) and Digital Specialist Engineer (DSE) online test:
 ten mock tests in the exam's format, an offline judge that scores your own programs, a Python contest template,
-and a map from each exam slot to the notes in this repository.
+a chart for choosing the approach from the constraints, and a map from each exam slot to the notes in this
+repository.
 
 The exam format below is taken from public candidate reports and preparation guides from 2025 and 2026, not from
 an official Infosys document. It changes between hiring cycles, so check the notice for your drive.
@@ -90,6 +91,47 @@ To sit a mock:
 3. Judge every answer, then read the `solutions/` file. Mark a problem solved only when you can re-code the optimized version unaided and it scores 100.
 
 Know [Python_Contest_Template.md](Python_Contest_Template.md) by heart: fast input, sieve, nCr mod p, DSU, Dijkstra, Fenwick, segment tree, binary search on answer.
+
+## Choosing an approach
+
+Read the constraints before the story. The largest input size tells you the complexity the setter intends, and
+that narrows the technique to a few choices. Setters size inputs for about 10⁸ simple steps a second (C++); Python
+manages roughly 10⁷, so near the top of a bucket use the fast idioms in the Python notes below.
+
+```mermaid
+flowchart LR
+    N{"Largest n in<br>the constraints"}
+    N -->|"≤ 10"| A["O(n!)<br>backtracking"]
+    N -->|"≤ 20"| B["O(2ⁿ · n)<br>bitmask DP"]
+    N -->|"≤ 40"| C["O(2^(n/2))<br>meet in the<br>middle"]
+    N -->|"≤ 500"| D["O(n³)<br>interval DP,<br>Floyd-Warshall"]
+    N -->|"≤ 5000"| E["O(n²)<br>2-D DP: LCS,<br>edit distance,<br>knapsack"]
+    N -->|"≤ 10⁶"| F["O(n log n)<br>sort, heap,<br>binary search,<br>segment tree,<br>Dijkstra, DSU"]
+    N -->|"≤ 10⁷"| G["O(n)<br>prefix sums,<br>two pointers,<br>sliding window"]
+    N -->|"up to 10¹⁸"| H["O(log n), O(√n)<br>fast power,<br>matrix power,<br>digit DP, math"]
+```
+
+Check the other numbers too: n ≤ 100 with a sum or capacity up to 10⁵ means a DP over sums (knapsack), and an
+answer taken modulo 10⁹ + 7 means you count the ways instead of listing them. Within a bucket, the wording of the
+statement usually picks the technique:
+
+| The statement asks | Try | Start with |
+|---|---|---|
+| Count the ways, answer modulo 10⁹ + 7 | Counting DP; nCr mod p for arrangements | [DP 17](../DP_Classics/DP17.Count_Subsets_with_Sum_K.md), [2400](../Math/2400.Number_of_Ways_to_Reach_a_Position_After_Exactly_k_Steps.md) |
+| Pick a subset whose sum or weight stays within a limit | Knapsack DP over sums | [DP 19](../DP_Classics/DP19.Zero_One_Knapsack.md), [416](../DP_Knapsack/416.Partition_Equal_Subset_Sum.md) |
+| Minimise the largest part, or maximise the smallest | Binary search on the answer with a greedy check | [410](../Binary_Search/410.Split_Array_Largest_Sum.md), [1011](../Binary_Search/1011.Capacity_To_Ship_Packages_Within_D_Days.md) |
+| Many range queries, with updates between them | Fenwick or segment tree; with no updates, prefix sums or a sparse table | [307](../Range_Queries/307.Range_Sum_Query_Mutable.md), [304](../Prefix_Sum/304.Range_Sum_Query_2D_Immutable.md) |
+| Cheapest or shortest route | BFS for equal weights, 0-1 BFS for weights 0 and 1, Dijkstra for non-negative weights, Bellman-Ford for at most k edges | [994](../Graphs/994.Rotting_Oranges.md), [1368](../Graph_Shortest_Path/1368.Minimum_Cost_to_Make_at_Least_One_Valid_Path_in_a_Grid.md), [743](../Graph_Shortest_Path/743.Network_Delay_Time.md), [787](../Graph_Shortest_Path/787.Cheapest_Flights_Within_K_Stops.md) |
+| Tasks with prerequisites, or groups that merge | Topological sort; union-find (DSU) | [207](../Graphs/207.Course_Schedule.md), [684](../Graph_Advanced/684.Redundant_Connection.md) |
+| Which single road or router disconnects the network | Bridges and articulation points (Tarjan) | [1192](../Graph_Advanced/1192.Critical_Connections_in_a_Network.md) |
+| Paths or ancestors in a tree | LCA with binary lifting; for an answer at every root, rerooting DP | [1483](../Trees/1483.Kth_Ancestor_of_a_Tree_Node.md), [834](../DP_Advanced/834.Sum_of_Distances_in_Tree.md) |
+| The best order to merge or split a range | Interval DP | [DP 48](../DP_Classics/DP48.Matrix_Chain_Multiplication.md), [312](../DP_Advanced/312.Burst_Balloons.md) |
+| Count the numbers in a range with a digit property | Digit DP | [233](../DP_Advanced/233.Number_of_Digit_One.md), [902](../DP_Advanced/902.Numbers_At_Most_N_Given_Digit_Set.md) |
+| Nearest smaller or greater element, a sum over all subarrays | Monotonic stack | [84](../Stack/84.Largest_Rectangle_in_Histogram.md), [907](../Stack/907.Sum_of_Subarray_Minimums.md) |
+| Find a pattern in a text, or a repeated substring | KMP, Z-function, rolling hash | [28](../Strings/28.Find_the_Index_of_the_First_Occurrence_in_a_String.md), [1044](../Strings/1044.Longest_Duplicate_Substring.md) |
+
+If nothing fits after ten minutes, write the brute force for the small tests first (about half the marks), then
+optimise it.
 
 ## Topic map
 

@@ -89,6 +89,8 @@ def list_to_py(head, limit=10_000):
 
 def case(key):
     def deco(fn):
+        if key in CASES:  # a second registration would silently replace the first check
+            raise ValueError(f"check {key!r} is registered twice")
         CASES[key] = fn
         return fn
     return deco

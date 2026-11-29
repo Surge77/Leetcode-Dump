@@ -43,6 +43,17 @@ assert coin_combinations([1, 2, 5], 5) == 4
 * Target sum: transform to "subset with sum (total + target) / 2" and check parity and bounds first.
 * Pseudo-polynomial: O(n · capacity) is fine for capacity ~10⁴, not 10⁹.
 
+## Classics outside LeetCode
+
+The textbook forms of this pattern are GeeksforGeeks problems, so their notes live in [DP_Classics](../DP_Classics/README.md):
+[0/1 Knapsack](../DP_Classics/DP19.Zero_One_Knapsack.md),
+[Unbounded Knapsack](../DP_Classics/DP23.Unbounded_Knapsack.md),
+[Rod Cutting](../DP_Classics/DP24.Rod_Cutting.md),
+[Subset Sum](../DP_Classics/DP14.Subset_Sum_Equal_to_Target.md),
+[Minimum Subset Sum Difference](../DP_Classics/DP16.Minimum_Subset_Sum_Difference.md),
+[Count Subsets with Sum K](../DP_Classics/DP17.Count_Subsets_with_Sum_K.md) and
+[Count Partitions with Given Difference](../DP_Classics/DP18.Count_Partitions_with_Given_Difference.md).
+
 <!-- generated:ladder -->
 
 ### Problems, easiest first (6: 0 easy, 6 medium, 0 hard)

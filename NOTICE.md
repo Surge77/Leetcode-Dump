@@ -1,8 +1,8 @@
 # Notice
 
 The [MIT License](LICENSE) covers the material that is original to this repository: the notes' explanations,
-the solutions, the tooling in `tools/`, the mock problems in `Infosys_SP_DSE/` and the pages in
-`Interview_Prep/`.
+the solutions, the tooling in `tools/`, the mock problems in `Infosys_SP_DSE/`, the notes in `DP_Classics/` and
+the pages in `Interview_Prep/`.
 
 It does not cover material that belongs to others:
 
@@ -10,6 +10,9 @@ It does not cover material that belongs to others:
   sections are paraphrases written for revision, not copies. `tools/verify/official_examples.json` holds the
   inputs and outputs of the examples on LeetCode's public problem pages, kept so the checks can confirm that each
   solution reproduces them.
+* The problems behind the notes in `DP_Classics/` are the property of GeeksforGeeks (or LeetCode, where a note
+  links there). Their Problem Statement sections are paraphrases. The lecture numbering and order follow Striver's
+  (take U forward) dynamic programming series; no video or article content is copied.
 * `tools/sheets.json` records which problems appear on NeetCode 150, LeetCode Top Interview 150, Grind 169,
   LeetCode 75 and Striver's A2Z sheet. Each sheet's source is linked in [SHEETS.md](SHEETS.md).
 * `tools/companies.json` (problem slugs and titles only) is derived from the community-maintained

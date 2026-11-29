@@ -60,6 +60,13 @@ assert count_without_digit(20, 1) == 10  # 0, 2-9, 20
 * Bitmask DP is O(2ⁿ · n²): it only fits n ≤ ~20.
 * Digit DP: leading zeros and the `tight` flag are where the bugs are; test small limits against brute force.
 
+## Classics outside LeetCode
+
+The two textbook interval DPs are GeeksforGeeks problems, so their notes live in [DP_Classics](../DP_Classics/README.md):
+[Matrix Chain Multiplication](../DP_Classics/DP48.Matrix_Chain_Multiplication.md), the template for every
+"split the range at k" DP, and [Evaluate Boolean Expression to True](../DP_Classics/DP52.Evaluate_Boolean_Expression_to_True.md),
+which counts true and false ways per interval.
+
 <!-- generated:ladder -->
 
 ### Problems, easiest first (25: 0 easy, 8 medium, 17 hard)

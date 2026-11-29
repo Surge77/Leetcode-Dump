@@ -8,27 +8,27 @@ Practise one company: `python tools/review.py today --company google`.
 |---|---|---|---|---|---|
 | [Google](#google) | 120 | 107 | 45 | 60 | 55 |
 | [Amazon](#amazon) | 120 | 113 | 47 | 60 | 57 |
-| [Microsoft](#microsoft) | 120 | 114 | 48 | 60 | 57 |
+| [Microsoft](#microsoft) | 120 | 114 | 48 | 60 | 58 |
 | [Meta](#meta) | 120 | 84 | 33 | 60 | 59 |
 | [Apple](#apple) | 120 | 93 | 38 | 60 | 41 |
-| [Adobe](#adobe) | 120 | 79 | 31 | 15 | 9 |
-| [Uber](#uber) | 120 | 69 | 23 | 33 | 14 |
-| [Atlassian](#atlassian) | 57 | 24 | 7 | 7 | 2 |
+| [Adobe](#adobe) | 120 | 80 | 31 | 15 | 9 |
+| [Uber](#uber) | 120 | 71 | 23 | 33 | 15 |
+| [Atlassian](#atlassian) | 57 | 25 | 7 | 7 | 3 |
 | [Bloomberg](#bloomberg) | 120 | 102 | 45 | 60 | 58 |
-| [Salesforce](#salesforce) | 120 | 60 | 21 | 33 | 16 |
+| [Salesforce](#salesforce) | 120 | 62 | 21 | 33 | 16 |
 | [LinkedIn](#linkedin) | 120 | 62 | 23 | 19 | 10 |
 | [Oracle](#oracle) | 120 | 85 | 34 | 14 | 13 |
-| [Nvidia](#nvidia) | 120 | 84 | 33 | 20 | 18 |
-| [Netflix](#netflix) | 28 | 20 | 4 | 3 | 2 |
-| [Intuit](#intuit) | 56 | 31 | 9 | 7 | 4 |
+| [Nvidia](#nvidia) | 120 | 85 | 33 | 20 | 18 |
+| [Netflix](#netflix) | 28 | 21 | 4 | 3 | 2 |
+| [Intuit](#intuit) | 56 | 34 | 9 | 7 | 4 |
 | [PayPal](#paypal) | 93 | 63 | 23 | 2 | 2 |
-| [Visa](#visa) | 120 | 65 | 22 | 24 | 12 |
-| [American Express](#american-express) | 28 | 15 | 8 | 4 | 2 |
-| [Goldman Sachs](#goldman-sachs) | 120 | 71 | 25 | 35 | 25 |
+| [Visa](#visa) | 120 | 67 | 22 | 24 | 13 |
+| [American Express](#american-express) | 28 | 17 | 8 | 4 | 2 |
+| [Goldman Sachs](#goldman-sachs) | 120 | 72 | 25 | 35 | 25 |
 | [Morgan Stanley](#morgan-stanley) | 60 | 38 | 19 | 4 | 2 |
-| [DE Shaw](#de-shaw) | 107 | 51 | 16 | 15 | 7 |
+| [DE Shaw](#de-shaw) | 107 | 53 | 16 | 15 | 7 |
 | [Walmart Labs](#walmart-labs) | 120 | 85 | 32 | 14 | 10 |
-| [Cisco](#cisco) | 77 | 55 | 23 | 4 | 3 |
+| [Cisco](#cisco) | 77 | 56 | 23 | 4 | 3 |
 | [IBM](#ibm) | 120 | 62 | 29 | 24 | 13 |
 | [Samsung](#samsung) | 55 | 35 | 13 | 1 | 1 |
 | [Qualcomm](#qualcomm) | 52 | 44 | 27 | 4 | 3 |
@@ -36,25 +36,25 @@ Practise one company: `python tools/review.py today --company google`.
 | [Nutanix](#nutanix) | 70 | 46 | 11 | 5 | 3 |
 | [Databricks](#databricks) | 25 | 13 | 3 | 3 | 2 |
 | [Snowflake](#snowflake) | 100 | 54 | 13 | 17 | 8 |
-| [Airbnb](#airbnb) | 62 | 31 | 7 | 8 | 3 |
+| [Airbnb](#airbnb) | 62 | 32 | 7 | 8 | 4 |
 | [DoorDash](#doordash) | 69 | 43 | 10 | 1 | 0 |
 | [eBay](#ebay) | 67 | 48 | 17 | 8 | 5 |
 | [Expedia](#expedia) | 68 | 36 | 13 | 6 | 3 |
 | [Tesla](#tesla) | 40 | 27 | 13 | 7 | 4 |
 | [Yahoo](#yahoo) | 30 | 22 | 10 | 0 | 0 |
-| [Rubrik](#rubrik) | 32 | 6 | 1 | 0 | 0 |
+| [Rubrik](#rubrik) | 32 | 7 | 1 | 0 | 0 |
 | [Flipkart](#flipkart) | 93 | 66 | 20 | 9 | 7 |
-| [PhonePe](#phonepe) | 92 | 47 | 11 | 8 | 4 |
+| [PhonePe](#phonepe) | 92 | 51 | 11 | 8 | 6 |
 | [Paytm](#paytm) | 25 | 14 | 7 | 2 | 0 |
 | [Swiggy](#swiggy) | 35 | 27 | 9 | 1 | 1 |
-| [Zomato](#zomato) | 30 | 17 | 6 | 4 | 1 |
+| [Zomato](#zomato) | 30 | 18 | 6 | 4 | 1 |
 | [Meesho](#meesho) | 36 | 15 | 4 | 3 | 2 |
 | [Zoho](#zoho) | 120 | 92 | 36 | 9 | 6 |
-| [Zeta](#zeta) | 27 | 18 | 3 | 0 | 0 |
+| [Zeta](#zeta) | 27 | 19 | 3 | 0 | 0 |
 | [Media.net](#medianet) | 39 | 13 | 4 | 5 | 4 |
-| [Sprinklr](#sprinklr) | 45 | 23 | 3 | 2 | 1 |
-| [Infosys](#infosys) | 120 | 74 | 31 | 60 | 48 |
-| [TCS](#tcs) | 120 | 95 | 44 | 60 | 48 |
+| [Sprinklr](#sprinklr) | 45 | 24 | 3 | 2 | 1 |
+| [Infosys](#infosys) | 120 | 75 | 31 | 60 | 48 |
+| [TCS](#tcs) | 120 | 96 | 44 | 60 | 48 |
 | [Accenture](#accenture) | 101 | 74 | 26 | 15 | 12 |
 | [Cognizant](#cognizant) | 51 | 31 | 14 | 8 | 5 |
 | [Capgemini](#capgemini) | 33 | 27 | 11 | 1 | 1 |
@@ -264,7 +264,7 @@ Top 30 by frequency (🕒 = asked in the last 6 months):
 | 11 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard | 🔄 |
 | 12 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium | 🔄 |
 | 13 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy | ✅ |
-| 14 | Number of Increasing Paths in a Grid ([LeetCode](https://leetcode.com/problems/number-of-increasing-paths-in-a-grid/)) | Hard | *not in this repo* |
+| 14 | [2328. Number of Increasing Paths in a Grid](DP_Grid_and_Strings/2328.Number_of_Increasing_Paths_in_a_Grid.md) | Hard | 🔄 |
 | 15 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_palindrome_substrings.md) 🕒 | Medium | ✅ |
 | 16 | Tenth Line ([LeetCode](https://leetcode.com/problems/tenth-line/)) | Easy | *not in this repo* |
 | 17 | Delete Node in a Linked List ([LeetCode](https://leetcode.com/problems/delete-node-in-a-linked-list/)) | Medium | *not in this repo* |
@@ -290,7 +290,7 @@ Top 30 by frequency (🕒 = asked in the last 6 months):
 |---|---|---|---|
 | 1 | [815. Bus Routes](Graphs/815.Bus_Routes.md) 🕒 | Hard | 🔄 |
 | 2 | [269. Alien Dictionary](Graphs/269.Alien_Dictionary.md) 🕒 | Hard | 🔄 |
-| 3 | Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit ([LeetCode](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/)) 🕒 | Medium | *not in this repo* |
+| 3 | [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](Sliding_Window/1438.Longest_Continuous_Subarray_With_Absolute_Diff_Less_Than_or_Equal_to_Limit.md) 🕒 | Medium | 🔄 |
 | 4 | Number of Islands II ([LeetCode](https://leetcode.com/problems/number-of-islands-ii/)) 🕒 | Hard | *not in this repo* |
 | 5 | [427. Construct Quad Tree](Divide_and_Conquer/427.Construct_Quad_Tree.md) 🕒 | Medium | 🔄 |
 | 6 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) 🕒 | Medium | ✅ |
@@ -353,7 +353,7 @@ Top 30 by frequency (🕒 = asked in the last 6 months):
 | 26 | [354. Russian Doll Envelopes](DP/354.Russian_Doll_Envelopes.md) | Hard | 🔄 |
 | 27 | Design Authentication Manager ([LeetCode](https://leetcode.com/problems/design-authentication-manager/)) | Medium | *not in this repo* |
 | 28 | Maximum Xor Product ([LeetCode](https://leetcode.com/problems/maximum-xor-product/)) 🕒 | Medium | *not in this repo* |
-| 29 | Minimum Difficulty of a Job Schedule ([LeetCode](https://leetcode.com/problems/minimum-difficulty-of-a-job-schedule/)) 🕒 | Hard | *not in this repo* |
+| 29 | [1335. Minimum Difficulty of a Job Schedule](DP/1335.Minimum_Difficulty_of_a_Job_Schedule.md) 🕒 | Hard | 🔄 |
 | 30 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | 🔄 |
 
 ## Bloomberg
@@ -570,7 +570,7 @@ Top 28 by frequency (🕒 = asked in the last 6 months):
 | 21 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | ✅ |
 | 22 | [904. Fruit Into Baskets](Sliding_Window/904.Fruit_Into_Baskets.md) | Medium | 🔄 |
 | 23 | All Paths From Source to Target ([LeetCode](https://leetcode.com/problems/all-paths-from-source-to-target/)) | Medium | *not in this repo* |
-| 24 | Maximum Length of Repeated Subarray ([LeetCode](https://leetcode.com/problems/maximum-length-of-repeated-subarray/)) | Medium | *not in this repo* |
+| 24 | [718. Maximum Length of Repeated Subarray](Strings/718.Maximum_Length_of_Repeated_Subarray.md) | Medium | 🔄 |
 | 25 | Snapshot Array ([LeetCode](https://leetcode.com/problems/snapshot-array/)) | Medium | *not in this repo* |
 | 26 | [460. LFU Cache](Stack/460.LFU_Cache.md) | Hard | 🔄 |
 | 27 | [162. Find Peak Element](Binary_Search/162.Find_Peak_Element.md) | Medium | 🔄 |
@@ -602,15 +602,15 @@ Top 30 by frequency (🕒 = asked in the last 6 months):
 | 18 | [322. Coin Change](DP_Knapsack/322.Coin_Change.md) | Medium | 🔄 |
 | 19 | [295. Find Median from Data Stream](Top_K_Elements/295.Find_Median_from_Data_Stream.md) 🕒 | Hard | 🔄 |
 | 20 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | ✅ |
-| 21 | Number of Ways to Paint N × 3 Grid ([LeetCode](https://leetcode.com/problems/number-of-ways-to-paint-n-3-grid/)) | Hard | *not in this repo* |
+| 21 | [1411. Number of Ways to Paint N × 3 Grid](DP_Advanced/1411.Number_of_Ways_to_Paint_N_3_Grid.md) | Hard | 🔄 |
 | 22 | [493. Reverse Pairs](Range_Queries/493.Reverse_Pairs.md) | Hard | 🔄 |
-| 23 | Strange Printer ([LeetCode](https://leetcode.com/problems/strange-printer/)) | Hard | *not in this repo* |
+| 23 | [664. Strange Printer](DP_Advanced/664.Strange_Printer.md) | Hard | 🔄 |
 | 24 | Basic Calculator III ([LeetCode](https://leetcode.com/problems/basic-calculator-iii/)) 🕒 | Hard | *not in this repo* |
 | 25 | [70. Climbing Stairs](DP/70.Climbing_stairs.md) 🕒 | Easy | ✅ |
 | 26 | [300. Longest Increasing Subsequence](DP/300.Longest_Increasing_Subsequence.md) | Medium | 🔄 |
 | 27 | [739. Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium | ✅ |
 | 28 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | ✅ |
-| 29 | Painting a Grid With Three Different Colors ([LeetCode](https://leetcode.com/problems/painting-a-grid-with-three-different-colors/)) | Hard | *not in this repo* |
+| 29 | [1931. Painting a Grid With Three Different Colors](DP_Advanced/1931.Painting_a_Grid_With_Three_Different_Colors.md) | Hard | 🔄 |
 | 30 | [647. Palindromic Substrings](Strings/647.Palindromic_Substrings.md) | Medium | 🔄 |
 
 ## PayPal
@@ -699,7 +699,7 @@ Top 28 by frequency (🕒 = asked in the last 6 months):
 | 4 | [1201. Ugly Number III](Binary_Search/1201.Ugly_Number_III.md) | Medium | 🔄 |
 | 5 | Maximum Equal Frequency ([LeetCode](https://leetcode.com/problems/maximum-equal-frequency/)) | Hard | *not in this repo* |
 | 6 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | ✅ |
-| 7 | Find a Value of a Mysterious Function Closest to Target ([LeetCode](https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/)) | Hard | *not in this repo* |
+| 7 | [1521. Find a Value of a Mysterious Function Closest to Target](Range_Queries/1521.Find_a_Value_of_a_Mysterious_Function_Closest_to_Target.md) | Hard | 🔄 |
 | 8 | Divide an Array Into Subarrays With Minimum Cost I ([LeetCode](https://leetcode.com/problems/divide-an-array-into-subarrays-with-minimum-cost-i/)) | Easy | *not in this repo* |
 | 9 | Percentage of Letter in String ([LeetCode](https://leetcode.com/problems/percentage-of-letter-in-string/)) | Easy | *not in this repo* |
 | 10 | Maximize the Topmost Element After K Moves ([LeetCode](https://leetcode.com/problems/maximize-the-topmost-element-after-k-moves/)) | Medium | *not in this repo* |
@@ -715,7 +715,7 @@ Top 28 by frequency (🕒 = asked in the last 6 months):
 | 20 | [46. Permutations](Backtracking/46.Permutations.md) | Medium | ✅ |
 | 21 | [205. Isomorphic Strings](Arrays_and_Hashing/205.Isomorphic_Strings.md) | Easy | 🔄 |
 | 22 | [142. Linked List Cycle II](Linked_List/142.Linked_List_Cycle_II.md) | Medium | 🔄 |
-| 23 | Check If It Is a Good Array ([LeetCode](https://leetcode.com/problems/check-if-it-is-a-good-array/)) | Hard | *not in this repo* |
+| 23 | [1250. Check If It Is a Good Array](Math/1250.Check_If_It_Is_a_Good_Array.md) | Hard | 🔄 |
 | 24 | [239. Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard | 🔄 |
 | 25 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) 🕒 | Medium | ✅ |
 | 26 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | ✅ |
@@ -1477,7 +1477,7 @@ Top 30 by frequency (🕒 = asked in the last 6 months):
 | 12 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_palindrome_substrings.md) | Medium | ✅ |
 | 13 | [1235. Maximum Profit in Job Scheduling](DP/1235.Maximum_Profit_in_Job_Scheduling.md) | Hard | 🔄 |
 | 14 | [834. Sum of Distances in Tree](DP_Advanced/834.Sum_of_Distances_in_Tree.md) | Hard | 🔄 |
-| 15 | Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit ([LeetCode](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/)) 🕒 | Medium | *not in this repo* |
+| 15 | [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](Sliding_Window/1438.Longest_Continuous_Subarray_With_Absolute_Diff_Less_Than_or_Equal_to_Limit.md) 🕒 | Medium | 🔄 |
 | 16 | Make Lexicographically Smallest Array by Swapping Elements ([LeetCode](https://leetcode.com/problems/make-lexicographically-smallest-array-by-swapping-elements/)) 🕒 | Medium | *not in this repo* |
 | 17 | Matchsticks to Square ([LeetCode](https://leetcode.com/problems/matchsticks-to-square/)) | Medium | *not in this repo* |
 | 18 | Maximum Performance of a Team ([LeetCode](https://leetcode.com/problems/maximum-performance-of-a-team/)) | Hard | *not in this repo* |
@@ -1570,7 +1570,7 @@ Top 30 by frequency (🕒 = asked in the last 6 months):
 | Rank | Problem | Difficulty | Status |
 |---|---|---|---|
 | 1 | Maximum Spending After Buying Items ([LeetCode](https://leetcode.com/problems/maximum-spending-after-buying-items/)) | Hard | *not in this repo* |
-| 2 | Split the Array to Make Coprime Products ([LeetCode](https://leetcode.com/problems/split-the-array-to-make-coprime-products/)) | Hard | *not in this repo* |
+| 2 | [2584. Split the Array to Make Coprime Products](Math/2584.Split_the_Array_to_Make_Coprime_Products.md) | Hard | 🔄 |
 | 3 | Bitwise OR of All Subsequence Sums ([LeetCode](https://leetcode.com/problems/bitwise-or-of-all-subsequence-sums/)) | Medium | *not in this repo* |
 | 4 | Shortest Cycle in a Graph ([LeetCode](https://leetcode.com/problems/shortest-cycle-in-a-graph/)) | Hard | *not in this repo* |
 | 5 | Number of Ways to Divide a Long Corridor ([LeetCode](https://leetcode.com/problems/number-of-ways-to-divide-a-long-corridor/)) | Hard | *not in this repo* |
@@ -1700,7 +1700,7 @@ Top 27 by frequency (🕒 = asked in the last 6 months):
 | 18 | Minimize the Maximum Difference of Pairs ([LeetCode](https://leetcode.com/problems/minimize-the-maximum-difference-of-pairs/)) | Medium | *not in this repo* |
 | 19 | [968. Binary Tree Cameras](DP_Advanced/968.Binary_Tree_Cameras.md) | Hard | 🔄 |
 | 20 | [698. Partition to K Equal Sum Subsets](DP_Advanced/698.Partition_to_K_Equal_Sum_Subsets.md) | Medium | 🔄 |
-| 21 | Guess Number Higher or Lower II ([LeetCode](https://leetcode.com/problems/guess-number-higher-or-lower-ii/)) | Medium | *not in this repo* |
+| 21 | [375. Guess Number Higher or Lower II](DP_Advanced/375.Guess_Number_Higher_or_Lower_II.md) | Medium | 🔄 |
 | 22 | [2381. Shifting Letters II](Prefix_Sum/2381.Shifting_Letters_II.md) | Medium | 🔄 |
 | 23 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | ✅ |
 | 24 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard | 🔄 |
@@ -1777,7 +1777,7 @@ Top 30 by frequency (🕒 = asked in the last 6 months):
 | 24 | [295. Find Median from Data Stream](Top_K_Elements/295.Find_Median_from_Data_Stream.md) | Hard | 🔄 |
 | 25 | [149. Max Points on a Line](Math/149.Max_Points_on_a_Line.md) | Hard | 🔄 |
 | 26 | [10. Regular Expression Matching](DP_Grid_and_Strings/10.Regular_Expression_Matching.md) | Hard | 🔄 |
-| 27 | Student Attendance Record II ([LeetCode](https://leetcode.com/problems/student-attendance-record-ii/)) | Hard | *not in this repo* |
+| 27 | [552. Student Attendance Record II](DP_Advanced/552.Student_Attendance_Record_II.md) | Hard | 🔄 |
 | 28 | Shortest Path with Alternating Colors ([LeetCode](https://leetcode.com/problems/shortest-path-with-alternating-colors/)) | Medium | *not in this repo* |
 | 29 | Longest Univalue Path ([LeetCode](https://leetcode.com/problems/longest-univalue-path/)) | Medium | *not in this repo* |
 | 30 | [918. Maximum Sum Circular Subarray](DP/918.Maximum_Sum_Circular_Subarray.md) | Medium | 🔄 |
@@ -1813,7 +1813,7 @@ Top 30 by frequency (🕒 = asked in the last 6 months):
 | 23 | [15. 3Sum](Two_Pointers/15.3Sum.md) 🕒 | Medium | 🔄 |
 | 24 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) 🕒 | Hard | 🔄 |
 | 25 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | 🔄 |
-| 26 | Count the Number of Ideal Arrays ([LeetCode](https://leetcode.com/problems/count-the-number-of-ideal-arrays/)) | Hard | *not in this repo* |
+| 26 | [2338. Count the Number of Ideal Arrays](Math/2338.Count_the_Number_of_Ideal_Arrays.md) | Hard | 🔄 |
 | 27 | Maximize the Minimum Game Score ([LeetCode](https://leetcode.com/problems/maximize-the-minimum-game-score/)) | Hard | *not in this repo* |
 | 28 | Eat Pizzas! ([LeetCode](https://leetcode.com/problems/eat-pizzas/)) | Medium | *not in this repo* |
 | 29 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy | 🔄 |

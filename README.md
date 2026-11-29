@@ -8,7 +8,7 @@ My **personal DSA notebook and practice system**. Every problem from the major i
 | **LeetCode notes** | **463** (Easy 108 · Medium 268 · Hard 87) in 27 pattern folders · ✅ 89 · 🔄 374 → [INDEX.md](INDEX.md) |
 | **Sheets** | NeetCode 150 150/150 · LeetCode Top Interview 150 150/150 · Striver A2Z DSA Sheet (LeetCode problems) 232/232 · Grind 169 169/169 · LeetCode 75 75/75 → [SHEETS.md](SHEETS.md) |
 | **Infosys mock problems** | 30 original stdin/stdout problems (10 mock tests) with an offline judge → [Infosys_SP_DSE](Infosys_SP_DSE/README.md) |
-| **Checks** | 1534 automated checks, run in CI on every push, every pull request and weekly |
+| **Checks** | 1713 automated checks, run in CI on every push, every pull request and weekly |
 <!-- /generated:stats -->
 
 **Interview round:** SQL (verified on SQLite), OOP, DBMS / OS → [Interview_Prep](Interview_Prep/README.md)

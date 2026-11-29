@@ -20,6 +20,7 @@ The pre-commit hook runs `tools/build_index.py --check` on the staged snapshot. 
 | Path | Notes |
 |---|---|
 | `<Pattern>/N.Title.md` | One note per problem. The folder is the problem's main pattern (`tools/taxonomy.json`). |
+| `DP_Classics/DPnn.Title.md` | Notes for Striver's DP lectures whose problems are not on LeetCode. See [Notes outside LeetCode](#notes-outside-leetcode). |
 | `<Pattern>/README.md` | Pattern page. The prose is hand-written; the problem list between the `generated:ladder` markers is generated. |
 | `INDEX.md`, `SHEETS.md`, `TAGS.md`, `COMPANIES.md` | Generated. Do not edit. |
 | `tools/verify/` | Verification harness and checks (`tests_*.py`), plus `official_examples.json`. |
@@ -63,6 +64,18 @@ This creates the note from the template and appends a failing `@case(2999)` stub
    Build the worst-case input for the algorithm, not a random one.
 3. Add the problem's official examples to `tools/verify/official_examples.json`.
 4. Run the checks below, then `python tools/build_index.py` to regenerate the indexes.
+
+## Notes outside LeetCode
+
+`DP_Classics/` holds notes for problems that only exist on GeeksforGeeks or Code Studio. Their file names start
+with `DPnn.` (the lecture number in Striver's DP series), not a LeetCode number, so the note linter, the review
+drill, `INDEX.md` and the sheets skip them. They still follow the template's sections, with a `**Link:**` to the
+problem's own judge and a `**Lecture:**` line instead of a status line.
+
+1. Write the note in `DP_Classics/` and add its row to `DP_Classics/README.md`.
+2. Add a check to `tools/verify/tests_dp_classics.py` keyed `"DPnn"`: the judge's examples, brute force against
+   optimized on random inputs, and one timed run at the maximum constraints.
+3. Run the checks below; `python tools/verify/verify.py DPnn` runs only the new one.
 
 ## Checks
 

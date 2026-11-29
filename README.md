@@ -8,7 +8,7 @@ My **personal DSA notebook and practice system**. Every problem from the major i
 | **LeetCode notes** | **463** (Easy 108 · Medium 268 · Hard 87) in 27 pattern folders · ✅ 89 · 🔄 374 → [INDEX.md](INDEX.md) |
 | **Sheets** | NeetCode 150 150/150 · LeetCode Top Interview 150 150/150 · Striver A2Z DSA Sheet (LeetCode problems) 232/232 · Grind 169 169/169 · LeetCode 75 75/75 → [SHEETS.md](SHEETS.md) |
 | **Infosys mock problems** | 30 original stdin/stdout problems (10 mock tests) with an offline judge → [Infosys_SP_DSE](Infosys_SP_DSE/README.md) |
-| **Checks** | 1122 automated checks, run in CI on every push, every pull request and weekly |
+| **Checks** | 1534 automated checks, run in CI on every push, every pull request and weekly |
 <!-- /generated:stats -->
 
 **Interview round:** SQL (verified on SQLite), OOP, DBMS / OS → [Interview_Prep](Interview_Prep/README.md)
@@ -38,7 +38,7 @@ My **personal DSA notebook and practice system**. Every problem from the major i
 
 1. `python tools/review.py`: three picks, title and link only. Due reviews come first, then new problems.
 2. Solve each in a plain file without opening the note. Time yourself; targets are Easy 15 / Medium 25 / Hard 40 minutes.
-3. `python tools/review.py check <#> my.py --log --mins <m>` judges it with the note's own checks (official examples, random tests against the brute force, a max-size time limit) and logs the verdict. If you solved it on LeetCode instead, log it by hand: `log <#> ok|easy|hard|fail [--why pattern|approach|edge|bug|tle|forgot]`.
+3. `python tools/review.py check <#> my.py --log --mins <m>` judges it with the note's own checks (official examples, the note's own Test Cases, random tests against the brute force, a max-size time limit) and logs the verdict. If you solved it on LeetCode instead, log it by hand: `log <#> ok|easy|hard|fail [--why pattern|approach|edge|bug|tle|forgot]`.
 4. Once a week: a `quiz`, a `debug` drill, and one **cold solve**, a problem you have never seen (a LeetCode weekly contest is ideal). Log it with `review.py cold <slug> pass|fail --mins <m>`. Reviews measure memory; cold solves measure what interviews test.
 
 Reviews are spaced 1 → 3 → 7 → 16 → 35 → 75 → 150 → 300 days, so a mastered repo costs about two reviews a day. Two clean reviews in a row turn a note ✅, and any fail turns it back to 🔄. Progress lives in `tools/review_state.json`; commit it.

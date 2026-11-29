@@ -1,8 +1,9 @@
 """`review.py check N my.py`: judge YOUR solution with the note's own checks.
 
 Your code replaces the note's optimized block (its last python block) and must pass everything the
-reference passes: LeetCode's official examples, the random comparison against the brute force, and the
-max-size run, whose time limit IS enforced here (a correct but slow answer is a fail, as on LeetCode).
+reference passes: LeetCode's official examples, the note's own Test Cases, the random comparison against the
+brute force, and the max-size run, whose time limit IS enforced here (a correct but slow answer is a fail, as
+on LeetCode).
 
 * The checks run in a separate process with a deadline, so an infinite loop is reported as a time-limit
   failure instead of hanging the drill.
@@ -47,7 +48,7 @@ def load_harness():
 
 
 def keys_for(harness, number):
-    return [k for k in (number, f"{number}-official") if k in harness.CASES]
+    return [k for k in (number, f"{number}-official", f"{number}-notes") if k in harness.CASES]
 
 
 def is_timeout(exc):

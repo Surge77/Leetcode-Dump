@@ -35,7 +35,7 @@ flowchart LR
 | Lecture | Problem | Note |
 |---|---|---|
 | DP 1 | Introduction (Fibonacci) | [509. Fibonacci Number](../Math/509.Fibonacci_Number.md) |
-| DP 2 | Climbing Stairs | [70. Climbing Stairs](../DP/70.Climbing_stairs.md) |
+| DP 2 | Climbing Stairs | [70. Climbing Stairs](../DP/70.Climbing_Stairs.md) |
 | DP 3 | Frog Jump | [DP 3. Frog Jump](DP03.Frog_Jump.md) |
 | DP 4 | Frog Jump with K Distances | [DP 4. Frog Jump with K Distances](DP04.Frog_Jump_with_K_Distances.md) |
 | DP 5 | Maximum Sum of Non-Adjacent Elements | [198. House Robber](../DP/198.House_Robber.md) |

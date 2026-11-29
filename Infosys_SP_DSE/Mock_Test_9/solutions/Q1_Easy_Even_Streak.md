@@ -31,7 +31,7 @@
 * **Common Problems Using This:**
   * 1004. Max Consecutive Ones III
   * [424. Longest Repeating Character Replacement](../../../Sliding_Window/424.Longest_Repeating_Character_Replacement.md)
-  * [209. Minimum Size Subarray Sum](../../../Sliding_Window/209.Minimum_size_subarray_sum.md)
+  * [209. Minimum Size Subarray Sum](../../../Sliding_Window/209.Minimum_Size_Subarray_Sum.md)
 
 ## Tricks & Patterns Used
 

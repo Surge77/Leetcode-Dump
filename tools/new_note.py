@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from notebook.model import DIFFICULTIES, REPO, check_tags, note_paths, taxonomy  # noqa: E402
+from notebook.model import DIFFICULTIES, REPO, check_tags, leetcode_slug, note_paths, taxonomy  # noqa: E402
 
 TEMPLATE = REPO / "LeetcodeTemplates" / "ActiveTemplate.md"
 VERIFY = REPO / "tools" / "verify"
@@ -39,7 +39,7 @@ def file_name(number, title):
 
 
 def slug_of(title):
-    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    return leetcode_slug(title)
 
 
 def tests_file(folder, verify_dir=VERIFY):

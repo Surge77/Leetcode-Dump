@@ -18,6 +18,8 @@ Every LeetCode note starts with front matter, then its title, link and status:
 * The note has every section of LeetcodeTemplates/ActiveTemplate.md (REQUIRED_SECTIONS), including the two
   personal ones, `## Say It Out Loud` and `## My Attempts`.
 * No emoji: headings, status and prose are plain text.
+* The link line is exactly `**Link:** [LeetCode N](https://leetcode.com/problems/<slug>/)`, the title is
+  LeetCode's (its slug is the link's), and the file name spells the title (punctuation aside).
 * Related problems that have a note here are links, not "(in this repo)" text.
 """
 import json
@@ -35,6 +37,7 @@ FIELD_RE = re.compile(r"^([a-z_]+): (.+)$")
 HEADER_RE = re.compile(r"^# (\d+)\. (.+)$", re.M)
 STATUS_RE = re.compile(r"^\*\*Status:\*\* (.*)$", re.M)
 LINK_RE = re.compile(r"^\*\*Link:\*\* .*https://leetcode\.com/problems/([\w-]+)", re.M)
+LINK_LINE_RE = re.compile(r"^\*\*Link:\*\* \[LeetCode (\d+)\]\(https://leetcode\.com/problems/[\w-]+/\)$", re.M)
 STATUSES = {"Solved": "solved", "Needs review": "review"}
 DIFFICULTIES = ("Easy", "Medium", "Hard")
 PERSONAL_SECTIONS = ("Say It Out Loud", "My Attempts")
@@ -89,6 +92,16 @@ def front_matter(text):
     return fields, text[match.end():]
 
 
+def leetcode_slug(title):
+    """LeetCode's URL slug for a title: lowercase, punctuation dropped, spaces to single hyphens."""
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")).strip("-")
+
+
+def title_letters(text):
+    """Letters and digits only: a file name and its title must agree on these, case included."""
+    return re.sub(r"[^A-Za-z0-9]", "", text)
+
+
 def render_front_matter(difficulty, tags):
     return f"---\ndifficulty: {difficulty}\ntags: [{', '.join(tags)}]\n---\n"
 
@@ -135,12 +148,22 @@ def parse(path):
         errors.append(f"first line after the front matter must be '# N. Title', got {first!r}")
     elif int(header.group(1)) != file_number:
         errors.append(f"header number {header.group(1)} != file number {file_number}")
+    elif title_letters(path.name.split(".", 1)[1][:-3]) != title_letters(header.group(2)):
+        errors.append(f"file name does not spell the title {header.group(2).strip()!r}: rename the file")
     statuses = STATUS_RE.findall(body)
     if len(statuses) != 1 or statuses[0].strip() not in STATUSES:
         errors.append(f"need exactly one status line, one of {list(STATUSES)}; found {statuses}")
     link = LINK_RE.search(body)
     if not link:
         errors.append("missing '**Link:**' line with a leetcode.com/problems/ URL")
+    else:
+        line = LINK_LINE_RE.search(body)
+        if not line or int(line.group(1)) != file_number:
+            errors.append(f"the link line must read '**Link:** [LeetCode {file_number}]"
+                          f"(https://leetcode.com/problems/{link.group(1)}/)'")
+        if header and leetcode_slug(header.group(2)) != link.group(1):
+            errors.append(f"title {header.group(2).strip()!r} does not match the problem {link.group(1)!r}: "
+                          "use LeetCode's exact title")
     for name in REQUIRED_SECTIONS:
         if not re.search(rf"^## {re.escape(name)}$", body, re.M):
             errors.append(f"missing the section '## {name}' (see LeetcodeTemplates/ActiveTemplate.md)")

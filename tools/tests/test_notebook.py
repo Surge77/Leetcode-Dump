@@ -62,6 +62,37 @@ class FrontMatterTest(unittest.TestCase):
         self.assertEqual(BY_NUMBER[139].slug, "word-break")
 
 
+class NamingTest(unittest.TestCase):
+    """File name, title and link line must agree with each other and with LeetCode."""
+
+    def errors_for(self, name, edit=lambda text: text):
+        text = edit(BY_NUMBER[139].path.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory(dir=REPO) as tmp:
+            path = Path(tmp) / name
+            path.write_text(text, encoding="utf-8")
+            return model.parse(path)[1]
+
+    def test_leetcode_slugs_drop_punctuation(self):
+        self.assertEqual(model.leetcode_slug("Pow(x, n)"), "powx-n")
+        self.assertEqual(model.leetcode_slug("Two Sum II - Input Array Is Sorted"), "two-sum-ii-input-array-is-sorted")
+        self.assertEqual(model.leetcode_slug("Pascal's Triangle"), "pascals-triangle")
+
+    def test_file_names_spell_the_title_with_its_case(self):
+        self.assertEqual(model.title_letters("Powx_n"), model.title_letters("Pow(x, n)"))
+        self.assertFalse(any("file name" in e for e in self.errors_for("139.Word_Break.md")))
+        self.assertTrue(any("file name does not spell" in e for e in self.errors_for("139.Word_break.md")))
+
+    def test_the_title_must_be_leetcodes(self):
+        errors = self.errors_for("139.Word_Breaks.md", lambda t: t.replace("# 139. Word Break\n", "# 139. Word Breaks\n"))
+        self.assertTrue(any("does not match the problem 'word-break'" in e for e in errors), errors)
+
+    def test_the_link_line_has_one_form(self):
+        loose = "**Link:** [Leetcode - Word Break](https://leetcode.com/problems/word-break/description/?envType=x)"
+        errors = self.errors_for("139.Word_Break.md", lambda t: t.replace(
+            "**Link:** [LeetCode 139](https://leetcode.com/problems/word-break/)", loose))
+        self.assertTrue(any("link line must read" in e for e in errors), errors)
+
+
 class LinksTest(unittest.TestCase):
     def setUp(self):
         self.index = links.note_index()
@@ -155,7 +186,7 @@ class ScaffoldTest(unittest.TestCase):
             fields, body = model.front_matter(note.read_text(encoding="utf-8"))
             self.assertEqual(fields, {"difficulty": "Medium", "tags": ["math"]})
             self.assertTrue(body.lstrip("\n").startswith("# 99999. Pow(x, n) Again\n"))
-            self.assertIn("problems/pow-x-n-again/", body, "default slug from the title (--slug overrides it)")
+            self.assertIn("problems/powx-n-again/", body, "LeetCode's slug for the title (--slug overrides it)")
             self.assertIn("raise NotImplementedError", tests.read_text(encoding="utf-8"))
             with self.assertRaises(SystemExit):
                 new_note.scaffold(99999, "Again", "Medium", "Math", ["math"], repo=repo, verify_dir=verify)

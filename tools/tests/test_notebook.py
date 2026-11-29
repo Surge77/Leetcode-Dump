@@ -38,6 +38,15 @@ class FrontMatterTest(unittest.TestCase):
         self.assertIn("needs 1-4 tags", model.check_tags([], "DP")[0])
         self.assertIn("not in tools/taxonomy.json", " ".join(model.check_tags(["dp-1d"], "Nowhere")))
 
+    def test_a_note_missing_a_template_section_is_an_error(self):
+        text = BY_NUMBER[139].path.read_text(encoding="utf-8").replace("## 🔹 Dry Run\n", "## Trace\n")
+        with tempfile.TemporaryDirectory(dir=REPO) as tmp:
+            path = Path(tmp) / "139.Word_Break.md"
+            path.write_text(text, encoding="utf-8")
+            note, errors = model.parse(path)
+        self.assertIsNone(note)
+        self.assertTrue(any("missing the section '## 🔹 Dry Run'" in e for e in errors), errors)
+
     def test_every_note_parses_with_a_slug_and_tags(self):
         self.assertGreater(len(NOTES), 400)
         self.assertTrue(all(n.slug and n.tags for n in NOTES))

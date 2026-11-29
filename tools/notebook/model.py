@@ -15,7 +15,8 @@ Every LeetCode note starts with front matter, then its title, link and status:
 * `difficulty` is Easy, Medium or Hard; `tags` are 1-4 slugs from tools/taxonomy.json, and at least one must be
   in the note's folder's `tags_any` list.
 * The status is exactly `✅ Solved` or `🔄 Need Review`.
-* The note has the two personal sections, `## 🔹 Say It Out Loud` and `## 🔹 My Attempts`.
+* The note has every section of LeetcodeTemplates/ActiveTemplate.md (REQUIRED_SECTIONS), including the two
+  personal ones, `## 🔹 Say It Out Loud` and `## 🔹 My Attempts`.
 * Related problems that have a note here are links, not "(in this repo)" text.
 """
 import json
@@ -36,6 +37,9 @@ LINK_RE = re.compile(r"^\*\*🔗 Link:\*\* .*https://leetcode\.com/problems/([\w
 STATUSES = {"✅ Solved": "✅", "🔄 Need Review": "🔄"}
 DIFFICULTIES = ("Easy", "Medium", "Hard")
 PERSONAL_SECTIONS = ("Say It Out Loud", "My Attempts")
+REQUIRED_SECTIONS = ("Problem Statement", "Recognition Signal", "Clarifying Questions", "Approach Ladder",
+                     "Why It Works", "Dry Run", "Test Cases", "Bugs to Watch", "Follow-ups & Variations",
+                     "Related") + PERSONAL_SECTIONS
 MAX_TAGS = 4
 
 
@@ -135,9 +139,9 @@ def parse(path):
     link = LINK_RE.search(body)
     if not link:
         errors.append("missing '**🔗 Link:**' line with a leetcode.com/problems/ URL")
-    for name in PERSONAL_SECTIONS:
-        if not re.search(rf"^## 🔹 {name}$", body, re.M):
-            errors.append(f"missing the personal section '## 🔹 {name}'")
+    for name in REQUIRED_SECTIONS:
+        if not re.search(rf"^## 🔹 {re.escape(name)}$", body, re.M):
+            errors.append(f"missing the section '## 🔹 {name}' (see LeetcodeTemplates/ActiveTemplate.md)")
     if "(in this repo)" in body:
         errors.append("'(in this repo)' mention: run `python tools/build_index.py` to turn it into a link")
     if errors or header is None or link is None:

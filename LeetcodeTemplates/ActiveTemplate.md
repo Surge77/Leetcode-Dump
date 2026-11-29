@@ -50,6 +50,8 @@ A short trace of the optimal approach on one small example (a table works well).
 ## 🔹 Test Cases
 
 * `input` → `expected`: empty, single element, duplicates, maximum size, and the case that breaks the naive idea.
+  Write one backticked literal per argument (`name = value` is fine) and the answer after the arrow:
+  verify.py then checks the bullet against your solution (tools/verify/note_cases.py).
 
 ## 🔹 Bugs to Watch
 

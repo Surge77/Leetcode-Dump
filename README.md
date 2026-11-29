@@ -8,7 +8,7 @@ My **personal DSA notebook and practice system**. Every problem from the major i
 | **LeetCode notes** | **463** (Easy 108 · Medium 268 · Hard 87) in 27 pattern folders · ✅ 89 · 🔄 374 → [INDEX.md](INDEX.md) |
 | **Sheets** | NeetCode 150 150/150 · LeetCode Top Interview 150 150/150 · Striver A2Z DSA Sheet (LeetCode problems) 232/232 · Grind 169 169/169 · LeetCode 75 75/75 → [SHEETS.md](SHEETS.md) |
 | **Infosys mock problems** | 30 original stdin/stdout problems (10 mock tests) with an offline judge → [Infosys_SP_DSE](Infosys_SP_DSE/README.md) |
-| **Checks** | 1123 automated checks, run in CI on every push, every pull request and weekly |
+| **Checks** | 1714 automated checks, run in CI on every push, every pull request and weekly |
 <!-- /generated:stats -->
 
 **Interview round:** SQL (verified on SQLite), OOP, DBMS / OS → [Interview_Prep](Interview_Prep/README.md)
@@ -38,7 +38,7 @@ My **personal DSA notebook and practice system**. Every problem from the major i
 
 1. `python tools/review.py`: three picks, title and link only. Due reviews come first, then new problems.
 2. Solve each in a plain file without opening the note. Time yourself; targets are Easy 15 / Medium 25 / Hard 40 minutes.
-3. `python tools/review.py check <#> my.py --log --mins <m>` judges it with the note's own checks (official examples, random tests against the brute force, a max-size time limit) and logs the verdict. If you solved it on LeetCode instead, log it by hand: `log <#> ok|easy|hard|fail [--why pattern|approach|edge|bug|tle|forgot]`.
+3. `python tools/review.py check <#> my.py --log --mins <m>` judges it with the note's own checks (official examples, the note's own Test Cases, random tests against the brute force, a max-size time limit) and logs the verdict. If you solved it on LeetCode instead, log it by hand: `log <#> ok|easy|hard|fail [--why pattern|approach|edge|bug|tle|forgot]`.
 4. Once a week: a `quiz`, a `debug` drill, and one **cold solve**, a problem you have never seen (a LeetCode weekly contest is ideal). Log it with `review.py cold <slug> pass|fail --mins <m>`. Reviews measure memory; cold solves measure what interviews test.
 
 Reviews are spaced 1 → 3 → 7 → 16 → 35 → 75 → 150 → 300 days, so a mastered repo costs about two reviews a day. Two clean reviews in a row turn a note ✅, and any fail turns it back to 🔄. Progress lives in `tools/review_state.json`; commit it.
@@ -72,6 +72,7 @@ Each note follows [the template](LeetcodeTemplates/ActiveTemplate.md):
 | `python tools/review.py [today\|log\|check\|show\|quiz\|debug\|cold\|plan\|stats]` | The practice drill (above). `--help` on any command lists its options. |
 | `python tools/export_anki.py [--status review]` | Anki deck (TSV) of every note. Re-importing updates cards instead of duplicating them. |
 | `python tools/verify/verify.py [N …]` | Runs every note's code (or only the notes you list) against its checks. `--where N` prints which file holds a check. `VERIFY_TIMING=1` also enforces the time limits. |
+| `python tools/verify/java_check.py [N …]` | Compiles each note's Java `Solution` and runs it on LeetCode's official examples (needs a JDK; CI has one). |
 | `python tools/build_index.py [--check]` | Lints note format, keeps links between notes pointing at the right paths, and regenerates `INDEX.md`, `SHEETS.md`, `TAGS.md`, `COMPANIES.md`, the pattern pages and this README's numbers. `--check` fails on drift (used by CI and the hook). |
 | `python tools/new_note.py N "Title" --difficulty … --folder … --tags …` | Creates a note from the template plus a check stub that fails until you write the real checks. |
 | `python tools/refresh_companies.py <clone>` | Rebuilds `tools/companies.json` from a fresh clone of the company-frequency source (instructions inside). |

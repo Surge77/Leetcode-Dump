@@ -108,11 +108,13 @@ flowchart LR
     N -->|"≤ 5000"| E["O(n²)<br>2-D DP: LCS,<br>edit distance,<br>knapsack"]
     N -->|"≤ 10⁶"| F["O(n log n)<br>sort, heap,<br>binary search,<br>segment tree,<br>Dijkstra, DSU"]
     N -->|"≤ 10⁷"| G["O(n)<br>prefix sums,<br>two pointers,<br>sliding window"]
-    N -->|"up to 10¹⁸"| H["O(log n), O(√n)<br>fast power,<br>matrix power,<br>digit DP, math"]
+    N -->|"≤ 10¹²"| R["O(√n)<br>divisors, trial<br>division"]
+    N -->|"up to 10¹⁸"| H["O(log n)<br>fast power,<br>matrix power,<br>digit DP, math"]
 ```
 
 Check the other numbers too: n ≤ 100 with a sum or capacity up to 10⁵ means a DP over sums (knapsack), and an
-answer taken modulo 10⁹ + 7 means you count the ways instead of listing them. Within a bucket, the wording of the
+answer taken modulo 10⁹ + 7 is a count or a sum too large to build one item at a time, so compute it with DP or a
+formula (the statement says which of the two it is). Within a bucket, the wording of the
 statement usually picks the technique:
 
 | The statement asks | Try | Start with |

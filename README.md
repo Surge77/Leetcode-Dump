@@ -114,6 +114,8 @@ drill's `check` command always enforces them.
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the note format, how to add a note, and the checks a change must pass.
+Report an error in a note or a tooling bug through the issue templates, and security problems as described in
+[SECURITY.md](SECURITY.md). Participation is covered by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Related
 

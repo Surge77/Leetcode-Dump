@@ -1,2 +1,16 @@
-# Hooks run under sh: keep LF even on Windows checkouts (core.autocrlf).
+# The tooling reads and writes LF; keep LF in the repository and in every checkout.
+* text=auto eol=lf
+
+# Hooks run under sh: LF even on Windows checkouts (core.autocrlf).
 .githooks/* text eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Generated pages: collapse them in pull request diffs.
+INDEX.md linguist-generated
+SHEETS.md linguist-generated
+TAGS.md linguist-generated
+COMPANIES.md linguist-generated
+tools/verify/official_examples.json linguist-generated

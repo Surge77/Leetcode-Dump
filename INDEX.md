@@ -31,7 +31,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 485 | [Max Consecutive Ones](Arrays_and_Hashing/485.Max_Consecutive_Ones.md) | Easy | arrays | Review |
 | 1207 | [Unique Number of Occurrences](Arrays_and_Hashing/1207.Unique_Number_of_Occurrences.md) | Easy | counting, hashing | Review |
 | 1394 | [Find Lucky Integer in an Array](Arrays_and_Hashing/1394.Find_Lucky_Integer_in_an_Array.md) | Easy | counting, hashing, arrays | Solved |
-| 1399 | [Count Largest Group](Arrays_and_Hashing/1399.Count_the_largest_group.md) | Easy | counting, hashing, math | Solved |
+| 1399 | [Count Largest Group](Arrays_and_Hashing/1399.Count_Largest_Group.md) | Easy | counting, hashing, math | Solved |
 | 1431 | [Kids With the Greatest Number of Candies](Arrays_and_Hashing/1431.Kids_With_the_Greatest_Number_of_Candies.md) | Easy | arrays | Review |
 | 1657 | [Determine if Two Strings Are Close](Arrays_and_Hashing/1657.Determine_if_Two_Strings_Are_Close.md) | Medium | counting, hashing, strings | Review |
 | 1752 | [Check if Array Is Sorted and Rotated](Arrays_and_Hashing/1752.Check_if_Array_Is_Sorted_and_Rotated.md) | Easy | arrays | Review |
@@ -44,9 +44,9 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 
 | # | Problem | Difficulty | Tags | Status |
 |---|---|---|---|---|
-| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_palindrome_substrings.md) | Medium | two-pointers, palindromes, strings | Solved |
+| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | two-pointers, palindromes, strings | Solved |
 | 9 | [Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | two-pointers, math | Solved |
-| 11 | [Container With Most Water](Two_Pointers/11.Container_with_most_water.md) | Medium | two-pointers, greedy | Solved |
+| 11 | [Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | two-pointers, greedy | Solved |
 | 15 | [3Sum](Two_Pointers/15.3Sum.md) | Medium | two-pointers, sorting | Review |
 | 16 | [3Sum Closest](Two_Pointers/16.3Sum_Closest.md) | Medium | two-pointers, sorting | Review |
 | 18 | [4Sum](Two_Pointers/18.4Sum.md) | Medium | two-pointers, sorting | Review |
@@ -69,7 +69,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 443 | [String Compression](Two_Pointers/443.String_Compression.md) | Medium | two-pointers, strings | Review |
 | 844 | [Backspace String Compare](Two_Pointers/844.Backspace_String_Compare.md) | Easy | two-pointers, strings, stack | Review |
 | 977 | [Squares of a Sorted Array](Two_Pointers/977.Squares_of_a_Sorted_Array.md) | Easy | two-pointers, arrays | Review |
-| 1550 | [Three Consecutive Odds](Two_Pointers/1550.Three_Consecutive_odds.md) | Easy | two-pointers, arrays | Solved |
+| 1550 | [Three Consecutive Odds](Two_Pointers/1550.Three_Consecutive_Odds.md) | Easy | two-pointers, arrays | Solved |
 | 1679 | [Max Number of K-Sum Pairs](Two_Pointers/1679.Max_Number_of_K-Sum_Pairs.md) | Medium | hashing, two-pointers, greedy | Review |
 | 1768 | [Merge Strings Alternately](Two_Pointers/1768.Merge_Strings_Alternately.md) | Easy | two-pointers, strings | Review |
 | 2900 | [Longest Unequal Adjacent Groups Subsequence I](Two_Pointers/2900.Longest_Unequal_Adjacent_Groups_Subsequence_I.md) | Easy | greedy, two-pointers, arrays | Solved |
@@ -81,11 +81,11 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 3 | [Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | sliding-window, hashing, strings | Review |
 | 30 | [Substring with Concatenation of All Words](Sliding_Window/30.Substring_with_Concatenation_of_All_Words.md) | Hard | sliding-window, hashing, strings | Review |
 | 76 | [Minimum Window Substring](Sliding_Window/76.Minimum_Window_Substring.md) | Hard | sliding-window, hashing, strings | Review |
-| 209 | [Minimum Size Subarray Sum](Sliding_Window/209.Minimum_size_subarray_sum.md) | Medium | sliding-window, prefix-sum, binary-search | Solved |
+| 209 | [Minimum Size Subarray Sum](Sliding_Window/209.Minimum_Size_Subarray_Sum.md) | Medium | sliding-window, prefix-sum, binary-search | Solved |
 | 239 | [Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard | monotonic-queue, sliding-window | Review |
 | 340 | [Longest Substring with At Most K Distinct Characters](Sliding_Window/340.Longest_Substring_with_At_Most_K_Distinct_Characters.md) | Medium | sliding-window, hashing, strings | Review |
 | 424 | [Longest Repeating Character Replacement](Sliding_Window/424.Longest_Repeating_Character_Replacement.md) | Medium | sliding-window, strings | Solved |
-| 438 | [Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_String.md) | Medium | sliding-window, hashing, strings | Solved |
+| 438 | [Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium | sliding-window, hashing, strings | Solved |
 | 567 | [Permutation in String](Sliding_Window/567.Permutation_in_String.md) | Medium | sliding-window, hashing, strings | Review |
 | 643 | [Maximum Average Subarray I](Sliding_Window/643.Maximum_Average_Subarray_I.md) | Easy | sliding-window, arrays | Review |
 | 727 | [Minimum Window Subsequence](Sliding_Window/727.Minimum_Window_Subsequence.md) | Hard | dp-strings, sliding-window | Review |
@@ -102,9 +102,9 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 1493 | [Longest Subarray of 1's After Deleting One Element](Sliding_Window/1493.Longest_Subarray_of_1s_After_Deleting_One_Element.md) | Medium | sliding-window | Review |
 | 1499 | [Max Value of Equation](Sliding_Window/1499.Max_Value_of_Equation.md) | Hard | sliding-window, monotonic-queue | Review |
 | 2444 | [Count Subarrays With Fixed Bounds](Sliding_Window/2444.Count_Subarrays_With_Fixed_Bounds.md) | Hard | sliding-window, arrays | Solved |
-| 2799 | [Count Complete Subarrays](Sliding_Window/2799.Count_complete_subarrays.md) | Medium | sliding-window, hashing | Solved |
+| 2799 | [Count Complete Subarrays in an Array](Sliding_Window/2799.Count_Complete_Subarrays_in_an_Array.md) | Medium | sliding-window, hashing | Solved |
 | 3392 | [Count Subarrays of Length Three With a Condition](Sliding_Window/3392.Count_Subarrays_of_Length_Three_With_a_Condition.md) | Easy | sliding-window, arrays, math | Solved |
-| 3423 | [Maximum Difference Between Adjacent Elements in a Circular Array](Sliding_Window/3423.Max_Difference_between_adjacent_circular_array.md) | Easy | sliding-window, arrays | Solved |
+| 3423 | [Maximum Difference Between Adjacent Elements in a Circular Array](Sliding_Window/3423.Maximum_Difference_Between_Adjacent_Elements_in_a_Circular_Array.md) | Easy | sliding-window, arrays | Solved |
 
 ## [Binary Search](Binary_Search/README.md)
 
@@ -136,7 +136,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 1539 | [Kth Missing Positive Number](Binary_Search/1539.Kth_Missing_Positive_Number.md) | Easy | binary-search | Review |
 | 1901 | [Find a Peak Element II](Binary_Search/1901.Find_a_Peak_Element_II.md) | Medium | binary-search, matrix | Review |
 | 2300 | [Successful Pairs of Spells and Potions](Binary_Search/2300.Successful_Pairs_of_Spells_and_Potions.md) | Medium | binary-search, sorting | Review |
-| 2563 | [Count the Number of Fair Pairs](Binary_Search/2563.Count_the_number_of_fair_pairs.md) | Medium | binary-search, sorting | Solved |
+| 2563 | [Count the Number of Fair Pairs](Binary_Search/2563.Count_the_Number_of_Fair_Pairs.md) | Medium | binary-search, sorting | Solved |
 
 ## [Prefix Sum & Difference Arrays](Prefix_Sum/README.md)
 
@@ -151,7 +151,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 1094 | [Car Pooling](Prefix_Sum/1094.Car_Pooling.md) | Medium | difference-array, prefix-sum, line-sweep | Review |
 | 1732 | [Find the Highest Altitude](Prefix_Sum/1732.Find_the_Highest_Altitude.md) | Easy | prefix-sum | Review |
 | 2381 | [Shifting Letters II](Prefix_Sum/2381.Shifting_Letters_II.md) | Medium | difference-array, prefix-sum, strings | Review |
-| 2894 | [Divisible and Non-divisible Sums Difference](Prefix_Sum/2894.divisible_and_non_divisible_sums_difference.md) | Easy | math, prefix-sum | Solved |
+| 2894 | [Divisible and Non-divisible Sums Difference](Prefix_Sum/2894.Divisible_and_Non-divisible_Sums_Difference.md) | Easy | math, prefix-sum | Solved |
 
 ## [Stack & Monotonic Stack](Stack/README.md)
 
@@ -225,7 +225,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 173 | [Binary Search Tree Iterator](Trees/173.Binary_Search_Tree_Iterator.md) | Medium | bst, stack, design | Review |
 | 199 | [Binary Tree Right Side View](Trees/199.Binary_Tree_Right_Side_View.md) | Medium | tree-bfs | Solved |
 | 222 | [Count Complete Tree Nodes](Trees/222.Count_Complete_Tree_Nodes.md) | Medium | tree-dfs, binary-search | Review |
-| 226 | [Invert Binary Tree](Trees/226.Invert_Binary_tree.md) | Easy | tree-dfs | Solved |
+| 226 | [Invert Binary Tree](Trees/226.Invert_Binary_Tree.md) | Easy | tree-dfs | Solved |
 | 230 | [Kth Smallest Element in a BST](Trees/230.Kth_Smallest_Element_in_a_BST.md) | Medium | bst, tree-dfs | Solved |
 | 235 | [Lowest Common Ancestor of a Binary Search Tree](Trees/235.Lowest_Common_Ancestor_of_a_Binary_Search_Tree.md) | Medium | bst | Solved |
 | 236 | [Lowest Common Ancestor of a Binary Tree](Trees/236.Lowest_Common_Ancestor_of_a_Binary_Tree.md) | Medium | tree-dfs, hashing | Review |
@@ -320,7 +320,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 846 | [Hand of Straights](Greedy/846.Hand_of_Straights.md) | Medium | greedy, hashing, sorting | Review |
 | 860 | [Lemonade Change](Greedy/860.Lemonade_Change.md) | Easy | greedy, simulation | Review |
 | 1899 | [Merge Triplets to Form Target Triplet](Greedy/1899.Merge_Triplets_to_Form_Target_Triplet.md) | Medium | greedy, arrays | Review |
-| 1920 | [Build Array from Permutation](Greedy/1920.Build_Array_From_Permutation.md) | Easy | arrays, math, greedy | Solved |
+| 1920 | [Build Array from Permutation](Greedy/1920.Build_Array_from_Permutation.md) | Easy | arrays, math, greedy | Solved |
 | 2094 | [Finding 3-Digit Even Numbers](Greedy/2094.Finding_3-Digit_Even_Numbers.md) | Easy | counting, greedy | Solved |
 | 2918 | [Minimum Equal Sum of Two Arrays After Replacing Zeros](Greedy/2918.Minimum_Equal_Sum_of_Two_Arrays_After_Replacing_Zeros.md) | Medium | greedy, math | Solved |
 
@@ -328,7 +328,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 
 | # | Problem | Difficulty | Tags | Status |
 |---|---|---|---|---|
-| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_Phone_Number.md) | Medium | backtracking | Solved |
+| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium | backtracking | Solved |
 | 22 | [Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium | backtracking | Solved |
 | 37 | [Sudoku Solver](Backtracking/37.Sudoku_Solver.md) | Hard | backtracking, bit-manipulation, matrix | Review |
 | 39 | [Combination Sum](Backtracking/39.Combination_Sum.md) | Medium | backtracking | Review |
@@ -414,7 +414,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 |---|---|---|---|---|
 | 44 | [Wildcard Matching](DP/44.Wildcard_Matching.md) | Hard | dp-2d, dp-strings, greedy | Review |
 | 53 | [Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | dp-1d, greedy | Solved |
-| 70 | [Climbing Stairs](DP/70.Climbing_stairs.md) | Easy | dp-1d, memoization | Solved |
+| 70 | [Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | dp-1d, memoization | Solved |
 | 91 | [Decode Ways](DP/91.Decode_Ways.md) | Medium | dp-1d, dp-strings | Review |
 | 118 | [Pascal's Triangle](DP/118.Pascals_Triangle.md) | Easy | dp-1d, combinatorics | Solved |
 | 132 | [Palindrome Partitioning II](DP/132.Palindrome_Partitioning_II.md) | Hard | dp-1d, dp-strings, palindromes | Review |
@@ -443,7 +443,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 1547 | [Minimum Cost to Cut a Stick](DP/1547.Minimum_Cost_to_Cut_a_Stick.md) | Hard | dp-interval, dp-2d | Review |
 | 1696 | [Jump Game VI](DP/1696.Jump_Game_VI.md) | Medium | dp-1d, monotonic-queue | Review |
 | 2272 | [Substring With Largest Variance](DP/2272.Substring_With_Largest_Variance.md) | Hard | dp-1d | Review |
-| 3335 | [Total Characters in String After Transformations I](DP/3335.Total_character_in_string_after_transformations_I.md) | Medium | dp-1d, counting, simulation | Review |
+| 3335 | [Total Characters in String After Transformations I](DP/3335.Total_Characters_in_String_After_Transformations_I.md) | Medium | dp-1d, counting, simulation | Review |
 
 ## [DP: Knapsack](DP_Knapsack/README.md)
 
@@ -517,7 +517,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 136 | [Single Number](Bit_Manipulation/136.Single_Number.md) | Easy | bit-manipulation | Solved |
 | 137 | [Single Number II](Bit_Manipulation/137.Single_Number_II.md) | Medium | bit-manipulation | Review |
 | 190 | [Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy | bit-manipulation, divide-and-conquer | Solved |
-| 191 | [Number of 1 Bits / Hamming Weight](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | bit-manipulation | Solved |
+| 191 | [Number of 1 Bits](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | bit-manipulation | Solved |
 | 201 | [Bitwise AND of Numbers Range](Bit_Manipulation/201.Bitwise_AND_of_Numbers_Range.md) | Medium | bit-manipulation | Review |
 | 231 | [Power of Two](Bit_Manipulation/231.Power_of_Two.md) | Easy | bit-manipulation, math | Review |
 | 260 | [Single Number III](Bit_Manipulation/260.Single_Number_III.md) | Medium | bit-manipulation | Review |
@@ -635,7 +635,7 @@ Each folder heading links to its pattern page, which lists the problems easiest 
 | 6 | [Zigzag Conversion](Matrix_and_Simulation/6.Zigzag_Conversion.md) | Medium | simulation, strings | Review |
 | 12 | [Integer to Roman](Matrix_and_Simulation/12.Integer_to_Roman.md) | Medium | simulation, greedy | Review |
 | 13 | [Roman to Integer](Matrix_and_Simulation/13.Roman_to_Integer.md) | Easy | simulation, strings | Review |
-| 38 | [Count and Say](Matrix_and_Simulation/38.Count_and_say.md) | Medium | simulation, strings | Solved |
+| 38 | [Count and Say](Matrix_and_Simulation/38.Count_and_Say.md) | Medium | simulation, strings | Solved |
 | 48 | [Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium | matrix | Solved |
 | 54 | [Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | matrix, simulation | Solved |
 | 68 | [Text Justification](Matrix_and_Simulation/68.Text_Justification.md) | Hard | simulation, strings, greedy | Review |

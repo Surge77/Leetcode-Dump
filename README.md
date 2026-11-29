@@ -4,8 +4,8 @@
 
 A tested collection of interview problem notes and the tooling to practise them. Each LeetCode problem has a note
 with a paraphrased statement, the reasoning behind the approach, and two Python solutions: a brute force and an
-optimized one. CI runs both solutions against LeetCode's official examples, against each other on random inputs,
-and at the problem's maximum constraints. A spaced-repetition drill schedules reviews and judges your own
+optimized one. CI runs both solutions against LeetCode's official examples, checks the optimized one on random
+inputs against the brute force or an independent reference, and times it at the problem's maximum constraints. A spaced-repetition drill schedules reviews and judges your own
 solutions against the same checks.
 
 The repository also contains a practice kit for the Infosys Specialist Programmer / Digital Specialist Engineer
@@ -20,7 +20,7 @@ Browsable version: <https://surge77.github.io/Leetcode-Dump/> (rebuilt from `mas
 | Solved / to review | 89 / 412 |
 | Sheet coverage | NeetCode 150 150/150; LeetCode Top Interview 150 150/150; Striver A2Z DSA Sheet (LeetCode problems) 232/232; Grind 169 169/169; LeetCode 75 75/75 |
 | Infosys mock problems | 30 across 10 timed tests |
-| Automated checks | 1905 |
+| Automated checks | 2376 |
 <!-- /generated:stats -->
 
 ## Contents

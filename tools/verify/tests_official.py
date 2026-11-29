@@ -18,10 +18,10 @@ DATA = json.loads((Path(__file__).parent / "official_examples.json").read_text(e
 # Interactive or randomized problems, or inputs that encode pointers (cycles, shared tails, random links).
 SPECIAL = {"116", "117", "138", "141", "278", "297", "374", "380", "427", "528"}
 POINTER_TYPES = {"TreeNode", "ListNode"}
-# LeetCode accepts these in any order although the statement does not say so.
-ANY_ORDER = {"126", "212", "282", "336"}
-# Several outputs are valid (e.g. any height-balanced BST); the note's own @case validates them.
-ANY_ANSWER = {"108"}
+# LeetCode accepts these in any order although the example metadata does not say so.
+ANY_ORDER = {"15", "40", "126", "131", "212", "282", "336"}
+# Several outputs are valid (e.g. any height-balanced BST, any peak); the note's own @case validates them.
+ANY_ANSWER = {"108", "162", "450"}
 # Arguments LeetCode's metadata types as integers but that are really nodes of the first (tree) argument.
 NODE_ARGS = {"235": (1, 2), "236": (1, 2), "863": (1,)}
 
@@ -84,8 +84,9 @@ def accept(num, entry, got, want):
     return None if entry["any_answer"] or num in ANY_ANSWER else False
 
 
-def run_function(num, entry):
-    ns = lc(int(num))
+def run_function(num, entry, ns=None):
+    """Run the examples on `ns` (default: the note's optimized block)."""
+    ns = lc(int(num)) if ns is None else ns
     for example in entry["cases"]:
         args = convert_args([json.loads(t) for t in example["input"]], entry["params"])
         for i in NODE_ARGS.get(num, ()):
@@ -102,8 +103,8 @@ def run_function(num, entry):
         assert verdict is not False, f"{num} {entry['method']}{tuple(example['input'])}: expected {want}, got {got}"
 
 
-def run_design(num, entry):
-    ns = lc(int(num))
+def run_design(num, entry, ns=None):
+    ns = lc(int(num)) if ns is None else ns
     for example in entry["cases"]:
         ops, args = (json.loads(t) for t in example["input"])
         want = json.loads(example["output"])

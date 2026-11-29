@@ -35,8 +35,10 @@ Notes follow [`LeetcodeTemplates/ActiveTemplate.md`](LeetcodeTemplates/ActiveTem
 
 * Front matter with `difficulty` (`Easy`, `Medium` or `Hard`) and 1 to 4 `tags` from `tools/taxonomy.json`, at
   least one of which belongs to the note's folder.
-* A `# N. Title` heading, a `**Link:**` line to the LeetCode problem, and a `**Status:**` line that reads
-  `Solved` or `Needs review`.
+* A `# N. Title` heading with LeetCode's exact title, in a file named after it (`N.Title_With_Underscores.md`;
+  letters, digits and their case must match the title).
+* The link line `**Link:** [LeetCode N](https://leetcode.com/problems/<slug>/)`, whose slug is the title's, and
+  a `**Status:**` line that reads `Solved` or `Needs review`.
 * Every section of the template, in order: Problem Statement, Recognition Signal, Clarifying Questions, Approach
   Ladder, Why It Works, Say It Out Loud, Dry Run, Test Cases, Bugs to Watch, Follow-ups & Variations, Related,
   the two code sections, and My Attempts.
@@ -62,7 +64,8 @@ This creates the note from the template and appends a failing `@case(2999)` stub
 2. Replace the stub with real checks: every official example, a comparison of brute force and optimized
    solution on a few hundred random inputs, and one run at the maximum constraints timed with `timed_call`.
    Build the worst-case input for the algorithm, not a random one.
-3. Add the problem's official examples to `tools/verify/official_examples.json`.
+3. Add the problem's official examples to `tools/verify/official_examples.json`. Both solutions run on them:
+   `N-official` checks the optimized one, `N-official-brute` every block before it.
 4. Run the checks below, then `python tools/build_index.py` to regenerate the indexes.
 
 ## Notes outside LeetCode
@@ -90,7 +93,7 @@ npx pyright
 ```
 
 Run `python tools/verify/java_check.py` as well if the change touches a Java solution. To run only some notes,
-pass their numbers or keys: `python tools/verify/verify.py 322 322-official 322-max`.
+pass their numbers or keys: `python tools/verify/verify.py 322 322-official 322-official-brute 322-max`.
 
 A timed run must finish in at most a third of its limit on a typical machine, so the check is not flaky on
 slower runners. Do not shrink an input below the stated constraints to make it pass; make the solution faster.

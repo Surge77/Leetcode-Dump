@@ -62,6 +62,11 @@ class RunnerTest(unittest.TestCase):
         import harness
         self.assertIn("1-notes", harness.CASES)
 
+    def test_a_check_key_cannot_be_registered_twice(self):
+        import harness
+        with self.assertRaises(ValueError):
+            harness.case("1-notes")(lambda h: None)
+
 
 if __name__ == "__main__":
     unittest.main()

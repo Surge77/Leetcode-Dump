@@ -33,7 +33,7 @@ Source: https://neetcode.io/practice
 | 125 | [Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | Solved |
 | 167 | [Two Sum II - Input Array Is Sorted](Two_Pointers/167.Two_Sum_II_-_Input_Array_Is_Sorted.md) | Medium | Review |
 | 15 | [3Sum](Two_Pointers/15.3Sum.md) | Medium | Review |
-| 11 | [Container With Most Water](Two_Pointers/11.Container_with_most_water.md) | Medium | Solved |
+| 11 | [Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | Solved |
 | 42 | [Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard | Review |
 
 ### Sliding Window
@@ -91,7 +91,7 @@ Source: https://neetcode.io/practice
 
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
-| 226 | [Invert Binary Tree](Trees/226.Invert_Binary_tree.md) | Easy | Solved |
+| 226 | [Invert Binary Tree](Trees/226.Invert_Binary_Tree.md) | Easy | Solved |
 | 104 | [Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy | Solved |
 | 543 | [Diameter of Binary Tree](Trees/543.Diameter_of_Binary_Tree.md) | Easy | Review |
 | 110 | [Balanced Binary Tree](Trees/110.Balanced_Binary_Tree.md) | Easy | Review |
@@ -138,7 +138,7 @@ Source: https://neetcode.io/practice
 | 40 | [Combination Sum II](Backtracking/40.Combination_Sum_II.md) | Medium | Review |
 | 79 | [Word Search](Backtracking/79.Word_Search.md) | Medium | Review |
 | 131 | [Palindrome Partitioning](Backtracking/131.Palindrome_Partitioning.md) | Medium | Review |
-| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_Phone_Number.md) | Medium | Solved |
+| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium | Solved |
 | 51 | [N-Queens](Backtracking/51.N-Queens.md) | Hard | Review |
 
 ### Graphs
@@ -174,11 +174,11 @@ Source: https://neetcode.io/practice
 
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
-| 70 | [Climbing Stairs](DP/70.Climbing_stairs.md) | Easy | Solved |
+| 70 | [Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | Solved |
 | 746 | [Min Cost Climbing Stairs](DP/746.Min_Cost_Climbing_Stairs.md) | Easy | Review |
 | 198 | [House Robber](DP/198.House_Robber.md) | Medium | Review |
 | 213 | [House Robber II](DP/213.House_Robber_II.md) | Medium | Review |
-| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_palindrome_substrings.md) | Medium | Solved |
+| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | Solved |
 | 647 | [Palindromic Substrings](Strings/647.Palindromic_Substrings.md) | Medium | Review |
 | 91 | [Decode Ways](DP/91.Decode_Ways.md) | Medium | Review |
 | 322 | [Coin Change](DP_Knapsack/322.Coin_Change.md) | Medium | Review |
@@ -245,7 +245,7 @@ Source: https://neetcode.io/practice
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
 | 136 | [Single Number](Bit_Manipulation/136.Single_Number.md) | Easy | Solved |
-| 191 | [Number of 1 Bits / Hamming Weight](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | Solved |
+| 191 | [Number of 1 Bits](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | Solved |
 | 338 | [Counting Bits](Bit_Manipulation/338.Counting_Bits.md) | Easy | Solved |
 | 190 | [Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy | Solved |
 | 268 | [Missing Number](Bit_Manipulation/268.Missing_Number.md) | Easy | Solved |
@@ -293,14 +293,14 @@ Source: https://leetcode.com/studyplan/top-interview-150/
 | 125 | [Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | Solved |
 | 392 | [Is Subsequence](Two_Pointers/392.Is_Subsequence.md) | Easy | Review |
 | 167 | [Two Sum II - Input Array Is Sorted](Two_Pointers/167.Two_Sum_II_-_Input_Array_Is_Sorted.md) | Medium | Review |
-| 11 | [Container With Most Water](Two_Pointers/11.Container_with_most_water.md) | Medium | Solved |
+| 11 | [Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | Solved |
 | 15 | [3Sum](Two_Pointers/15.3Sum.md) | Medium | Review |
 
 ### Sliding Window
 
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
-| 209 | [Minimum Size Subarray Sum](Sliding_Window/209.Minimum_size_subarray_sum.md) | Medium | Solved |
+| 209 | [Minimum Size Subarray Sum](Sliding_Window/209.Minimum_Size_Subarray_Sum.md) | Medium | Solved |
 | 3 | [Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | Review |
 | 30 | [Substring with Concatenation of All Words](Sliding_Window/30.Substring_with_Concatenation_of_All_Words.md) | Hard | Review |
 | 76 | [Minimum Window Substring](Sliding_Window/76.Minimum_Window_Substring.md) | Hard | Review |
@@ -370,7 +370,7 @@ Source: https://leetcode.com/studyplan/top-interview-150/
 |---|---|---|---|
 | 104 | [Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy | Solved |
 | 100 | [Same Tree](Trees/100.Same_Tree.md) | Easy | Solved |
-| 226 | [Invert Binary Tree](Trees/226.Invert_Binary_tree.md) | Easy | Solved |
+| 226 | [Invert Binary Tree](Trees/226.Invert_Binary_Tree.md) | Easy | Solved |
 | 101 | [Symmetric Tree](Trees/101.Symmetric_Tree.md) | Easy | Review |
 | 105 | [Construct Binary Tree from Preorder and Inorder Traversal](Divide_and_Conquer/105.Construct_Binary_Tree_from_Preorder_and_Inorder_Traversal.md) | Medium | Solved |
 | 106 | [Construct Binary Tree from Inorder and Postorder Traversal](Trees/106.Construct_Binary_Tree_from_Inorder_and_Postorder_Traversal.md) | Medium | Review |
@@ -431,7 +431,7 @@ Source: https://leetcode.com/studyplan/top-interview-150/
 
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
-| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_Phone_Number.md) | Medium | Solved |
+| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium | Solved |
 | 77 | [Combinations](Backtracking/77.Combinations.md) | Medium | Solved |
 | 46 | [Permutations](Backtracking/46.Permutations.md) | Medium | Solved |
 | 39 | [Combination Sum](Backtracking/39.Combination_Sum.md) | Medium | Review |
@@ -482,7 +482,7 @@ Source: https://leetcode.com/studyplan/top-interview-150/
 |---|---|---|---|
 | 67 | [Add Binary](Bit_Manipulation/67.Add_Binary.md) | Easy | Review |
 | 190 | [Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy | Solved |
-| 191 | [Number of 1 Bits / Hamming Weight](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | Solved |
+| 191 | [Number of 1 Bits](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | Solved |
 | 136 | [Single Number](Bit_Manipulation/136.Single_Number.md) | Easy | Solved |
 | 137 | [Single Number II](Bit_Manipulation/137.Single_Number_II.md) | Medium | Review |
 | 201 | [Bitwise AND of Numbers Range](Bit_Manipulation/201.Bitwise_AND_of_Numbers_Range.md) | Medium | Review |
@@ -502,7 +502,7 @@ Source: https://leetcode.com/studyplan/top-interview-150/
 
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
-| 70 | [Climbing Stairs](DP/70.Climbing_stairs.md) | Easy | Solved |
+| 70 | [Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | Solved |
 | 198 | [House Robber](DP/198.House_Robber.md) | Medium | Review |
 | 139 | [Word Break](DP/139.Word_Break.md) | Medium | Review |
 | 322 | [Coin Change](DP_Knapsack/322.Coin_Change.md) | Medium | Review |
@@ -515,7 +515,7 @@ Source: https://leetcode.com/studyplan/top-interview-150/
 | 120 | [Triangle](DP_Grid_and_Strings/120.Triangle.md) | Medium | Review |
 | 64 | [Minimum Path Sum](DP_Grid_and_Strings/64.Minimum_Path_Sum.md) | Medium | Review |
 | 63 | [Unique Paths II](DP_Grid_and_Strings/63.Unique_Paths_II.md) | Medium | Review |
-| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_palindrome_substrings.md) | Medium | Solved |
+| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | Solved |
 | 97 | [Interleaving String](DP_Grid_and_Strings/97.Interleaving_String.md) | Medium | Review |
 | 72 | [Edit Distance](DP_Grid_and_Strings/72.Edit_Distance.md) | Medium | Review |
 | 123 | [Best Time to Buy and Sell Stock III](DP_Grid_and_Strings/123.Best_Time_to_Buy_and_Sell_Stock_III.md) | Hard | Review |
@@ -610,7 +610,7 @@ Source: https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course
 | 1614 | [Maximum Nesting Depth of the Parentheses](Strings/1614.Maximum_Nesting_Depth_of_the_Parentheses.md) | Easy | Review |
 | 13 | [Roman to Integer](Matrix_and_Simulation/13.Roman_to_Integer.md) | Easy | Review |
 | 8 | [String to Integer (atoi)](Strings/8.String_to_Integer_atoi.md) | Medium | Review |
-| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_palindrome_substrings.md) | Medium | Solved |
+| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | Solved |
 | 1781 | [Sum of Beauty of All Substrings](Strings/1781.Sum_of_Beauty_of_All_Substrings.md) | Medium | Review |
 
 ### Learn LinkedList
@@ -645,7 +645,7 @@ Source: https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course
 | 40 | [Combination Sum II](Backtracking/40.Combination_Sum_II.md) | Medium | Review |
 | 90 | [Subsets II](Backtracking/90.Subsets_II.md) | Medium | Solved |
 | 216 | [Combination Sum III](Backtracking/216.Combination_Sum_III.md) | Medium | Review |
-| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_Phone_Number.md) | Medium | Solved |
+| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium | Solved |
 | 131 | [Palindrome Partitioning](Backtracking/131.Palindrome_Partitioning.md) | Medium | Review |
 | 79 | [Word Search](Backtracking/79.Word_Search.md) | Medium | Review |
 | 51 | [N-Queens](Backtracking/51.N-Queens.md) | Hard | Review |
@@ -658,7 +658,7 @@ Source: https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
 | 231 | [Power of Two](Bit_Manipulation/231.Power_of_Two.md) | Easy | Review |
-| 191 | [Number of 1 Bits / Hamming Weight](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | Solved |
+| 191 | [Number of 1 Bits](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | Solved |
 | 29 | [Divide Two Integers](Bit_Manipulation/29.Divide_Two_Integers.md) | Medium | Review |
 | 2220 | [Minimum Bit Flips to Convert Number](Bit_Manipulation/2220.Minimum_Bit_Flips_to_Convert_Number.md) | Easy | Review |
 | 136 | [Single Number](Bit_Manipulation/136.Single_Number.md) | Easy | Solved |
@@ -804,7 +804,7 @@ Source: https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course
 
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
-| 70 | [Climbing Stairs](DP/70.Climbing_stairs.md) | Easy | Solved |
+| 70 | [Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | Solved |
 | 198 | [House Robber](DP/198.House_Robber.md) | Medium | Review |
 | 213 | [House Robber II](DP/213.House_Robber_II.md) | Medium | Review |
 | 62 | [Unique Paths](DP_Grid_and_Strings/62.Unique_Paths.md) | Medium | Review |
@@ -852,7 +852,7 @@ Source: https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course
 
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
-| 38 | [Count and Say](Matrix_and_Simulation/38.Count_and_say.md) | Medium | Solved |
+| 38 | [Count and Say](Matrix_and_Simulation/38.Count_and_Say.md) | Medium | Solved |
 | 28 | [Find the Index of the First Occurrence in a String](Strings/28.Find_the_Index_of_the_First_Occurrence_in_a_String.md) | Easy | Review |
 | 214 | [Shortest Palindrome](Strings/214.Shortest_Palindrome.md) | Hard | Review |
 | 1392 | [Longest Happy Prefix](Strings/1392.Longest_Happy_Prefix.md) | Hard | Review |
@@ -869,12 +869,12 @@ Source: https://www.techinterviewhandbook.org/grind75?weeks=16&hours=10
 | 1 | [Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | Solved |
 | 20 | [Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | Solved |
 | 21 | [Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | Solved |
-| 70 | [Climbing Stairs](DP/70.Climbing_stairs.md) | Easy | Solved |
+| 70 | [Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | Solved |
 | 110 | [Balanced Binary Tree](Trees/110.Balanced_Binary_Tree.md) | Easy | Review |
 | 121 | [Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | Solved |
 | 125 | [Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | Solved |
 | 141 | [Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy | Solved |
-| 226 | [Invert Binary Tree](Trees/226.Invert_Binary_tree.md) | Easy | Solved |
+| 226 | [Invert Binary Tree](Trees/226.Invert_Binary_Tree.md) | Easy | Solved |
 | 232 | [Implement Queue using Stacks](Design/232.Implement_Queue_using_Stacks.md) | Easy | Review |
 | 242 | [Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | Solved |
 | 278 | [First Bad Version](Binary_Search/278.First_Bad_Version.md) | Easy | Review |
@@ -895,7 +895,7 @@ Source: https://www.techinterviewhandbook.org/grind75?weeks=16&hours=10
 | 104 | [Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy | Solved |
 | 136 | [Single Number](Bit_Manipulation/136.Single_Number.md) | Easy | Solved |
 | 169 | [Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | Solved |
-| 191 | [Number of 1 Bits / Hamming Weight](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | Solved |
+| 191 | [Number of 1 Bits](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | Solved |
 | 206 | [Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy | Solved |
 | 217 | [Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy | Solved |
 | 234 | [Palindrome Linked List](Linked_List/234.Palindrome_Linked_List.md) | Easy | Review |
@@ -958,10 +958,10 @@ Source: https://www.techinterviewhandbook.org/grind75?weeks=16&hours=10
 
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
-| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_palindrome_substrings.md) | Medium | Solved |
+| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | Solved |
 | 8 | [String to Integer (atoi)](Strings/8.String_to_Integer_atoi.md) | Medium | Review |
-| 11 | [Container With Most Water](Two_Pointers/11.Container_with_most_water.md) | Medium | Solved |
-| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_Phone_Number.md) | Medium | Solved |
+| 11 | [Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | Solved |
+| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium | Solved |
 | 54 | [Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | Solved |
 | 62 | [Unique Paths](DP_Grid_and_Strings/62.Unique_Paths.md) | Medium | Review |
 | 78 | [Subsets](Backtracking/78.Subsets.md) | Medium | Solved |
@@ -981,7 +981,7 @@ Source: https://www.techinterviewhandbook.org/grind75?weeks=16&hours=10
 | 198 | [House Robber](DP/198.House_Robber.md) | Medium | Review |
 | 230 | [Kth Smallest Element in a BST](Trees/230.Kth_Smallest_Element_in_a_BST.md) | Medium | Solved |
 | 310 | [Minimum Height Trees](Graphs/310.Minimum_Height_Trees.md) | Medium | Review |
-| 438 | [Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_String.md) | Medium | Solved |
+| 438 | [Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium | Solved |
 | 621 | [Task Scheduler](Greedy/621.Task_Scheduler.md) | Medium | Review |
 | 739 | [Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium | Solved |
 
@@ -1136,7 +1136,7 @@ Source: https://leetcode.com/studyplan/leetcode-75/
 |---|---|---|---|
 | 283 | [Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | Solved |
 | 392 | [Is Subsequence](Two_Pointers/392.Is_Subsequence.md) | Easy | Review |
-| 11 | [Container With Most Water](Two_Pointers/11.Container_with_most_water.md) | Medium | Solved |
+| 11 | [Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | Solved |
 | 1679 | [Max Number of K-Sum Pairs](Two_Pointers/1679.Max_Number_of_K-Sum_Pairs.md) | Medium | Review |
 
 ### Sliding Window
@@ -1251,7 +1251,7 @@ Source: https://leetcode.com/studyplan/leetcode-75/
 
 | # | Problem | Difficulty | Status |
 |---|---|---|---|
-| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_Phone_Number.md) | Medium | Solved |
+| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium | Solved |
 | 216 | [Combination Sum III](Backtracking/216.Combination_Sum_III.md) | Medium | Review |
 
 ### DP - 1D

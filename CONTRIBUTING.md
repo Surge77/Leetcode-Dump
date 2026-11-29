@@ -2,7 +2,10 @@
 
 This repository is a personal study collection, but it is maintained like a codebase: every note is linted,
 every solution runs in CI, and generated files are rebuilt rather than edited. This document describes the
-conventions a change has to follow.
+conventions a change has to follow. Participation is covered by the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+To report a mistake in a note, use the "Error in a note" issue template; for a failing command, use
+"Tooling bug".
 
 ## Setup
 

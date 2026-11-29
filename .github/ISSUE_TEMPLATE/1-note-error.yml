@@ -1,0 +1,42 @@
+name: Error in a note
+description: A wrong statement, complexity, dry run, test case or solution in a problem note.
+title: "[note] "
+labels: ["note"]
+body:
+  - type: input
+    id: note
+    attributes:
+      label: Note
+      description: Problem number and title, or the path of the note.
+      placeholder: "322. Coin Change (DP_Knapsack/322.Coin_Change.md)"
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options:
+        - Problem Statement
+        - Recognition Signal or Clarifying Questions
+        - Approach Ladder or complexity
+        - Why It Works
+        - Dry Run
+        - Test Cases
+        - Bugs to Watch or Follow-ups
+        - Code
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote the text or line, and say what it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A counterexample input with the expected and actual output, or a reference.
+      render: text

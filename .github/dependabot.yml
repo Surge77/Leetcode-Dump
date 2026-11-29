@@ -4,6 +4,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 14 # only propose releases at least two weeks old
     groups:
       actions:
         patterns: ["*"]
@@ -11,6 +13,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 14 # only propose releases at least two weeks old
     groups:
       site:
         patterns: ["*"]

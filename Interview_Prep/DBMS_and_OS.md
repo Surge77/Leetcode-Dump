@@ -1,8 +1,8 @@
-# 🔹 DBMS and OS Essentials for the Infosys Technical Interview
+# DBMS and OS Essentials for the Infosys Technical Interview
 
 Short, exam-ready answers. Practice saying each one aloud in under a minute.
 
-## 🔹 DBMS
+## DBMS
 
 ### Keys
 * **Super key:** any set of columns that uniquely identifies a row.
@@ -46,7 +46,7 @@ Short, exam-ready answers. Practice saying each one aloud in under a minute.
 * **Stored procedure vs function:** a procedure performs actions and may return several results; a function returns a single value and can be used inside queries.
 * **SQL vs NoSQL:** fixed schema + joins + strong consistency vs flexible schema + horizontal scaling (document, key-value, column, graph stores).
 
-## 🔹 Operating Systems
+## Operating Systems
 
 ### Process vs thread
 * **Process:** a program in execution with its **own** address space; switching between processes is relatively expensive.

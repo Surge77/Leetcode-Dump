@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 3 · Q1: Special Numbers (Number Theory — Sieve, Easy)
+# Solution — Mock 3 · Q1: Special Numbers (Number Theory — Sieve, Easy)
 
 **Problem statement:** [Q1_Easy_Special_Numbers.md](../Q1_Easy_Special_Numbers.md) · judge your own code first with `python tools/judge/judge.py M3Q1 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Easy (Q1 slot)
 * **Main Approach:** `d(n) = Π (eᵢ + 1)` equals 3 only when `n = p²` for a prime `p`. So the answer is the number of primes `≤ √N`. Sieve once up to `√(max N) ≤ 10⁶`, keep prefix counts, answer each query in O(1).
@@ -13,13 +13,13 @@
   * `int(N ** 0.5)` floating-point errors near perfect squares — use `math.isqrt`.
   * Re-sieving for every query — sieve once.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** Count divisors of each number up to `N` — O(N√N) per query (partial score for tiny N).
 * **Optimized Solution:** O(√max N · log log) sieve + O(1) per query.
 * **Further Improvements Possible?** No.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `top = isqrt(max(N))`; sieve to `top`; `prime_count[i]` = primes `≤ i`; answer `prime_count[isqrt(N)]`.
 * **Why This Works?** If `n = p₁^e₁ ⋯ p_k^e_k`, then `d(n) = (e₁+1)⋯(e_k+1)`. Since 3 is prime, the product is 3 only with a single prime and `e = 2`. And `p² ≤ N` ⇔ `p ≤ √N`.
@@ -27,7 +27,7 @@
   * `N < 4` → 0.
   * `N` a perfect square of a prime (inclusive).
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Math — Number Theory
 * **Common Problems Using This:**
@@ -35,22 +35,22 @@
   * 1952. Three Divisors
   * [2521. Distinct Prime Factors of Product of Array](../../../Math/2521.Distinct_Prime_Factors_of_Product_of_Array.md)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Divisor function** from the prime factorisation.
 * **Offline max:** sieve only up to `√(largest query)`.
 * **`itertools.accumulate`** for prefix counts.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Store the sorted list of primes and use `bisect_right(primes, isqrt(N))`.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(√M log log M + T), M = max N
 * **Space Complexity:** O(√M)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -79,7 +79,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

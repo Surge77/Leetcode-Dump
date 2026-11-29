@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 2 · Q2: Toll Pass (Dijkstra on State Graph, Medium)
+# Solution — Mock 2 · Q2: Toll Pass (Dijkstra on State Graph, Medium)
 
 **Problem statement:** [Q2_Medium_Toll_Pass.md](../Q2_Medium_Toll_Pass.md) · judge your own code first with `python tools/judge/judge.py M2Q2 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
 * **Main Approach:** Duplicate every city into two states: `(city, pass unused)` and `(city, pass used)`. A road gives a normal edge within each layer and a **zero-cost** edge from the unused layer to the used layer. Run Dijkstra on these `2N` states.
@@ -12,13 +12,13 @@
   * Greedy "use the pass on the most expensive road of the plain shortest path" — the best route with a pass can be a completely different route.
   * Plain BFS — tolls are weighted.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** Try every road as the free one and run Dijkstra each time — O(M · M log N) (partial score).
 * **Optimized Solution:** One Dijkstra over `2N` states — O(M log N).
 * **Further Improvements Possible?** `k` passes → `(k+1)` layers, same idea.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `dist[v][used]`; from state `(u, 0)`: pay `w` to `(v, 0)` or pay 0 to `(v, 1)`; from `(u, 1)`: pay `w` to `(v, 1)`. Answer `min(dist[N][0], dist[N][1])`.
 * **Why This Works?** Every route with at most one free road corresponds to exactly one path in the layered graph with the same cost, and all edge weights are non-negative, so Dijkstra is valid.
@@ -27,7 +27,7 @@
   * Disconnected graph → -1.
   * Parallel roads between the same pair.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Graph — Shortest Path (state expansion)
 * **Common Problems Using This:**
@@ -35,21 +35,21 @@
   * 1293. Shortest Path in a Grid with Obstacles Elimination
   * 2093. Minimum Cost to Reach City With Discounts
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Add the resource to the state** (`used` flag).
 * **Lazy deletion** of stale heap entries.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Two Dijkstras: from `1` (`d1`) and from `N` (`dN`); answer `min over roads (u,v)` of `d1[u] + dN[v]` (both directions) and `d1[N]`.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O((N + M) log N)
 * **Space Complexity:** O(N + M)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import heapq
@@ -88,7 +88,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import heapq

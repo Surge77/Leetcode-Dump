@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 3 · Q3: Smooth Numbers (Digit DP, Hard)
+# Solution — Mock 3 · Q3: Smooth Numbers (Digit DP, Hard)
 
 **Problem statement:** [Q3_Hard_Smooth_Numbers.md](../Q3_Hard_Smooth_Numbers.md) · judge your own code first with `python tools/judge/judge.py M3Q3 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Hard (Q3 slot)
 * **Main Approach:** `answer = f(R) - f(L - 1)`, where `f(n)` counts smooth numbers in `[1, n]` with a digit DP. State: `(position, digit-sum mod D, previous digit, tight, started)`.
@@ -13,13 +13,13 @@
   * Treating leading zeros as real digits — `0012` would wrongly fail "adjacent equal" on `00`. The `started` flag fixes this.
   * Negative result after `f(R) - f(L-1)` under the modulus — apply `% MOD` again.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** Check every number in `[L, R]` — O((R - L) · 18) (partial score for small ranges).
 * **Optimized Solution:** O(19 · D · 11 · 2 · 2 · 10) per call — under a million transitions.
 * **Further Improvements Possible?** Iterative tabulation is faster, but the memoised version is easier to get right in the exam.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `go(pos, rem, prev, tight, started)` tries every digit `≤ limit`; skips `dig == prev` once started; leading zeros keep `started = False` and do not touch `rem`/`prev`. At the end count 1 if `started and rem == 0`.
 * **Why This Works?** Each number `≤ n` is one path through the digits; the future only depends on the five state values, so memoisation counts each state's completions once.
@@ -28,7 +28,7 @@
   * `D = 1` → only the adjacency rule matters.
   * Single-digit numbers (always satisfy rule 1).
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** DP — Digit DP
 * **Common Problems Using This:**
@@ -36,22 +36,22 @@
   * [902. Numbers At Most N Given Digit Set](../../../DP_Advanced/902.Numbers_At_Most_N_Given_Digit_Set.md)
   * 2719. Count of Integers
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Range by subtraction:** `f(R) - f(L - 1)`.
 * **`started` flag** for leading zeros; **`prev = -1`** before the first real digit.
 * **Modulo Arithmetic** inside the DP.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Bottom-up table over positions with dictionaries of states — same complexity, no recursion.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(19 · D · 11 · 4 · 10)
 * **Space Complexity:** O(19 · D · 11 · 4)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

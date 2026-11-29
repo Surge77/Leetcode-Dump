@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 7 · Q2: Price Volatility (Monotonic Stack, Contribution Technique, Medium)
+# Solution — Mock 7 · Q2: Price Volatility (Monotonic Stack, Contribution Technique, Medium)
 
 **Problem statement:** [Q2_Medium_Price_Volatility.md](../Q2_Medium_Price_Volatility.md) · judge your own code first with `python tools/judge/judge.py M7Q2 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
 * **Main Approach:** `Σ (max − min) = Σ max − Σ min` over all windows. Count, for every day `i`, **how many windows have `A[i]` as their maximum**: `(i − p) · (q − i)`, where `p` is the previous day with price `≥ A[i]` and `q` the next day with price `> A[i]` (monotonic stack). Same for minima — or reuse the max routine on `−A`.
@@ -12,12 +12,12 @@
   * Equal prices counted twice (or zero times): make one boundary non-strict (previous `≥` on the left) and the other strict (next `>` on the right), so each window is credited to its **leftmost** maximum.
   * O(N²) window scanning — `N = 10⁵` gives 5·10⁹ windows.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** extend every start, tracking running max/min — O(N²).
 * **Optimized Solution:** two monotonic-stack passes for maxima, two for minima — O(N).
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `sum_of_max(A)`: left pass pops while `A[top] < A[i]` (so the survivor is `≥ A[i]`), right pass pops while `A[top] ≤ A[i]` (survivor `> A[i]`). Answer `sum_of_max(A) + sum_of_max([−x for x in A])`.
 * **Why This Works?** A window `[l, r]` has `A[i]` as its leftmost maximum iff `p < l ≤ i ≤ r < q`. There are `(i − p)` choices for `l` and `(q − i)` for `r`. Every window has exactly one leftmost maximum, so the sum is exact. `min(A) = −max(−A)`.
@@ -25,7 +25,7 @@
   * All prices equal → every range is 0.
   * `N = 1` → 0.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Monotonic Stack
 * **Common Problems Using This:**
@@ -33,21 +33,21 @@
   * 2104. Sum of Subarray Ranges
   * 84. Largest Rectangle in Histogram (in this repo — same previous/next smaller boundaries)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Previous ≥ / next >** boundaries to break ties.
 * **Negate to flip max ↔ min** and reuse one function.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Sparse table + divide and conquer on the max position: O(N log N), more code.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N)
 * **Space Complexity:** O(N)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -70,7 +70,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

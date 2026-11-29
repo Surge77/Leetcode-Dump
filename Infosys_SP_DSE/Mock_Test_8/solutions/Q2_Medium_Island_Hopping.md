@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 8 · Q2: Island Hopping (0-1 BFS, Medium)
+# Solution — Mock 8 · Q2: Island Hopping (0-1 BFS, Medium)
 
 **Problem statement:** [Q2_Medium_Island_Hopping.md](../Q2_Medium_Island_Hopping.md) · judge your own code first with `python tools/judge/judge.py M8Q2 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
 * **Main Approach:** Shortest path where every move costs **0** (onto land) or **1** (into water). Use a **0-1 BFS**: a deque where 0-cost neighbours go to the **front** and 1-cost neighbours to the **back**. The deque then pops cells in non-decreasing distance, like Dijkstra without a heap.
@@ -12,13 +12,13 @@
   * Plain BFS counts steps, not swims.
   * Marking a cell "visited" when it is pushed: a later 0-cost route can still improve it. Relax with `dist[next] > dist[cur] + cost`.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** repeat "relax every cell from its neighbours" until nothing changes (Bellman–Ford) — O((RC)²).
 * **Dijkstra with a heap:** O(RC log RC).
 * **Optimized Solution:** 0-1 BFS — O(RC).
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `dist[S] = 0`; pop from the left; for each neighbour `cost = 1 if water else 0`; if it improves, `appendleft` for cost 0, `append` for cost 1.
 * **Why This Works?** The deque always holds distances `d` (front) and `d + 1` (back) only, so cells leave it in non-decreasing distance order — the same invariant Dijkstra's heap provides.
@@ -26,7 +26,7 @@
   * `S` and `T` on the same island → 0.
   * Swimming through several water cells in a row costs one per cell.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Graph — Shortest Path (0-1 BFS)
 * **Common Problems Using This:**
@@ -34,21 +34,21 @@
   * 2290. Minimum Obstacle Removal to Reach Corner
   * 1631. Path With Minimum Effort (in this repo — Dijkstra variant)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Flatten the grid:** cell `(r, c)` → `r · C + c`; one flat `dist` list is faster than a 2-D list in Python.
 * **Cost of a move = property of the cell you enter.**
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * `heapq` Dijkstra — correct, a log factor slower.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(R · C)
 * **Space Complexity:** O(R · C)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -81,7 +81,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

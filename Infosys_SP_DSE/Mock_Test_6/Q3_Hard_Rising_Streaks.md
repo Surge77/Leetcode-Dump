@@ -1,9 +1,9 @@
-# 🔹 Mock 6 · Q3 (Hard): Rising Streaks
+# Mock 6 · Q3 (Hard): Rising Streaks
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 3
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 3
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 Given an array `A` of `N` integers and an integer `K`, count the **strictly increasing subsequences of length exactly `K`** (choose indices `i₁ < i₂ < … < i_K` with `A[i₁] < A[i₂] < … < A[i_K]`). Print the count modulo `10⁹ + 7`.
 
@@ -32,7 +32,7 @@ Given an array `A` of `N` integers and an integer `K`, count the **strictly incr
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m6q3.py`.
 2. Judge it: `python tools/judge/judge.py M6Q3 my_m6q3.py` — sample, random and max-size tests with

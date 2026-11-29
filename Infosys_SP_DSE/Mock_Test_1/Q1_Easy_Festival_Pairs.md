@@ -1,9 +1,9 @@
-# 🔹 Mock 1 · Q1 (Easy): Festival Pairs
+# Mock 1 · Q1 (Easy): Festival Pairs
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 1
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 1
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A shop packs festival hampers. There are `N` gift boxes; box `i` weighs `A[i]` grams. Two **different** boxes can be paired into one hamper only if their total weight is divisible by `K`.
 
@@ -36,7 +36,7 @@ Count the number of valid pairs `(i, j)` with `i < j`.
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m1q1.py`.
 2. Judge it: `python tools/judge/judge.py M1Q1 my_m1q1.py` — sample, random and max-size tests with

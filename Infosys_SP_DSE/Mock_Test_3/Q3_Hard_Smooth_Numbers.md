@@ -1,9 +1,9 @@
-# 🔹 Mock 3 · Q3 (Hard): Smooth Numbers
+# Mock 3 · Q3 (Hard): Smooth Numbers
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 3, Question 3
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 3, Question 3
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 An integer is *smooth* if:
 1. no two **adjacent** digits are equal (e.g., `1213` is fine, `1223` is not), and
@@ -35,7 +35,7 @@ Given `L`, `R` and `D`, count the smooth integers in `[L, R]`. Print the answer 
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m3q3.py`.
 2. Judge it: `python tools/judge/judge.py M3Q3 my_m3q3.py` — sample, random and max-size tests with

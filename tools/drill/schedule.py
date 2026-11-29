@@ -8,13 +8,13 @@ A review is graded fail / hard / ok / easy ("pass" means ok). Each note sits on 
 * fail resets to step 0 and comes back tomorrow
 
 The gaps keep growing (up to 300 days), so a mastered repo costs about 2 reviews a day, not 13.
-Two non-fail reviews in a row mark a note ✅; a fail marks it 🔄 again.
+Two non-fail reviews in a row mark a note Solved; a fail marks it Needs review again.
 """
 from datetime import timedelta
 
 INTERVALS = (1, 3, 7, 16, 35, 75, 150, 300)
 MASTERED_STREAK = 2
-# A note that was already ✅ before its first drill review starts here, as if it had two passes.
+# A note that was already Solved before its first drill review starts here, as if it had two passes.
 SEEDED_STEP = 2
 GRADES = ("fail", "hard", "ok", "easy")
 ALIASES = {"pass": "ok"}
@@ -66,7 +66,7 @@ def logged_on(entry, day):
 
 
 def new_status_after(grade, streak):
-    """✅ after MASTERED_STREAK non-fail reviews in a row, 🔄 after any fail, otherwise unchanged (None)."""
+    """Solved after MASTERED_STREAK non-fail reviews in a row, Needs review after any fail, else None."""
     if normalize_grade(grade) == "fail":
-        return "🔄 Need Review"
-    return "✅ Solved" if streak >= MASTERED_STREAK else None
+        return "Needs review"
+    return "Solved" if streak >= MASTERED_STREAK else None

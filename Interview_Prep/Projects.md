@@ -1,8 +1,8 @@
-# 🔹 Project Deep Dives
+# Project Deep Dives
 
 "Walk me through a project" is in almost every round, and the follow-ups go as deep as you let them. For each project, know the **one decision that matters**, **the numbers**, **what broke**, and **what you'd change**. The facts below come from each project's public README; the blanks are yours to fill.
 
-## 🔹 The 2-Minute Shape
+## The 2-Minute Shape
 
 1. **Problem**: who has it and why it matters (one sentence).
 2. **What I built**: the main components, and *my* part.
@@ -12,7 +12,7 @@
 
 Then expect: *why this database / library?*, *what happens when X fails?*, *how would it handle 10× the load?*, *what was the hardest bug?*
 
-## 🔹 strata: LSM-tree storage engine (C++20)
+## strata: LSM-tree storage engine (C++20)
 
 **Pitch:** an embeddable key-value storage engine built from first principles: write-ahead log with crash recovery, immutable SSTables, Bloom filters, leveled compaction, and durability proven by fault injection. Released as `v1.0.0-rc.1` after 16 phases.
 
@@ -28,7 +28,7 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 
 **My story notes:** *(the hardest bug; what you'd change; time it took)*
 
-## 🔹 CollabBoard: real-time collaborative whiteboard with AI
+## CollabBoard: real-time collaborative whiteboard with AI
 
 **Pitch:** an infinite canvas where several people draw together with live cursors, plus AI that generates diagrams from a prompt and summarises the board. Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind v4 · Auth.js v5 (Google + GitHub OAuth) · Liveblocks for real-time sync · deployed on Vercel.
 
@@ -43,7 +43,7 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 
 **My story notes:** *(a production incident or bug and what you changed so it can't recur; the licence decision as a "trade-off" story)*
 
-## 🔹 Citewise: answers from your PDFs, with the page to prove it (RAG)
+## Citewise: answers from your PDFs, with the page to prove it (RAG)
 
 **Pitch:** upload PDFs, ask a question, get a short answer where every claim cites its document and page, or a refusal when the documents don't contain the answer.
 
@@ -53,7 +53,7 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 
 **Questions to prepare:** why rank fusion instead of adding scores; cross-encoder vs bi-encoder cost; how you'd evaluate the generated answers (faithfulness), not just retrieval; how it scales to 10,000 PDFs (an ANN index, metadata filters, async ingestion).
 
-## 🔹 Uptick: distributed uptime monitoring
+## Uptick: distributed uptime monitoring
 
 **Pitch:** probes from multiple regions, decides "down" by quorum, opens incidents instead of spamming alerts, and computes SLA from incident durations.
 
@@ -68,7 +68,7 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 
 **Questions to prepare:** how probes are scheduled and kept from drifting; exactly-once incident creation when two regions report at once; how you stop users pointing probes at internal addresses (SSRF and DNS rebinding); the data model for incidents and rollups.
 
-## 🔹 Atelier: multi-agent DOCX/PPTX generator
+## Atelier: multi-agent DOCX/PPTX generator
 
 **Pitch:** reads your Word and PowerPoint templates, researches the web and a knowledge base, and writes editable documents and decks in your template's own style, then keeps editing them in conversation without losing formatting.
 
@@ -76,7 +76,7 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 
 **Questions to prepare:** how the agents divide the work and hand off; how you keep LLM output inside the plan schema; why local Chroma and local embeddings by default (no keys, privacy); how scanned PDFs are handled (a vision model; not available on every provider); what you'd do about cost and latency.
 
-## 🔹 evalgate: pytest for AI quality
+## evalgate: pytest for AI quality
 
 **Pitch:** an offline evaluation harness for LLM apps. It runs a golden dataset through your target, grades answers with rule checks and an LLM judge, and fails CI when quality drops below a promoted baseline.
 
@@ -84,7 +84,7 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 
 **Questions to prepare:** how you calibrated the judge against human labels and why ±1 tolerance; why rule checks *and* a judge; judge bias and variance (temperature 0, JSON mode, pinned models); how a baseline gets "promoted"; how this plugs into CI.
 
-## 🔹 Template for Another Project
+## Template for Another Project
 
 * **Pitch (one sentence):**
 * **Stack:**

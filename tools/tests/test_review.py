@@ -16,7 +16,7 @@ from drill import picks, schedule as sched, state as st  # noqa: E402
 TODAY = date(2026, 11, 26)
 
 
-def note(number, status="🔄", folder="Arrays", difficulty="Medium"):
+def note(number, status="review", folder="Arrays", difficulty="Medium"):
     return Note(REPO / folder / f"{number}.X.md", number, f"P{number}", difficulty, status)
 
 
@@ -60,11 +60,11 @@ class ScheduleTest(unittest.TestCase):
         entry = sched.schedule(None, "ok", TODAY, solved_before=True)
         self.assertEqual((entry["step"], entry["streak"], entry["due"]), (3, 3, "2026-12-03"))
         self.assertIsNone(sched.new_status_after("ok", 1))
-        self.assertEqual(sched.new_status_after("ok", entry["streak"]), "✅ Solved")
+        self.assertEqual(sched.new_status_after("ok", entry["streak"]), "Solved")
 
     def test_status_flips(self):
-        self.assertEqual(sched.new_status_after("hard", sched.MASTERED_STREAK), "✅ Solved")
-        self.assertEqual(sched.new_status_after("fail", 0), "🔄 Need Review")
+        self.assertEqual(sched.new_status_after("hard", sched.MASTERED_STREAK), "Solved")
+        self.assertEqual(sched.new_status_after("fail", 0), "Needs review")
 
     def test_unknown_grade_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -79,14 +79,14 @@ class ScheduleTest(unittest.TestCase):
 
 class PickTest(unittest.TestCase):
     def test_overdue_reviews_come_before_new_problems(self):
-        notes = [note(1), note(2), note(3, status="✅")]
+        notes = [note(1), note(2), note(3, status="solved")]
         entries = {"3": {"step": 1, "streak": 1, "due": "2026-11-20", "history": [{"date": "2026-11-19", "grade": "ok"}]}}
         chosen = picks.pick(notes, entries, TODAY, 2, random.Random(0))
         self.assertEqual(chosen[0].number, 3)
         self.assertIn(chosen[1].number, (1, 2))
 
     def test_never_reviewed_solved_notes_are_drawn_for_a_recheck(self):
-        notes = [note(1, status="✅")]
+        notes = [note(1, status="solved")]
         self.assertEqual([n.number for n in picks.pick(notes, {}, TODAY, 3, random.Random(0))], [1])
 
     def test_reviews_not_yet_due_are_skipped(self):
@@ -96,7 +96,7 @@ class PickTest(unittest.TestCase):
 
     def test_logging_a_pick_does_not_reshuffle_the_rest_of_the_day(self):
         notes = [note(i, folder="DP" if i % 2 else "Arrays") for i in range(1, 30)]
-        notes.append(note(99, status="✅"))
+        notes.append(note(99, status="solved"))
         entries = {"99": {"step": 1, "streak": 1, "due": "2026-11-25", "history": [{"date": "2026-11-24", "grade": "ok"}]}}
         before = [n.number for n in picks.pick(notes, entries, TODAY, 4, random.Random(7))]
         for number in before:  # log every pick, one at a time
@@ -166,11 +166,11 @@ class SetStatusTest(unittest.TestCase):
     def test_rewrites_only_the_status_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "1.Two_Sum.md"
-            path.write_text("# h\n\n**🔗 Link:** x\n**🟢 Status:** 🔄 Need Review\n\nbody\n", encoding="utf-8")
-            self.assertTrue(review.set_status(path, "✅ Solved"))
+            path.write_text("# h\n\n**Link:** x\n**Status:** Needs review\n\nbody\n", encoding="utf-8")
+            self.assertTrue(review.set_status(path, "Solved"))
             self.assertEqual(path.read_text(encoding="utf-8"),
-                             "# h\n\n**🔗 Link:** x\n**🟢 Status:** ✅ Solved\n\nbody\n")
-            self.assertFalse(review.set_status(path, "✅ Solved"), "no-op when already set")
+                             "# h\n\n**Link:** x\n**Status:** Solved\n\nbody\n")
+            self.assertFalse(review.set_status(path, "Solved"), "no-op when already set")
 
 
 if __name__ == "__main__":

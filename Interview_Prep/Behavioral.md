@@ -1,8 +1,8 @@
-# 🔹 Behavioral Round
+# Behavioral Round
 
 Every company runs one, and at Amazon it carries as much weight as coding. You need **8–10 true stories**, each told in about two minutes, that can be bent to fit most questions. Write them once, here, and rehearse them aloud.
 
-## 🔹 The STAR Shape
+## The STAR Shape
 
 * **Situation** (2 sentences): where, when, what was at stake.
 * **Task** (1 sentence): what *you* were responsible for.
@@ -11,7 +11,7 @@ Every company runs one, and at Amazon it carries as much weight as coding. You n
 
 Common mistakes: a long setup and a one-line action; "we" throughout, so the interviewer can't tell what you did; no result; a "weakness" that is a disguised strength.
 
-## 🔹 The Questions, Grouped by What They Test
+## The Questions, Grouped by What They Test
 
 | Theme | Typical questions |
 |---|---|
@@ -26,7 +26,7 @@ Common mistakes: a long setup and a one-line action; "we" throughout, so the int
 | **Customer focus** | A time you changed course because of user feedback. |
 | **Why us / why this role** | Prepare 3 reasons specific to the company, not generic praise. |
 
-## 🔹 Story Bank (fill in; one row per story)
+## Story Bank (fill in; one row per story)
 
 Write each story once in full below the table, then map it to every theme it can answer. One good story usually covers 3–4 themes.
 
@@ -51,7 +51,7 @@ Write each story once in full below the table, then map it to every theme it can
 * **What I'd do differently:**
 * **Answers these themes:**
 
-## 🔹 Where to Find Your Stories
+## Where to Find Your Stories
 
 Your own projects already contain most of these; see [Projects.md](Projects.md) for the facts. Prompts worth answering for each project:
 
@@ -61,14 +61,14 @@ Your own projects already contain most of these; see [Projects.md](Projects.md) 
 * **A trade-off you can defend.** What you chose not to build, and why.
 * **Learning something hard.** A domain you had to learn from scratch to finish the project.
 
-## 🔹 Questions to Ask Them (pick two)
+## Questions to Ask Them (pick two)
 
 * What does a successful first six months look like in this role?
 * What is the team's biggest technical challenge this year?
 * How do code review and on-call work here?
 * What did the last person in this role move on to?
 
-## 🔹 Before the Round
+## Before the Round
 
 * Re-read your resume line by line. Every bullet is a possible "tell me more".
 * Rehearse aloud, timed: two minutes per story, then cut to one minute.

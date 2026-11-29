@@ -1,9 +1,9 @@
-# 🔹 Mock 3 · Q2 (Medium): Factory Output
+# Mock 3 · Q2 (Medium): Factory Output
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 3, Question 2
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 3, Question 2
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A factory has `K` machines that all start at time `0`. Machine `i` first needs `W[i]` minutes to warm up, then produces one item every `P[i]` minutes. So by time `T` it has produced `⌊(T - W[i]) / P[i]⌋` items if `T ≥ W[i]`, and `0` otherwise.
 
@@ -38,7 +38,7 @@ Find the minimum time `T` at which the machines together have produced **at leas
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m3q2.py`.
 2. Judge it: `python tools/judge/judge.py M3Q2 my_m3q2.py` — sample, random and max-size tests with

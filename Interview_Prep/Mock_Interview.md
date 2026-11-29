@@ -1,4 +1,4 @@
-# 🔹 Mock Coding Interview Protocol
+# Mock Coding Interview Protocol
 
 A script for a 45-minute mock coding interview on a problem from this repo. In Claude Code, `/mock` runs it (a local command that points here) and the interviewer can read the note and run the commands itself.
 

@@ -1,9 +1,9 @@
-# 🔹 Mock 2 · Q2 (Medium): Toll Pass
+# Mock 2 · Q2 (Medium): Toll Pass
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 2
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 2
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A courier must travel from city `1` to city `N`. There are `M` two-way roads; road `j` connects `u` and `v` and charges a toll `w`. The courier owns **one free pass**: it makes the toll of **one** road on the route zero (it may also stay unused).
 
@@ -39,7 +39,7 @@ Print the minimum total toll from city `1` to city `N`, or `-1` if city `N` is u
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m2q2.py`.
 2. Judge it: `python tools/judge/judge.py M2Q2 my_m2q2.py` — sample, random and max-size tests with

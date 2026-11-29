@@ -1,9 +1,9 @@
-# 🔹 Mock 9 · Q3 (Hard): Gem Splitter
+# Mock 9 · Q3 (Hard): Gem Splitter
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 9, Question 3
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 9, Question 3
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A courier can carry gems with a total weight of at most `W`. There are `N` gems; gem `i` weighs `w[i]` and is worth `v[i]`. Each gem is either taken whole or left behind.
 
@@ -39,7 +39,7 @@ Print the maximum total value the courier can carry.
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m9q3.py`.
 2. Judge it: `python tools/judge/judge.py M9Q3 my_m9q3.py` — sample, random and max-size tests with

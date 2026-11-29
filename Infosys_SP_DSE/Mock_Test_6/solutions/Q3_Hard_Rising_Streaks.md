@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 6 · Q3: Rising Streaks (DP + Fenwick Tree, Hard)
+# Solution — Mock 6 · Q3: Rising Streaks (DP + Fenwick Tree, Hard)
 
 **Problem statement:** [Q3_Hard_Rising_Streaks.md](../Q3_Hard_Rising_Streaks.md) · judge your own code first with `python tools/judge/judge.py M6Q3 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Hard (Q3 slot)
 * **Main Approach:** `end[k][i]` = increasing subsequences of length `k` ending at index `i` = Σ `end[k-1][j]` over earlier `j` with `A[j] < A[i]`. Keep one Fenwick tree per length over compressed values to get that sum in O(log N).
@@ -13,13 +13,13 @@
   * Reading and updating the same index in one pass — safe here because the query is strictly below `rank(x)`, so an update at `rank(x)` is never seen; with a non-strict `≤` query you would have to read everything before writing.
   * Forgetting the modulo inside the Fenwick tree.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** Try every index combination — O(C(N, K)) (partial score).
 * **Plain DP:** O(N² · K).
 * **Optimized Solution:** O(N · K · log N).
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** For each `x` in order: `cur[1] = 1`; for `k = 2..K`: `cur[k] = bit[k-1].prefix(rank(x) - 1)`; then add `cur[k]` into `bit[k]` at `rank(x)`. The answer is the total added to `bit[K]`.
 * **Why This Works?** When `x` is processed, `bit[k-1]` holds exactly the length-`(k-1)` subsequences ending at earlier indices; the prefix query keeps only those ending with a smaller value, so appending `x` keeps them increasing.
@@ -28,7 +28,7 @@
   * All values equal → 0 for `K ≥ 2`.
   * `K > N` → 0.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Fenwick Tree + DP
 * **Common Problems Using This:**
@@ -36,21 +36,21 @@
   * 673. Number of Longest Increasing Subsequence
   * [315. Count of Smaller Numbers After Self](../../../Range_Queries/315.Count_of_Smaller_Numbers_After_Self.md)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **One Fenwick tree per length**, all over the same compressed ranks.
 * **Coordinate compression** because values reach 10⁹.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Segment tree per length — same complexity, more code.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N · K · log N)
 * **Space Complexity:** O(N · K)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -72,7 +72,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

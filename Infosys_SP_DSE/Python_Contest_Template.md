@@ -1,10 +1,10 @@
-# 🔹 Python Contest Template (Infosys SP / DSE)
+# Python Contest Template (Infosys SP / DSE)
 
-**🟢 Status:** 🔄 Memorise — you should be able to type this from memory before the exam.
+**Status:** Memorise — you should be able to type this from memory before the exam.
 
 Infosys questions are full programs: you read raw input from **stdin** and print to **stdout** (no LeetCode-style `class Solution`). Every helper below is a building block that appears in this repo's solutions.
 
-## 🔹 What Each Block Is For
+## What Each Block Is For
 
 | Block | Use it for | Practised in |
 |---|---|---|
@@ -21,7 +21,7 @@ Infosys questions are full programs: you read raw input from **stdin** and print
 | `first_true` | Binary search on the answer | 875, 410, Factory Output |
 | `submasks` | Enumerating submasks (3ⁿ subset-partition DPs) | 1986 (alternative approach) |
 
-## 🔹 Template
+## Template
 
 ```python
 import heapq
@@ -351,7 +351,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Deep Recursion Fallback
+## Deep Recursion Fallback
 
 Python's default recursion limit is 1000. If a recursive DFS is much easier to write than the iterative one, run `main` in a thread with a bigger stack:
 
@@ -376,7 +376,7 @@ if __name__ == "__main__":
     worker.join()
 ```
 
-## 🔹 Exam-Day Checklist
+## Exam-Day Checklist
 
 * Read the constraints first — they tell you the allowed complexity:
 

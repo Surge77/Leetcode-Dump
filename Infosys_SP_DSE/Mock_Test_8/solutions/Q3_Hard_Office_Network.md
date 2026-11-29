@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 8 · Q3: Office Network (Rerooting DP on a Weighted Tree, Hard)
+# Solution — Mock 8 · Q3: Office Network (Rerooting DP on a Weighted Tree, Hard)
 
 **Problem statement:** [Q3_Hard_Office_Network.md](../Q3_Hard_Office_Network.md) · judge your own code first with `python tools/judge/judge.py M8Q3 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Hard (Q3 slot)
 * **Main Approach:** `cost(v) = Σ P[u] · dist(u, v)`. Compute `cost(1)` with one BFS (weighted depths). Then **reroot**: moving the meeting point across an edge `p — v` of length `w` brings everyone in `v`'s subtree (`sub[v]` people) `w` closer and everyone else (`total − sub[v]`) `w` farther: `cost(v) = cost(p) + w · (total − 2 · sub[v])`.
@@ -13,12 +13,12 @@
   * Recursive DFS — `N = 2·10⁵` on a path overflows Python's stack. Use the BFS order.
   * Tie-breaking: the **smallest** office number among equal costs.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** distances from every office — O(N²).
 * **Optimized Solution:** two passes over a BFS order — O(N).
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** BFS from office 1 → `parent`, `up_w` (edge weight to parent), `depth` (weighted), order. Reverse order: `sub[p] += sub[v]`. `cost[1] = Σ P[u] · depth[u]`. Forward order: the transition above. Report `min(cost)` with the smallest index.
 * **Why This Works?** For a neighbour `v` of `p`, `dist(u, v) = dist(u, p) − w` for `u` in `v`'s subtree and `dist(u, p) + w` otherwise; weighting by `P[u]` and summing gives the formula.
@@ -26,7 +26,7 @@
   * `N = 1` → cost 0 at office 1.
   * Offices with `P = 0` still count as candidate meeting points.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** DP on Trees — rerooting
 * **Common Problems Using This:**
@@ -34,21 +34,21 @@
   * [2581. Count Number of Possible Root Nodes](../../../DP_Advanced/2581.Count_Number_of_Possible_Root_Nodes.md)
   * Tree "median" / facility-location problems
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **BFS order** for both bottom-up (reversed) and top-down (forward) passes.
 * **Exact integers:** the worst case is about 4·10¹⁶ — fits in 64-bit, and Python never overflows anyway.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * The optimum is a **weighted median** of the tree (a node whose every branch holds at most half of the total population) — an O(N) alternative once subtree sums are known.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N)
 * **Space Complexity:** O(N)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -83,7 +83,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

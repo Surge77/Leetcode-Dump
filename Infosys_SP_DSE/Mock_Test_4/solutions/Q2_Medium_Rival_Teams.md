@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 4 · Q2: Rival Teams (Bipartite Check + Subset-Sum DP, Medium)
+# Solution — Mock 4 · Q2: Rival Teams (Bipartite Check + Subset-Sum DP, Medium)
 
 **Problem statement:** [Q2_Medium_Rival_Teams.md](../Q2_Medium_Rival_Teams.md) · judge your own code first with `python tools/judge/judge.py M4Q2 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
 * **Main Approach:** (1) 2-colour each connected component; any conflict → `-1`. (2) Component `c` has sides of sizes `xᶜ`, `yᶜ`; team A gets either `xᶜ` or `yᶜ` from it. (3) Subset-sum DP over components for every reachable size of team A, then minimise `|N - 2A|`.
@@ -12,13 +12,13 @@
   * Colouring greedily across components — each component can be flipped independently, and the flip choice matters.
   * Forgetting isolated students (components of size 1: sides `1` and `0`).
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** Try all 2ᴺ splits (partial score for N ≤ 18).
 * **Optimized Solution:** O(N + M) colouring + O(C · N / 64) bitset DP.
 * **Further Improvements Possible?** Group equal components to cut the DP for huge N.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** BFS colouring records `(x, y)` per component. Bitset `reach` (bit `a` = team A can have size `a`): `reach = (reach << x) | (reach << y)` per component.
 * **Why This Works?** Inside a component, the colouring is forced up to a global flip, so the component's contribution to team A is exactly `x` or `y`; components are independent, so it is a subset-sum choice.
@@ -26,27 +26,27 @@
   * Odd cycle of rivals → `-1`.
   * No rivalries → difference `N % 2`.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Graph Colouring + DP (0/1 knapsack)
 * **Common Problems Using This:**
   * [886. Possible Bipartition](../../../Graphs/886.Possible_Bipartition.md)
   * 416. Partition Equal Subset Sum (in this repo — the bitset trick)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Bitset knapsack with Python big ints:** one shift-or per component.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Union-Find with parity ("enemy of my enemy") instead of BFS colouring.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N + M + C · N / 64), C = number of components
 * **Space Complexity:** O(N + M)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -68,7 +68,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

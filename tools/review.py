@@ -15,8 +15,8 @@
 
 Today's list shows only the title, difficulty and link, never the folder: naming the pattern is half
 the problem. Reviews are spaced 1 → 3 → 7 → 16 → 35 → 75 → 150 → 300 days (see drill/schedule.py).
-Two non-fail reviews in a row flip a note to ✅ Solved, a fail flips it back to 🔄, and INDEX.md is
-rebuilt either way. Never-reviewed ✅ notes are drawn too, so old "solved" marks get re-checked.
+Two non-fail reviews in a row mark a note Solved, a fail marks it Needs review again, and INDEX.md is
+rebuilt either way. Solved notes that were never reviewed are drawn too, so old marks get re-checked.
 Progress lives in tools/review_state.json — commit it to keep it across machines.
 """
 import argparse
@@ -38,12 +38,12 @@ from drill.state import load_state, save_state  # noqa: E402
 
 DEFAULT_PICKS = 3
 PRACTICE_DIR = REPO / "practice"  # gitignored scratch space for attempts and debug drills
-STATUS_LINE_RE = re.compile(r"^(\*\*🟢 Status:\*\* ).*$", re.M)
-ATTEMPTS_RE = re.compile(r"(^## 🔹 My Attempts\n)(.*?)(?=^## |\Z)", re.M | re.S)
+STATUS_LINE_RE = re.compile(r"^(\*\*Status:\*\* ).*$", re.M)
+ATTEMPTS_RE = re.compile(r"(^## My Attempts\n)(.*?)(?=^## |\Z)", re.M | re.S)
 
 
 def set_status(path, status):
-    """Rewrite the note's status line to `status` ("✅ Solved" or "🔄 Need Review")."""
+    """Rewrite the note's status line to `status` ("Solved" or "Needs review")."""
     text = path.read_text(encoding="utf-8")
     new = STATUS_LINE_RE.sub(lambda m: m.group(1) + status, text, count=1)
     if new != text:
@@ -52,7 +52,7 @@ def set_status(path, status):
 
 
 def add_attempt(path, line):
-    """Append one line to the note's '## 🔹 My Attempts' section (dropping the italic placeholder)."""
+    """Append one line to the note's '## My Attempts' section (dropping the italic placeholder)."""
     text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     match = ATTEMPTS_RE.search(text)
     if not match:
@@ -86,13 +86,13 @@ def cmd_today(notes, state, today, count):
     rng = random.Random(today.toordinal())  # the same picks all day
     picks = pick(notes, state["notes"], today, count, rng)
     if not picks:
-        print("Nothing due and nothing new in this scope. 🎉")
+        print("Nothing due and nothing new in this scope.")
         return
     print(f"Review for {today} — solve each unaided, then `python tools/review.py check <#> <file>` "
           "or `log <#> <grade>`\n")
     for note in picks:
         e = state["notes"].get(str(note.number))
-        tag = "done" if logged_on(e, today) else "review" if e else "re-check" if note.status == "✅" else "new"
+        tag = "done" if logged_on(e, today) else "review" if e else "re-check" if note.status == "solved" else "new"
         print(f"  {note.number:>5}  {note.title:<55} {note.difficulty:<6} {tag:<8} {link_of(note)}")
 
 
@@ -102,7 +102,7 @@ def log_review(notes, state, today, number, grade, mins=None, why=None, note_tex
     if logged_on(entries.get(str(number)), today):
         raise SystemExit(f"#{number} was already logged today; one review per day "
                          "(two same-day passes would mark it solved without spacing)")
-    entry = schedule(entries.get(str(number)), grade, today, solved_before=note.status == "✅", mins=mins, why=why)
+    entry = schedule(entries.get(str(number)), grade, today, solved_before=note.status == "solved", mins=mins, why=why)
     entries[str(number)] = entry
     save_state(state)
     new_status = new_status_after(grade, entry["streak"])
@@ -214,7 +214,7 @@ def parser():
 
 
 def utf8_stdout():
-    """Print ✓ ✅ → etc. even when stdout is a pipe on Windows (default cp1252 cannot encode them)."""
+    """Print → and other non-ASCII text even when stdout is a pipe on Windows (cp1252 cannot encode it)."""
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if callable(reconfigure):
         reconfigure(encoding="utf-8", errors="replace")

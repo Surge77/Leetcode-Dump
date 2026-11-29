@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 5 · Q1: Coin Piles (Game Theory — Sprague–Grundy, Easy)
+# Solution — Mock 5 · Q1: Coin Piles (Game Theory — Sprague–Grundy, Easy)
 
 **Problem statement:** [Q1_Easy_Coin_Piles.md](../Q1_Easy_Coin_Piles.md) · judge your own code first with `python tools/judge/judge.py M5Q1 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Easy (Q1 slot — once you know the theorem)
 * **Main Approach:** A single pile with "take 1..K" has Grundy number `a % (K + 1)`. Independent piles combine by **XOR** (Sprague–Grundy). First wins iff the XOR is non-zero.
@@ -12,13 +12,13 @@
   * Adding Grundy numbers instead of XOR-ing them.
   * Searching the game tree — positions are astronomically many.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** Memoised search over tuples of pile sizes (partial score for tiny piles).
 * **Optimized Solution:** O(N).
 * **Further Improvements Possible?** No.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `x = XOR of (A[i] % (K + 1))`; print `First` if `x` else `Second`.
 * **Why This Works?** For one pile, positions that are multiples of `K + 1` are losing (any move leaves a non-multiple, which can be reduced back to a multiple), and in general the mex recursion gives `a % (K + 1)`. Sprague–Grundy: a sum of games is losing iff the XOR of the components' Grundy numbers is 0.
@@ -26,7 +26,7 @@
   * All piles empty → `Second`.
   * `K` larger than every pile → plain Nim (XOR of the pile sizes).
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Game Theory
 * **Common Problems Using This:**
@@ -34,20 +34,20 @@
   * 1908. Game of Nim
   * 877. Stone Game
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Grundy number = mex of the Grundy numbers of reachable positions.** Compute it by brute force for small sizes to discover patterns.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * None — one XOR accumulator.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N)
 * **Space Complexity:** O(1) beyond the input
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

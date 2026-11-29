@@ -9,14 +9,15 @@ Every LeetCode note starts with front matter, then its title, link and status:
 
     # 139. Word Break
 
-    **🔗 Link:** [LeetCode 139](https://leetcode.com/problems/word-break/)
-    **🟢 Status:** 🔄 Need Review
+    **Link:** [LeetCode 139](https://leetcode.com/problems/word-break/)
+    **Status:** Needs review
 
 * `difficulty` is Easy, Medium or Hard; `tags` are 1-4 slugs from tools/taxonomy.json, and at least one must be
   in the note's folder's `tags_any` list.
-* The status is exactly `✅ Solved` or `🔄 Need Review`.
+* The status is exactly `Solved` or `Needs review`.
 * The note has every section of LeetcodeTemplates/ActiveTemplate.md (REQUIRED_SECTIONS), including the two
-  personal ones, `## 🔹 Say It Out Loud` and `## 🔹 My Attempts`.
+  personal ones, `## Say It Out Loud` and `## My Attempts`.
+* No emoji: headings, status and prose are plain text.
 * Related problems that have a note here are links, not "(in this repo)" text.
 """
 import json
@@ -32,15 +33,16 @@ SKIP_DIRS = {"LeetcodeTemplates", "Infosys_SP_DSE", "Interview_Prep", "tools", "
 FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 FIELD_RE = re.compile(r"^([a-z_]+): (.+)$")
 HEADER_RE = re.compile(r"^# (\d+)\. (.+)$", re.M)
-STATUS_RE = re.compile(r"^\*\*🟢 Status:\*\* (.*)$", re.M)
-LINK_RE = re.compile(r"^\*\*🔗 Link:\*\* .*https://leetcode\.com/problems/([\w-]+)", re.M)
-STATUSES = {"✅ Solved": "✅", "🔄 Need Review": "🔄"}
+STATUS_RE = re.compile(r"^\*\*Status:\*\* (.*)$", re.M)
+LINK_RE = re.compile(r"^\*\*Link:\*\* .*https://leetcode\.com/problems/([\w-]+)", re.M)
+STATUSES = {"Solved": "solved", "Needs review": "review"}
 DIFFICULTIES = ("Easy", "Medium", "Hard")
 PERSONAL_SECTIONS = ("Say It Out Loud", "My Attempts")
 REQUIRED_SECTIONS = ("Problem Statement", "Recognition Signal", "Clarifying Questions", "Approach Ladder",
                      "Why It Works", "Dry Run", "Test Cases", "Bugs to Watch", "Follow-ups & Variations",
                      "Related") + PERSONAL_SECTIONS
 MAX_TAGS = 4
+EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⭕]")  # pictographs and dingbats
 
 
 @dataclass(frozen=True)
@@ -49,7 +51,7 @@ class Note:
     number: int
     title: str
     difficulty: str
-    status: str  # "✅" or "🔄"
+    status: str  # "solved" or "review"
     tags: tuple = ()
     slug: str = ""
 
@@ -138,10 +140,14 @@ def parse(path):
         errors.append(f"need exactly one status line, one of {list(STATUSES)}; found {statuses}")
     link = LINK_RE.search(body)
     if not link:
-        errors.append("missing '**🔗 Link:**' line with a leetcode.com/problems/ URL")
+        errors.append("missing '**Link:**' line with a leetcode.com/problems/ URL")
     for name in REQUIRED_SECTIONS:
-        if not re.search(rf"^## 🔹 {re.escape(name)}$", body, re.M):
-            errors.append(f"missing the section '## 🔹 {name}' (see LeetcodeTemplates/ActiveTemplate.md)")
+        if not re.search(rf"^## {re.escape(name)}$", body, re.M):
+            errors.append(f"missing the section '## {name}' (see LeetcodeTemplates/ActiveTemplate.md)")
+    emoji = EMOJI_RE.search(body)
+    if emoji:
+        line = body[:emoji.start()].count("\n") + 1
+        errors.append(f"emoji {emoji.group()!r} in the body (line {line} after the front matter): use plain text")
     if "(in this repo)" in body:
         errors.append("'(in this repo)' mention: run `python tools/build_index.py` to turn it into a link")
     if errors or header is None or link is None:

@@ -1,9 +1,9 @@
-# 🔹 Mock 2 · Q3 (Hard): Treasure Route
+# Mock 2 · Q3 (Hard): Treasure Route
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 3
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 3
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A robot stands on cell `S` of an `R × C` warehouse grid. Cells are `.` (free), `#` (wall), `S` (start, free) or `T` (a treasure, free). Each move goes to an adjacent free cell (up, down, left, right) and takes one step.
 
@@ -38,7 +38,7 @@ T...#
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m2q3.py`.
 2. Judge it: `python tools/judge/judge.py M2Q3 my_m2q3.py` — sample, random and max-size tests with

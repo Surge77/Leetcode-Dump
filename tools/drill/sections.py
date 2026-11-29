@@ -6,11 +6,11 @@ LINK_RE = re.compile(r"https://leetcode\.com/problems/[\w-]+/?")
 
 
 def clean_heading(heading):
-    return re.sub(r"[*🔹]", "", heading).strip()
+    return heading.replace("*", "").strip()
 
 
 def sections(text):
-    """{heading: body} for every `## heading`, in order (headings cleaned of ** and 🔹)."""
+    """{heading: body} for every `## heading`, in order (headings cleaned of **)."""
     text = text.replace("\r\n", "\n")
     marks = list(H2_RE.finditer(text))
     out = {}

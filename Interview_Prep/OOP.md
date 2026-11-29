@@ -1,8 +1,8 @@
-# 🔹 OOP for the Infosys Technical Interview
+# OOP for the Infosys Technical Interview
 
 Interviewers usually ask you to **define** a concept, **show** it in code, and say **why** it matters. Examples are in Python (each block runs and checks itself with `assert`; `tools/verify` executes them); the Java equivalent is noted where the languages differ.
 
-## 🔹 The Four Pillars
+## The Four Pillars
 
 ### 1. Encapsulation — bundle data with the methods that guard it
 
@@ -120,7 +120,7 @@ assert [round(s.area(), 2) for s in shapes] == [6, 3.14]  # same call, different
 * **Runtime polymorphism** = method **overriding** (the call is resolved by the object's actual type).
 * **Compile-time polymorphism** = method **overloading** (same name, different parameter lists). Java supports it; Python does not (a later `def` with the same name replaces the earlier one) — use default arguments or `*args` instead.
 
-## 🔹 Frequently Asked Follow-ups
+## Frequently Asked Follow-ups
 
 | Question | Short answer |
 |---|---|
@@ -133,7 +133,7 @@ assert [round(s.area(), 2) for s in shapes] == [6, 3.14]  # same call, different
 | `final` (Java)? | Variable: cannot be reassigned. Method: cannot be overridden. Class: cannot be extended. |
 | Can a constructor be private? | Yes — used for singletons and factory methods. |
 
-## 🔹 SOLID in One Line Each
+## SOLID in One Line Each
 
 * **S**ingle responsibility — a class has one reason to change.
 * **O**pen/closed — open for extension, closed for modification (add a new subclass instead of editing a big `if`).

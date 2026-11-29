@@ -1,9 +1,9 @@
-# 🔹 Mock 5 · Q1 (Easy): Coin Piles
+# Mock 5 · Q1 (Easy): Coin Piles
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 1
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 1
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 There are `N` piles of coins; pile `i` has `A[i]` coins. Two players move alternately; **First** moves first. A move removes between `1` and `K` coins from **one** pile. A player who cannot move (all piles empty) loses.
 
@@ -34,7 +34,7 @@ First
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m5q1.py`.
 2. Judge it: `python tools/judge/judge.py M5Q1 my_m5q1.py` — sample, random and max-size tests with

@@ -40,7 +40,7 @@ class ParseTest(unittest.TestCase):
         self.assertFalse(nc.fits(8, "character[][]") or nc.fits("1", "integer") or nc.fits(True, "integer"))
 
     def test_reads_only_the_test_cases_section(self):
-        text = "## 🔹 Dry Run\n\n* `[9]` → 9\n\n## 🔹 Test Cases\n\n* `[1]` → 1\n* prose\n\n## 🔹 Bugs to Watch\n\n* x\n"
+        text = "## Dry Run\n\n* `[9]` → 9\n\n## Test Cases\n\n* `[1]` → 1\n* prose\n\n## Bugs to Watch\n\n* x\n"
         self.assertEqual(nc.bullets(text), ["`[1]` → 1", "prose"])
 
 

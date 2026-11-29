@@ -1,9 +1,9 @@
-# 🔹 Mock 8 · Q1 (Easy): Ferry Seats
+# Mock 8 · Q1 (Easy): Ferry Seats
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 8, Question 1
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 8, Question 1
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 `N` passengers wait at a river crossing; passenger `i` weighs `W[i]`. Every ferry trip uses a fresh boat that carries **at most two** passengers whose total weight is **at most `C`**.
 
@@ -35,7 +35,7 @@ Print the minimum number of boats needed to carry everyone across.
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m8q1.py`.
 2. Judge it: `python tools/judge/judge.py M8Q1 my_m8q1.py` — sample, random and max-size tests with

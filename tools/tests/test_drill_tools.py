@@ -19,25 +19,25 @@ from drill import schedule as sched, state as st  # noqa: E402
 
 TODAY = date(2026, 11, 26)
 NOTE_139 = next(p for p in build_index.note_paths() if p.name.startswith("139."))
-SAMPLE = """# 🔹 Problem Name: 1. X (Arrays, Easy)
+SAMPLE = """# Problem Name: 1. X (Arrays, Easy)
 
-## 🔹 Problem Statement
+## Problem Statement
 
 Find two numbers.
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Main Approach:** hash the complements
 * **When to Use This Pattern?** "pair with a given sum"
 
-## **🔹 Complexity Analysis**
+## **Complexity Analysis**
 
 * **Time Complexity:** O(n)
 * **Space Complexity:** O(n)
 """
 
 
-def note(number, status="🔄", folder="Arrays", difficulty="Medium"):
+def note(number, status="review", folder="Arrays", difficulty="Medium"):
     return Note(REPO / folder / f"{number}.X.md", number, f"P{number}", difficulty, status)
 
 
@@ -76,7 +76,7 @@ class StatsTest(unittest.TestCase):
 
 class PlanTest(unittest.TestCase):
     def test_daily_starts_needed_and_pace_verdict(self):
-        notes = [note(i) for i in range(1, 22)] + [note(99, status="✅")]
+        notes = [note(i) for i in range(1, 22)] + [note(99, status="solved")]
         entries = {"1": sched.schedule(None, "ok", date(2026, 11, 24))}
         p = plan.plan(notes, entries, TODAY, date(2026, 12, 6))
         self.assertEqual((p["not_started"], p["in_progress"], p["solved"]), (20, 1, 1))
@@ -216,7 +216,7 @@ class GeneratedReadmeTest(unittest.TestCase):
     def test_stats_block_reflects_the_notes(self):
         notes = build_index.checked_notes()
         block = build_index.render_stats(notes)
-        self.assertIn(f"**{len(notes)}**", block)
+        self.assertIn(f"| LeetCode notes | {len(notes)} (", block)
         readme = f"intro\n{build_index.STATS_START}\nstale\n{build_index.STATS_END}\noutro"
         self.assertEqual(build_index.with_stats(readme, notes), f"intro\n{block}\noutro")
 

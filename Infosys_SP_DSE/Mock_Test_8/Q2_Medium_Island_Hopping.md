@@ -1,9 +1,9 @@
-# 🔹 Mock 8 · Q2 (Medium): Island Hopping
+# Mock 8 · Q2 (Medium): Island Hopping
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 8, Question 2
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 8, Question 2
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A map of an archipelago is an `R × C` grid: `.` is land, `~` is water. A swimmer starts on the land cell `S` and wants to reach the land cell `T`, moving up, down, left or right one cell at a time. Walking onto a land cell (including `S` and `T`) costs nothing; **entering a water cell costs 1 unit of energy**.
 
@@ -37,7 +37,7 @@ S.~..
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m8q2.py`.
 2. Judge it: `python tools/judge/judge.py M8Q2 my_m8q2.py` — sample, random and max-size tests with

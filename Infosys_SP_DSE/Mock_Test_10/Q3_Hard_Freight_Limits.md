@@ -1,9 +1,9 @@
-# 🔹 Mock 10 · Q3 (Hard): Freight Limits
+# Mock 10 · Q3 (Hard): Freight Limits
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 10, Question 3
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 10, Question 3
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A logistics company serves `N` warehouses joined by `N − 1` roads; every warehouse can reach every other one, so there is exactly one route between any two. Road `i` joins `u` and `v` and has a toll class `w`. A truck driving from one warehouse to another needs a permit for the **highest** toll class on its route.
 
@@ -45,7 +45,7 @@ Answer `Q` queries: for warehouses `a` and `b`, print the highest toll class on 
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m10q3.py`.
 2. Judge it: `python tools/judge/judge.py M10Q3 my_m10q3.py` — sample, random and max-size tests with

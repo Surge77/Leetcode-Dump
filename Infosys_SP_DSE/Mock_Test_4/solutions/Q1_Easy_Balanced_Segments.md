@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 4 · Q1: Balanced Segments (Prefix Sum + Hashing, Easy)
+# Solution — Mock 4 · Q1: Balanced Segments (Prefix Sum + Hashing, Easy)
 
 **Problem statement:** [Q1_Easy_Balanced_Segments.md](../Q1_Easy_Balanced_Segments.md) · judge your own code first with `python tools/judge/judge.py M4Q1 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Easy (Q1 slot)
 * **Main Approach:** With `+1/-1` values, a segment `(i, j]` is balanced iff `prefix[j] == prefix[i]`. Count equal prefix values with a hashmap.
@@ -12,13 +12,13 @@
   * Forgetting the empty prefix (`count[0] = 1`) — misses segments starting at position 1.
   * O(N²) enumeration (the partial-score version).
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** O(N²) — extend every start.
 * **Optimized Solution:** O(N).
 * **Further Improvements Possible?** Prefix values lie in `[-N, N]`, so an array can replace the dict.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** Running `prefix`; `answer += seen[prefix]`; `seen[prefix] += 1`.
 * **Why This Works?** Every pair of equal prefix values bounds exactly one balanced segment, and every balanced segment comes from such a pair.
@@ -26,27 +26,27 @@
   * All `1`s → 0.
   * `N = 1` → 0.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Prefix Sum + Hashing
 * **Common Problems Using This:**
   * [560. Subarray Sum Equals K](../../../Prefix_Sum/560.Subarray_Sum_Equals_K.md)
   * 525. Contiguous Array (longest instead of count)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Map two symbols to `+1 / -1`** so "equal counts" becomes "sum 0".
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Array of size `2N + 1` indexed by `prefix + N`.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N)
 * **Space Complexity:** O(N)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -69,7 +69,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

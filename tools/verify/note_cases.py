@@ -1,4 +1,4 @@
-"""Read the machine-checkable bullets of a note's '## 🔹 Test Cases' section.
+"""Read the machine-checkable bullets of a note's '## Test Cases' section.
 
 A bullet is checkable when it has the form
 
@@ -16,7 +16,7 @@ import json
 import re
 from dataclasses import dataclass
 
-SECTION_RE = re.compile(r"^## 🔹 Test Cases\n(.*?)(?=^## |\Z)", re.M | re.S)
+SECTION_RE = re.compile(r"^## Test Cases\n(.*?)(?=^## |\Z)", re.M | re.S)
 TICK_RE = re.compile(r"`([^`]+)`")
 NAME_RE = re.compile(r"^([A-Za-z_]\w*)\s*=\s*(.+)$", re.S)
 BARE_RE = re.compile(r'^(-?\d+(?:\.\d+)?|true|false|null|"[^"]*")')

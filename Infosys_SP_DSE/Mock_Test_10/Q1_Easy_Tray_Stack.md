@@ -1,9 +1,9 @@
-# 🔹 Mock 10 · Q1 (Easy): Tray Stack
+# Mock 10 · Q1 (Easy): Tray Stack
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 10, Question 1
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 10, Question 1
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A canteen keeps a stack of trays. You must process `Q` operations in order:
 
@@ -46,7 +46,7 @@ A canteen keeps a stack of trays. You must process `Q` operations in order:
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m10q1.py`.
 2. Judge it: `python tools/judge/judge.py M10Q1 my_m10q1.py` — sample, random and max-size tests with

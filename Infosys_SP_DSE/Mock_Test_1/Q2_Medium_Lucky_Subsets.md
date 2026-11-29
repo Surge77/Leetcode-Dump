@@ -1,9 +1,9 @@
-# 🔹 Mock 1 · Q2 (Medium): Lucky Subsets
+# Mock 1 · Q2 (Medium): Lucky Subsets
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 2
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 2
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A team has `N` coupons with values `A[1..N]`. A **non-empty** set of coupons is *lucky* if the sum of its values is divisible by `M`.
 
@@ -36,7 +36,7 @@ Count the lucky sets. Two sets are different if they contain different coupon **
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m1q2.py`.
 2. Judge it: `python tools/judge/judge.py M1Q2 my_m1q2.py` — sample, random and max-size tests with

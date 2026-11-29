@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 5 · Q3: Critical Routers (Articulation Points, Hard)
+# Solution — Mock 5 · Q3: Critical Routers (Articulation Points, Hard)
 
 **Problem statement:** [Q3_Hard_Critical_Routers.md](../Q3_Hard_Critical_Routers.md) · judge your own code first with `python tools/judge/judge.py M5Q3 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Hard (Q3 slot)
 * **Main Approach:** Tarjan's DFS with `disc[u]` (discovery time) and `low[u]` (earliest discovery time reachable from `u`'s subtree with one back edge). A non-root `u` is critical if some child `v` has `low[v] ≥ disc[u]`; the DFS root is critical if it has 2+ DFS children.
@@ -13,13 +13,13 @@
   * Using `>` (that is the **bridge** condition) instead of `≥`.
   * Recursive DFS on 10⁵ routers in Python → `RecursionError`; the version below is iterative.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** Remove each router and count components — O(N · (N + M)) (partial score).
 * **Optimized Solution:** O(N + M) single DFS.
 * **Further Improvements Possible?** No.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** Iterative DFS keeping `(node, parent, next neighbour index)`. On finishing child `v` of `u`: `low[u] = min(low[u], low[v])`; if `u` is not the root and `low[v] ≥ disc[u]`, mark `u`. Count root children separately.
 * **Why This Works?** `low[v] ≥ disc[u]` means nothing in `v`'s subtree reaches above `u` without passing through `u`, so removing `u` disconnects that subtree. The root has no ancestors, so it matters only if it joins two separate subtrees.
@@ -29,28 +29,28 @@
   * A path (every inner router is critical).
   * Repeated links.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Graph — Advanced (low-link)
 * **Common Problems Using This:**
   * 1192. Critical Connections in a Network (in this repo — bridges)
   * 1568. Minimum Number of Days to Disconnect Island
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Low-link values** summarise back edges of a whole subtree.
 * **Explicit stack** to simulate recursion.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Block-cut tree (biconnected components) when you need more than the list of cut vertices.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N + M)
 * **Space Complexity:** O(N + M)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -95,7 +95,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

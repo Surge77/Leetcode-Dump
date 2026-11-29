@@ -39,13 +39,22 @@ class FrontMatterTest(unittest.TestCase):
         self.assertIn("not in tools/taxonomy.json", " ".join(model.check_tags(["dp-1d"], "Nowhere")))
 
     def test_a_note_missing_a_template_section_is_an_error(self):
-        text = BY_NUMBER[139].path.read_text(encoding="utf-8").replace("## 🔹 Dry Run\n", "## Trace\n")
+        text = BY_NUMBER[139].path.read_text(encoding="utf-8").replace("## Dry Run\n", "## Trace\n")
         with tempfile.TemporaryDirectory(dir=REPO) as tmp:
             path = Path(tmp) / "139.Word_Break.md"
             path.write_text(text, encoding="utf-8")
             note, errors = model.parse(path)
         self.assertIsNone(note)
-        self.assertTrue(any("missing the section '## 🔹 Dry Run'" in e for e in errors), errors)
+        self.assertTrue(any("missing the section '## Dry Run'" in e for e in errors), errors)
+
+    def test_emoji_in_a_note_is_an_error(self):
+        text = BY_NUMBER[139].path.read_text(encoding="utf-8").replace("## Dry Run\n", "## \U0001F539 Dry Run\n")
+        with tempfile.TemporaryDirectory(dir=REPO) as tmp:
+            path = Path(tmp) / "139.Word_Break.md"
+            path.write_text(text, encoding="utf-8")
+            note, errors = model.parse(path)
+        self.assertIsNone(note)
+        self.assertTrue(any("emoji" in e and "plain text" in e for e in errors), errors)
 
     def test_every_note_parses_with_a_slug_and_tags(self):
         self.assertGreater(len(NOTES), 400)
@@ -119,12 +128,12 @@ class AttemptsLogTest(unittest.TestCase):
     def test_lines_replace_the_placeholder_and_accumulate(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "1.X.md"
-            path.write_text("## 🔹 Code\n\nx\n\n## 🔹 My Attempts\n\n*One line per attempt, e.g. …*\n", encoding="utf-8")
+            path.write_text("## Code\n\nx\n\n## My Attempts\n\n*One line per attempt, e.g. …*\n", encoding="utf-8")
             today = date(2026, 12, 1)
             self.assertTrue(review.add_attempt(path, review.attempt_line(today, "fail", 31, "edge", "empty input")))
             review.add_attempt(path, review.attempt_line(today, "ok"))
             text = path.read_text(encoding="utf-8")
-            self.assertTrue(text.endswith("## 🔹 My Attempts\n\n- 2026-12-01 · 31 min · fail · edge: empty input\n"
+            self.assertTrue(text.endswith("## My Attempts\n\n- 2026-12-01 · 31 min · fail · edge: empty input\n"
                                           "- 2026-12-01 · ok\n"), text)
             self.assertNotIn("One line per attempt", text)
 

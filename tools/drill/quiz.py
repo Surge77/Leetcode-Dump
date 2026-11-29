@@ -24,7 +24,7 @@ def draw(pool, count, rng):
     pool = list(pool)
     chosen = []
     while pool and len(chosen) < count:
-        item = rng.choices(pool, weights=[weight(p[0]) * (2 if p[0].status == "🔄" else 1) for p in pool])[0]
+        item = rng.choices(pool, weights=[weight(p[0]) * (2 if p[0].status == "review" else 1) for p in pool])[0]
         pool.remove(item)
         chosen.append(item)
     return chosen

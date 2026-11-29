@@ -1,9 +1,9 @@
-# 🔹 Mock 9 · Q1 (Easy): Even Streak
+# Mock 9 · Q1 (Easy): Even Streak
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 9, Question 1
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 9, Question 1
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A fitness app logs the number of steps a user walked on each of `N` days. The coach likes even step counts and will tolerate **at most `K` odd** days in a streak.
 
@@ -36,7 +36,7 @@ Print the length of the longest run of consecutive days that contains at most `K
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m9q1.py`.
 2. Judge it: `python tools/judge/judge.py M9Q1 my_m9q1.py` — sample, random and max-size tests with

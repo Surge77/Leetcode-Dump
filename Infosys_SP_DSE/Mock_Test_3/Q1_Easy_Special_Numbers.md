@@ -1,9 +1,9 @@
-# 🔹 Mock 3 · Q1 (Easy): Special Numbers
+# Mock 3 · Q1 (Easy): Special Numbers
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 3, Question 1
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 3, Question 1
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A number is *special* if it has **exactly three** positive divisors (for example, `4` has divisors `1, 2, 4`).
 
@@ -39,7 +39,7 @@ You are given `T` queries. For each query `N`, print how many special numbers li
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m3q1.py`.
 2. Judge it: `python tools/judge/judge.py M3Q1 my_m3q1.py` — sample, random and max-size tests with

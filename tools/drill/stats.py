@@ -41,14 +41,14 @@ def recent(rows, today, days=WINDOW_DAYS):
 def summary(notes, state, today):
     entries = state["notes"]
     reviews = records(notes, entries)
-    todo = [n for n in notes if n.status == "🔄"]
-    never_checked = [n for n in notes if n.status == "✅" and str(n.number) not in entries]
+    todo = [n for n in notes if n.status == "review"]
+    never_checked = [n for n in notes if n.status == "solved" and str(n.number) not in entries]
     due = [k for k, e in entries.items() if e["due"] <= today.isoformat()]
-    lines = [f"{len(notes)} notes · ✅ {len(notes) - len(todo)} · 🔄 {len(todo)} · reviewed at least once "
-             f"{len(entries)} · due today {len(due)} · ✅ never re-checked {len(never_checked)}"]
+    lines = [f"{len(notes)} notes: {len(notes) - len(todo)} solved, {len(todo)} to review, reviewed at least once "
+             f"{len(entries)}, due today {len(due)}, solved but never re-checked {len(never_checked)}"]
     by_folder = Counter(folder_of(n) for n in todo)
     if by_folder:
-        lines.append("🔄 left by topic: " + ", ".join(f"{f} {c}" for f, c in by_folder.most_common()))
+        lines.append("Still to review, by topic: " + ", ".join(f"{f} {c}" for f, c in by_folder.most_common()))
     weak = weakest_topics(reviews)
     if weak:
         lines.append("Weakest topics (fails / reviews): " + ", ".join(f"{f} {x}/{t}" for f, x, t in weak))

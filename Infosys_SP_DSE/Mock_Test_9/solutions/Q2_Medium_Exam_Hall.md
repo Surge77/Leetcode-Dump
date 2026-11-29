@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 9 · Q2: Exam Hall (Binary Search on Answer, Medium)
+# Solution — Mock 9 · Q2: Exam Hall (Binary Search on Answer, Medium)
 
 **Problem statement:** [Q2_Medium_Exam_Hall.md](../Q2_Medium_Exam_Hall.md) · judge your own code first with `python tools/judge/judge.py M9Q2 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
 * **Main Approach:** "Maximise the minimum gap" → **binary search on the gap `D`**. For a fixed `D`, greedily seat a student at the first seat, then at the next seat at least `D` further, and so on; `D` is feasible iff at least `K` students fit. Feasibility is monotone in `D`, so binary-search the largest feasible `D`.
@@ -12,12 +12,12 @@
   * Forgetting to sort the seat positions.
   * An infinite loop in the binary search: with `lo = mid` use `mid = (lo + hi + 1) // 2`.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** try every choice of `K` seats — O(C(N, K) · K).
 * **Optimized Solution:** O(N log N) sort + O(N log X) search, `X = 10⁹`.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `lo = 0` (always feasible), `hi = (max − min) // (K − 1)` (no gap can exceed this). While `lo < hi`: `mid = (lo + hi + 1) // 2`; if `fits(mid)` then `lo = mid` else `hi = mid − 1`.
 * **Why This Works?** Greedy is optimal for the check: taking the leftmost possible seat each time leaves the most room for the rest (any valid seating can be shifted left to the greedy one without breaking a gap).
@@ -25,7 +25,7 @@
   * `K = N` → the smallest adjacent gap.
   * `K = 2` → `max − min`.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Modified Binary Search — binary search on the answer
 * **Common Problems Using This:**
@@ -33,21 +33,21 @@
   * [875. Koko Eating Bananas](../../../Binary_Search/875.Koko_Eating_Bananas.md)
   * [410. Split Array Largest Sum](../../../Binary_Search/410.Split_Array_Largest_Sum.md)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Upper-mid** `(lo + hi + 1) // 2` when the update is `lo = mid`.
 * **Tight initial bound** `(max − min) // (K − 1)`.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * None needed; `bisect` can jump to the next seat (`bisect_left(pos, last + D)`) making each check O(K log N) instead of O(N).
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N log N + N log X)
 * **Space Complexity:** O(N)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -68,7 +68,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

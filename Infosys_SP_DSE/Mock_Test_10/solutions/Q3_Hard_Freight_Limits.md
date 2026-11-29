@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 10 · Q3: Freight Limits (Binary Lifting, Path Maximum, Hard)
+# Solution — Mock 10 · Q3: Freight Limits (Binary Lifting, Path Maximum, Hard)
 
 **Problem statement:** [Q3_Hard_Freight_Limits.md](../Q3_Hard_Freight_Limits.md) · judge your own code first with `python tools/judge/judge.py M10Q3 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Hard (Q3 slot)
 * **Main Approach:** The road network is a tree, so each query's route is the unique path `u → v`, and the answer is the **heaviest** edge on it. With **binary lifting**, store `up[j][x]` (the `2ʲ`-th ancestor) **and** `heavy[j][x]` (the max edge weight on those `2ʲ` edges). Lift both endpoints to their LCA, taking the max of every jump you make.
@@ -13,13 +13,13 @@
   * Updating `x` before reading `heavy[j][x]` (read both from the old `x`).
   * `u == v` → 0 (no edges).
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** parent pointers + depths; walk the deeper endpoint up until they meet — O(N) per query.
 * **Optimized Solution:** O(N log N) preprocessing, O(log N) per query.
 * **Further Improvements Possible?** Offline: sort queries and edges and use DSU (Kruskal reconstruction) — also O((N + Q) log N).
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** BFS from 1 for `depth`, `up[0]`, `heavy[0]` (weight to parent). Level `j`: `up[j][x] = up[j−1][up[j−1][x]]`, `heavy[j][x] = max(heavy[j−1][x], heavy[j−1][up[j−1][x]])`. Query: lift the deeper endpoint by the depth difference, then lift both while their ancestors differ, then take the last two parent edges.
 * **Why This Works?** A jump of `2ʲ` edges is two jumps of `2ʲ⁻¹`, and max is associative, so the table entries compose; the LCA climb covers each edge of `u → lca` and `v → lca` exactly once.
@@ -27,7 +27,7 @@
   * `u` is an ancestor of `v` — after equalising depths they coincide.
   * A path-shaped tree (depth 10⁵) — everything is iterative.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Trees — binary lifting / LCA
 * **Common Problems Using This:**
@@ -35,21 +35,21 @@
   * [1483. Kth Ancestor of a Tree Node](../../../Trees/1483.Kth_Ancestor_of_a_Tree_Node.md)
   * 1697. Checking Existence of Edge Length Limited Paths (offline DSU alternative)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Aggregates ride along with the lifting table.**
 * **Level-by-level list comprehensions** build the tables quickly in Python.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Heavy-light decomposition + segment tree — needed only if edge weights change between queries.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O((N + Q) log N)
 * **Space Complexity:** O(N log N)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -90,7 +90,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

@@ -1,9 +1,9 @@
-# 🔹 Mock 9 · Q2 (Medium): Exam Hall
+# Mock 9 · Q2 (Medium): Exam Hall
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 9, Question 2
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 9, Question 2
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 An exam hall has `N` desks in a single long row; desk `i` stands at position `X[i]` metres from the door (all positions are different). `K` students must be seated at `K` different desks. To discourage copying, the invigilator wants the **closest pair** of seated students to be as far apart as possible.
 
@@ -35,7 +35,7 @@ Print the largest possible distance between the two closest seated students.
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m9q2.py`.
 2. Judge it: `python tools/judge/judge.py M9Q2 my_m9q2.py` — sample, random and max-size tests with

@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 3 · Q2: Factory Output (Binary Search on Answer, Medium)
+# Solution — Mock 3 · Q2: Factory Output (Binary Search on Answer, Medium)
 
 **Problem statement:** [Q2_Medium_Factory_Output.md](../Q2_Medium_Factory_Output.md) · judge your own code first with `python tools/judge/judge.py M3Q2 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
 * **Main Approach:** `items(T)` never decreases as `T` grows, so binary search the smallest `T` with `items(T) ≥ X`. Upper bound: the best single machine alone, `min(W[i] + P[i]·X)`.
@@ -13,13 +13,13 @@
   * Negative counts for `T < W[i]` — `(T - W) // P` is negative in Python; skip those machines.
   * Upper bound too small (must be feasible) or summing to huge totals without an early exit.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** Try `T = 0, 1, 2, …` — O(answer · K) (partial score for tiny answers).
 * **Optimized Solution:** O(K · log(answer)) ≈ 60 · K operations.
 * **Further Improvements Possible?** Sort machines by `W` to stop the check early.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `lo = 0`, `hi = min(W[i] + P[i]·X)`; standard "first true" binary search; inside the check, stop adding once the total reaches `X`.
 * **Why This Works?** Each machine's count is non-decreasing in `T`, so their sum is too; therefore all feasible times form a suffix `[T*, ∞)` and binary search finds `T*`.
@@ -28,7 +28,7 @@
   * Warm-up longer than the time another machine needs on its own.
   * `W[i] = 0`.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Modified Binary Search — search on answer
 * **Common Problems Using This:**
@@ -36,21 +36,21 @@
   * 2187. Minimum Time to Complete Trips
   * [1011. Capacity To Ship Packages Within D Days](../../../Binary_Search/1011.Capacity_To_Ship_Packages_Within_D_Days.md)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Early exit** in the feasibility check keeps it fast and the numbers small.
 * **Feasible upper bound** from a single machine.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * None needed.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(K · log(min(W + P·X)))
 * **Space Complexity:** O(K)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -70,7 +70,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

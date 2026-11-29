@@ -1,9 +1,9 @@
-# 🔹 Mock 5 · Q2 (Medium): Price Spread
+# Mock 5 · Q2 (Medium): Price Spread
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 2
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 2
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 You are given the closing prices `P[1..N]` of a stock. Answer `Q` queries: for days `l..r`, print the **spread** = (highest price) − (lowest price) in that range. Prices never change.
 
@@ -38,7 +38,7 @@ You are given the closing prices `P[1..N]` of a stock. Answer `Q` queries: for d
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m5q2.py`.
 2. Judge it: `python tools/judge/judge.py M5Q2 my_m5q2.py` — sample, random and max-size tests with

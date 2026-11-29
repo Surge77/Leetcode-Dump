@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 1 · Q3: Stock Ticker Queries (Segment Tree with Custom Merge, Hard)
+# Solution — Mock 1 · Q3: Stock Ticker Queries (Segment Tree with Custom Merge, Hard)
 
 **Problem statement:** [Q3_Hard_Stock_Ticker_Queries.md](../Q3_Hard_Stock_Ticker_Queries.md) · judge your own code first with `python tools/judge/judge.py M1Q3 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Hard (Q3 slot)
 * **Main Approach:** Segment tree where every node stores 4 numbers for its range: `sum`, best `prefix`, best `suffix`, best `subarray`. Two children merge in O(1), so updates and queries are O(log N).
@@ -13,13 +13,13 @@
   * Combining left and right pieces in the wrong order during the iterative query — this merge is **not** commutative.
   * Answer must be non-empty: with all negatives, return the largest single value (not 0).
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** O(N) Kadane per query → O(N · Q).
 * **Optimized Solution:** O((N + Q) log N).
 * **Further Improvements Possible?** No for online queries.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `merge(L, R)`:
   * `sum = L.sum + R.sum`
@@ -33,7 +33,7 @@
   * `l == r`.
   * Repeated updates to the same day.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Segment Tree
 * **Common Problems Using This:**
@@ -41,21 +41,21 @@
   * 53. Maximum Subarray (in this repo — the single-query version)
   * SPOJ GSS1 / GSS3 (classic)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Identity element** `(0, -∞, -∞, -∞)` makes the iterative query branch-free.
 * **Power-of-two tree size** keeps the left-to-right order of nodes intact.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Recursive segment tree — easier to write under pressure, ~2–3× slower in Python.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N + Q log N)
 * **Space Complexity:** O(N)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

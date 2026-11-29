@@ -1,9 +1,9 @@
-# 🔹 Mock 6 · Q2 (Medium): Stair Climber
+# Mock 6 · Q2 (Medium): Stair Climber
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 2
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 2
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A robot climbs a staircase of `N` steps. In one move it climbs exactly `s` steps, where `s` is one of `K` allowed step sizes. Count the different move sequences that end exactly on step `N`, modulo `10⁹ + 7`.
 
@@ -32,7 +32,7 @@ A robot climbs a staircase of `N` steps. In one move it climbs exactly `s` steps
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m6q2.py`.
 2. Judge it: `python tools/judge/judge.py M6Q2 my_m6q2.py` — sample, random and max-size tests with

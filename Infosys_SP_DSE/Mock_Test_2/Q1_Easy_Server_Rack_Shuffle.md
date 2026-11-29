@@ -1,9 +1,9 @@
-# 🔹 Mock 2 · Q1 (Easy): Server Rack Shuffle
+# Mock 2 · Q1 (Easy): Server Rack Shuffle
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 1
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 1
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 `N` server slots are arranged in a **circle**. Slot `i` holds an active server (`1`) or is empty (`0`), given as a binary string `S`. In one operation you may **swap the contents of any two slots**.
 
@@ -35,7 +35,7 @@ Find the minimum number of operations needed so that all active servers occupy *
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m2q1.py`.
 2. Judge it: `python tools/judge/judge.py M2Q1 my_m2q1.py` — sample, random and max-size tests with

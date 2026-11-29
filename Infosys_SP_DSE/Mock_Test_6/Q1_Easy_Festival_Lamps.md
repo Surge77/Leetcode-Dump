@@ -1,9 +1,9 @@
-# 🔹 Mock 6 · Q1 (Easy): Festival Lamps
+# Mock 6 · Q1 (Easy): Festival Lamps
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 1
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 1
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A street has lamps numbered `1..N`. You are given `K` distinct primes `p[1..K]`. Lamp `x` is switched **on** if `x` is divisible by **at least one** of the primes.
 
@@ -34,7 +34,7 @@ Print how many lamps are on.
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m6q1.py`.
 2. Judge it: `python tools/judge/judge.py M6Q1 my_m6q1.py` — sample, random and max-size tests with

@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 1 · Q1: Festival Pairs (Hashing / Remainders, Easy)
+# Solution — Mock 1 · Q1: Festival Pairs (Hashing / Remainders, Easy)
 
 **Problem statement:** [Q1_Easy_Festival_Pairs.md](../Q1_Easy_Festival_Pairs.md) · judge your own code first with `python tools/judge/judge.py M1Q1 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Easy (Q1 slot)
 * **Main Approach:** Only `A[i] % K` matters. For each box, the partner remainder is `(K - r) % K`; count how many earlier boxes had it with a hashmap.
@@ -13,13 +13,13 @@
   * Remainder 0 pairs with remainder 0 — `(K - 0) % K = 0` handles it.
   * An array of size `K` — K can be 10⁹; use a dict.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** O(N²) — check every pair (passes small test cases only).
 * **Optimized Solution:** O(N) with a remainder hashmap.
 * **Further Improvements Possible?** No.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** Scan once; `pairs += seen[(K - r) % K]`, then `seen[r] += 1`.
 * **Why This Works?** `(a + b) % K == 0` ⇔ `(a % K + b % K) % K == 0` ⇔ `b % K == (K - a % K) % K`. Counting before inserting guarantees `i < j` and no box pairs with itself.
@@ -27,7 +27,7 @@
   * `K = 1` → every pair is valid: `N(N-1)/2`.
   * `N = 1` → 0.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Hashing / Frequency count
 * **Common Problems Using This:**
@@ -35,21 +35,21 @@
   * 1010. Pairs of Songs With Total Durations Divisible by 60
   * 974. Subarray Sums Divisible by K
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Modulo Arithmetic:** work with remainders, never with sums.
 * **Count-then-insert** for ordered pairs `i < j`.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * `Counter` of remainders, then combine counts: `C(c0, 2) + Σ c[r]·c[K-r]` — same result, needs care for `r = K/2`.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N)
 * **Space Complexity:** O(min(N, K))
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -71,7 +71,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

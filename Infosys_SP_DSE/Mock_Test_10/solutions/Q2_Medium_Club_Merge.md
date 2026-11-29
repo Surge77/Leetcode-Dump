@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 10 · Q2: Club Merge (Union-Find with Sizes, Medium)
+# Solution — Mock 10 · Q2: Club Merge (Union-Find with Sizes, Medium)
 
 **Problem statement:** [Q2_Medium_Club_Merge.md](../Q2_Medium_Club_Merge.md) · judge your own code first with `python tools/judge/judge.py M10Q2 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
 * **Main Approach:** Clubs only ever **merge**, so keep them in a **disjoint-set union** (DSU) with component sizes. Each new friendship unites two sets; if they were different, the number of clubs drops by one and the merged size may become the new largest. The largest size never decreases, so a single running maximum suffices.
@@ -13,12 +13,12 @@
   * Decreasing the club count when both people are already in the same club.
   * Recursive `find` on a long chain — use the iterative version (or rely on union by size keeping trees shallow).
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** rebuild the components after each friendship — O(M · (N + M)).
 * **Optimized Solution:** DSU — O((N + M) α(N)).
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `parent[i] = i`, `size[i] = 1`, `clubs = N`, `largest = 1`. For each pair: find both roots; if different, attach the smaller under the larger, update `size`, `clubs -= 1`, `largest = max(largest, size[root])`; print `clubs largest`.
 * **Why This Works?** Union-find maintains exactly the partition into connected components under edge insertions; union by size keeps every tree's height O(log N), and path compression flattens it further.
@@ -26,7 +26,7 @@
   * Repeated friendship between the same pair → output unchanged.
   * Once everyone is in one club, every remaining line is `1 N`.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Union-Find
 * **Common Problems Using This:**
@@ -34,21 +34,21 @@
   * [684. Redundant Connection](../../../Graph_Advanced/684.Redundant_Connection.md)
   * 305. Number of Islands II
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Iterative find with path halving:** `parent[x] = parent[parent[x]]` while walking up.
 * **Monotone running maximum** — merges never shrink a component.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * With deletions as well, you would need offline tricks (reverse the process) or a dynamic-connectivity structure.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O((N + M) α(N))
 * **Space Complexity:** O(N)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

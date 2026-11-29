@@ -1,9 +1,9 @@
-# 🔹 Mock 7 · Q2 (Medium): Price Volatility
+# Mock 7 · Q2 (Medium): Price Volatility
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 7, Question 2
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 7, Question 2
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A trader records the price of a stock on `N` consecutive days. The *swing* of a window of consecutive days is its highest price minus its lowest price.
 
@@ -35,7 +35,7 @@ Print the sum of the swings of **all** `N·(N+1)/2` windows of consecutive days.
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m7q2.py`.
 2. Judge it: `python tools/judge/judge.py M7Q2 my_m7q2.py` — sample, random and max-size tests with

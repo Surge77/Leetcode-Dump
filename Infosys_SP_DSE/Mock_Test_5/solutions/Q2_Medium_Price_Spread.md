@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 5 · Q2: Price Spread (Sparse Table, Medium)
+# Solution — Mock 5 · Q2: Price Spread (Sparse Table, Medium)
 
 **Problem statement:** [Q2_Medium_Price_Spread.md](../Q2_Medium_Price_Spread.md) · judge your own code first with `python tools/judge/judge.py M5Q2 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
 * **Main Approach:** Static array + many range min/max queries → **sparse table**: `table[j][i]` = max of `P[i .. i + 2ʲ - 1]`. Any range is covered by two overlapping power-of-two blocks, so each query is O(1).
@@ -12,13 +12,13 @@
   * O(N) per query — 4·10¹⁰ operations.
   * Using a sparse table for **sums** — overlapping blocks double-count; use prefix sums there.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** Scan each range — O(N · Q) (partial score).
 * **Segment tree:** O(log N) per query — also passes.
 * **Optimized Solution:** O(N log N) build, O(1) per query.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `k = (r - l + 1).bit_length() - 1`; `max = max(hi[k][l], hi[k][r - 2ᵏ + 1])`, same for `min`.
 * **Why This Works?** The two blocks of length `2ᵏ` (with `2ᵏ ≤ length < 2ᵏ⁺¹`) start at `l` and end at `r`, so together they cover the range exactly (overlap allowed because max/min are idempotent).
@@ -26,7 +26,7 @@
   * `l == r` → 0.
   * All prices equal → 0.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Range Queries — Sparse Table
 * **Common Problems Using This:**
@@ -34,21 +34,21 @@
   * 307. Range Sum Query - Mutable (in this repo — when updates exist)
   * LCA via Euler tour + sparse table
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **`bit_length() - 1`** = floor(log₂) without floats.
 * **Build level `j` from level `j - 1`** with list comprehensions (fast in Python).
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Segment tree storing `(min, max)` — needed if prices get updated.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N log N + Q)
 * **Space Complexity:** O(N log N)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -72,7 +72,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

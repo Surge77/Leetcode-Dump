@@ -1,9 +1,9 @@
-# 🔹 Mock 4 · Q2 (Medium): Rival Teams
+# Mock 4 · Q2 (Medium): Rival Teams
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 2
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 2
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 `N` students (numbered `1..N`) must be split into **two teams** (a team may be empty), and every student must join exactly one. There are `M` rival pairs; two rivals may not be on the same team.
 
@@ -36,7 +36,7 @@ If no valid split exists, print `-1`. Otherwise print the **minimum possible dif
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m4q2.py`.
 2. Judge it: `python tools/judge/judge.py M4Q2 my_m4q2.py` — sample, random and max-size tests with

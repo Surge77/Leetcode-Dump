@@ -1,8 +1,8 @@
-# 🔹 SQL for the Infosys Technical Interview
+# SQL for the Infosys Technical Interview
 
 Every query below runs against the sample schema in the first block. The **Result** under each query is the real output from SQLite, and `tools/verify` re-runs every query in CI, so the results cannot drift. The syntax is standard SQL that also runs on MySQL 8 and PostgreSQL unless a note says otherwise.
 
-## 🔹 Sample Schema
+## Sample Schema
 
 ```sql
 CREATE TABLE departments (
@@ -36,7 +36,7 @@ INSERT INTO employees VALUES
 
 ---
 
-## 🔹 1. Second highest salary
+## 1. Second highest salary
 
 ```sql
 SELECT MAX(salary) AS second_highest
@@ -53,7 +53,7 @@ second_highest
 * Works even when the top salary is shared. Returns `NULL` if there is no second value.
 * Alternative: `SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;`
 
-## 🔹 2. N-th highest salary (here N = 3) with `DENSE_RANK`
+## 2. N-th highest salary (here N = 3) with `DENSE_RANK`
 
 ```sql
 SELECT DISTINCT salary
@@ -72,7 +72,7 @@ salary
 
 * `DENSE_RANK` gives tied salaries the same rank and leaves **no gaps**; `RANK` would skip numbers after ties; `ROW_NUMBER` never ties.
 
-## 🔹 3. Employees who earn more than their manager (self join)
+## 3. Employees who earn more than their manager (self join)
 
 ```sql
 SELECT e.name AS employee, m.name AS manager, e.salary, m.salary AS manager_salary
@@ -87,7 +87,7 @@ employee | manager | salary | manager_salary
 Meera | Asha | 160000 | 150000
 ```
 
-## 🔹 4. Head-count and average salary per department (including empty departments)
+## 4. Head-count and average salary per department (including empty departments)
 
 ```sql
 SELECT d.name AS department, COUNT(e.id) AS employees, ROUND(AVG(e.salary), 2) AS avg_salary
@@ -108,7 +108,7 @@ Research | 0 | NULL
 
 * `COUNT(e.id)` counts matched employees only, so `Research` shows 0. `COUNT(*)` would show 1 for it (the NULL-padded row).
 
-## 🔹 5. Departments with more than 2 employees (`HAVING`)
+## 5. Departments with more than 2 employees (`HAVING`)
 
 ```sql
 SELECT d.name AS department, COUNT(*) AS employees
@@ -127,7 +127,7 @@ Sales | 3
 
 * `WHERE` filters rows **before** grouping; `HAVING` filters groups **after** aggregation.
 
-## 🔹 6. Highest-paid employee in each department
+## 6. Highest-paid employee in each department
 
 ```sql
 SELECT department, name, salary
@@ -149,7 +149,7 @@ HR | Divya | 60000
 Sales | Kiran | 110000
 ```
 
-## 🔹 7. Duplicate emails
+## 7. Duplicate emails
 
 ```sql
 SELECT email, COUNT(*) AS copies
@@ -164,7 +164,7 @@ email | copies
 ravi@corp.in | 2
 ```
 
-## 🔹 8. Delete duplicates, keep the lowest id
+## 8. Delete duplicates, keep the lowest id
 
 ```sql
 DELETE FROM employees
@@ -181,7 +181,7 @@ remaining
 
 * MySQL refuses a subquery on the table being deleted from; wrap it: `... NOT IN (SELECT id FROM (SELECT MIN(id) AS id FROM employees GROUP BY email) keep)`.
 
-## 🔹 9. Employees without a department, and departments without employees
+## 9. Employees without a department, and departments without employees
 
 ```sql
 SELECT 'employee' AS kind, e.name AS name
@@ -204,7 +204,7 @@ department | Research
 
 * `LEFT JOIN … WHERE right.id IS NULL` is the standard "anti-join". `UNION ALL` keeps duplicates; `UNION` removes them (and costs a sort/hash).
 
-## 🔹 10. Running total of salaries by joining date
+## 10. Running total of salaries by joining date
 
 ```sql
 SELECT name, joining_date, salary,
@@ -223,7 +223,7 @@ Meera | 2020-01-10 | 160000 | 420000
 Ravi | 2021-07-15 | 90000 | 510000
 ```
 
-## 🔹 11. Top 2 earners per department (`ROW_NUMBER`)
+## 11. Top 2 earners per department (`ROW_NUMBER`)
 
 ```sql
 SELECT department, name, salary
@@ -247,7 +247,7 @@ Sales | Kiran | 110000
 Sales | Neha | 75000
 ```
 
-## 🔹 12. Salary bands with `CASE`
+## 12. Salary bands with `CASE`
 
 ```sql
 SELECT CASE
@@ -269,7 +269,7 @@ B | 3
 C | 4
 ```
 
-## 🔹 13. Employees who joined after 2022, newest first
+## 13. Employees who joined after 2022, newest first
 
 ```sql
 SELECT name, joining_date
@@ -289,7 +289,7 @@ Neha | 2023-02-01
 
 * ISO dates (`YYYY-MM-DD`) compare correctly as text; in MySQL/PostgreSQL use a real `DATE` column.
 
-## 🔹 14. Salary above the company average (subquery)
+## 14. Salary above the company average (subquery)
 
 ```sql
 SELECT name, salary
@@ -308,7 +308,7 @@ Kiran | 110000
 
 ---
 
-## 🔹 Quick Theory Answers
+## Quick Theory Answers
 
 * **`DELETE` vs `TRUNCATE` vs `DROP`:** `DELETE` removes chosen rows (can have `WHERE`, fires triggers, can be rolled back in a transaction); `TRUNCATE` removes all rows quickly and resets storage (no `WHERE`; in many databases it cannot be rolled back); `DROP` removes the table itself.
 * **Primary key vs unique key:** both are unique; a table has one primary key and it cannot be `NULL`; unique keys can be several and usually allow `NULL`.

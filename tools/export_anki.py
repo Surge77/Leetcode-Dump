@@ -1,7 +1,7 @@
 """Export the notes as an Anki deck you can review on your phone.
 
     python tools/export_anki.py                      # every note → exports/leetcode-dump-anki.tsv
-    python tools/export_anki.py --status review      # only the 🔄 notes
+    python tools/export_anki.py --status review      # only the notes still to review
     python tools/export_anki.py --out deck.tsv
 
 In Anki: File → Import → choose the .tsv. The file's header lines set the note type (Basic), the deck
@@ -53,7 +53,7 @@ def card(note):
         if value:
             back.append(f"<b>{label}:</b> {to_html(value)}")
     tags = " ".join([f"leetcode-dump pattern::{folder_of(note)} difficulty::{note.difficulty}",
-                     f"status::{'solved' if note.status == '✅' else 'review'}"] + [f"tag::{t}" for t in note.tags])
+                     f"status::{note.status}"] + [f"tag::{t}" for t in note.tags])
     return [f"leetcode-dump-{note.number}", front, "<br>".join(back), tags]
 
 
@@ -71,7 +71,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     notes = checked_notes()
     if args.status != "all":
-        notes = [n for n in notes if (n.status == "🔄") == (args.status == "review")]
+        notes = [n for n in notes if n.status == args.status]
     count = export(notes, args.out)
     print(f"wrote {count} cards to {args.out}")
     return 0

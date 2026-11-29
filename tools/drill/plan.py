@@ -1,9 +1,9 @@
-"""`review.py plan --by DATE`: how many new problems a day it takes to see every 🔄 note twice in time."""
+"""`review.py plan --by DATE`: how many new problems a day it takes to see every unsolved note twice in time."""
 import math
 from datetime import timedelta
 
 PACE_DAYS = 7
-# A new note needs its first solve plus a review one day later before it can turn ✅,
+# A new note needs its first solve plus a review one day later before it can turn Solved,
 # so it must be started at least this many days before the deadline.
 LEAD_DAYS = 2
 
@@ -17,7 +17,7 @@ def plan(notes, entries, today, deadline):
     days = (deadline - today).days
     if days < LEAD_DAYS:
         raise SystemExit(f"--by {deadline} is less than {LEAD_DAYS} days away")
-    todo = [n for n in notes if n.status == "🔄"]
+    todo = [n for n in notes if n.status == "review"]
     not_started = [n for n in todo if str(n.number) not in entries]
     start_window = days - LEAD_DAYS + 1
     need = math.ceil(len(not_started) / start_window) if not_started else 0
@@ -35,10 +35,10 @@ def plan(notes, entries, today, deadline):
 
 
 def render(p, deadline):
-    lines = [f"Scope: {p['scope']} notes · ✅ {p['solved']} · in progress {p['in_progress']} · "
+    lines = [f"Scope: {p['scope']} notes, solved {p['solved']} · in progress {p['in_progress']} · "
              f"not started {p['not_started']} · {p['days']} days to {deadline}"]
     if not p["not_started"]:
-        lines.append("Every 🔄 note has been started: keep clearing the due reviews each day.")
+        lines.append("Every unsolved note has been started: keep clearing the due reviews each day.")
         return "\n".join(lines)
     need = p["need_per_day"]
     lines.append(f"Start at least {need} new problem{'s' if need != 1 else ''} a day (last start {p['last_start']}); "

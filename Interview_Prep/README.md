@@ -1,33 +1,39 @@
-# 🔹 Interview Prep Beyond DSA
+# Interview Preparation Beyond Coding
 
-Everything an SDE interview loop asks besides LeetCode-style coding. Each page is written to be said aloud: short answers, then the follow-ups interviewers ask.
+Reference pages for the rounds of a software engineering interview loop other than algorithm problems. Each page
+gives the short answer first, then the follow-up questions an interviewer is likely to ask.
 
 | Round | What it tests | Page |
 |---|---|---|
-| **Coding (DSA)** | 1–2 problems live, explained as you go | the notes ([INDEX.md](../INDEX.md)) + the [mock interview protocol](Mock_Interview.md) |
-| **Machine coding / LLD** | working, extensible code in 60–120 min | [Low_Level_Design.md](Low_Level_Design.md) · OOP and SOLID in [OOP.md](OOP.md) |
-| **System design (HLD)** | building blocks, trade-offs, estimates | [System_Design.md](System_Design.md) |
-| **CS fundamentals** | DBMS, OS, networks | [DBMS_and_OS.md](DBMS_and_OS.md) · [Computer_Networks.md](Computer_Networks.md) |
-| **SQL** | queries on the spot | [SQL.md](SQL.md) (every query verified on SQLite) |
-| **Language** | why your code is fast or slow in Python / Java | [Language_Internals.md](Language_Internals.md) |
-| **Projects** | the deep dive on what you built | [Projects.md](Projects.md) |
-| **Behavioral / HR** | ownership, failure, conflict, judgement | [Behavioral.md](Behavioral.md) |
+| Coding | One or two problems solved live while explaining | The notes ([INDEX.md](../INDEX.md)) and the [mock interview protocol](Mock_Interview.md) |
+| Machine coding / low-level design | Working, extensible code in 60 to 120 minutes | [Low_Level_Design.md](Low_Level_Design.md), with OOP and SOLID in [OOP.md](OOP.md) |
+| System design | Building blocks, trade-offs and capacity estimates | [System_Design.md](System_Design.md) |
+| CS fundamentals | Databases, operating systems, networks | [DBMS_and_OS.md](DBMS_and_OS.md), [Computer_Networks.md](Computer_Networks.md) |
+| SQL | Writing queries on the spot | [SQL.md](SQL.md) (every query is verified on SQLite) |
+| Language | Why Python or Java code is fast or slow | [Language_Internals.md](Language_Internals.md) |
+| Projects | A deep dive into work you built | [Projects.md](Projects.md) |
+| Behavioral | Ownership, failure, conflict and judgement | [Behavioral.md](Behavioral.md) |
 
-## 🔹 Infosys SP / DSE Technical Interview
+## Infosys SP / DSE technical interview
 
-After the online test ([Infosys_SP_DSE](../Infosys_SP_DSE/README.md)), shortlisted candidates face a technical interview and then HR. Public 2025–2026 reports describe the technical round as:
+Candidates shortlisted from the online test ([Infosys_SP_DSE](../Infosys_SP_DSE/README.md)) have a technical
+interview followed by an HR round. Public candidate reports from 2025 and 2026 describe the technical round as:
 
-* **2 DSA problems** (Easy–Medium), solved live on a shared screen → the 🔄 notes, out loud, with the [mock interview protocol](Mock_Interview.md).
-* **OOP** concepts with code → [OOP.md](OOP.md)
-* **DBMS + SQL queries** → [SQL.md](SQL.md) and [DBMS_and_OS.md](DBMS_and_OS.md)
-* **OS basics** (occasionally) → [DBMS_and_OS.md](DBMS_and_OS.md#-operating-systems)
-* **Your resume and projects**, plus scenario questions → [Projects.md](Projects.md)
+* Two easy-to-medium algorithm problems solved live on a shared screen. Practise them aloud from the notes still
+  marked `Needs review`, using the [mock interview protocol](Mock_Interview.md).
+* OOP concepts with code: [OOP.md](OOP.md).
+* Database theory and SQL queries: [SQL.md](SQL.md) and [DBMS_and_OS.md](DBMS_and_OS.md).
+* Operating system basics, occasionally: [DBMS_and_OS.md](DBMS_and_OS.md#operating-systems).
+* Questions about your resume and projects, plus scenario questions: [Projects.md](Projects.md).
 
-> Sourced from unofficial guides and candidate reports; the exact mix varies by interviewer and drive. Infosys's own most-asked LeetCode list (including SQL problems) is in [COMPANIES.md](../COMPANIES.md#infosys).
+These descriptions come from unofficial guides and candidate reports, and the mix varies by interviewer and
+hiring drive. Infosys's most frequently reported LeetCode problems, including SQL problems, are listed in
+[COMPANIES.md](../COMPANIES.md#infosys).
 
-## 🔹 Live-Coding Habits
+## Live-coding habits
 
-* Restate the problem and confirm the input/output format before coding.
-* Say the brute force and its complexity first, then optimise.
-* Walk through a small example and one edge case (empty input, single element, duplicates) before declaring it done.
-* Name variables clearly; interviewers read your code while you type.
+* Restate the problem and confirm the input and output format before writing code.
+* State the brute force and its complexity first, then optimise.
+* Walk through a small example and one edge case (empty input, a single element, duplicates) before calling the
+  solution done.
+* Use clear variable names. The interviewer reads the code as you type it.

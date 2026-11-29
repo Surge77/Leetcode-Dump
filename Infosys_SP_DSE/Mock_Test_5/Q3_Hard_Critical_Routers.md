@@ -1,9 +1,9 @@
-# 🔹 Mock 5 · Q3 (Hard): Critical Routers
+# Mock 5 · Q3 (Hard): Critical Routers
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 3
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 3
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A network has `N` routers and `M` two-way links. A router is **critical** if switching it off (together with its links) increases the number of connected groups among the remaining routers.
 
@@ -40,7 +40,7 @@ Print the number of critical routers on the first line. If there is at least one
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m5q3.py`.
 2. Judge it: `python tools/judge/judge.py M5Q3 my_m5q3.py` — sample, random and max-size tests with

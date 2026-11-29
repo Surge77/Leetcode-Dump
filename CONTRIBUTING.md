@@ -1,0 +1,93 @@
+# Contributing
+
+This repository is a personal study collection, but it is maintained like a codebase: every note is linted,
+every solution runs in CI, and generated files are rebuilt rather than edited. This document describes the
+conventions a change has to follow.
+
+## Setup
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The pre-commit hook runs `tools/build_index.py --check` on the staged snapshot. It takes about a second.
+
+## Repository layout
+
+| Path | Notes |
+|---|---|
+| `<Pattern>/N.Title.md` | One note per problem. The folder is the problem's main pattern (`tools/taxonomy.json`). |
+| `<Pattern>/README.md` | Pattern page. The prose is hand-written; the problem list between the `generated:ladder` markers is generated. |
+| `INDEX.md`, `SHEETS.md`, `TAGS.md`, `COMPANIES.md` | Generated. Do not edit. |
+| `tools/verify/` | Verification harness and checks (`tests_*.py`), plus `official_examples.json`. |
+| `tools/notebook/` | Note model, linter, link maintenance and page generators. |
+| `tools/drill/` | The practice drill used by `tools/review.py`. |
+| `tools/judge/` | Offline judge for the Infosys mock problems. |
+| `tools/site/` | Stages the Markdown for the static site (`zensical.toml`). |
+
+## Note format
+
+Notes follow [`LeetcodeTemplates/ActiveTemplate.md`](LeetcodeTemplates/ActiveTemplate.md). The linter enforces:
+
+* Front matter with `difficulty` (`Easy`, `Medium` or `Hard`) and 1 to 4 `tags` from `tools/taxonomy.json`, at
+  least one of which belongs to the note's folder.
+* A `# N. Title` heading, a `**Link:**` line to the LeetCode problem, and a `**Status:**` line that reads
+  `Solved` or `Needs review`.
+* Every section of the template, in order: Problem Statement, Recognition Signal, Clarifying Questions, Approach
+  Ladder, Why It Works, Say It Out Loud, Dry Run, Test Cases, Bugs to Watch, Follow-ups & Variations, Related,
+  the two code sections, and My Attempts.
+* Links to other notes as relative Markdown links. `build_index.py` repairs them when notes move.
+
+Further conventions:
+
+* The problem statement is a paraphrase, never a copy of LeetCode's text.
+* The optimized solution is the last Python block in the note. The brute force comes before it.
+* Test Cases bullets written as `` `arg1`, `name = arg2` → `expected` `` are executed against the optimized
+  solution. Use that form wherever the inputs fit on one line.
+* "Say It Out Loud" and "My Attempts" are personal sections. Leave the template's placeholder in new notes.
+
+## Adding a note
+
+```bash
+python tools/new_note.py 2999 "Count Powerful Integers" --difficulty Hard --folder DP_Advanced --tags dp-digit
+```
+
+This creates the note from the template and appends a failing `@case(2999)` stub to `tools/verify/`.
+
+1. Write the note and both solutions.
+2. Replace the stub with real checks: every official example, a comparison of brute force and optimized
+   solution on a few hundred random inputs, and one run at the maximum constraints timed with `timed_call`.
+   Build the worst-case input for the algorithm, not a random one.
+3. Add the problem's official examples to `tools/verify/official_examples.json`.
+4. Run the checks below, then `python tools/build_index.py` to regenerate the indexes.
+
+## Checks
+
+A change is ready when all of these pass:
+
+```bash
+python tools/build_index.py --check
+VERIFY_TIMING=1 python tools/verify/verify.py
+python -m unittest discover -s tools/tests
+python tools/judge/judge.py --self-test
+npx pyright
+```
+
+Run `python tools/verify/java_check.py` as well if the change touches a Java solution. To run only some notes,
+pass their numbers or keys: `python tools/verify/verify.py 322 322-official 322-max`.
+
+A timed run must finish in at most a third of its limit on a typical machine, so the check is not flaky on
+slower runners. Do not shrink an input below the stated constraints to make it pass; make the solution faster.
+
+## Dependencies
+
+The tooling uses the Python standard library only. The site build depends on the packages pinned with hashes in
+`requirements-docs.txt` (generated from `requirements-docs.in`). A new dependency needs a reason, a maintained
+upstream, a compatible license and no known vulnerabilities, and must be pinned to an exact version.
+
+## Commits and pull requests
+
+* Branch from `master` as `feature/…`, `fix/…` or `docs/…`.
+* Use Conventional Commits with a scope, for example `feat(drill): add --company filter` or
+  `fix(trees): handle a skewed tree in 104`.
+* Every change goes through a pull request. CI must pass before merging.

@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 6 · Q2: Stair Climber (Matrix Exponentiation, Medium)
+# Solution — Mock 6 · Q2: Stair Climber (Matrix Exponentiation, Medium)
 
 **Problem statement:** [Q2_Medium_Stair_Climber.md](../Q2_Medium_Stair_Climber.md) · judge your own code first with `python tools/judge/judge.py M6Q2 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
 * **Main Approach:** `ways[n] = Σ ways[n - s]` is a linear recurrence of order `D = max(s)`. Put the last `D` values in a vector; one step is a multiplication by a `D × D` companion matrix. Raise it to the power `N` with fast exponentiation.
@@ -12,13 +12,13 @@
   * Iterating the DP `N` times — impossible for 10¹⁸.
   * Off-by-one in the starting vector (`ways[0] = 1`, negative indices are 0).
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** DP over `0..N` — O(N · K) (partial score).
 * **Optimized Solution:** O(D³ · log N), D ≤ 10.
 * **Further Improvements Possible?** Kitamasa / polynomial methods — O(D² log N), not needed here.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** State vector `[ways[n], ways[n-1], …, ways[n-D+1]]`. Row 0 of the matrix has a 1 in column `s - 1` for each allowed `s`; rows `1..D-1` shift the vector down. Start from `[1, 0, …, 0]` (= `ways[0]`), apply `M^N`, read entry 0.
 * **Why This Works?** Matrix multiplication by `M` maps the window ending at `n` to the window ending at `n + 1`, so `M^N` jumps `N` steps at once.
@@ -26,7 +26,7 @@
   * Only large steps (some `N` unreachable → 0).
   * `N = 1`.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** DP — Matrix Exponentiation
 * **Common Problems Using This:**
@@ -34,21 +34,21 @@
   * [935. Knight Dialer](../../../DP_Advanced/935.Knight_Dialer.md)
   * 1137. N-th Tribonacci Number
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Companion matrix** for any linear recurrence.
 * **Modulo Arithmetic** in every product.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * None needed at this size.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(D³ log N)
 * **Space Complexity:** O(D²)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -70,7 +70,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

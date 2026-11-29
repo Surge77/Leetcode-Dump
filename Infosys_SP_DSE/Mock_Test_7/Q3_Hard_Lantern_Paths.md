@@ -1,9 +1,9 @@
-# 🔹 Mock 7 · Q3 (Hard): Lantern Paths
+# Mock 7 · Q3 (Hard): Lantern Paths
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 7, Question 3
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 7, Question 3
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A festival ground is a grid of `H` rows and `W` columns. A lantern carrier starts at the top-left cell `(1, 1)` and must reach the bottom-right cell `(H, W)`, moving only **down** or **right** one cell at a time. `K` cells are fenced off and cannot be entered.
 
@@ -36,7 +36,7 @@ Count the different routes, modulo `10⁹ + 7`.
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m7q3.py`.
 2. Judge it: `python tools/judge/judge.py M7Q3 my_m7q3.py` — sample, random and max-size tests with

@@ -1,9 +1,9 @@
-# 🔹 Mock 8 · Q3 (Hard): Office Network
+# Mock 8 · Q3 (Hard): Office Network
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 8, Question 3
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 8, Question 3
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A company has `N` offices connected by `N − 1` roads so that every office can reach every other one (the network is a tree). Road `i` joins offices `u` and `v` and is `w` kilometres long. Office `j` has `P[j]` employees.
 
@@ -43,7 +43,7 @@ Print the minimum travel cost and the office that achieves it. If several office
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m8q3.py`.
 2. Judge it: `python tools/judge/judge.py M8Q3 my_m8q3.py` — sample, random and max-size tests with

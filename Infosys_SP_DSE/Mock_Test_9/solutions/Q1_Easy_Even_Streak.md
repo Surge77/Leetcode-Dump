@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 9 · Q1: Even Streak (Sliding Window, Easy)
+# Solution — Mock 9 · Q1: Even Streak (Sliding Window, Easy)
 
 **Problem statement:** [Q1_Easy_Even_Streak.md](../Q1_Easy_Even_Streak.md) · judge your own code first with `python tools/judge/judge.py M9Q1 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Easy (Q1 slot)
 * **Main Approach:** Longest window with **at most `K` odd** numbers. Grow the right end; whenever the window holds more than `K` odds, move the left end forward until it is valid again. Track the best length.
@@ -12,12 +12,12 @@
   * Restarting from scratch after each violation (O(N²)).
   * Forgetting `K = 0`: the window may be empty when the current number is odd.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** every start, extend while valid — O(N²).
 * **Optimized Solution:** two pointers — O(N).
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `odd += a[r] & 1`; `while odd > K: odd -= a[l] & 1; l += 1`; `best = max(best, r − l + 1)`.
 * **Why This Works?** Validity is monotone: shrinking a valid window keeps it valid, and if `[l, r]` is invalid so is `[l, r']` for every `r' > r`. So the left end never needs to move back.
@@ -25,7 +25,7 @@
   * All numbers odd and `K = 0` → 0.
   * `K ≥` number of odds → `N`.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Sliding Window
 * **Common Problems Using This:**
@@ -33,20 +33,20 @@
   * [424. Longest Repeating Character Replacement](../../../Sliding_Window/424.Longest_Repeating_Character_Replacement.md)
   * [209. Minimum Size Subarray Sum](../../../Sliding_Window/209.Minimum_size_subarray_sum.md)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Parity with `x & 1`.**
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Positions of odd numbers in a list: the answer is the max gap spanning `K + 1` consecutive odd positions — same O(N).
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N)
 * **Space Complexity:** O(1) extra
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -71,7 +71,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

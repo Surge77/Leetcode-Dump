@@ -1,9 +1,9 @@
-# 🔹 Mock 1 · Q3 (Hard): Stock Ticker Queries
+# Mock 1 · Q3 (Hard): Stock Ticker Queries
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 3
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 3
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A trading desk records the profit `A[i]` (possibly negative) of each of `N` days. It must answer `Q` operations of two types:
 
@@ -44,7 +44,7 @@ A trading desk records the profit `A[i]` (possibly negative) of each of `N` days
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m1q3.py`.
 2. Judge it: `python tools/judge/judge.py M1Q3 my_m1q3.py` — sample, random and max-size tests with

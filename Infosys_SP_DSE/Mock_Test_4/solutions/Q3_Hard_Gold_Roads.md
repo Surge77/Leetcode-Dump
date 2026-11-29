@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 4 · Q3: Gold Roads (SCC Condensation + DAG DP, Hard)
+# Solution — Mock 4 · Q3: Gold Roads (SCC Condensation + DAG DP, Hard)
 
 **Problem statement:** [Q3_Hard_Gold_Roads.md](../Q3_Hard_Gold_Roads.md) · judge your own code first with `python tools/judge/judge.py M4Q3 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Hard (Q3 slot)
 * **Main Approach:** Inside a **strongly connected component** (SCC) the traveller can visit every city, so collapse each SCC into one node worth its total gold. The collapsed graph is a DAG: `best[c] = gold[c] + max(best[next])`.
@@ -12,13 +12,13 @@
   * Longest-path DP directly on a graph with cycles — undefined / infinite loops.
   * Recursive DFS in Python on 10⁵ nodes → `RecursionError`. Both Kosaraju passes below are iterative.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** Search over `(city, visited set)` states — exponential (partial score for N ≤ 15).
 * **Optimized Solution:** O(N + M).
 * **Further Improvements Possible?** Tarjan's algorithm finds SCCs in one pass, same complexity.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:**
   1. Pass 1: iterative DFS on the graph, record nodes by finish time.
@@ -30,7 +30,7 @@
   * The whole graph is one cycle → total gold.
   * Self-loops and parallel roads.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Graph — Advanced (SCC)
 * **Common Problems Using This:**
@@ -38,21 +38,21 @@
   * 2360. Longest Cycle in a Graph
   * CSES "Coin Collector" (classic)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Kosaraju's second pass** emits SCCs in topological order of the condensation for free.
 * **Iterative DFS with an explicit iterator index** to record finish order.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Tarjan's low-link algorithm (one DFS, see 1192's low-link idea).
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(N + M)
 * **Space Complexity:** O(N + M)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -84,7 +84,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 2 · Q3: Treasure Route (BFS + Bitmask DP, Hard)
+# Solution — Mock 2 · Q3: Treasure Route (BFS + Bitmask DP, Hard)
 
 **Problem statement:** [Q3_Hard_Treasure_Route.md](../Q3_Hard_Treasure_Route.md) · judge your own code first with `python tools/judge/judge.py M2Q3 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Hard (Q3 slot)
 * **Main Approach:** (1) BFS from `S` and from every treasure → walking distance between every pair of key points. (2) Held–Karp DP: `dp[mask][i]` = fewest steps to collect the treasures in `mask`, standing on treasure `i`.
@@ -13,13 +13,13 @@
   * BFS over `(cell, mask)` — `2500 · 4096` states; correct but too slow in Python.
   * Forgetting the unreachable case.
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** BFS distances + every permutation — O(K · R·C + K! · K) (partial score for K ≤ 8).
 * **Optimized Solution:** O(K · R·C + 2ᴷ · K²).
 * **Further Improvements Possible?** No for exact answers.
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `dp[1 << i][i] = dist(S, Tᵢ)`; for each `mask` and each end `i` in it, extend to an unvisited `j`: `dp[mask | 1<<j][j] = min(…, dp[mask][i] + dist(Tᵢ, Tⱼ))`. Answer `min(dp[full][i])`.
 * **Why This Works?** Only *which* treasures are collected and *where* the robot stands matter for the future, so `(mask, i)` is a complete state; BFS distances are exact shortest walks between key points.
@@ -28,7 +28,7 @@
   * A walled-off treasure → -1.
   * Treasures adjacent to each other.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** DP — Bitmask (TSP) + BFS
 * **Common Problems Using This:**
@@ -36,21 +36,21 @@
   * 864. Shortest Path to Get All Keys
   * 943. Find the Shortest Superstring
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Compress the grid to K+1 key points** with BFS, then work on a tiny complete graph.
 * **Bit Manipulation:** `mask >> i & 1`, `mask | 1 << j`.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Dijkstra instead of BFS if moves had different costs.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(K · R · C + 2ᴷ · K²)
 * **Space Complexity:** O(K · R · C + 2ᴷ · K)
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -92,7 +92,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

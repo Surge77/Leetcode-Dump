@@ -176,7 +176,7 @@ def report(prob, groups, seed):
     for g in groups:
         if g.total == 0:
             continue
-        mark = "✓" if g.passed == g.total else "✗"
+        mark = "ok" if g.passed == g.total else "FAIL"
         extra = f"  [{'; '.join(g.notes)}]" if g.notes else ""
         print(f"  {g.name:<8} {g.passed:>3}/{g.total:<3} {mark}{extra}")
         if g.first_failure:
@@ -221,7 +221,7 @@ def self_test(keys, tests):
 
 
 def utf8_stdout():
-    """Print ✓ ✅ → etc. even when stdout is a pipe on Windows (default cp1252 cannot encode them)."""
+    """Print → and other non-ASCII text even when stdout is a pipe on Windows (cp1252 cannot encode it)."""
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if callable(reconfigure):
         reconfigure(encoding="utf-8", errors="replace")

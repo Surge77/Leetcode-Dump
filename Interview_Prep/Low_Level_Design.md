@@ -1,8 +1,8 @@
-# 🔹 Low-Level Design and Machine Coding
+# Low-Level Design and Machine Coding
 
 Machine-coding rounds (common at Indian product companies) give you 60–120 minutes to build a small working system in clean, extensible code. LLD rounds ask for the classes and their interactions on a whiteboard. Both reward the same habits. The Python below runs as-is: `python -m unittest tools/tests/test_interview_prep.py` executes every block.
 
-## 🔹 The Approach (say it out loud)
+## The Approach (say it out loud)
 
 1. **Clarify scope** (5 min): the 3–5 operations that must work; what's out (persistence, auth, UI).
 2. **Nouns → classes, verbs → methods.** Find the entities and the one *service* class that coordinates them.
@@ -12,7 +12,7 @@ Machine-coding rounds (common at Indian product companies) give you 60–120 min
 
 Signals graders look for: small classes with one job, no god class, enums instead of magic strings, dependency injection for strategies, meaningful errors, and code that's easy to extend without editing existing classes (open/closed). SOLID and the four pillars are in [OOP.md](OOP.md).
 
-## 🔹 Design Patterns You Will Actually Use
+## Design Patterns You Will Actually Use
 
 | Pattern | Use it when | Example |
 |---|---|---|
@@ -24,7 +24,7 @@ Signals graders look for: small classes with one job, no god class, enums instea
 | **Builder** | many optional constructor arguments | `Query.builder().where(...).limit(10)` |
 | **Decorator** | add behaviour without subclassing | caching or logging around a repository |
 
-## 🔹 Machine Coding 1: Parking Lot
+## Machine Coding 1: Parking Lot
 
 Requirements: multiple floors; slot sizes (bike, car, truck); park → ticket; unpark → fee by duration; show free slots per type.
 
@@ -101,7 +101,7 @@ assert lot.unpark(t.id, now=2.5 * 3600) == 60  # 3 started hours × 20
 
 Extensions to discuss: a slot-finding strategy (nearest to the entrance; a min-heap per size instead of a linear scan), larger slots accepting smaller vehicles, concurrency (two cars racing for one slot → a lock per floor, or an atomic compare-and-set on the slot), and events for display boards (Observer).
 
-## 🔹 Machine Coding 2: Splitwise (expense sharing)
+## Machine Coding 2: Splitwise (expense sharing)
 
 Requirements: add an expense paid by one user and split equally, by exact amounts or by percentage; show balances; settle up with the fewest transfers.
 
@@ -164,7 +164,7 @@ assert ledger.settle() == [("chen", "asha", 100.0), ("ben", "asha", 40.0)]
 
 Talking points: money as integer paise (never floats in production), the split rules as a strategy (adding "shares" is one function), groups, an expense history so balances can be recomputed, and why the greedy settle isn't always optimal (true minimum transfers is NP-hard; greedy is the standard answer).
 
-## 🔹 Machine Coding 3: In-Memory Key-Value Store with TTL
+## Machine Coding 3: In-Memory Key-Value Store with TTL
 
 Requirements: `set(key, value, ttl=None)`, `get`, `delete`, keys expire; bonus `transactions` (begin / rollback / commit).
 
@@ -235,6 +235,6 @@ assert kv.get("a") is None
 
 Talking points: lazy vs active expiry (Redis does both), why the clock is injected, the undo-log approach to transactions, thread safety (one lock, or sharded locks by key hash), and an LRU size limit ([146. LRU Cache](../Design/146.LRU_Cache.md)).
 
-## 🔹 More to Practise (same approach)
+## More to Practise (same approach)
 
 Snake and Ladder · Elevator system (State + scheduling strategy) · Movie ticket booking (seat locking with expiry) · Library management · Vending machine (State) · Logger/rate limiter · Tic-tac-toe with an N×N board. For each: write the class list in 5 minutes, then code the core flow in 45.

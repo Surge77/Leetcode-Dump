@@ -1,9 +1,9 @@
-# 🔹 Mock 4 · Q3 (Hard): Gold Roads
+# Mock 4 · Q3 (Hard): Gold Roads
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 3
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 3
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A kingdom has `N` cities connected by `M` **one-way** roads. City `i` holds `G[i]` gold. A traveller may start in any city and follow roads as long as they like, visiting cities any number of times. The gold of a city is collected only once.
 
@@ -41,7 +41,7 @@ Print the maximum total gold the traveller can collect.
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m4q3.py`.
 2. Judge it: `python tools/judge/judge.py M4Q3 my_m4q3.py` — sample, random and max-size tests with

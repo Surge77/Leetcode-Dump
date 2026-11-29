@@ -46,7 +46,7 @@ def rewrite_links(text, rel, staged, repo=REPO):
         except ValueError:
             return m.group(0)
         if in_repo in staged:
-            # GitHub turns "## 🔹 Title" into "#-title"; the site's slug drops the emoji's dash.
+            # Links written for GitHub's old emoji-heading anchors ("#-title") still resolve on the site.
             anchor = "#" + m.group(3)[2:] if (m.group(3) or "").startswith("#-") else m.group(3) or ""
             new = target
             if in_repo == Path("README.md"):

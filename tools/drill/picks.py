@@ -52,7 +52,7 @@ def scope(notes, sheet=None, topic=None, sheets_file=SHEETS_FILE, company=None, 
 def pick(notes, entries, today, count, rng):
     """Due reviews first, then never-reviewed notes drawn by topic weight.
 
-    Never-reviewed ✅ notes are drawn too: they were marked solved before the drill existed, so they
+    Never-reviewed Solved notes are drawn too: they were marked solved before the drill existed, so they
     have never been checked. Both pools are rebuilt as they stood at the START of `today`, so logging
     a review does not reshuffle the rest of the day's list.
     """

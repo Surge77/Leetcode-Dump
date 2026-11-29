@@ -1,9 +1,9 @@
-# 🔹 Mock 4 · Q1 (Easy): Balanced Segments
+# Mock 4 · Q1 (Easy): Balanced Segments
 
-**🔗 Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 1
-**🟢 Status:** 🔄 Need Review
+**Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 1
+**Status:** Needs review
 
-## 🔹 Problem Statement
+## Problem Statement
 
 A sensor log is a binary string `S` of length `N` (`1` = signal, `0` = silence). A contiguous segment is *balanced* if it contains the same number of `0`s and `1`s.
 
@@ -34,7 +34,7 @@ Count the balanced segments.
 
 ---
 
-## 🔹 Practise & Judge
+## Practise & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m4q1.py`.
 2. Judge it: `python tools/judge/judge.py M4Q1 my_m4q1.py` — sample, random and max-size tests with

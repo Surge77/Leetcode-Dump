@@ -1,8 +1,8 @@
-# 🔹 Language Internals: Python and Java
+# Language Internals: Python and Java
 
 Interviewers ask about the language you code in. Know why your solution is fast or slow in it. The Python blocks run as-is (`python -m unittest tools/tests/test_interview_prep.py` executes them).
 
-## 🔹 Python
+## Python
 
 ### Data structures and their costs
 
@@ -72,7 +72,7 @@ assert next(squares) == 0 and sys.getsizeof(squares) < 500
 
 `from collections import Counter, defaultdict, deque` · `heapq.nlargest(k, xs)` · `bisect.bisect_left(sorted_xs, x)` · `itertools.accumulate` (prefix sums), `combinations`, `permutations`, `product` · `math.gcd`, `math.comb`, `pow(a, b, mod)`, `pow(a, -1, mod)` (modular inverse) · `sys.stdin.readline` for fast input. Full template: [Python_Contest_Template.md](../Infosys_SP_DSE/Python_Contest_Template.md).
 
-## 🔹 Java
+## Java
 
 ### Collections and their costs
 
@@ -107,7 +107,7 @@ class LRU<K, V> extends LinkedHashMap<K, V> {
 }
 ```
 
-## 🔹 Comparing Them (a common question)
+## Comparing Them (a common question)
 
 | | Python | Java |
 |---|---|---|

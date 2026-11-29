@@ -1,8 +1,8 @@
-# 🔹 Solution — Mock 9 · Q3: Gem Splitter (Meet in the Middle Knapsack, Hard)
+# Solution — Mock 9 · Q3: Gem Splitter (Meet in the Middle Knapsack, Hard)
 
 **Problem statement:** [Q3_Hard_Gem_Splitter.md](../Q3_Hard_Gem_Splitter.md) · judge your own code first with `python tools/judge/judge.py M9Q3 <your_file>.py`
 
-## 🔹 Quick Breakdown
+## Quick Breakdown
 
 * **Difficulty Level:** Hard (Q3 slot)
 * **Main Approach:** A 0/1 knapsack whose capacity is up to 10¹⁵ — the usual `dp[capacity]` table is impossible. But `N ≤ 36`, so **meet in the middle**: list all `2^(N/2)` (weight, value) subsets of each half. Sort the right half by weight and take a **running maximum of value**, so `best_right[i]` = best value among right subsets with weight ≤ `weight[i]`. For each left subset that fits, binary-search the heaviest right subset that still fits and add its best value.
@@ -12,12 +12,12 @@
   * Binary-searching for the right subset with the largest weight **without** the prefix max: a lighter subset can be worth more.
   * Forgetting the empty subset on either side (value 0).
 
-## 🔹 Optimization Path
+## Optimization Path
 
 * **Brute Force:** all `2ᴺ` subsets — O(2ᴺ · N), only for `N ≤ 20`.
 * **Optimized Solution:** O(2^(N/2) · N).
 
-## 🔹 Solution Breakdown
+## Solution Breakdown
 
 * **Optimal Approach:** `subsets(half)` by doubling a list of `(weight, value)`; sort the right list; `prefix_best[i] = max(prefix_best[i−1], value[i])`; for every left `(w, v)` with `w ≤ W`: `i = bisect_right(right_weights, W − w) − 1`, answer `max(v + prefix_best[i])`.
 * **Why This Works?** Every selection is a left part plus a right part; for a fixed left part the best right part is the most valuable one within the remaining capacity, which is exactly `prefix_best` at the last weight ≤ `W − w`.
@@ -25,7 +25,7 @@
   * No gem fits → 0 (both empty subsets).
   * Every gem fits → total value.
 
-## 🔹 Pattern Recognition
+## Pattern Recognition
 
 * **Belongs To:** Meet in the Middle
 * **Common Problems Using This:**
@@ -33,21 +33,21 @@
   * [2035. Partition Array Into Two Arrays to Minimize Sum Difference](../../../Divide_and_Conquer/2035.Partition_Array_Into_Two_Arrays_to_Minimize_Sum_Difference.md)
   * 416. Partition Equal Subset Sum (in this repo — small-sum DP version)
 
-## 🔹 Tricks & Patterns Used
+## Tricks & Patterns Used
 
 * **Subset enumeration by doubling.**
 * **Sort by weight + prefix max of value** = "best value with weight ≤ x" in O(log) per query.
 
-## 🔹 Alternative Data Structures
+## Alternative Data Structures
 
 * Keep only the Pareto front of the right half (drop subsets that are heavier **and** less valuable) — same answers, smaller list.
 
-## 🔹 Complexity Analysis
+## Complexity Analysis
 
 * **Time Complexity:** O(2^(N/2) · N)
 * **Space Complexity:** O(2^(N/2))
 
-## 🔹 Code Snippet (Brute Force — partial score)
+## Code Snippet (Brute Force — partial score)
 
 ```python
 import sys
@@ -72,7 +72,7 @@ if __name__ == "__main__":
     main()
 ```
 
-## 🔹 Code Snippet (Optimized)
+## Code Snippet (Optimized)
 
 ```python
 import sys

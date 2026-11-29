@@ -72,6 +72,7 @@ Each note follows [the template](LeetcodeTemplates/ActiveTemplate.md):
 | `python tools/review.py [today\|log\|check\|show\|quiz\|debug\|cold\|plan\|stats]` | The practice drill (above). `--help` on any command lists its options. |
 | `python tools/export_anki.py [--status review]` | Anki deck (TSV) of every note. Re-importing updates cards instead of duplicating them. |
 | `python tools/verify/verify.py [N …]` | Runs every note's code (or only the notes you list) against its checks. `--where N` prints which file holds a check. `VERIFY_TIMING=1` also enforces the time limits. |
+| `python tools/verify/java_check.py [N …]` | Compiles each note's Java `Solution` and runs it on LeetCode's official examples (needs a JDK; CI has one). |
 | `python tools/build_index.py [--check]` | Lints note format, keeps links between notes pointing at the right paths, and regenerates `INDEX.md`, `SHEETS.md`, `TAGS.md`, `COMPANIES.md`, the pattern pages and this README's numbers. `--check` fails on drift (used by CI and the hook). |
 | `python tools/new_note.py N "Title" --difficulty … --folder … --tags …` | Creates a note from the template plus a check stub that fails until you write the real checks. |
 | `python tools/refresh_companies.py <clone>` | Rebuilds `tools/companies.json` from a fresh clone of the company-frequency source (instructions inside). |

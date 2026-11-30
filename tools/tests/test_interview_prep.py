@@ -166,6 +166,14 @@ class ConceptLintTest(unittest.TestCase):
             note.unlink()
             self.assertIn("does not exist", concepts.readme_errors(folder, {})[0])
 
+    def test_misnamed_files_are_reported_not_skipped(self):
+        with tempfile.TemporaryDirectory(dir=REPO) as tmp:
+            folder = Path(tmp)
+            for name in ("README.md", "01_Fine.md", "3_Topic.md", "04.Dotted.md"):
+                (folder / name).write_text(STUB, encoding="utf-8")
+            errors = concepts.misnamed(folder)
+            self.assertEqual([e.split(":")[0].rsplit("/", 1)[1] for e in errors], ["04.Dotted.md", "3_Topic.md"])
+
 
 class ConceptScaffoldTest(unittest.TestCase):
     def test_creates_a_stub_and_lists_it_in_order(self):
@@ -189,6 +197,19 @@ class ConceptScaffoldTest(unittest.TestCase):
                 new_note.scaffold_concept("OS", 2, "Again", repo=repo)
             with self.assertRaises(SystemExit):
                 new_note.scaffold_concept("Biology", 1, "Cells", repo=repo)
+            for nn, title in ((100, "Too Far"), (0, "Zero"), (4, "!!!")):
+                with self.assertRaises(SystemExit):
+                    new_note.scaffold_concept("OS", nn, title, repo=repo)
+            self.assertFalse(list(folder.glob("04_*.md")), "a rejected title must not leave a file behind")
+
+    def test_a_readme_without_a_table_leaves_no_note_behind(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "Interview_Prep" / "OS"
+            folder.mkdir(parents=True)
+            (folder / "README.md").write_text("# Operating Systems\n\nNo table yet.\n", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                new_note.scaffold_concept("OS", 1, "Kernel", repo=Path(tmp))
+            self.assertEqual([p.name for p in folder.iterdir()], ["README.md"])
 
 
 if __name__ == "__main__":

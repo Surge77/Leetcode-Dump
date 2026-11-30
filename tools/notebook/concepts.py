@@ -113,5 +113,12 @@ def concept_errors(repo=REPO):
     for subject in SUBJECTS:
         folder = repo / PREP_DIR / subject
         if folder.exists():
+            errors += misnamed(folder, repo)
             errors += readme_errors(folder, by_folder.get(folder, {}), repo)
     return errors
+
+
+def misnamed(folder, repo=REPO):
+    """Markdown files in a subject folder that concept_paths() would skip (e.g. `3_Topic.md`, `03.Topic.md`)."""
+    return [f"{p.relative_to(repo).as_posix()}: concept notes are named NN_Topic.md (two digits, an underscore)"
+            for p in sorted(folder.glob("*.md")) if p.name != "README.md" and not TOPIC_RE.match(p.name)]

@@ -1,6 +1,6 @@
 # SQL
 
-Writing queries on the spot. The first `sql` block of a page is its schema; every later `sql` block must be followed by a `**Result**` block holding SQLite's real output, and `tools/verify` re-runs them all in CI (`python tools/verify/verify.py SQL`).
+Writing queries on the spot. Every query runs against the shared schema below (the first `sql` block of this README); every `sql` block in a topic page is a query and must be followed by a `**Result**` block holding SQLite's real output. Do not put a schema in a topic page, and `tools/verify` re-runs them all in CI (`python tools/verify/verify.py SQL`).
 
 **Status** is `Stub` (outline, plus any material migrated from the old single page), `Draft` (written in full, not yet reviewed) or `Reviewed` (checked and rewritten in the author's own words). Every note follows [the concept template](../../LeetcodeTemplates/ConceptTemplate.md).
 

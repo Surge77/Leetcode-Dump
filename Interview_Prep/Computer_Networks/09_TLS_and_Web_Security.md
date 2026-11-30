@@ -17,7 +17,7 @@ Material migrated from the old single page. The Draft pass folds it into the sec
 ### HTTPS and TLS
 
 * **Goals**: confidentiality (encryption), integrity (MACs), authentication (certificates).
-* **Asymmetric crypto** (key exchange, ECDHE) agrees on a **symmetric** session key (AES-GCM, ChaCha20); symmetric is used for the data because it is fast.
+* **Asymmetric crypto** (key exchange, ECDHE) agrees on **symmetric** session keys, which an authenticated cipher (AES-GCM or ChaCha20-Poly1305) then uses to encrypt the data; symmetric crypto is used for the data because it is fast.
 * **Certificates**: a CA signs "this public key belongs to example.com". The browser trusts a chain ending at a root CA it ships with. Forward secrecy (ephemeral keys) means a stolen server key can't decrypt past traffic.
 
 ### Security Questions That Come Up

@@ -17,7 +17,7 @@ Material migrated from the old single page. The Draft pass folds it into the sec
 ### Worked Sketch 3: Rate Limiter
 
 * **Where**: at the API gateway, keyed by user ID or API key (by IP for anonymous users).
-* **Algorithm**: token bucket per key, with `capacity` and a `refill_rate`. Store `(tokens, last_refill)` in Redis and update it atomically with a Lua script or `MULTI`. Sliding-window counters are the alternative when bursts must be smoothed.
+* **Algorithm**: token bucket per key, with `capacity` and a `refill_rate`. Store `(tokens, last_refill)` in Redis and make the read, decision and write one atomic step with a Lua script (or `WATCH` plus `MULTI`/`EXEC` with a retry; `MULTI` alone does not protect the read). Sliding-window counters enforce a limit over a rolling window but can still admit the whole limit at once; to smooth traffic into a backend, use a leaky bucket that queues requests and drains them at a fixed rate.
 * **Response**: `429` with `Retry-After` and `X-RateLimit-Remaining` headers.
 * **Failure**: if Redis is down, fail open (availability) or closed (protection), and say which you chose and why.
 * **Distributed accuracy**: a local in-memory bucket per node, synced periodically, trades exactness for latency.

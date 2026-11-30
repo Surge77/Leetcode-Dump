@@ -64,7 +64,7 @@ Not answered yet.
 
 Not answered yet.
 
-### Q: Why must every selected column be grouped or aggregated?
+### Q: Why must every selected column be grouped, aggregated or functionally dependent on the GROUP BY key (e.g. grouping by a primary key)?
 
 Not answered yet.
 

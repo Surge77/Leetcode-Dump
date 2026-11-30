@@ -40,7 +40,7 @@ Neha | 2023-02-01
 
 Not answered yet.
 
-### Q: Why can't WHERE use a column alias defined in SELECT?
+### Q: Why can't WHERE use a column alias defined in SELECT (standard SQL and PostgreSQL; SQLite allows it as an extension)?
 
 Not answered yet.
 

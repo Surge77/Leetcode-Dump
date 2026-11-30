@@ -26,7 +26,7 @@ Material migrated from the old single page. The Draft pass folds it into the sec
 
 * **Three-way handshake**: `SYN(seq=x)` → `SYN-ACK(seq=y, ack=x+1)` → `ACK(ack=y+1)`. Two messages are not enough because both sides must confirm they can send *and* receive.
 * **Teardown**: `FIN → ACK`, `FIN → ACK` (four steps; each direction closes separately). The side that closes first waits in **TIME_WAIT** (2 × MSL) so late packets don't leak into a new connection.
-* **Flow control** protects the *receiver* (sliding window). **Congestion control** protects the *network* (congestion window: slow start doubles it, a loss halves it).
+* **Flow control** protects the *receiver* (sliding window). **Congestion control** protects the *network* (congestion window: slow start doubles it every round trip; a loss seen through three duplicate ACKs halves it, while a retransmission timeout drops it to one segment and restarts slow start).
 * **Head-of-line blocking**: one lost TCP segment stalls everything behind it. This is why HTTP/3 moved to QUIC, whose streams are independent.
 
 ## Interview Questions

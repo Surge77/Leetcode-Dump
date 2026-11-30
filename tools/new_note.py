@@ -23,7 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from notebook.concepts import ASKED_BY, PREP_DIR, SUBJECTS  # noqa: E402
+from notebook.concepts import ASKED_BY, PREP_DIR, SUBJECTS, TOPIC_RE  # noqa: E402
 from notebook.model import DIFFICULTIES, REPO, check_tags, leetcode_slug, note_paths, taxonomy  # noqa: E402
 
 TEMPLATE = REPO / "LeetcodeTemplates" / "ActiveTemplate.md"
@@ -68,20 +68,23 @@ def scaffold_concept(subject, nn, title, asked="both", repo=REPO):
     readme = folder / "README.md"
     if not readme.exists():
         raise SystemExit(f"{readme.relative_to(repo).as_posix()} is missing")
+    if not 1 <= nn <= 99:
+        raise SystemExit("NN must be between 1 and 99")
     taken = sorted(folder.glob(f"{nn:02d}_*.md"))
     if taken:
         raise SystemExit(f"{nn:02d} is taken: {taken[0].relative_to(repo).as_posix()}")
     note = folder / concept_file_name(nn, title)
+    if not TOPIC_RE.match(note.name):
+        raise SystemExit(f"title {title!r} gives the file name {note.name}, which the concept lint would skip")
     lines = readme.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
-    heading = lines[0].removeprefix("# ")
-    text = fill(CONCEPT_TEMPLATE, {"title": title, "subject": heading, "asked": asked})
-    note.write_text(text, encoding="utf-8", newline="\n")
     rows = [i for i, line in enumerate(lines) if re.match(r"^\| \d\d \| \[", line)]
-    row = f"| {nn:02d} | [{title}]({note.name}) | Stub | {asked} |"
-    after = max((i for i in rows if lines[i][2:4] < f"{nn:02d}"), default=rows[0] - 1 if rows else None)
-    if after is None:
+    if not rows:  # check before writing anything, so a failure leaves no unlisted note behind
         raise SystemExit(f"{readme.relative_to(repo).as_posix()} has no topic table")
-    lines.insert(after + 1, row)
+    after = max((i for i in rows if lines[i][2:4] < f"{nn:02d}"), default=rows[0] - 1)
+    lines.insert(after + 1, f"| {nn:02d} | [{title}]({note.name}) | Stub | {asked} |")
+    heading = lines[0].removeprefix("# ")
+    note.write_text(fill(CONCEPT_TEMPLATE, {"title": title, "subject": heading, "asked": asked}),
+                    encoding="utf-8", newline="\n")
     readme.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     return note
 

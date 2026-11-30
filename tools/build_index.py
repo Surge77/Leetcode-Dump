@@ -4,7 +4,8 @@
     python tools/build_index.py --check   # exit 1 on a format error, a stale link or a stale file (CI, pre-commit)
 
 Generated: INDEX.md, SHEETS.md, TAGS.md, COMPANIES.md, each folder's README.md ladder block, and the README
-numbers block. The note format itself is documented in tools/notebook/model.py.
+numbers block. The note format itself is documented in tools/notebook/model.py. Both modes also lint the concept
+notes in Interview_Prep/<Subject>/ (tools/notebook/concepts.py).
 """
 import sys
 from pathlib import Path
@@ -13,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from notebook import links, pages, render  # noqa: E402
+from notebook import concepts, links, pages, render  # noqa: E402
 from notebook.model import (DIFFICULTIES, HEADER_RE, REPO, STATUSES, Note, load_notes,  # noqa: E402,F401
                             note_paths, parse, taxonomy)
 from notebook.render import STATS_END, STATS_START, render_stats  # noqa: E402,F401
@@ -31,6 +32,13 @@ def checked_notes():
     if errors:
         sys.exit("Note format errors:\n  " + "\n  ".join(errors))
     return notes
+
+
+def check_concepts():
+    """SystemExit listing every concept-note format error (Interview_Prep/<Subject>/), if any."""
+    errors = concepts.concept_errors()
+    if errors:
+        sys.exit("Concept note errors:\n  " + "\n  ".join(errors))
 
 
 def note_titles():
@@ -70,6 +78,7 @@ def write_index():
 
 
 def main():
+    check_concepts()
     if "--check" not in sys.argv:
         print(f"{write_index()} notes well-formed; links fixed; generated files rewritten")
         return

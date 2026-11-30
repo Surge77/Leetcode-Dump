@@ -1,4 +1,8 @@
-"""Interview_Prep: every SQL result block matches SQLite's output; every OOP example runs."""
+"""Interview_Prep: every SQL result block matches SQLite's output; every OOP example runs.
+
+SQL: the schema is the first `sql` block of Interview_Prep/SQL/README.md; every `sql` block in a topic page
+(SQL/NN_*.md) is a query that must be followed by a **Result** block. OOP: every `python` block in
+Interview_Prep/OOP/NN_*.md runs and asserts its own claims."""
 import re
 import sqlite3
 
@@ -27,22 +31,28 @@ def run_sql(schema, query):
     return "\n".join([header] + [" | ".join(fmt(v) for v in row) for row in cur.fetchall()])
 
 
+def topic_pages(subject):
+    return sorted((PREP / subject).glob("[0-9][0-9]_*.md"))
+
+
 @case("SQL")
 def _(h):
-    pairs = SQL_RE.findall((PREP / "SQL.md").read_text(encoding="utf-8"))
-    schema = pairs[0][0]
+    schema = SQL_RE.findall((PREP / "SQL" / "README.md").read_text(encoding="utf-8"))[0][0]
     checked = 0
-    for query, expected in pairs[1:]:
-        assert expected, f"query without a Result block:\n{query}"
-        got = run_sql(schema, query)
-        assert got == expected.strip(), f"\n{query}\nexpected:\n{expected}\ngot:\n{got}"
-        checked += 1
+    for page in topic_pages("SQL"):
+        for query, expected in SQL_RE.findall(page.read_text(encoding="utf-8")):
+            assert expected, f"{page.name}: query without a Result block:\n{query}"
+            got = run_sql(schema, query)
+            assert got == expected.strip(), f"\n{page.name}\n{query}\nexpected:\n{expected}\ngot:\n{got}"
+            checked += 1
     assert checked >= 14, checked
 
 
 @case("OOP")
 def _(h):
-    blocks = blocks_of(PREP / "OOP.md")
-    assert len(blocks) >= 5
-    for code in blocks:
-        exec(compile(code, "<OOP.md>", "exec"), {"__name__": "oop"})  # each block asserts its own claims
+    total = 0
+    for page in topic_pages("OOP"):
+        for code in blocks_of(page):
+            exec(compile(code, f"<OOP/{page.name}>", "exec"), {"__name__": "oop"})  # each block asserts its claims
+            total += 1
+    assert total >= 5, total

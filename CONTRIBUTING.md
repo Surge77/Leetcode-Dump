@@ -80,6 +80,30 @@ problem's own judge and a `**Lecture:**` line instead of a status line.
    optimized on random inputs, and one timed run at the maximum constraints.
 3. Run the checks below; `python tools/verify/verify.py DPnn` runs only the new one.
 
+## Concept notes
+
+The CS-fundamentals subjects in `Interview_Prep/` (`DBMS`, `SQL`, `OOP`, `OS`, `Computer_Networks`,
+`System_Design`) hold one note per topic, named `NN_Topic.md` with an underscore. A digit-and-dot name such as
+`03.Topic.md` would be read as LeetCode note 3. Every note follows `LeetcodeTemplates/ConceptTemplate.md`:
+
+1. Create it with `python tools/new_note.py concept <Subject> NN "Title" --asked service|product|both`. The
+   command writes a `Stub` and adds its row to the subject README.
+2. Fill in the sections and set **Status** to `Draft`:
+   * the one-minute answer, core idea and details, with worked examples;
+   * at least three `### Q:` interview questions with answers and follow-ups;
+   * gotchas, where the author used the concept, related notes and sources.
+
+   A `Draft` may not keep any `Not written yet.` or `Not answered yet.` placeholders.
+3. `Reviewed` means the author has checked the note and rewritten it in their own words. The README's status
+   column must match the note's.
+4. Code blocks are checked:
+   * Java blocks must be a self-contained `class Main` that asserts its claims (run with `java -ea`).
+   * Python blocks run as they are.
+   * SQL queries run against the schema in `SQL/README.md` and must be followed by a `**Result**` block holding
+     SQLite's real output.
+
+`python tools/build_index.py --check` lints the layout (`tools/notebook/concepts.py`).
+
 ## Checks
 
 A change is ready when all of these pass:

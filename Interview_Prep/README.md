@@ -1,18 +1,35 @@
 # Interview Preparation Beyond Coding
 
-Reference pages for the rounds of a software engineering interview loop other than algorithm problems. Each page
-gives the short answer first, then the follow-up questions an interviewer is likely to ask.
+Reference pages for the rounds of a software engineering interview loop other than algorithm problems.
 
 | Round | What it tests | Page |
 |---|---|---|
 | Coding | One or two problems solved live while explaining | The notes ([INDEX.md](../INDEX.md)) and the [mock interview protocol](Mock_Interview.md) |
-| Machine coding / low-level design | Working, extensible code in 60 to 120 minutes | [Low_Level_Design.md](Low_Level_Design.md), with OOP and SOLID in [OOP.md](OOP.md) |
-| System design | Building blocks, trade-offs and capacity estimates | [System_Design.md](System_Design.md) |
-| CS fundamentals | Databases, operating systems, networks | [DBMS_and_OS.md](DBMS_and_OS.md), [Computer_Networks.md](Computer_Networks.md) |
-| SQL | Writing queries on the spot | [SQL.md](SQL.md) (every query is verified on SQLite) |
+| Machine coding / low-level design | Working, extensible code in 60 to 120 minutes | [Low_Level_Design.md](Low_Level_Design.md), with OOP and SOLID in [OOP](OOP/README.md) |
+| System design | Building blocks, trade-offs and capacity estimates | [System Design](System_Design/README.md) |
+| CS fundamentals | Databases, operating systems, networks | [DBMS](DBMS/README.md), [Operating Systems](OS/README.md), [Computer Networks](Computer_Networks/README.md) |
+| SQL | Writing queries on the spot | [SQL](SQL/README.md) (every query is verified on SQLite) |
 | Language | Why Python or Java code is fast or slow | [Language_Internals.md](Language_Internals.md) |
 | Projects | A deep dive into work you built | [Projects.md](Projects.md) |
 | Behavioral | Ownership, failure, conflict and judgement | [Behavioral.md](Behavioral.md) |
+
+## CS Fundamentals
+
+Each subject is a folder with one note per topic, all in the same layout ([the concept
+template](../LeetcodeTemplates/ConceptTemplate.md)): a one-minute answer to say aloud, the core idea, details with
+worked examples, interview questions with follow-ups, gotchas, where the author used it, related notes and sources.
+A note's **Status** is `Stub` (outline, plus any material migrated from the old single pages), `Draft` (written in
+full, not yet reviewed) or `Reviewed` (checked and rewritten in the author's own words). Each subject's README
+lists its notes with their status.
+
+Reading order, by how often fresher interviews ask each subject:
+
+1. [DBMS](DBMS/README.md): ER model, keys, normalization, transactions, isolation, indexing, recovery.
+2. [SQL](SQL/README.md): joins, aggregation, subqueries, window functions, CTEs, DDL.
+3. [OOP](OOP/README.md): the four pillars, relationships, SOLID, Java specifics.
+4. [Operating Systems](OS/README.md): processes, threads, scheduling, synchronization, deadlocks, memory.
+5. [Computer Networks](Computer_Networks/README.md): layers, IP and subnetting, TCP/UDP, DNS, HTTP, TLS.
+6. [System Design](System_Design/README.md): building blocks, consistency, queues, reliability, case studies.
 
 ## Infosys SP / DSE technical interview
 
@@ -21,9 +38,9 @@ interview followed by an HR round. Public candidate reports from 2025 and 2026 d
 
 * Two easy-to-medium algorithm problems solved live on a shared screen. Practise them aloud from the notes still
   marked `Needs review`, using the [mock interview protocol](Mock_Interview.md).
-* OOP concepts with code: [OOP.md](OOP.md).
-* Database theory and SQL queries: [SQL.md](SQL.md) and [DBMS_and_OS.md](DBMS_and_OS.md).
-* Operating system basics, occasionally: [DBMS_and_OS.md](DBMS_and_OS.md#operating-systems).
+* OOP concepts with code: [OOP](OOP/README.md).
+* Database theory and SQL queries: [SQL](SQL/README.md) and [DBMS](DBMS/README.md).
+* Operating system basics, occasionally: [Operating Systems](OS/README.md).
 * Questions about your resume and projects, plus scenario questions: [Projects.md](Projects.md).
 
 These descriptions come from unofficial guides and candidate reports, and the mix varies by interviewer and

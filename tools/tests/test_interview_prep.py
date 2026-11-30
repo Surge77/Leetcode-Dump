@@ -1,13 +1,43 @@
-"""Runnable examples must actually run (each block carries its own asserts): Interview_Prep pages and the
-template on every pattern page (<Folder>/README.md)."""
+"""Runnable examples must actually run (each block carries its own asserts): Interview_Prep pages, concept notes
+and the template on every pattern page (<Folder>/README.md). Concept notes must follow their format."""
 import json
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-RUNNABLE = ("Low_Level_Design.md", "Language_Internals.md")
+sys.path.insert(0, str(REPO / "tools"))
+
+import new_note  # noqa: E402
+from notebook import concepts  # noqa: E402
+
+PREP = REPO / "Interview_Prep"
 BLOCK_RE = re.compile(r"^```python\n(.*?)^```", re.S | re.M)
+JAVA_RE = re.compile(r"^```java\n(.*?)^```", re.S | re.M)
+JAVA_TIMEOUT = 60
+
+
+def runnable_pages():
+    """Pages whose python blocks must run: two single pages plus every concept note that has any."""
+    pages = [PREP / "Low_Level_Design.md", PREP / "Language_Internals.md"]
+    return pages + [p for p in concepts.concept_paths() if BLOCK_RE.search(p.read_text(encoding="utf-8"))]
+
+
+def run_java(code, workdir):
+    """Compile and run one self-contained `class Main` block with assertions on; return (ok, output)."""
+    if not re.search(r"\bclass Main\b", code):
+        return False, "a java block must define class Main with a main method"
+    source = Path(workdir) / "Main.java"
+    source.write_text(code, encoding="utf-8")
+    for cmd in (["javac", "-d", str(workdir), str(source)], ["java", "-ea", "-cp", str(workdir), "Main"]):
+        done = subprocess.run(cmd, capture_output=True, text=True, timeout=JAVA_TIMEOUT)
+        if done.returncode:
+            return False, done.stdout + done.stderr
+    return True, ""
 
 
 class PatternTemplatesTest(unittest.TestCase):
@@ -23,12 +53,142 @@ class PatternTemplatesTest(unittest.TestCase):
 
 class RunnableExamplesTest(unittest.TestCase):
     def test_every_python_block_runs(self):
-        for name in RUNNABLE:
-            blocks = BLOCK_RE.findall((REPO / "Interview_Prep" / name).read_text(encoding="utf-8"))
+        for page in runnable_pages():
+            name = page.relative_to(PREP).as_posix()
+            blocks = BLOCK_RE.findall(page.read_text(encoding="utf-8"))
             self.assertTrue(blocks, f"{name} has no python blocks")
             for i, code in enumerate(blocks):
                 with self.subTest(page=name, block=i):
                     exec(compile(code, f"{name} block {i}", "exec"), {"__name__": f"prep_{i}"})
+
+    @unittest.skipUnless(shutil.which("javac"), "no JDK on PATH")
+    def test_every_java_block_in_a_concept_note_runs(self):
+        for page in concepts.concept_paths():
+            for i, code in enumerate(JAVA_RE.findall(page.read_text(encoding="utf-8"))):
+                with self.subTest(page=page.name, block=i), tempfile.TemporaryDirectory() as tmp:
+                    ok, out = run_java(code, tmp)
+                    self.assertTrue(ok, out)
+
+    @unittest.skipUnless(shutil.which("javac"), "no JDK on PATH")
+    def test_the_java_runner_catches_a_failed_assert(self):
+        passing = "class Main { public static void main(String[] a) { assert 1 + 1 == 2; } }"
+        failing = "class Main { public static void main(String[] a) { assert 1 + 1 == 3 : \"math\"; } }"
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(run_java(passing, tmp), (True, ""))
+        with tempfile.TemporaryDirectory() as tmp:
+            ok, out = run_java(failing, tmp)
+            self.assertFalse(ok)
+            self.assertIn("AssertionError", out)
+        self.assertFalse(run_java("class Other {}", ".")[0])
+
+
+STUB = """# Deadlocks
+
+**Subject:** Operating Systems · **Status:** Stub · **Asked by:** service
+
+## One-Minute Answer
+
+Not written yet.
+
+## Core Idea
+
+Not written yet.
+
+## Details
+
+Not written yet.
+
+## Interview Questions
+
+### Q: State the four conditions.
+
+Not answered yet.
+
+## Gotchas
+
+Not written yet.
+
+## Where I Used It
+
+Not yet.
+
+## Related
+
+* [Operating Systems index](README.md)
+
+## Sources
+
+Galvin, ch. 8.
+"""
+
+
+def draft(questions=3):
+    qs = "\n\n".join(f"### Q: Question {i}?\n\nAn answer." for i in range(questions))
+    text = STUB.replace("Status:** Stub", "Status:** Draft").replace("Not written yet.", "Written.")
+    return re.sub(r"### Q: State the four conditions\.\n\nNot answered yet\.", qs, text)
+
+
+class ConceptLintTest(unittest.TestCase):
+    def test_the_repo_concept_notes_are_well_formed(self):
+        self.assertEqual(concepts.concept_errors(), [])
+        self.assertGreater(len(concepts.concept_paths()), 50)
+
+    def test_a_stub_may_hold_placeholders(self):
+        self.assertEqual(concepts.note_errors("x.md", STUB), [])
+
+    def test_a_draft_needs_questions_and_no_placeholders(self):
+        self.assertEqual(concepts.note_errors("x.md", draft()), [])
+        errors = concepts.note_errors("x.md", draft(questions=2))
+        self.assertTrue(any("at least 3" in e for e in errors), errors)
+        errors = concepts.note_errors("x.md", draft() + "\nNot answered yet.\n")
+        self.assertTrue(any("placeholder" in e for e in errors), errors)
+
+    def test_format_errors_are_reported(self):
+        self.assertTrue(any("missing section(s) Gotchas" in e
+                            for e in concepts.note_errors("x.md", STUB.replace("## Gotchas", "## Traps"))))
+        swapped = STUB.replace("## Core Idea", "## TMP").replace("## One-Minute Answer", "## Core Idea")
+        swapped = swapped.replace("## TMP", "## One-Minute Answer")
+        self.assertTrue(any("order" in e for e in concepts.note_errors("x.md", swapped)))
+        self.assertTrue(any("status" in e for e in concepts.note_errors("x.md", STUB.replace("Stub", "Done"))))
+        self.assertTrue(any("emoji" in e for e in concepts.note_errors("x.md", STUB + "✅\n")))
+        self.assertTrue(any("Subject" in e for e in concepts.note_errors("x.md", STUB.replace("**Subject:**", "S:"))))
+
+    def test_the_readme_must_list_every_note_with_its_status(self):
+        with tempfile.TemporaryDirectory(dir=REPO) as tmp:
+            folder = Path(tmp)
+            note = folder / "07_Deadlocks.md"
+            note.write_text(STUB, encoding="utf-8")
+            readme = folder / "README.md"
+            readme.write_text("| 07 | [Deadlocks](07_Deadlocks.md) | Stub | service |\n", encoding="utf-8")
+            self.assertEqual(concepts.readme_errors(folder, {note: "Stub"}), [])
+            self.assertIn("as Stub, the note says Draft", concepts.readme_errors(folder, {note: "Draft"})[0])
+            self.assertIn("does not list", concepts.readme_errors(folder, {folder / "08_X.md": "Stub"})[0])
+            note.unlink()
+            self.assertIn("does not exist", concepts.readme_errors(folder, {})[0])
+
+
+class ConceptScaffoldTest(unittest.TestCase):
+    def test_creates_a_stub_and_lists_it_in_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            folder = repo / "Interview_Prep" / "OS"
+            folder.mkdir(parents=True)
+            (folder / "README.md").write_text(
+                "# Operating Systems\n\n| # | Topic | Status | Asked by |\n|---|---|---|---|\n"
+                "| 01 | [A](01_A.md) | Stub | both |\n| 03 | [C](03_C.md) | Stub | both |\n", encoding="utf-8")
+            note = new_note.scaffold_concept("OS", 2, "Processes & Threads!", "service", repo=repo)
+            self.assertEqual(note.name, "02_Processes_Threads.md")
+            text = note.read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("# Processes & Threads!\n\n**Subject:** Operating Systems · "
+                                            "**Status:** Stub · **Asked by:** service\n"), text)
+            self.assertEqual(concepts.note_errors("n.md", text), [])
+            rows = [line for line in (folder / "README.md").read_text(encoding="utf-8").split("\n")
+                    if line.startswith("| 0")]
+            self.assertEqual([r[2:4] for r in rows], ["01", "02", "03"])
+            with self.assertRaises(SystemExit):
+                new_note.scaffold_concept("OS", 2, "Again", repo=repo)
+            with self.assertRaises(SystemExit):
+                new_note.scaffold_concept("Biology", 1, "Cells", repo=repo)
 
 
 if __name__ == "__main__":

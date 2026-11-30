@@ -7,6 +7,13 @@ It writes <Folder>/<N>.<Title>.md from LeetcodeTemplates/ActiveTemplate.md and a
 tools/verify/tests_<folder>.py that raises until you replace it with real checks, so a note can never land
 without tests. Then: write the note and both solutions, write the checks, run
 `python tools/verify/verify.py N` and `python tools/build_index.py`.
+
+Concept notes (Interview_Prep/<Subject>/, see tools/notebook/concepts.py) use the `concept` subcommand:
+
+    python tools/new_note.py concept OS 12 "Virtualization and Containers" --asked both
+
+It writes Interview_Prep/<Subject>/NN_Title.md from LeetcodeTemplates/ConceptTemplate.md as a Stub and adds its
+row to the subject README's topic table.
 """
 import argparse
 import re
@@ -16,9 +23,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from notebook.concepts import ASKED_BY, PREP_DIR, SUBJECTS  # noqa: E402
 from notebook.model import DIFFICULTIES, REPO, check_tags, leetcode_slug, note_paths, taxonomy  # noqa: E402
 
 TEMPLATE = REPO / "LeetcodeTemplates" / "ActiveTemplate.md"
+CONCEPT_TEMPLATE = REPO / "LeetcodeTemplates" / "ConceptTemplate.md"
 VERIFY = REPO / "tools" / "verify"
 STUB = '''
 
@@ -36,6 +45,45 @@ def _(h):
 def file_name(number, title):
     cleaned = re.sub(r"[^\w()'.-]+", "_", title.strip()).strip("_")
     return f"{number}.{cleaned}.md"
+
+
+def fill(template, values):
+    text = template.read_text(encoding="utf-8")
+    for key, value in values.items():
+        text = text.replace("{{" + key + "}}", value)
+    return text
+
+
+def concept_file_name(nn, title):
+    return f"{nn:02d}_{re.sub(r'[^0-9A-Za-z]+', '_', title).strip('_')}.md"
+
+
+def scaffold_concept(subject, nn, title, asked="both", repo=REPO):
+    """Create a Stub concept note and list it in the subject README; return its path. SystemExit on bad input."""
+    if subject not in SUBJECTS:
+        raise SystemExit(f"subject must be one of {SUBJECTS}")
+    if asked not in ASKED_BY:
+        raise SystemExit(f"--asked must be one of {ASKED_BY}")
+    folder = Path(repo) / PREP_DIR / subject
+    readme = folder / "README.md"
+    if not readme.exists():
+        raise SystemExit(f"{readme.relative_to(repo).as_posix()} is missing")
+    taken = sorted(folder.glob(f"{nn:02d}_*.md"))
+    if taken:
+        raise SystemExit(f"{nn:02d} is taken: {taken[0].relative_to(repo).as_posix()}")
+    note = folder / concept_file_name(nn, title)
+    lines = readme.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
+    heading = lines[0].removeprefix("# ")
+    text = fill(CONCEPT_TEMPLATE, {"title": title, "subject": heading, "asked": asked})
+    note.write_text(text, encoding="utf-8", newline="\n")
+    rows = [i for i, line in enumerate(lines) if re.match(r"^\| \d\d \| \[", line)]
+    row = f"| {nn:02d} | [{title}]({note.name}) | Stub | {asked} |"
+    after = max((i for i in rows if lines[i][2:4] < f"{nn:02d}"), default=rows[0] - 1 if rows else None)
+    if after is None:
+        raise SystemExit(f"{readme.relative_to(repo).as_posix()} has no topic table")
+    lines.insert(after + 1, row)
+    readme.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    return note
 
 
 def slug_of(title):
@@ -57,10 +105,8 @@ def scaffold(number, title, difficulty, folder, tags, slug=None, repo=REPO, veri
     if existing:
         raise SystemExit(f"#{number} already has a note: {existing[0].relative_to(repo).as_posix()}")
     note = repo / folder / file_name(number, title)
-    text = TEMPLATE.read_text(encoding="utf-8")
-    for key, value in {"number": str(number), "title": title, "slug": slug or slug_of(title),
-                       "difficulty": difficulty, "tags": ", ".join(tags)}.items():
-        text = text.replace("{{" + key + "}}", value)
+    text = fill(TEMPLATE, {"number": str(number), "title": title, "slug": slug or slug_of(title),
+                           "difficulty": difficulty, "tags": ", ".join(tags)})
     note.parent.mkdir(parents=True, exist_ok=True)
     note.write_text(text, encoding="utf-8", newline="\n")
     tests = tests_file(folder, verify_dir)
@@ -72,7 +118,23 @@ def scaffold(number, title, difficulty, folder, tags, slug=None, repo=REPO, veri
     return note, tests
 
 
+def concept_main(argv):
+    p = argparse.ArgumentParser(prog="new_note.py concept", description="Create a Stub concept note.")
+    p.add_argument("subject", choices=SUBJECTS)
+    p.add_argument("nn", type=int, help="two-digit position in the subject (01, 02, ...)")
+    p.add_argument("title")
+    p.add_argument("--asked", default="both", choices=ASKED_BY)
+    args = p.parse_args(argv)
+    note = scaffold_concept(args.subject, args.nn, args.title, args.asked)
+    print(f"created {note.relative_to(REPO).as_posix()} (Stub) and listed it in the subject README\n"
+          "next: write it, set Status to Draft, then `python tools/build_index.py --check`")
+    return 0
+
+
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["concept"]:
+        return concept_main(argv[1:])
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("number", type=int)
     p.add_argument("title")

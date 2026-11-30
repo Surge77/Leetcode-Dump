@@ -31,7 +31,7 @@ Browsable version: <https://surge77.github.io/Leetcode-Dump/> (rebuilt from `mas
 | [`INDEX.md`](INDEX.md) | Every note, grouped by folder. Also by sheet ([`SHEETS.md`](SHEETS.md)), tag ([`TAGS.md`](TAGS.md)) and company ([`COMPANIES.md`](COMPANIES.md)). |
 | [`DP_Classics/`](DP_Classics/README.md) | Striver's DP series (DP 1-56) mapped lecture by lecture to notes, plus notes for its 16 GeeksforGeeks-only problems (0/1 knapsack, matrix chain multiplication, boolean parenthesization...). |
 | [`Infosys_SP_DSE/`](Infosys_SP_DSE/README.md) | Ten mock tests of original stdin/stdout problems, with reference solutions and an offline judge. |
-| [`Interview_Prep/`](Interview_Prep/README.md) | System design, low-level design, OOP, DBMS and OS, networks, SQL, language internals, behavioral questions. |
+| [`Interview_Prep/`](Interview_Prep/README.md) | CS fundamentals (DBMS, SQL, OOP, operating systems, networks, system design) as one note per topic, plus low-level design, language internals, projects and behavioral questions. |
 | [`LeetcodeTemplates/`](LeetcodeTemplates/ActiveTemplate.md) | The note template. |
 | `tools/` | The drill, note linter and index generator, verification harness, mock judge and site builder. |
 

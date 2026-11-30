@@ -10,7 +10,7 @@ Machine-coding rounds (common at Indian product companies) give you 60–120 min
 4. **Code the happy path end to end first**, then validation and errors (custom exceptions, not prints).
 5. **Demo it** with a short driver, and say what you'd add next (concurrency, persistence, tests).
 
-Signals graders look for: small classes with one job, no god class, enums instead of magic strings, dependency injection for strategies, meaningful errors, and code that's easy to extend without editing existing classes (open/closed). SOLID and the four pillars are in [OOP.md](OOP.md).
+Signals graders look for: small classes with one job, no god class, enums instead of magic strings, dependency injection for strategies, meaningful errors, and code that's easy to extend without editing existing classes (open/closed). SOLID and the four pillars are in [OOP](OOP/README.md).
 
 ## Design Patterns You Will Actually Use
 

@@ -15,32 +15,89 @@ Two indices move monotonically, so each element is visited O(1) times: O(n) inst
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. Opposite ends (sorted input)
+
 ```python
 def pair_with_sum(sorted_nums, k):
-    lo, hi = 0, len(sorted_nums) - 1
-    while lo < hi:
-        s = sorted_nums[lo] + sorted_nums[hi]
-        if s == k:
+    lo, hi = 0, len(sorted_nums) - 1  # (1)
+    while lo < hi:  # (2)
+        s = sorted_nums[lo] + sorted_nums[hi]  # (3)
+        if s == k:  # (4)
             return lo, hi
-        if s < k:
-            lo += 1  # need a bigger sum
-        else:
+        if s < k:  # (5)
+            lo += 1
+        else:  # (6)
             hi -= 1
-    return None
-
-
-def remove_duplicates(nums):
-    write = 0
-    for read in range(len(nums)):
-        if read == 0 or nums[read] != nums[read - 1]:
-            nums[write] = nums[read]
-            write += 1
-    return write  # nums[:write] is the answer
+    return None  # (7)
 
 
 assert pair_with_sum([1, 3, 4, 6, 9], 10) == (0, 4)
+assert pair_with_sum([1, 3, 4, 6, 9], 13) == (2, 4)
+assert pair_with_sum([1, 2], 9) is None
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Start at both ends | The smallest and the largest value; moving inward can reach every pair that still matters. |
+| 2 | Loop while two indices remain | `<`, not `<=`: a pair needs two different indices. |
+| 3 | Sum of the current pair | One comparison with `k` decides which pointer moves. |
+| 4 | Found it | Return the indices (or record the pair and keep going if all pairs are wanted). |
+| 5 | Too small: move `lo` right | `hi` is already the largest value left, so `sorted_nums[lo]` cannot be in any answer. Drop it. |
+| 6 | Too big: move `hi` left | The mirror: `lo` is the smallest value left, so `sorted_nums[hi]` cannot be in any answer. |
+| 7 | Pointers met | Every value was dropped for a reason, so no pair exists. |
+
+Trace, `k = 13` on `[1, 3, 4, 6, 9]`:
+
+| lo | hi | s | action |
+|---|---|---|---|
+| 0 | 4 | 1 + 9 = 10 | too small, `lo = 1` |
+| 1 | 4 | 3 + 9 = 12 | too small, `lo = 2` |
+| 2 | 4 | 4 + 9 = 13 | found **(2, 4)** |
+
+### B. Same direction (read and write pointers)
+
+```python
+def remove_duplicates(nums):
+    write = 0  # (1)
+    for read in range(len(nums)):  # (2)
+        if read == 0 or nums[read] != nums[read - 1]:  # (3)
+            nums[write] = nums[read]  # (4)
+            write += 1  # (5)
+    return write  # (6)
+
+
 assert remove_duplicates([1, 1, 2, 3, 3]) == 3
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | `write` = next free slot of the kept part | `nums[:write]` is always the answer so far. |
+| 2 | `read` visits every element once | O(n), in place, no second array. |
+| 3 | Keep rule | Sorted input puts duplicates side by side, so "differs from the previous one" means "first of its value". `nums[read - 1]` is still the original value because `write` never passes `read`. |
+| 4 | Copy the kept value into the free slot | Overwrites only positions already read. |
+| 5 | The kept part grows by one | |
+| 6 | Return the kept length | The caller reads `nums[:write]`. |
+
+Trace on `[1, 1, 2, 3, 3]`:
+
+| read | value | keep? | nums after | write |
+|---|---|---|---|---|
+| 0 | 1 | yes (first) | [1, 1, 2, 3, 3] | 1 |
+| 1 | 1 | no | [1, 1, 2, 3, 3] | 1 |
+| 2 | 2 | yes | [1, 2, 2, 3, 3] | 2 |
+| 3 | 3 | yes | [1, 2, 3, 3, 3] | 3 |
+| 4 | 3 | no | [1, 2, 3, 3, 3] | **3** |
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| Move rule | A: lines 5-6 | sum vs target (Two Sum II); move the **shorter** wall (Container With Most Water); move both when characters match (Valid Palindrome) |
+| Outer loop | before A | 3Sum: fix `i`, run A on `i + 1..n - 1`, skip equal neighbours after a hit |
+| Keep rule | B: line 3 | `nums[read] != val` (Remove Element); `nums[read] != 0` (Move Zeroes); allow two copies: compare with `nums[write - 2]` |
+| Speed | lists | fast moves 2, slow moves 1: middle node, cycle detection |
 
 ## Pitfalls
 

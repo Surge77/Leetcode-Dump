@@ -14,26 +14,58 @@ Grow the right edge one step at a time; while the window breaks the rule, shrink
 
 ## Template
 
+Every line that matters is numbered; the table under the code says what it does and why it is written that way.
+
 ```python
 from collections import defaultdict
 
 
 def longest_with_at_most_k_distinct(s, k):
-    count, best, left = defaultdict(int), 0, 0
-    for right, ch in enumerate(s):
-        count[ch] += 1
-        while len(count) > k:  # invalid: shrink from the left
-            count[s[left]] -= 1
+    count, best, left = defaultdict(int), 0, 0  # (1)
+    for right, ch in enumerate(s):  # (2)
+        count[ch] += 1  # (3)
+        while len(count) > k:  # (4)
+            count[s[left]] -= 1  # (5)
             if count[s[left]] == 0:
-                del count[s[left]]
-            left += 1
-        best = max(best, right - left + 1)
+                del count[s[left]]  # (6)
+            left += 1  # (7)
+        best = max(best, right - left + 1)  # (8)
     return best
 
 
 assert longest_with_at_most_k_distinct("eceba", 2) == 3
 assert longest_with_at_most_k_distinct("aa", 1) == 2
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Window state, answer, left edge | The window is always `s[left..right]`; `count` describes exactly the characters inside it. |
+| 2 | Move the right edge one step | Every substring has a right end, so trying each `right` covers all of them. |
+| 3 | **Add** the new character to the state | The window just grew by one character. |
+| 4 | **While** the window breaks the rule | `while`, not `if`: removing one character may not be enough to make it valid again. |
+| 5 | **Remove** `s[left]` from the state | The mirror of line 3: whatever is added on the right is undone on the left. |
+| 6 | Delete keys whose count reaches 0 | Otherwise `len(count)` still counts a character that has left the window. |
+| 7 | Shrink from the left | `left` only moves forward, so lines 5-7 run at most n times in total: O(n) overall. |
+| 8 | Measure the window | Here the window is valid. Both ends are inclusive, hence `+ 1`. |
+
+### Trace: `s = "eceba"`, `k = 2`
+
+| right | ch | count after line 3 | shrink? | left | window | best |
+|---|---|---|---|---|---|---|
+| 0 | e | {e:1} | no | 0 | e | 1 |
+| 1 | c | {e:1, c:1} | no | 0 | ec | 2 |
+| 2 | e | {e:2, c:1} | no | 0 | ece | 3 |
+| 3 | b | {e:2, c:1, b:1} | yes: drop e, then c | 2 | eb | 3 |
+| 4 | a | {e:1, b:1, a:1} | yes: drop e | 3 | ba | **3** |
+
+### The slots each problem fills in
+
+| Slot | Lines | Question to ask | Examples |
+|---|---|---|---|
+| State | 1, 3, 5, 6 | What do I need to know about the window? | char counts, running sum, last index of each char |
+| Invalid when | 4 | What rule must the window obey? | `len(count) > k`, `total > target`, `window - max_freq > k` |
+| Answer | 8 | Longest, shortest or how many? | longest: update after the `while`; shortest: update **inside** it; count: `ans += right - left + 1` |
+| Fixed size k | 4 | Is the window length given? | replace the `while` with `if right - left + 1 > k:` (exactly one step) |
 
 ## Pitfalls
 

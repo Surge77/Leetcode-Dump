@@ -14,32 +14,104 @@ Precompute running totals so any range sum is one subtraction; difference arrays
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. Range sums
+
+```python
+def build_prefix(nums):
+    prefix = [0] * (len(nums) + 1)  # (1)
+    for i, x in enumerate(nums):
+        prefix[i + 1] = prefix[i] + x  # (2)
+    return prefix
+
+
+def range_sum(prefix, l, r):  # sum of nums[l..r], both ends included
+    return prefix[r + 1] - prefix[l]  # (3)
+
+
+p = build_prefix([3, 1, 4, 1, 5])
+assert p == [0, 3, 4, 8, 9, 14]
+assert range_sum(p, 1, 3) == 6 and range_sum(p, 0, 4) == 14
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | One extra slot, `prefix[0] = 0` | `prefix[i]` = sum of the first `i` elements; the empty prefix makes ranges that start at 0 need no special case. |
+| 2 | Each prefix extends the previous one | Shifted by one: `prefix[i + 1]` includes `nums[i]`. |
+| 3 | Range sum = two prefixes subtracted | Sum of the first `r + 1` minus sum of the first `l` leaves exactly `nums[l..r]`. O(1) per query. |
+
+### B. Count subarrays with sum k (prefix sum + hash map)
+
 ```python
 from collections import defaultdict
-from itertools import accumulate
 
 
 def subarrays_with_sum(nums, k):
-    seen, run, total = defaultdict(int), 0, 0
-    seen[0] = 1  # the empty prefix
-    for x in nums:
-        run += x
-        total += seen[run - k]
-        seen[run] += 1
+    seen, run, total = defaultdict(int), 0, 0  # (1)
+    seen[0] = 1  # (2)
+    for x in nums:  # (3)
+        run += x  # (4)
+        total += seen[run - k]  # (5)
+        seen[run] += 1  # (6)
     return total
 
 
-def apply_range_adds(n, updates):  # (l, r, v): add v to every index in [l, r]
-    diff = [0] * (n + 1)
-    for l, r, v in updates:
-        diff[l] += v
-        diff[r + 1] -= v
-    return list(accumulate(diff))[:n]
-
-
 assert subarrays_with_sum([1, 1, 1], 2) == 2
+assert subarrays_with_sum([1, -1, 0], 0) == 3
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | `seen[p]` = how many earlier prefixes summed to `p` | `run` is the prefix sum so far, `total` the answer. |
+| 2 | The empty prefix exists | Without it, subarrays that start at index 0 are never counted. |
+| 3 | `x` is the right end of the subarray | Count, for each right end, how many left ends work. |
+| 4 | Prefix sum up to and including `x` | |
+| 5 | **The key line** | A subarray ending here sums to `k` exactly when an earlier prefix equals `run - k` (because `run - earlier = k`). Each such prefix is one subarray. |
+| 6 | Store this prefix **after** counting | Storing first would let the prefix pair with itself: an empty subarray when `k = 0`. |
+
+Trace, `k = 2` on `[1, 1, 1]`:
+
+| x | run | look up `run - k` | found | total | seen after |
+|---|---|---|---|---|---|
+| (start) | 0 | | | 0 | {0:1} |
+| 1 | 1 | -1 | 0 | 0 | {0:1, 1:1} |
+| 1 | 2 | 0 | 1 | 1 | {0:1, 1:1, 2:1} |
+| 1 | 3 | 1 | 1 | **2** | {0:1, 1:1, 2:1, 3:1} |
+
+### C. Many range updates (difference array)
+
+```python
+from itertools import accumulate
+
+
+def apply_range_adds(n, updates):  # (l, r, v): add v to every index in [l, r]
+    diff = [0] * (n + 1)  # (1)
+    for l, r, v in updates:
+        diff[l] += v  # (2)
+        diff[r + 1] -= v  # (3)
+    return list(accumulate(diff))[:n]  # (4)
+
+
 assert apply_range_adds(5, [(1, 3, 2), (2, 4, 1)]) == [0, 2, 3, 3, 1]
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | n + 1 slots | So `r + 1` is a valid index even when `r = n - 1`. |
+| 2 | "From `l` on, everything is `v` higher" | One write instead of `r - l + 1`. |
+| 3 | "From `r + 1` on, undo it" | The increase stops after `r`. |
+| 4 | A running sum turns the markers into values | Each position adds up every start before it minus every stop before it. The extra slot is dropped. |
+
+Trace: after both updates `diff = [0, 2, 1, 0, -2, -1]`; running sums `[0, 2, 3, 3, 1, 0]`; first 5 → **[0, 2, 3, 3, 1]**.
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| What runs | B: line 4 | the sum; the count of odd numbers (Nice Subarrays); `+1 / -1` balance (Contiguous Array); `run % k` (Subarray Sums Divisible by K) |
+| What to look up | B: line 5 | `run - k`; the same remainder `run % k`; the same balance |
+| What the map stores | B: lines 1, 6 | a **count** to count subarrays; the **first index** to find the longest one (store only if absent, length = `i - first[...]`) |
 
 ## Pitfalls
 

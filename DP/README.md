@@ -14,42 +14,141 @@ Define the **state** (what you need to know to finish from here), the **transiti
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. Bottom-up table, then two variables (House Robber)
+
 ```python
-from bisect import bisect_left
+def rob(houses):
+    n = len(houses)
+    dp = [0] * (n + 1)  # (1)
+    for i in range(1, n + 1):  # (2)
+        skip = dp[i - 1]  # (3)
+        take = houses[i - 1] + (dp[i - 2] if i >= 2 else 0)  # (4)
+        dp[i] = max(skip, take)  # (5)
+    return dp[n]  # (6)
+
+
+def rob_two_vars(houses):
+    prev2, prev1 = 0, 0  # (7)
+    for x in houses:
+        prev2, prev1 = prev1, max(prev1, prev2 + x)  # (8)
+    return prev1
+
+
+assert rob([2, 7, 9, 3, 1]) == 12 and rob_two_vars([2, 7, 9, 3, 1]) == 12
+assert rob([5]) == 5 and rob_two_vars([]) == 0
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | `dp[i]` = best total using the **first i houses** | Size n + 1 so `dp[0]` means "no houses", which is 0. |
+| 2 | Fill from small to large | `dp[i]` needs `dp[i - 1]` and `dp[i - 2]`, so those must already be filled. |
+| 3 | Choice 1: skip house `i` | Then the best is whatever the first `i - 1` houses give. |
+| 4 | Choice 2: rob house `i` | Its neighbour is off limits, so add the best of the first `i - 2` houses. House `i` is `houses[i - 1]` because of the shift by one. |
+| 5 | Take the better choice | This is the recurrence: `dp[i] = max(dp[i-1], houses[i-1] + dp[i-2])`. |
+| 6 | The answer covers all n houses | |
+| 7 | Keep only the last two `dp` values | `prev2 = dp[i - 2]`, `prev1 = dp[i - 1]`: the table is never looked at further back. |
+| 8 | Lines 3-5 in one step | Python evaluates the right side first, so both use the **old** values. |
+
+Trace on `[2, 7, 9, 3, 1]`:
+
+| i | house | skip = dp[i-1] | take = house + dp[i-2] | dp[i] |
+|---|---|---|---|---|
+| 1 | 2 | 0 | 2 + 0 | 2 |
+| 2 | 7 | 2 | 7 + 0 | 7 |
+| 3 | 9 | 7 | 9 + 2 | 11 |
+| 4 | 3 | 11 | 3 + 7 | 11 |
+| 5 | 1 | 11 | 1 + 11 | **12** |
+
+### B. The same recurrence two ways (Coin Change)
+
+```python
 from functools import lru_cache
 
-
-def rob(houses):  # dp[i] = best using the first i houses
-    take, skip = 0, 0
-    for x in houses:
-        take, skip = skip + x, max(take, skip)
-    return max(take, skip)
+INF = float("inf")
 
 
-def coin_change(coins, amount):
+def coin_change(coins, amount):  # top-down: recursion + memo
     @lru_cache(maxsize=None)
-    def best(rest):  # fewest coins for `rest`
-        if rest == 0:
+    def best(rest):  # (1)
+        if rest == 0:  # (2)
             return 0
-        options = [best(rest - c) for c in coins if c <= rest]
-        return 1 + min(options) if options else float("inf")
+        options = [best(rest - c) for c in coins if c <= rest]  # (3)
+        return 1 + min(options) if options else INF  # (4)
 
     answer = best(amount)
-    return -1 if answer == float("inf") else answer
+    return -1 if answer == INF else answer  # (5)
 
 
-def lis_length(nums):  # O(n log n): tails[k] = smallest tail of an increasing run of length k + 1
-    tails = []
-    for x in nums:
-        i = bisect_left(tails, x)
-        tails[i:i + 1] = [x]
-    return len(tails)
+def coin_change_table(coins, amount):  # bottom-up: the same recurrence as a loop
+    dp = [0] + [INF] * amount  # (6)
+    for rest in range(1, amount + 1):  # (7)
+        for c in coins:
+            if c <= rest:
+                dp[rest] = min(dp[rest], dp[rest - c] + 1)  # (8)
+    return -1 if dp[amount] == INF else dp[amount]
 
 
-assert rob([2, 7, 9, 3, 1]) == 12
 assert coin_change([1, 2, 5], 11) == 3 and coin_change([2], 3) == -1
+assert coin_change_table([1, 2, 5], 11) == 3 and coin_change_table([2], 3) == -1
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | State: fewest coins to make `rest` | `lru_cache` remembers each answer, so every `rest` is solved once. |
+| 2 | Base case | Making 0 needs no coins. |
+| 3 | Try every coin as the **last** coin | After using coin `c`, the rest is a smaller version of the same problem. |
+| 4 | One coin plus the best of the rest | No coin fits: impossible, `INF`. `1 + INF` stays `INF`, so impossible paths never win a `min`. |
+| 5 | Translate `INF` to LeetCode's `-1` | |
+| 6 | Same state as line 1, as a table | `dp[0] = 0` is line 2; everything else starts as impossible. |
+| 7 | Small amounts first | `dp[rest]` reads `dp[rest - c]`, which is smaller and already final. |
+| 8 | Lines 3-4 as one update per coin | |
+
+Table for `coins = [1, 2, 5]` (each value is `1 +` the best of `rest - 1`, `rest - 2`, `rest - 5`):
+
+| rest | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| dp | 0 | 1 | 1 | 2 | 2 | 1 | 2 | 2 | 3 | 3 | 2 | **3** |
+
+### C. Longest increasing subsequence in O(n log n)
+
+```python
+from bisect import bisect_left
+
+
+def lis_length(nums):
+    tails = []  # (1)
+    for x in nums:
+        i = bisect_left(tails, x)  # (2)
+        tails[i:i + 1] = [x]  # (3)
+    return len(tails)  # (4)
+
+
 assert lis_length([10, 9, 2, 5, 3, 7, 101, 18]) == 4
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | `tails[k]` = smallest possible last value of an increasing run of length `k + 1` | It is always sorted, which allows the binary search. |
+| 2 | First tail that is `>= x` | `x` can extend every run whose tail is smaller, i.e. the runs before position `i`. |
+| 3 | Append if `i == len(tails)`, else replace | A longer run is found, or a run of the same length now ends lower, leaving more room for later numbers. |
+| 4 | The number of lengths reached | `tails` is not itself an increasing subsequence; only its length is the answer. |
+
+Trace on `[10, 9, 2, 5, 3, 7, 101, 18]`: `[10]` → `[9]` → `[2]` → `[2, 5]` → `[2, 3]` → `[2, 3, 7]` → `[2, 3, 7, 101]` → `[2, 3, 7, 18]`: length **4**.
+
+### The slots each problem fills in
+
+| Slot | Question | Here (House Robber) |
+|---|---|---|
+| State | What does `dp[i]` mean, in one sentence? | best total from the first `i` houses |
+| Choices | What is decided at step `i`? | rob house `i` or skip it |
+| Transition | How do the choices combine smaller states? | `max(dp[i-1], houses[i-1] + dp[i-2])` |
+| Base case | What is the smallest state's answer? | `dp[0] = 0` |
+| Order | Which states must be filled first? | increasing `i` |
+| Answer | Which entry is returned? | `dp[n]` |
+
+Write the six answers as comments first; the code is then a direct translation.
 
 ## Pitfalls
 

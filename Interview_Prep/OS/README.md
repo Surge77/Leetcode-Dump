@@ -8,14 +8,14 @@ Operating systems for the technical round: processes, threads, scheduling, synch
 
 | # | Topic | Status | Asked by |
 |---|---|---|---|
-| 01 | [Kernel, System Calls and OS Structure](01_Kernel_and_System_Calls.md) | Stub | service |
-| 02 | [Processes](02_Processes.md) | Stub | service |
-| 03 | [Threads](03_Threads.md) | Stub | service |
-| 04 | [CPU Scheduling](04_CPU_Scheduling.md) | Stub | service |
-| 05 | [Synchronization](05_Synchronization.md) | Stub | both |
-| 06 | [Classic Synchronization Problems](06_Classic_Sync_Problems.md) | Stub | both |
-| 07 | [Deadlocks](07_Deadlocks.md) | Stub | service |
-| 08 | [Memory Management](08_Memory_Management.md) | Stub | service |
-| 09 | [Virtual Memory](09_Virtual_Memory.md) | Stub | service |
-| 10 | [File Systems and Disk Scheduling](10_File_Systems_and_Disk.md) | Stub | product |
-| 11 | [Inter-Process Communication](11_IPC.md) | Stub | both |
+| 01 | [Kernel, System Calls and OS Structure](01_Kernel_and_System_Calls.md) | Draft | service |
+| 02 | [Processes](02_Processes.md) | Draft | service |
+| 03 | [Threads](03_Threads.md) | Draft | service |
+| 04 | [CPU Scheduling](04_CPU_Scheduling.md) | Draft | service |
+| 05 | [Synchronization](05_Synchronization.md) | Draft | both |
+| 06 | [Classic Synchronization Problems](06_Classic_Sync_Problems.md) | Draft | both |
+| 07 | [Deadlocks](07_Deadlocks.md) | Draft | service |
+| 08 | [Memory Management](08_Memory_Management.md) | Draft | service |
+| 09 | [Virtual Memory](09_Virtual_Memory.md) | Draft | service |
+| 10 | [File Systems and Disk Scheduling](10_File_Systems_and_Disk.md) | Draft | product |
+| 11 | [Inter-Process Communication](11_IPC.md) | Draft | both |

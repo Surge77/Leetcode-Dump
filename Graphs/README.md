@@ -15,47 +15,108 @@ BFS explores level by level (shortest paths in unweighted graphs; multi-source B
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. BFS over a grid (Number of Islands)
+
 ```python
 from collections import deque
 
 
 def num_islands(grid):
-    rows, cols, seen, count = len(grid), len(grid[0]), set(), 0
-    for r in range(rows):
+    rows, cols, seen, count = len(grid), len(grid[0]), set(), 0  # (1)
+    for r in range(rows):  # (2)
         for c in range(cols):
-            if grid[r][c] == "1" and (r, c) not in seen:
-                count += 1
-                q = deque([(r, c)])
+            if grid[r][c] == "1" and (r, c) not in seen:  # (3)
+                count += 1  # (4)
+                q = deque([(r, c)])  # (5)
                 seen.add((r, c))
-                while q:
+                while q:  # (6)
                     i, j = q.popleft()
-                    for ni, nj in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
-                        if 0 <= ni < rows and 0 <= nj < cols and grid[ni][nj] == "1" and (ni, nj) not in seen:
-                            seen.add((ni, nj))  # mark when enqueued, not when dequeued
+                    for ni, nj in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):  # (7)
+                        if not (0 <= ni < rows and 0 <= nj < cols):  # (8)
+                            continue
+                        if grid[ni][nj] == "1" and (ni, nj) not in seen:  # (9)
+                            seen.add((ni, nj))  # (10)
                             q.append((ni, nj))
     return count
 
 
-def topo_order(n, edges):  # Kahn's algorithm; [] if there is a cycle
-    adj, indegree = [[] for _ in range(n)], [0] * n
-    for a, b in edges:
+assert num_islands(["110", "010", "001"]) == 2
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Grid size, visited set, answer | Each cell is a node; `seen` stops a cell from being processed twice. |
+| 2 | Scan every cell | An island can start anywhere; the scan finds every one. |
+| 3 | Land that no earlier BFS reached | It belongs to an island not counted yet. |
+| 4 | Count it now | The BFS below marks the rest of this island, so the scan will not count it again. |
+| 5 | Start the BFS from this cell, marked | Mark when a cell **enters** the queue, never later. |
+| 6 | Process cells until the island is exhausted | `popleft` gives first in, first out: level by level. |
+| 7 | The four neighbours | The neighbour rule is the only grid-specific line; diagonals would add four more pairs. |
+| 8 | Skip cells off the grid | Check bounds **before** indexing `grid`; otherwise -1 wraps around in Python. |
+| 9 | Unvisited land joins this island | |
+| 10 | Mark on enqueue | Marking on dequeue lets the same cell enter the queue from several neighbours. |
+
+Trace on `["110", "010", "001"]`:
+
+| step | event | queue after | count |
+|---|---|---|---|
+| 1 | scan finds new land (0,0) | [(0,0)] | 1 |
+| 2 | pop (0,0), add (0,1) | [(0,1)] | 1 |
+| 3 | pop (0,1), add (1,1) | [(1,1)] | 1 |
+| 4 | pop (1,1), no new land | [] | 1 |
+| 5 | scan skips (0,1), (1,1): already seen; finds new land (2,2) | [(2,2)] | 2 |
+| 6 | pop (2,2), no new land | [] | **2** |
+
+### B. Topological sort (Kahn's algorithm)
+
+```python
+from collections import deque
+
+
+def topo_order(n, edges):  # (a, b) means a must come before b; [] if there is a cycle
+    adj, indegree = [[] for _ in range(n)], [0] * n  # (1)
+    for a, b in edges:  # (2)
         adj[a].append(b)
         indegree[b] += 1
-    q = deque(i for i in range(n) if indegree[i] == 0)
+    q = deque(i for i in range(n) if indegree[i] == 0)  # (3)
     order = []
-    while q:
+    while q:  # (4)
         u = q.popleft()
         order.append(u)
-        for v in adj[u]:
+        for v in adj[u]:  # (5)
             indegree[v] -= 1
-            if indegree[v] == 0:
+            if indegree[v] == 0:  # (6)
                 q.append(v)
-    return order if len(order) == n else []
+    return order if len(order) == n else []  # (7)
 
 
-assert num_islands(["110", "010", "001"]) == 2
+assert topo_order(4, [(0, 1), (0, 2), (1, 3), (2, 3)]) == [0, 1, 2, 3]
 assert topo_order(3, [(0, 1), (1, 2)]) == [0, 1, 2] and topo_order(2, [(0, 1), (1, 0)]) == []
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Adjacency list and in-degree per node | `indegree[v]` = how many nodes must still come before `v`. |
+| 2 | Build both from the edge list | Edge `a → b`: `b` waits for `a`. |
+| 3 | Start with nodes that wait for nothing | They can go first, in any order. |
+| 4 | Take a ready node and place it next | Everything it waited for is already in `order`. |
+| 5 | `u` is placed: its successors wait for one fewer | |
+| 6 | Nothing left to wait for: ready | Each node enters the queue exactly once, when its last prerequisite is placed. |
+| 7 | Some nodes never became ready: a cycle | Nodes on a cycle wait for each other forever, so they never reach in-degree 0. |
+
+Trace, edges `0→1, 0→2, 1→3, 2→3`: in-degrees `[0, 1, 1, 2]`, queue `[0]` → place 0 (1 and 2 become ready) → place 1 (3 waits for 1 more) → place 2 (3 ready) → place 3: **[0, 1, 2, 3]**.
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| What a node is | A: line 1 | a cell, a course, a word, a lock combination |
+| Neighbours | A: line 7 | 4 directions, adjacency list, words one letter apart |
+| Start | A: line 5 | one source; **all** sources at once (Rotting Oranges, 01 Matrix) |
+| What to record | A: lines 4, 10 | a count, a distance per level (process `len(q)` items per round), a parent |
+| Order constraints | B | prerequisites, build order, alien dictionary |
 
 ## Pitfalls
 

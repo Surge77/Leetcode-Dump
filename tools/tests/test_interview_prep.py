@@ -14,12 +14,26 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import new_note  # noqa: E402
 from notebook import concepts  # noqa: E402
+from walkthrough import TEMPLATE_PAGES as ANNOTATED  # noqa: E402  (numbered `# (k)` lines, one row each)
 
 PREP = REPO / "Interview_Prep"
 BLOCK_RE = re.compile(r"^```python\n(.*?)^```", re.S | re.M)
 JAVA_RE = re.compile(r"^```java\n(.*?)^```", re.S | re.M)
 JS_RE = re.compile(r"^```javascript\n(.*?)^```", re.S | re.M)
 JAVA_TIMEOUT = 60
+MARKER_RE = re.compile(r"#\s*\((\d+)\)")
+ROW_NUMBER_RE = re.compile(r"^\|\s*(\d+)\s*\|")
+
+
+def first_table_numbers(text):
+    """The numbers in the first column of the first markdown table in `text`."""
+    lines = text.lstrip("\n").split("\n")
+    table = []
+    for line in lines[lines.index(next(ln for ln in lines if ln.startswith("|"))):]:
+        if not line.startswith("|"):
+            break
+        table.append(line)
+    return [int(m.group(1)) for m in map(ROW_NUMBER_RE.match, table) if m]
 
 
 def runnable_pages():
@@ -58,6 +72,25 @@ class PatternTemplatesTest(unittest.TestCase):
                 self.assertTrue(blocks, f"{folder}/README.md has no template")
                 for code in blocks:
                     exec(compile(code, f"{folder}/README.md", "exec"), {"__name__": f"pattern_{folder}"})
+
+    def test_numbered_template_lines_are_each_explained(self):
+        """A `# (k)` marker in a template block needs row k in the first table after the block, and vice versa."""
+        for folder in ANNOTATED:
+            text = (REPO / folder / "README.md").read_text(encoding="utf-8")
+            self.assertIn("Trace", text, f"{folder}/README.md has no trace")
+            annotated = 0
+            for block in BLOCK_RE.finditer(text):
+                markers = [int(k) for k in MARKER_RE.findall(block.group(1))]
+                if not markers:
+                    continue
+                annotated += 1
+                with self.subTest(folder=folder, block=annotated):
+                    self.assertEqual(markers, list(range(1, len(markers) + 1)), "markers must run 1, 2, 3, ...")
+                    self.assertEqual(first_table_numbers(text[block.end():]), markers)
+            self.assertTrue(annotated, f"{folder}/README.md has no numbered template")
+
+    def test_first_table_numbers_reads_only_the_first_table(self):
+        self.assertEqual(first_table_numbers("\n| # | a |\n|---|---|\n| 1 | x |\n| 2 | y |\n\n| 9 | z |\n"), [1, 2])
 
 
 class RunnableExamplesTest(unittest.TestCase):

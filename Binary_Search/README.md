@@ -14,25 +14,61 @@ Keep an invariant on `[lo, hi]` and halve it every step. For the answer version,
 
 ## Template
 
+Every line that matters is numbered; the table under the code says what it does and why it is written that way.
+
 ```python
 def first_true(lo, hi, feasible):
     """Smallest x in [lo, hi] with feasible(x) True (assumes False...False True...True)."""
-    while lo < hi:
-        mid = (lo + hi) // 2
-        if feasible(mid):
-            hi = mid  # mid might be the answer
+    while lo < hi:  # (1)
+        mid = (lo + hi) // 2  # (2)
+        if feasible(mid):  # (3)
+            hi = mid  # (4)
         else:
-            lo = mid + 1
-    return lo
+            lo = mid + 1  # (5)
+    return lo  # (6)
 
 
 def min_eating_speed(piles, hours):  # Koko Eating Bananas
-    return first_true(1, max(piles), lambda k: sum((p + k - 1) // k for p in piles) <= hours)
+    def feasible(k):  # (7)
+        return sum((p + k - 1) // k for p in piles) <= hours  # (8)
+
+    return first_true(1, max(piles), feasible)  # (9)
 
 
 assert min_eating_speed([3, 6, 7, 11], 8) == 4
 assert first_true(0, 10, lambda x: x * x >= 50) == 8
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Loop while more than one candidate is left | The answer is always inside `[lo, hi]`; when `lo == hi` there is nothing left to decide. |
+| 2 | Middle, rounded down | Rounding down keeps `mid < hi`, so line 4 always shrinks the range. |
+| 3 | Ask the yes/no question at `mid` | The whole problem reduces to this one function. |
+| 4 | Yes: the answer is `mid` or to its left | Keep `mid` (it may be the answer), so `hi = mid`, not `mid - 1`. |
+| 5 | No: the answer is strictly to the right | `mid` is ruled out, so `lo = mid + 1`; this also guarantees progress. |
+| 6 | `lo == hi`: the only candidate left | Choose `hi` so that `feasible(hi)` is surely true, then this is the answer. |
+| 7 | The question: "can she finish at speed `k`?" | Monotonic: if speed `k` works, every faster speed works too. That is what makes binary search valid. |
+| 8 | Hours needed at speed `k` | `(p + k - 1) // k` is `ceil(p / k)` without floats. |
+| 9 | Search range | Speed 1 is the slowest possible; `max(piles)` always works (one pile per hour). |
+
+### Trace: `piles = [3, 6, 7, 11]`, `hours = 8`
+
+| lo | hi | mid | hours at mid | feasible? | action |
+|---|---|---|---|---|---|
+| 1 | 11 | 6 | 1 + 1 + 2 + 2 = 6 | yes | `hi = 6` |
+| 1 | 6 | 3 | 1 + 2 + 3 + 4 = 10 | no | `lo = 4` |
+| 4 | 6 | 5 | 1 + 2 + 2 + 3 = 8 | yes | `hi = 5` |
+| 4 | 5 | 4 | 1 + 2 + 2 + 3 = 8 | yes | `hi = 4` |
+| 4 | 4 | | | | return **4** |
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| Range `[lo, hi]` | line 9 | smallest and largest possible answer: `1..max(piles)`, `max(weights)..sum(weights)` |
+| The question | lines 7-8 | "can she finish in time?", "can we ship within D days?", in a sorted array `nums[i] >= target` |
+| First true or last true | lines 1-5 | maximise instead: search for the first `x` where the answer is **no** and return `x - 1` |
+| Sorted array | | `first_true(0, len(nums), lambda i: i == len(nums) or nums[i] >= target)` is `bisect_left` |
 
 ## Pitfalls
 

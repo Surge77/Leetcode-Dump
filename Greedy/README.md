@@ -13,23 +13,115 @@ Make the locally best choice and never revisit it. It is only correct if an **ex
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. Sort, then pair from both ends (Boats to Save People)
+
+```python
+def min_boats(weights, limit):  # each boat holds at most 2 people, total weight <= limit
+    weights = sorted(weights)  # (1)
+    lo, hi, boats = 0, len(weights) - 1, 0  # (2)
+    while lo <= hi:  # (3)
+        if weights[lo] + weights[hi] <= limit:  # (4)
+            lo += 1
+        hi -= 1  # (5)
+        boats += 1  # (6)
+    return boats
+
+
+assert min_boats([3, 2, 2, 1], 3) == 3
+assert min_boats([3, 5, 3, 4], 5) == 4
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Sort by weight | The heaviest person is the hardest to place; sorting lines everyone up so the lightest and heaviest are at the two ends. |
+| 2 | Lightest at `lo`, heaviest at `hi` | Each round seats the heaviest person still waiting. |
+| 3 | `<=`, not `<` | When `lo == hi`, one person is left and still needs a boat. |
+| 4 | Can the heaviest take the lightest along? | If even the lightest does not fit with them, nobody does, so the heaviest goes alone. Pairing with the lightest never hurts: anyone else who could join them is heavier. |
+| 5 | The heaviest always boards this boat | So `hi` moves every round, with or without a partner. |
+| 6 | One boat per round | |
+
+Trace on `[3, 2, 2, 1]`, `limit = 3`, sorted to `[1, 2, 2, 3]`:
+
+| lo | hi | pair | fits? | boats |
+|---|---|---|---|---|
+| 0 | 3 | 1 + 3 | no: 3 alone | 1 |
+| 0 | 2 | 1 + 2 | yes | 2 |
+| 1 | 1 | the last 2 alone | | **3** |
+
+### B. Go in order; when a limit breaks, use the best option seen so far (heap)
+
+```python
+import heapq
+
+
+def min_refuel_stops(target, fuel, stations):  # stations: (position, litres) by position; 1 litre = 1 km
+    passed = []  # (1)
+    stops = 0
+    for pos, litres in list(stations) + [(target, 0)]:  # (2)
+        while fuel < pos:  # (3)
+            if not passed:  # (4)
+                return -1
+            fuel += -heapq.heappop(passed)  # (5)
+            stops += 1
+        heapq.heappush(passed, -litres)  # (6)
+    return stops
+
+
+assert min_refuel_stops(100, 10, [(10, 60), (20, 30), (30, 30), (60, 40)]) == 2
+assert min_refuel_stops(1, 1, []) == 0 and min_refuel_stops(100, 1, [(10, 100)]) == -1
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Stations driven past but not used yet | A max-heap: `heapq` is a min-heap, so store negated values. |
+| 2 | Visit the stations in order, then the target | The target is one last checkpoint with no fuel, so the same loop handles it. |
+| 3 | Cannot reach this point: the limit breaks | `fuel` is how far the car can get in total. `while`: one refuel may not be enough. |
+| 4 | Nothing left to take | Every passed station is already used, so the point is unreachable. |
+| 5 | Refuel at the **biggest** station passed | Decided only now, looking back: the biggest one gives the most distance per stop, so it needs the fewest stops. Negate back. |
+| 6 | This station becomes an option | Not used yet; it may be chosen later if a limit breaks. |
+
+Trace on the first example (`fuel = 10`): reach 10 (push 60) → 20 is out of reach, take 60 (fuel 70, 1 stop), push 30 → 30 (push 30) → 60 (push 40) → 100 is out of reach, take 40 (fuel 110, 2 stops): **2**.
+
+### C. Keep a running best while scanning (Jump Game)
+
 ```python
 def can_jump(nums):
-    reach = 0
+    reach = 0  # (1)
     for i, step in enumerate(nums):
-        if i > reach:
-            return False  # stuck before index i
-        reach = max(reach, i + step)
-    return True
+        if i > reach:  # (2)
+            return False
+        reach = max(reach, i + step)  # (3)
+    return True  # (4)
 
 
 def max_profit_unlimited(prices):
-    return sum(max(0, b - a) for a, b in zip(prices, prices[1:]))  # take every rise
+    return sum(max(0, b - a) for a, b in zip(prices, prices[1:]))  # (5)
 
 
 assert can_jump([2, 3, 1, 1, 4]) and not can_jump([3, 2, 1, 0, 4])
 assert max_profit_unlimited([7, 1, 5, 3, 6, 4]) == 7
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | The farthest index reachable so far | One number replaces trying every jump sequence. |
+| 2 | Index `i` is beyond every reachable index | Stuck: nothing before `i` can jump this far. |
+| 3 | Standing on `i`, the reach may grow | Keep the maximum; a shorter jump never helps more. |
+| 4 | Never stuck, so the end is reachable | |
+| 5 | Take every price rise | With unlimited trades, the sum of all upward steps is the best profit, and each step is one buy-sell. |
+
+Trace for `[3, 2, 1, 0, 4]`: reach 3, 3, 3, 3, then `i = 4 > 3`: **False**.
+
+### The slots each problem fills in
+
+| Slot | Question | Examples |
+|---|---|---|
+| Sort key | What order makes the choice obvious? | by weight (boats), by end time (intervals), by deadline (Course Schedule III) |
+| Decision | What is decided per item, and why is it safe? | pair with the lightest; take the biggest passed option; extend the reach |
+| Heap or not | Is the choice "the best one seen so far"? | yes: heap (502 IPO, 630, 871); no: a running max or two pointers |
+| Check | Is greedy actually right here? | brute-force a few small cases; if greedy fails one, the problem needs DP |
 
 ## Pitfalls
 

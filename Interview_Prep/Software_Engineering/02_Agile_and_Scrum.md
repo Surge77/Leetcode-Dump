@@ -10,8 +10,8 @@ software, customer collaboration and responding to change, delivered through sho
 Owner** owns and orders the **product backlog**; the **Scrum Master** coaches the process and removes impediments; the
 **developers** self-organize to deliver a potentially shippable **increment** each sprint. The events are **sprint
 planning**, the **daily scrum** (15 minutes), the **sprint review** (demo to stakeholders) and the **retrospective**
-(improve how the team works). Work is written as **user stories** with acceptance criteria and estimated in **story
-points**; **Kanban** is the alternative that limits work in progress on a continuous flow instead of sprints.
+(improve how the team works). Work is commonly written as **user stories** with acceptance criteria and estimated in
+**story points** (popular practices, not required by the Scrum Guide); **Kanban** is the alternative that limits work in progress on a continuous flow instead of sprints.
 
 ## Core Idea
 
@@ -60,8 +60,8 @@ flowchart LR
 |---|---|---|
 | Cadence | Fixed-length sprints | Continuous flow |
 | Roles | Product Owner, Scrum Master, developers | None prescribed |
-| Change during the cycle | Avoided within a sprint | Any time, when capacity frees |
-| Key limit | Sprint scope | Work-in-progress (WIP) limit per column |
+| Change during the cycle | The Sprint Goal is protected; scope can be renegotiated with the Product Owner as the team learns | Any time, when capacity frees |
+| Key commitment or limit | The Sprint Goal | Work-in-progress (WIP) limit per column |
 | Metrics | Velocity, burndown | Lead time, cycle time, throughput |
 | Fits | Product feature development | Support, operations, maintenance queues |
 
@@ -97,7 +97,7 @@ re-estimates, surfacing hidden assumptions).
 
 ### Q: Scrum vs Kanban?
 
-Scrum works in fixed sprints with defined roles and events, committing to a sprint goal and keeping scope stable during
+Scrum works in fixed sprints with defined roles and events, committing to a Sprint Goal that stays fixed during
 the sprint. Kanban visualizes work on a board and limits work in progress per stage, pulling new work as capacity frees,
 with no sprints or required roles. Scrum suits planned product development; Kanban suits interrupt-driven work such as
 support or operations.

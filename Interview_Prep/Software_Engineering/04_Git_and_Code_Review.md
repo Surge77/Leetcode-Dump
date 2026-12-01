@@ -17,9 +17,9 @@ spread knowledge and keep the codebase consistent.
 
 ```text
 merge (--no-ff)                         rebase, then fast-forward
-      A---B---C  main                         A---B---C---D'---E'  main
-           \     \                                         (D, E replayed as new commits)
-            D-----E---M  (M has two parents)
+      A---B---C---M  main (M has two parents)       A---B---C---D'---E'  main
+           \     /                                         (D, E replayed as new commits)
+            D---E  feature
 ```
 
 ## Details
@@ -34,7 +34,8 @@ import tempfile
 
 if shutil.which("git"):
     def git(*args, cwd):
-        env = {**os.environ, "GIT_AUTHOR_NAME": "dev", "GIT_AUTHOR_EMAIL": "dev@example.com",
+        env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",   # ignore signing etc.
+               "GIT_AUTHOR_NAME": "dev", "GIT_AUTHOR_EMAIL": "dev@example.com",
                "GIT_COMMITTER_NAME": "dev", "GIT_COMMITTER_EMAIL": "dev@example.com"}
         return subprocess.run(["git", *args], cwd=cwd, env=env, capture_output=True, text=True, check=True).stdout
 
@@ -126,8 +127,9 @@ forward; no merge commit).
 `pull` is `fetch` followed by integrating the remote branch into the current one, with a merge by default or a rebase if
 configured (`pull --rebase`). Fetching first lets you inspect what changed before integrating.
 
-*Follow-ups:* what does `git pull` do when you have local commits and the remote moved (merges, creating a merge commit,
-unless rebase is configured).
+*Follow-ups:* what does `git pull` do when you have local commits and the remote moved (since Git 2.34 it stops and asks you to choose
+when the branches have diverged and no strategy is configured: `git pull --no-rebase` merges, `git pull --rebase`
+rebases, or set `pull.rebase` once; fast-forward-only pulls just move the branch).
 
 ### Q: How do you undo a commit?
 

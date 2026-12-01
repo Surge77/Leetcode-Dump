@@ -33,7 +33,7 @@ Waterfall walks this line once. Iterative and Agile models walk a short version 
 | Iterative / incremental | Build a basic version, then add features in increments | Early working software, feedback each increment | Architecture can erode without care | Large products with evolving scope |
 | Spiral | Repeated cycles of planning, risk analysis, engineering and evaluation | Explicit risk management | Complex, expensive | Large, high-risk projects |
 | Prototyping | Build a throwaway prototype to clarify requirements | Reduces requirement misunderstandings | Prototypes get shipped by accident | Unclear UI or requirements |
-| Agile (Scrum, Kanban) | Short iterations delivering working increments; customer collaboration | Adapts to change, fast feedback | Needs an engaged customer and discipline; less upfront documentation | Most product development today |
+| Agile (Scrum, Kanban) | Frequent delivery of working software with continuous feedback: Scrum in fixed short sprints, Kanban as a continuous flow | Adapts to change, fast feedback | Needs an engaged customer and discipline; less upfront documentation | Most product development today |
 
 ### Phases in a little more detail
 

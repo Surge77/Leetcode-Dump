@@ -23,8 +23,8 @@ JAVA_TIMEOUT = 60
 
 
 def runnable_pages():
-    """Pages whose python blocks must run: two single pages plus every concept note that has any."""
-    pages = [PREP / "Low_Level_Design.md", PREP / "Language_Internals.md"]
+    """Pages whose python blocks must run: Language_Internals plus every concept note that has any."""
+    pages = [PREP / "Language_Internals.md"]
     return pages + [p for p in concepts.concept_paths() if BLOCK_RE.search(p.read_text(encoding="utf-8"))]
 
 

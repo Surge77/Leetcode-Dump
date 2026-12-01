@@ -196,7 +196,7 @@ so adding a provider means a new class, not edits to the pipeline.
 * [OOP index](README.md)
 * Previous: [Relationships, Coupling and Cohesion](06_Relationships_Coupling_Cohesion.md)
 * Next: [Java Specifics Interviewers Ask](08_Java_Specifics.md)
-* [Low-Level Design](../Low_Level_Design.md) for SOLID under machine-coding time pressure.
+* [Low-Level Design](../LLD/README.md) for SOLID under machine-coding time pressure.
 
 ## Sources
 

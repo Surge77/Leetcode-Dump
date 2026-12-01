@@ -5,7 +5,7 @@ Reference pages for the rounds of a software engineering interview loop other th
 | Round | What it tests | Page |
 |---|---|---|
 | Coding | One or two problems solved live while explaining | The notes ([INDEX.md](../INDEX.md)) and the [mock interview protocol](Mock_Interview.md) |
-| Machine coding / low-level design | Working, extensible code in 60 to 120 minutes | [Low_Level_Design.md](Low_Level_Design.md), with OOP and SOLID in [OOP](OOP/README.md) |
+| Machine coding / low-level design | Working, extensible code in 60 to 120 minutes | [LLD](LLD/README.md) (patterns and ten machine-coding problems), with OOP and SOLID in [OOP](OOP/README.md) |
 | System design | Building blocks, trade-offs and capacity estimates | [System Design](System_Design/README.md) |
 | CS fundamentals | Databases, operating systems, networks | [DBMS](DBMS/README.md), [Operating Systems](OS/README.md), [Computer Networks](Computer_Networks/README.md) |
 | SQL | Writing queries on the spot | [SQL](SQL/README.md) (every query is verified on SQLite) |

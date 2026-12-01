@@ -16,7 +16,8 @@ from drill.sections import sections
 from notebook.model import EMOJI_RE, REPO
 
 PREP_DIR = "Interview_Prep"
-SUBJECTS = ("DBMS", "SQL", "OOP", "OS", "Computer_Networks", "System_Design")
+SUBJECTS = ("DBMS", "SQL", "OOP", "OS", "Computer_Networks", "System_Design", "Java", "LLD", "GenAI",
+            "Software_Engineering", "Web")
 HEADINGS = ("One-Minute Answer", "Core Idea", "Details", "Interview Questions", "Gotchas", "Where I Used It",
             "Related", "Sources")
 STATUSES = ("Stub", "Draft", "Reviewed")

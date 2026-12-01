@@ -83,7 +83,8 @@ problem's own judge and a `**Lecture:**` line instead of a status line.
 ## Concept notes
 
 The CS-fundamentals subjects in `Interview_Prep/` (`DBMS`, `SQL`, `OOP`, `OS`, `Computer_Networks`,
-`System_Design`) hold one note per topic, named `NN_Topic.md` with an underscore. A digit-and-dot name such as
+`System_Design`, `Java`, `LLD`, `GenAI`, `Software_Engineering`, `Web`; the list is `SUBJECTS` in
+`tools/notebook/concepts.py`) hold one note per topic, named `NN_Topic.md` with an underscore. A digit-and-dot name such as
 `03.Topic.md` would be read as LeetCode note 3. Every note follows `LeetcodeTemplates/ConceptTemplate.md`:
 
 1. Create it with `python tools/new_note.py concept <Subject> NN "Title" --asked service|product|both`. The
@@ -99,6 +100,8 @@ The CS-fundamentals subjects in `Interview_Prep/` (`DBMS`, `SQL`, `OOP`, `OS`, `
 4. Code blocks are checked:
    * Java blocks must be a self-contained `class Main` that asserts its claims (run with `java -ea`).
    * Python blocks run as they are.
+   * JavaScript blocks (fence `javascript`) run with Node.js as CommonJS and assert with `require('node:assert')`;
+     browser-only or JSX code goes in a `js` or `jsx` fence, which is not executed.
    * SQL queries run against the schema in `SQL/README.md` and must be followed by a `**Result**` block holding
      SQLite's real output.
 

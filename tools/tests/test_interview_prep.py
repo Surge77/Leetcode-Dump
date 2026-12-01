@@ -18,6 +18,7 @@ from notebook import concepts  # noqa: E402
 PREP = REPO / "Interview_Prep"
 BLOCK_RE = re.compile(r"^```python\n(.*?)^```", re.S | re.M)
 JAVA_RE = re.compile(r"^```java\n(.*?)^```", re.S | re.M)
+JS_RE = re.compile(r"^```javascript\n(.*?)^```", re.S | re.M)
 JAVA_TIMEOUT = 60
 
 
@@ -38,6 +39,14 @@ def run_java(code, workdir):
         if done.returncode:
             return False, done.stdout + done.stderr
     return True, ""
+
+
+def run_js(code, workdir):
+    """Run one self-contained Node.js block (CommonJS; asserts with node:assert); return (ok, output)."""
+    source = Path(workdir) / "block.js"
+    source.write_text(code, encoding="utf-8")
+    done = subprocess.run(["node", str(source)], capture_output=True, text=True, timeout=JAVA_TIMEOUT)
+    return done.returncode == 0, done.stdout + done.stderr
 
 
 class PatternTemplatesTest(unittest.TestCase):
@@ -68,6 +77,23 @@ class RunnableExamplesTest(unittest.TestCase):
                 with self.subTest(page=page.name, block=i), tempfile.TemporaryDirectory() as tmp:
                     ok, out = run_java(code, tmp)
                     self.assertTrue(ok, out)
+
+    @unittest.skipUnless(shutil.which("node"), "no Node.js on PATH")
+    def test_every_javascript_block_in_a_concept_note_runs(self):
+        for page in concepts.concept_paths():
+            for i, code in enumerate(JS_RE.findall(page.read_text(encoding="utf-8"))):
+                with self.subTest(page=page.name, block=i), tempfile.TemporaryDirectory() as tmp:
+                    ok, out = run_js(code, tmp)
+                    self.assertTrue(ok, out)
+
+    @unittest.skipUnless(shutil.which("node"), "no Node.js on PATH")
+    def test_the_js_runner_catches_a_failed_assert(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(run_js("const assert = require('node:assert'); assert.strictEqual(1 + 1, 2);", tmp)[0])
+        with tempfile.TemporaryDirectory() as tmp:
+            ok, out = run_js("const assert = require('node:assert'); assert.strictEqual(1 + 1, 3);", tmp)
+            self.assertFalse(ok)
+            self.assertIn("AssertionError", out)
 
     @unittest.skipUnless(shutil.which("javac"), "no JDK on PATH")
     def test_the_java_runner_catches_a_failed_assert(self):

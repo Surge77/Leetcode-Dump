@@ -47,7 +47,7 @@ COPY pom.xml mvnw ./
 COPY .mvn .mvn
 RUN ./mvnw -B dependency:go-offline       # cached layer: re-runs only when the pom changes
 COPY src src
-RUN ./mvnw -B package -DskipTests
+RUN ./mvnw -B package -DskipTests        # assumes <finalName>app</finalName> in the pom, so the jar is target/app.jar
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
@@ -143,7 +143,8 @@ versions, scan for vulnerabilities, and never bake secrets into the image (pass 
 ## Gotchas
 
 * Secrets in Dockerfiles or images can be read by anyone who can pull the image, even if deleted in a later layer.
-* Containers are ephemeral: data written inside is lost on restart unless stored in a volume.
+* A container's writable layer survives `docker restart` but is lost when the container is removed or replaced (every
+  redeploy); keep data in volumes or external storage.
 * A green pipeline with no meaningful tests gives false confidence.
 * Deploying on Friday evening without rollback automation is a process bug, not bad luck.
 

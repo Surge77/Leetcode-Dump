@@ -18,6 +18,8 @@ For SDE-1/SDE-2 rounds: a repeatable 45-minute structure, the building blocks wi
 | 08 | [Reliability: Timeouts, Retries, Circuit Breakers, Rate Limits](08_Reliability_and_Rate_Limiting.md) | Draft | product |
 | 09 | [Blob Storage, CDNs and Search](09_Storage_CDN_Search.md) | Draft | product |
 | 10 | [Observability](10_Observability.md) | Draft | product |
+| 11 | [Microservices and API Design](11_Microservices_and_APIs.md) | Draft | both |
+| 12 | [Distributed Transactions, Sagas and Event Sourcing](12_Distributed_Transactions_and_Events.md) | Draft | product |
 
 ## Case Studies
 
@@ -31,6 +33,7 @@ For SDE-1/SDE-2 rounds: a repeatable 45-minute structure, the building blocks wi
 | [Typeahead Search](case_studies/Typeahead.md) | Draft |
 | [Payments and a Ledger](case_studies/Payments.md) | Draft |
 | [Collaborative Editor](case_studies/Collaborative_Editor.md) | Draft |
+| [Video Streaming (YouTube-Style)](case_studies/Video_Streaming.md) | Draft |
 
 ## How to Practise
 

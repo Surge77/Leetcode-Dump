@@ -9,9 +9,13 @@ Reference pages for the rounds of a software engineering interview loop other th
 | System design | Building blocks, trade-offs and capacity estimates | [System Design](System_Design/README.md) |
 | CS fundamentals | Databases, operating systems, networks | [DBMS](DBMS/README.md), [Operating Systems](OS/README.md), [Computer Networks](Computer_Networks/README.md) |
 | SQL | Writing queries on the spot | [SQL](SQL/README.md) (every query is verified on SQLite) |
-| Language | Why Python or Java code is fast or slow | [Language_Internals.md](Language_Internals.md) |
+| Language | Core Java in depth; why Python or Java code is fast or slow | [Core Java](Java/README.md), [Language_Internals.md](Language_Internals.md) |
+| Full-stack / frontend | JavaScript, browsers, React, Next.js, auth | [Web](Web/README.md) |
+| AI / LLM engineering | Prompting, tool use, RAG, agents, evaluation | [GenAI](GenAI/README.md) |
+| Engineering practices | SDLC, Agile, testing, Git, CI/CD, Linux | [Software Engineering](Software_Engineering/README.md) |
 | Projects | A deep dive into work you built | [Projects.md](Projects.md) |
 | Behavioral | Ownership, failure, conflict and judgement | [Behavioral.md](Behavioral.md) |
+| HR | Motivation, fit, logistics (relocation, bond, shifts) | [HR_Round.md](HR_Round.md) |
 
 ## CS Fundamentals
 
@@ -29,7 +33,15 @@ Reading order, by how often fresher interviews ask each subject:
 3. [OOP](OOP/README.md): the four pillars, relationships, SOLID, Java specifics.
 4. [Operating Systems](OS/README.md): processes, threads, scheduling, synchronization, deadlocks, memory.
 5. [Computer Networks](Computer_Networks/README.md): layers, IP and subnetting, TCP/UDP, DNS, HTTP, TLS.
-6. [System Design](System_Design/README.md): building blocks, consistency, queues, reliability, case studies.
+6. [System Design](System_Design/README.md): building blocks, consistency, queues, reliability, microservices, case studies.
+
+Then, by the role you are interviewing for:
+
+7. [Core Java](Java/README.md): JVM and memory, collections and HashMap internals, concurrency, streams, modern Java.
+8. [LLD](LLD/README.md): design patterns and ten machine-coding problems with runnable Java solutions.
+9. [Software Engineering](Software_Engineering/README.md): SDLC, Agile and Scrum, testing, Git, CI/CD and Docker, Linux.
+10. [Web](Web/README.md): event loop, closures, promises, rendering performance, React, Next.js, auth, browser security.
+11. [GenAI](GenAI/README.md): how LLMs work, tokens and sampling, prompting, tool use, RAG, agents, evaluation, safety.
 
 ## Infosys SP / DSE technical interview
 

@@ -8,14 +8,14 @@ Writing queries on the spot. Every query runs against the shared schema below (t
 
 | # | Topic | Status | Asked by |
 |---|---|---|---|
-| 01 | [Logical Execution Order and NULLs](01_Execution_Order_and_NULLs.md) | Stub | both |
-| 02 | [Joins](02_Joins.md) | Stub | service |
-| 03 | [Aggregation, GROUP BY and HAVING](03_Aggregation.md) | Stub | service |
-| 04 | [Subqueries and EXISTS](04_Subqueries_and_EXISTS.md) | Stub | both |
-| 05 | [Window Functions](05_Window_Functions.md) | Stub | both |
-| 06 | [CTEs and Recursive Queries](06_CTEs_and_Recursion.md) | Stub | product |
-| 07 | [Classic Interview Problems](07_Classic_Problems.md) | Stub | service |
-| 08 | [DDL, Constraints, Indexes and Transactions](08_DDL_Constraints_Transactions.md) | Stub | service |
+| 01 | [Logical Execution Order and NULLs](01_Execution_Order_and_NULLs.md) | Draft | both |
+| 02 | [Joins](02_Joins.md) | Draft | service |
+| 03 | [Aggregation, GROUP BY and HAVING](03_Aggregation.md) | Draft | service |
+| 04 | [Subqueries and EXISTS](04_Subqueries_and_EXISTS.md) | Draft | both |
+| 05 | [Window Functions](05_Window_Functions.md) | Draft | both |
+| 06 | [CTEs and Recursive Queries](06_CTEs_and_Recursion.md) | Draft | product |
+| 07 | [Classic Interview Problems](07_Classic_Problems.md) | Draft | service |
+| 08 | [DDL, Constraints, Indexes and Transactions](08_DDL_Constraints_Transactions.md) | Draft | service |
 
 ## Sample Schema
 

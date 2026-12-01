@@ -7,8 +7,9 @@
 A transaction is a group of reads and writes that the database treats as one unit. **ACID** describes what it
 guarantees: **atomicity** (all or nothing, via undo/rollback), **consistency** (constraints hold before and after),
 **isolation** (concurrent transactions do not see each other's partial work) and **durability** (once committed,
-it survives a crash, via the write-ahead log). When transactions interleave, the database must make the result
-equal to *some* serial order. A schedule is **conflict-serializable** if swapping non-conflicting operations turns
+it survives a crash, via the write-ahead log). At the **Serializable** isolation level, interleaved transactions
+must produce the same result as *some* serial order; weaker levels (Read Committed, the usual default) allow
+anomalies such as lost updates that match no serial order. A schedule is **conflict-serializable** if swapping non-conflicting operations turns
 it into a serial one, which you test by drawing a **precedence graph** and checking it has no cycle.
 
 ## Core Idea

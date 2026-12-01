@@ -64,9 +64,15 @@ snapshot can see them.
 ### Optimistic concurrency control (validation)
 
 Three phases: **read** (work on private copies), **validate** (at commit, check that nothing you read was changed
-by a transaction that committed meanwhile), **write** (apply). Best when conflicts are rare. The application-level
-version is a `version` column: `UPDATE ... SET qty = 9, version = 4 WHERE id = 7 AND version = 3`; zero rows
-updated means someone else won, so reload and retry.
+by a transaction that committed meanwhile), **write** (apply). Validation and write must happen as one critical
+section (or validation must also check transactions that are validating concurrently); otherwise two transactions
+can both validate against the same old value and both write. Best when conflicts are rare.
+
+The application-level version is a `version` column: `UPDATE ... SET qty = 9, version = 4 WHERE id = 7 AND
+version = 3`; zero rows updated means someone else won, so reload and retry. This only detects conflicts on the
+row being updated, not on other rows you read: two transactions that each read both on-call doctors and each
+update a different one both succeed (write skew). Invariants that span rows need a lock on every row the check
+reads, a shared row both must update, or Serializable isolation.
 
 ### Deadlocks in a database
 

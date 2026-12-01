@@ -152,7 +152,7 @@ WireMock tests replace real services.
 * [OOP index](README.md)
 * Previous: [Polymorphism and Binding](05_Polymorphism_and_Binding.md)
 * Next: [SOLID Principles](07_SOLID.md)
-* [Low-Level Design](../Low_Level_Design.md) puts these relationships into machine-coding problems.
+* [Low-Level Design](../LLD/README.md) puts these relationships into machine-coding problems.
 
 ## Sources
 

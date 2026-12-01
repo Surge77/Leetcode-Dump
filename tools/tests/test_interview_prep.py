@@ -14,13 +14,12 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import new_note  # noqa: E402
 from notebook import concepts  # noqa: E402
+from walkthrough import TEMPLATE_PAGES as ANNOTATED  # noqa: E402  (numbered `# (k)` lines, one row each)
 
 PREP = REPO / "Interview_Prep"
 BLOCK_RE = re.compile(r"^```python\n(.*?)^```", re.S | re.M)
 JAVA_RE = re.compile(r"^```java\n(.*?)^```", re.S | re.M)
 JAVA_TIMEOUT = 60
-# Pattern pages whose template is explained line by line: numbered `# (k)` lines, one table row per number.
-ANNOTATED = ("Binary_Search", "DP", "Graphs", "Prefix_Sum", "Sliding_Window", "Two_Pointers")
 MARKER_RE = re.compile(r"#\s*\((\d+)\)")
 ROW_NUMBER_RE = re.compile(r"^\|\s*(\d+)\s*\|")
 

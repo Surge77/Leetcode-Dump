@@ -13,29 +13,73 @@ Pick items under a capacity: 0/1 (each item once, iterate capacity downward) or 
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. 0/1 knapsack: each item at most once (Partition Equal Subset Sum)
+
 ```python
-def can_partition(nums):  # 0/1: subset with half the total
+def can_partition(nums):  # is there a subset with half the total?
     total = sum(nums)
-    if total % 2:
+    if total % 2:  # (1)
         return False
-    reachable = [True] + [False] * (total // 2)
-    for x in nums:
-        for c in range(total // 2, x - 1, -1):  # downward: x used at most once
-            reachable[c] = reachable[c] or reachable[c - x]
-    return reachable[total // 2]
-
-
-def coin_combinations(coins, amount):  # unbounded, order doesn't matter
-    ways = [1] + [0] * amount
-    for coin in coins:  # items outside: combinations, not permutations
-        for c in range(coin, amount + 1):  # upward: reuse allowed
-            ways[c] += ways[c - coin]
-    return ways[amount]
+    reachable = [True] + [False] * (total // 2)  # (2)
+    for x in nums:  # (3)
+        for c in range(total // 2, x - 1, -1):  # (4)
+            reachable[c] = reachable[c] or reachable[c - x]  # (5)
+    return reachable[total // 2]  # (6)
 
 
 assert can_partition([1, 5, 11, 5]) and not can_partition([1, 2, 3, 5])
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | An odd total cannot split evenly | Two equal integer halves need an even total. |
+| 2 | `reachable[c]`: some subset of the items seen so far sums to `c` | Sum 0 is always reachable: the empty subset. |
+| 3 | Items in the outer loop | Each item is considered once, as a "take it or not" decision. |
+| 4 | Capacities **downward**, from the target to `x` | Going down, `reachable[c - x]` still describes the subsets *without* `x`, so `x` is used at most once. Stop at `x`: below it, `c - x` is negative. |
+| 5 | Reachable without `x`, or by adding `x` to a subset that reaches `c - x` | This is the take-or-skip choice. |
+| 6 | Can the subsets reach exactly half? | |
+
+Trace on `[1, 5, 11, 5]` (target 11), reachable sums after each item: `{0}` → 1: `{0, 1}` → 5: `{0, 1, 5, 6}` → 11: `{0, 1, 5, 6, 11}` → 5: adds 10 → 11 is reachable: **True**.
+
+### B. Unbounded knapsack: reuse allowed (Coin Change II)
+
+```python
+def coin_combinations(coins, amount):  # how many coin combinations make `amount`
+    ways = [1] + [0] * amount  # (1)
+    for coin in coins:  # (2)
+        for c in range(coin, amount + 1):  # (3)
+            ways[c] += ways[c - coin]  # (4)
+    return ways[amount]
+
+
 assert coin_combinations([1, 2, 5], 5) == 4
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | `ways[c]` = combinations that make `c` | One way to make 0: use no coins. |
+| 2 | Coins in the **outer** loop | Each combination is built in coin order, so 1 + 2 and 2 + 1 count once. Swapping the loops counts orders instead (Combination Sum IV). |
+| 3 | Amounts **upward** | `ways[c - coin]` already includes this coin, so the coin can be used again. That is the only difference from block A. |
+| 4 | Add the combinations that end with this coin | |
+
+Trace for `coins = [1, 2, 5]`, `amount = 5`:
+
+| after coin | ways[0..5] |
+|---|---|
+| 1 | 1, 1, 1, 1, 1, 1 |
+| 2 | 1, 1, 2, 2, 3, 3 |
+| 5 | 1, 1, 2, 2, 3, **4** |
+
+### The slots each problem fills in
+
+| Slot | Question | Examples |
+|---|---|---|
+| Capacity | What is being filled? | half the total (416), the amount (322, 518), `(total + target) / 2` (494) |
+| Reuse | Each item once, or any number of times? | once: loop capacities down; reuse: loop up |
+| Combine | Yes/no, count, or best? | `or` (416), `+=` (518, 494), `min(..., dp[c - x] + 1)` (322) |
+| Order | Do different orders count as different answers? | no: items outside; yes: amounts outside (377) |
 
 ## Pitfalls
 

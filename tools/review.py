@@ -1,4 +1,4 @@
-"""Practice drill over the notes: spaced repetition, an attempt judge, a pattern quiz and a debug drill.
+"""Practice drill over the notes: spaced repetition, an attempt judge, a pattern quiz, debug and blanks drills.
 
     python tools/review.py                        # today's problems (same picks all day)
     python tools/review.py today -n 5 --sheet neetcode   # more picks, only from one sheet
@@ -9,6 +9,7 @@
     python tools/review.py show 322               # reveal the note
     python tools/review.py quiz -n 10             # statement only: name the pattern
     python tools/review.py debug 322              # find the planted bug in a verified solution
+    python tools/review.py blanks 322             # fill in the key lines of a verified solution
     python tools/review.py cold two-sum pass --mins 12 --difficulty Easy --source contest
     python tools/review.py plan --by 2027-01-15 --sheet neetcode
     python tools/review.py stats
@@ -30,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from build_index import REPO, checked_notes, write_index  # noqa: E402
-from drill import attempt, mutate, plan, quiz, stats  # noqa: E402
+from drill import attempt, blanks, mutate, plan, quiz, stats  # noqa: E402
 from drill.picks import pick, scope  # noqa: E402
 from drill.schedule import GRADES, REASON_HELP, REASONS, logged_on, new_status_after, schedule  # noqa: E402
 from drill.sections import link  # noqa: E402
@@ -142,6 +143,21 @@ def cmd_debug(notes, args):
     return 0
 
 
+def cmd_blanks(notes, args):
+    if args.reveal:
+        print(blanks.reveal(PRACTICE_DIR, args.number))
+        return 0
+    note = find(notes, args.number)
+    code = attempt.load_harness().blocks_of(note.path)[-1]
+    blanked, answers = blanks.make(code, blanks.new_rng(args.seed), args.k)
+    if not answers:
+        raise SystemExit(f"#{args.number}: nothing worth blanking in this solution; try another note")
+    target = blanks.write_drill(PRACTICE_DIR, args.number, note.title, blanked, answers)
+    print(f"Blanked {len(answers)} key expressions in {target.relative_to(REPO).as_posix()}: fill them in, then\n"
+          f"    python tools/review.py check {args.number} {target.relative_to(REPO).as_posix()}")
+    return 0
+
+
 def cmd_quiz(notes, state, today, args):
     rng = random.Random(args.seed)
     cards = quiz.draw(quiz.candidates(notes), args.n, rng)
@@ -204,6 +220,11 @@ def parser():
     db.add_argument("number", type=int)
     db.add_argument("--reveal", action="store_true")
     db.add_argument("--seed", type=int)
+    bl = sub.add_parser("blanks", help="fill in the key lines of a verified solution")
+    bl.add_argument("number", type=int)
+    bl.add_argument("-k", type=int, default=blanks.DEFAULT_BLANKS, help="how many blanks (default %(default)s)")
+    bl.add_argument("--reveal", action="store_true")
+    bl.add_argument("--seed", type=int)
     cd = sub.add_parser("cold", help="log an attempt at a problem NOT in this repo")
     cd.add_argument("problem", help="slug or URL")
     cd.add_argument("result", choices=("pass", "fail"))
@@ -221,8 +242,8 @@ def utf8_stdout():
 
 
 def main(argv=None):
+    utf8_stdout()  # before parsing: --help prints non-ASCII text
     args = parser().parse_args(argv)
-    utf8_stdout()
     notes, state, today = checked_notes(), load_state(), date.today()
     cmd = args.cmd or "today"
     if cmd in ("today", "plan", "quiz"):
@@ -243,6 +264,8 @@ def main(argv=None):
         return cmd_check(notes, state, today, args)
     elif cmd == "debug":
         return cmd_debug(notes, args)
+    elif cmd == "blanks":
+        return cmd_blanks(notes, args)
     elif cmd == "cold":
         cmd_cold(state, today, args)
     return 0

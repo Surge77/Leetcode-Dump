@@ -67,6 +67,9 @@ difficulty and link, because recognising the pattern is part of the exercise.
    `python tools/review.py log 322 ok --mins 24` (grades: `fail`, `hard`, `ok`, `easy`).
 3. Once a week, run a pattern quiz (`quiz`), a debugging drill (`debug`), and solve one problem you have not seen
    before, logged with `cold`.
+4. If you can explain an approach but cannot write its code, read the pattern page's numbered template
+   (each line with what it does and why), then run `python tools/review.py blanks 322`: it cuts the key
+   expressions out of the verified solution for you to fill in and judge with `check`.
 
 Reviews are spaced 1, 3, 7, 16, 35, 75, 150 and 300 days apart. Two passing reviews in a row mark a note
 `Solved`; a failed review marks it `Needs review` again. Progress is stored in `tools/review_state.json`, which

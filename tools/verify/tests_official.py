@@ -16,7 +16,7 @@ from harness import build_list, build_tree, case, find_node, lc, list_to_py, tre
 
 DATA = json.loads((Path(__file__).parent / "official_examples.json").read_text(encoding="utf-8"))
 # Interactive or randomized problems, or inputs that encode pointers (cycles, shared tails, random links).
-SPECIAL = {"116", "117", "138", "141", "278", "297", "374", "380", "427", "528"}
+SPECIAL = {"116", "117", "138", "141", "278", "297", "374", "380", "381", "427", "528"}
 POINTER_TYPES = {"TreeNode", "ListNode"}
 # LeetCode accepts these in any order although the example metadata does not say so.
 ANY_ORDER = {"15", "40", "126", "131", "212", "282", "336"}

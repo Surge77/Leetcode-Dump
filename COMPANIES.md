@@ -7,17 +7,17 @@ Practise one company: `python tools/review.py today --company google`.
 | Company | Top problems | In this repo | Solved | Asked in the last 6 months | In this repo |
 |---|---|---|---|---|---|
 | [Google](#google) | 120 | 107 | 45 | 60 | 55 |
-| [Amazon](#amazon) | 120 | 113 | 47 | 60 | 57 |
+| [Amazon](#amazon) | 120 | 114 | 47 | 60 | 58 |
 | [Microsoft](#microsoft) | 120 | 114 | 48 | 60 | 58 |
-| [Meta](#meta) | 120 | 84 | 33 | 60 | 59 |
+| [Meta](#meta) | 120 | 86 | 33 | 60 | 59 |
 | [Apple](#apple) | 120 | 93 | 38 | 60 | 41 |
-| [Adobe](#adobe) | 120 | 80 | 31 | 15 | 9 |
-| [Uber](#uber) | 120 | 71 | 23 | 33 | 15 |
+| [Adobe](#adobe) | 120 | 81 | 31 | 15 | 9 |
+| [Uber](#uber) | 120 | 72 | 23 | 33 | 16 |
 | [Atlassian](#atlassian) | 57 | 25 | 7 | 7 | 3 |
-| [Bloomberg](#bloomberg) | 120 | 102 | 45 | 60 | 58 |
-| [Salesforce](#salesforce) | 120 | 62 | 21 | 33 | 16 |
-| [LinkedIn](#linkedin) | 120 | 62 | 23 | 19 | 10 |
-| [Oracle](#oracle) | 120 | 85 | 34 | 14 | 13 |
+| [Bloomberg](#bloomberg) | 120 | 103 | 45 | 60 | 58 |
+| [Salesforce](#salesforce) | 120 | 63 | 21 | 33 | 17 |
+| [LinkedIn](#linkedin) | 120 | 65 | 23 | 19 | 11 |
+| [Oracle](#oracle) | 120 | 86 | 34 | 14 | 13 |
 | [Nvidia](#nvidia) | 120 | 85 | 33 | 20 | 18 |
 | [Netflix](#netflix) | 28 | 21 | 4 | 3 | 2 |
 | [Intuit](#intuit) | 56 | 34 | 9 | 7 | 4 |
@@ -26,34 +26,34 @@ Practise one company: `python tools/review.py today --company google`.
 | [American Express](#american-express) | 28 | 17 | 8 | 4 | 2 |
 | [Goldman Sachs](#goldman-sachs) | 120 | 72 | 25 | 35 | 25 |
 | [Morgan Stanley](#morgan-stanley) | 60 | 38 | 19 | 4 | 2 |
-| [DE Shaw](#de-shaw) | 107 | 53 | 16 | 15 | 7 |
-| [Walmart Labs](#walmart-labs) | 120 | 85 | 32 | 14 | 10 |
+| [DE Shaw](#de-shaw) | 107 | 56 | 16 | 15 | 10 |
+| [Walmart Labs](#walmart-labs) | 120 | 89 | 32 | 14 | 10 |
 | [Cisco](#cisco) | 77 | 56 | 23 | 4 | 3 |
-| [IBM](#ibm) | 120 | 62 | 29 | 24 | 13 |
+| [IBM](#ibm) | 120 | 63 | 29 | 24 | 13 |
 | [Samsung](#samsung) | 55 | 35 | 13 | 1 | 1 |
 | [Qualcomm](#qualcomm) | 52 | 44 | 27 | 4 | 3 |
-| [ServiceNow](#servicenow) | 65 | 52 | 21 | 2 | 0 |
+| [ServiceNow](#servicenow) | 65 | 54 | 21 | 2 | 1 |
 | [Nutanix](#nutanix) | 70 | 46 | 11 | 5 | 3 |
 | [Databricks](#databricks) | 25 | 13 | 3 | 3 | 2 |
-| [Snowflake](#snowflake) | 100 | 54 | 13 | 17 | 8 |
+| [Snowflake](#snowflake) | 100 | 55 | 13 | 17 | 8 |
 | [Airbnb](#airbnb) | 62 | 32 | 7 | 8 | 4 |
 | [DoorDash](#doordash) | 69 | 43 | 10 | 1 | 0 |
 | [eBay](#ebay) | 67 | 48 | 17 | 8 | 5 |
-| [Expedia](#expedia) | 68 | 36 | 13 | 6 | 3 |
-| [Tesla](#tesla) | 40 | 27 | 13 | 7 | 4 |
+| [Expedia](#expedia) | 68 | 37 | 13 | 6 | 3 |
+| [Tesla](#tesla) | 40 | 28 | 13 | 7 | 5 |
 | [Yahoo](#yahoo) | 30 | 22 | 10 | 0 | 0 |
-| [Rubrik](#rubrik) | 32 | 7 | 1 | 0 | 0 |
-| [Flipkart](#flipkart) | 93 | 67 | 20 | 9 | 7 |
-| [PhonePe](#phonepe) | 92 | 51 | 11 | 8 | 6 |
+| [Rubrik](#rubrik) | 32 | 8 | 1 | 0 | 0 |
+| [Flipkart](#flipkart) | 93 | 69 | 20 | 9 | 7 |
+| [PhonePe](#phonepe) | 92 | 56 | 11 | 8 | 6 |
 | [Paytm](#paytm) | 25 | 14 | 7 | 2 | 0 |
 | [Swiggy](#swiggy) | 35 | 27 | 9 | 1 | 1 |
 | [Zomato](#zomato) | 30 | 18 | 6 | 4 | 1 |
 | [Meesho](#meesho) | 36 | 15 | 4 | 3 | 2 |
-| [Zoho](#zoho) | 120 | 92 | 36 | 9 | 6 |
+| [Zoho](#zoho) | 120 | 93 | 36 | 9 | 6 |
 | [Zeta](#zeta) | 27 | 19 | 3 | 0 | 0 |
-| [Media.net](#medianet) | 39 | 13 | 4 | 5 | 4 |
-| [Sprinklr](#sprinklr) | 45 | 25 | 3 | 2 | 1 |
-| [Infosys](#infosys) | 120 | 76 | 31 | 60 | 49 |
+| [Media.net](#medianet) | 39 | 14 | 4 | 5 | 4 |
+| [Sprinklr](#sprinklr) | 45 | 26 | 3 | 2 | 1 |
+| [Infosys](#infosys) | 120 | 77 | 31 | 60 | 50 |
 | [TCS](#tcs) | 120 | 96 | 44 | 60 | 48 |
 | [Accenture](#accenture) | 101 | 74 | 26 | 15 | 12 |
 | [Cognizant](#cognizant) | 51 | 31 | 14 | 8 | 5 |
@@ -113,7 +113,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 8 | [2. Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium | yes | Review |
 | 9 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Solved |
 | 10 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium | yes | Review |
-| 11 | Reorganize String ([LeetCode](https://leetcode.com/problems/reorganize-string/)) | Medium | yes | Not in this repo |
+| 11 | [767. Reorganize String](Top_K_Elements/767.Reorganize_String.md) | Medium | yes | Review |
 | 12 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard | yes | Review |
 | 13 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
 | 14 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Solved |
@@ -1317,7 +1317,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 |---|---|---|---|---|
 | 1 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
 | 2 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
-| 3 | Reorganize String ([LeetCode](https://leetcode.com/problems/reorganize-string/)) | Medium | yes | Not in this repo |
+| 3 | [767. Reorganize String](Top_K_Elements/767.Reorganize_String.md) | Medium | yes | Review |
 | 4 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
 | 5 | [227. Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium |  | Solved |
 | 6 | Find Followers Count ([LeetCode](https://leetcode.com/problems/find-followers-count/)) | Easy |  | Not in this repo |
@@ -1411,7 +1411,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 20 | Task Scheduler II ([LeetCode](https://leetcode.com/problems/task-scheduler-ii/)) | Medium |  | Not in this repo |
 | 21 | [621. Task Scheduler](Greedy/621.Task_Scheduler.md) | Medium |  | Review |
 | 22 | Maximum Points After Enemy Battles ([LeetCode](https://leetcode.com/problems/maximum-points-after-enemy-battles/)) | Medium |  | Not in this repo |
-| 23 | Remove Invalid Parentheses ([LeetCode](https://leetcode.com/problems/remove-invalid-parentheses/)) | Hard |  | Not in this repo |
+| 23 | [301. Remove Invalid Parentheses](Backtracking/301.Remove_Invalid_Parentheses.md) | Hard |  | Review |
 | 24 | Web Crawler ([LeetCode](https://leetcode.com/problems/web-crawler/)) | Medium |  | Not in this repo |
 | 25 | Design Memory Allocator ([LeetCode](https://leetcode.com/problems/design-memory-allocator/)) | Medium |  | Not in this repo |
 | 26 | [622. Design Circular Queue](Design/622.Design_Circular_Queue.md) | Medium |  | Review |
@@ -1491,7 +1491,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 26 | [312. Burst Balloons](DP_Advanced/312.Burst_Balloons.md) | Hard |  | Review |
 | 27 | Queue Reconstruction by Height ([LeetCode](https://leetcode.com/problems/queue-reconstruction-by-height/)) | Medium |  | Not in this repo |
 | 28 | [632. Smallest Range Covering Elements from K Lists](Top_K_Elements/632.Smallest_Range_Covering_Elements_from_K_Lists.md) | Hard |  | Review |
-| 29 | Kth Smallest Element in a Sorted Matrix ([LeetCode](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/)) | Medium |  | Not in this repo |
+| 29 | [378. Kth Smallest Element in a Sorted Matrix](Binary_Search/378.Kth_Smallest_Element_in_a_Sorted_Matrix.md) | Medium |  | Review |
 | 30 | Make Sum Divisible by P ([LeetCode](https://leetcode.com/problems/make-sum-divisible-by-p/)) | Medium |  | Not in this repo |
 
 ## Paytm
@@ -1724,7 +1724,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 8 | Sum of Remoteness of All Cells ([LeetCode](https://leetcode.com/problems/sum-of-remoteness-of-all-cells/)) | Medium |  | Not in this repo |
 | 9 | Maximum Value of an Ordered Triplet II ([LeetCode](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-ii/)) | Medium |  | Not in this repo |
 | 10 | Maximum Value of an Ordered Triplet I ([LeetCode](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-i/)) | Easy |  | Not in this repo |
-| 11 | Furthest Building You Can Reach ([LeetCode](https://leetcode.com/problems/furthest-building-you-can-reach/)) | Medium |  | Not in this repo |
+| 11 | [1642. Furthest Building You Can Reach](Greedy/1642.Furthest_Building_You_Can_Reach.md) | Medium |  | Review |
 | 12 | Queens That Can Attack the King ([LeetCode](https://leetcode.com/problems/queens-that-can-attack-the-king/)) | Medium |  | Not in this repo |
 | 13 | Minimum Time Visiting All Points ([LeetCode](https://leetcode.com/problems/minimum-time-visiting-all-points/)) | Easy |  | Not in this repo |
 | 14 | Make the XOR of All Segments Equal to Zero ([LeetCode](https://leetcode.com/problems/make-the-xor-of-all-segments-equal-to-zero/)) | Hard |  | Not in this repo |

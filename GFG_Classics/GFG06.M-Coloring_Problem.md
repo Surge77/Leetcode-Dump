@@ -1,0 +1,144 @@
+---
+difficulty: Medium
+tags: [backtracking, graph-dfs]
+---
+
+# GFG 6. M-Coloring Problem
+
+**Link:** [GeeksforGeeks: M-Coloring Problem](https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1)
+**Sheets:** Striver A2Z, Apna College 375, Arsh Goyal, Love Babbar 450
+
+## Problem Statement
+
+An undirected graph has `V` vertices numbered `0..V-1`, given as an adjacency list `adj`. Decide whether its vertices can be coloured with at most `m` colours so that no two adjacent vertices share a colour. The graph may be disconnected. Return `True` or `False`; the colouring itself is not asked for.
+
+* **Example:** `adj = [[1, 3, 2], [0, 3], [3, 0], [1, 2, 0]], m = 3` → `True` (colours `1, 2, 2, 3`); a triangle `[[1, 2], [0, 2], [0, 1]]` with `m = 2` → `False`
+* **Constraints:** `V ≤ 10`, `1 ≤ m ≤ V`. GFG expects `O(V · m^V)` time and `O(V)` space.
+* **Signature:** `graphColoring(self, adj, m)`, GFG's current Python name and arguments (an adjacency list and `m`; the classic textbook version takes an adjacency matrix instead).
+
+## Recognition Signal
+
+"Can this be assigned with some rule between neighbours" and `V ≤ 10` → place one vertex at a time, try each allowed colour, undo on failure: backtracking.
+
+## Clarifying Questions
+
+* Is `adj` symmetric? → For an undirected graph it should be; the code symmetrises it anyway.
+* Disconnected graph? → Allowed; loop over all vertices in order, not a DFS from vertex `0`.
+* Self-loop? → A vertex adjacent to itself can never be coloured; the code returns `False` for it.
+* Must all `m` colours be used? → No, "at most `m`".
+
+## Approach Ladder
+
+| Step | Idea | Time | Space |
+|---|---|---|---|
+| Brute force | Try all `m^V` assignments and test every edge. | O(m^V · E) | O(V) |
+| Better | Backtracking: colour vertices in order and skip colours used by already coloured neighbours, so a bad prefix dies early. | O(V · m^V) | O(V) |
+| Optimal | The same, but vertex `u` may open at most one new colour (`1..used + 1`), because colours are interchangeable. | O(V · Bell(V)) | O(V) |
+
+`Bell(10) = 115975`, so for `V ≤ 10` the pruned search is small however large `m` is.
+
+## Why It Works
+
+A colouring is built vertex by vertex; a vertex only ever conflicts with neighbours that are already coloured, so checking those is enough, and a conflict-free prefix may or may not extend, hence the undo on failure. Colours are interchangeable: any valid colouring can be renamed so that colours first appear in the order `1, 2, 3, ...`. The search therefore only needs the colours `1..used + 1` at each vertex, which cuts every set of colourings that differ only by renaming down to one.
+
+## Say It Out Loud
+
+*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
+
+## Dry Run
+
+`adj = [[1, 3, 2], [0, 3], [3, 0], [1, 2, 0]]`, `m = 3` (`used` is how many colours appear so far):
+
+| vertex | coloured neighbours' colours | allowed range | pick |
+|---|---|---|---|
+| 0 | none | `1..1` | 1 |
+| 1 | `{1}` (from 0) | `1..2` | 2 |
+| 2 | `{1}` (from 0; vertex 3 is not coloured yet) | `1..3` | 2 |
+| 3 | `{2, 2, 1}` | `1..3` | 3 |
+
+All four placed, so `True`. For the triangle with `m = 2`: vertices `0, 1` get `1, 2`; vertex `2` sees `{1, 2}` and has no colour; vertex `1` has nothing left to try, vertex `0` can only be `1` (range `1..1`), so the answer is `False`.
+
+## Test Cases
+
+* Example: `adj = [[1, 3, 2], [0, 3], [3, 0], [1, 2, 0]]`, `m = 3` → `true`
+* Triangle, two colours: `adj = [[1, 2], [0, 2], [0, 1]]`, `m = 2` → `false`
+* Triangle, three colours: `adj = [[1, 2], [0, 2], [0, 1]]`, `m = 3` → `true`
+* One vertex: `adj = [[]]`, `m = 1` → `true`
+* No edges: `adj = [[], [], []]`, `m = 1` → `true`
+* Odd cycle (`C5`), two colours: `adj = [[1, 4], [0, 2], [1, 3], [2, 4], [3, 0]]`, `m = 2` → `false`
+* Odd cycle (`C5`), three colours: `adj = [[1, 4], [0, 2], [1, 3], [2, 4], [3, 0]]`, `m = 3` → `true`
+* Disconnected, a triangle plus an isolated vertex: `adj = [[1, 2], [0, 2], [0, 1], []]`, `m = 3` → `true`
+
+## Bugs to Watch
+
+* Reset `color[u] = 0` after a failed branch; a stale colour blocks later attempts.
+* Read neighbours from the symmetrised sets: a one-way adjacency list would let a later vertex ignore an earlier one.
+* Pass `max(used, c)` down, not `used + 1`; otherwise the range grows even when an old colour was reused.
+* Colour every vertex in `0..V-1`, not only those reachable from vertex `0`.
+* A neighbour that is not coloured yet reads `0`, which no colour in `1..m` equals, so it never blocks anything.
+
+## Follow-ups & Variations
+
+* Return the colouring? → Keep the `color` array when `place` returns `True`.
+* Fewest colours (the chromatic number)? → Try `m = 1, 2, 3, ...` until it works.
+* Exactly two colours? → Just a bipartite check: BFS or DFS in `O(V + E)`, as in 785 and 886.
+* Bigger graphs? → The problem is NP-hard for `m ≥ 3`; real tools use heuristics such as DSATUR (colour the most constrained vertex first).
+
+## Related
+
+* [785. Is Graph Bipartite?](../Graphs/785.Is_Graph_Bipartite.md): `m = 2`, solved in linear time
+* [886. Possible Bipartition](../Graphs/886.Possible_Bipartition.md): the same two-colouring idea
+* [51. N-Queens](../Backtracking/51.N-Queens.md): the same place, check, recurse, undo skeleton
+* [37. Sudoku Solver](../Backtracking/37.Sudoku_Solver.md): colouring with row, column and box constraints
+
+## Code Snippet (Brute Force)
+
+```python
+from itertools import product
+from typing import List
+
+
+class Solution:
+    def graphColoring(self, adj: List[List[int]], m: int) -> bool:
+        edges = [(u, w) for u, row in enumerate(adj) for w in row]
+        for colors in product(range(m), repeat=len(adj)):
+            if all(colors[u] != colors[w] for u, w in edges):
+                return True
+        return False
+```
+
+## Code Snippet (Optimized)
+
+```python
+from typing import List
+
+
+class Solution:
+    def graphColoring(self, adj: List[List[int]], m: int) -> bool:
+        v = len(adj)
+        nbrs = [set(row) for row in adj]
+        for u, row in enumerate(adj):  # treat every edge as two-way
+            for w in row:
+                nbrs[w].add(u)
+        if any(u in nbrs[u] for u in range(v)):  # a self-loop can never be coloured
+            return False
+        color = [0] * v  # 0 = not coloured yet; colours are 1..m
+
+        def place(u, used):  # used = how many distinct colours appear so far
+            if u == v:
+                return True
+            banned = {color[w] for w in nbrs[u]}
+            for c in range(1, min(m, used + 1) + 1):  # at most one brand-new colour
+                if c not in banned:
+                    color[u] = c
+                    if place(u + 1, max(used, c)):
+                        return True
+                    color[u] = 0
+            return False
+
+        return place(0, 0)
+```
+
+## My Attempts
+
+*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

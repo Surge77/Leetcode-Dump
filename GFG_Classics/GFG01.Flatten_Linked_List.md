@@ -1,0 +1,146 @@
+---
+difficulty: Medium
+tags: [linked-list, divide-and-conquer]
+---
+
+# GFG 1. Flatten Linked List
+
+**Link:** [GeeksforGeeks: Flatten Linked List](https://www.geeksforgeeks.org/problems/flattening-a-linked-list/1)
+**Sheets:** Striver A2Z, Apna College 375, Arsh Goyal, Love Babbar 450
+
+## Problem Statement
+
+A list of lists: `n` head nodes are chained through `next`, and under each head hangs a chain joined through `bottom`. Every chain is sorted in non-decreasing order, and so are the heads. Merge all the nodes into one sorted chain that is joined only through `bottom`, and return its head (`None` when `n = 0`). The judge prints the result by following `bottom`.
+
+* **Example:** heads `5, 10, 19, 28` with bottom chains `5 → 7 → 8 → 30`, `10`, `19 → 22 → 50`, `28` → `5 → 7 → 8 → 10 → 19 → 22 → 28 → 30 → 50`
+* **Constraints:** `0 ≤ n ≤ 10^4`, each chain has `1` to `50` nodes, `1 ≤ data ≤ 5 · 10^5`, so up to `5 · 10^5` nodes. GFG expects `O(n · m · log n)` time.
+* **Signature:** `flatten(self, head)`, GFG's current Python name. Nodes have `data`, `next` and `bottom`; the judge supplies the `Node` class and the note's code only relinks existing nodes.
+
+## Recognition Signal
+
+"Several sorted sequences, one sorted result" → merge. With many sequences, merge them in pairs (as merge sort does) instead of folding them in one at a time.
+
+## Clarifying Questions
+
+* Do `next` pointers matter in the answer? → The judge follows `bottom` only; the code still clears `next` so the result is one clean chain.
+* Empty input? → `n = 0` is allowed: return `None`.
+* Equal values in different chains? → Allowed; any order between equal nodes is fine.
+* May I allocate new nodes? → Nothing forbids it, but relinking is the point and needs no new nodes.
+
+## Approach Ladder
+
+| Step | Idea | Time | Space |
+|---|---|---|---|
+| Brute force | Collect every node, sort by `data`, relink through `bottom`. | O(N log N) | O(N) |
+| Better | Merge the chains into a running result one at a time. It uses the sorted order but rescans the result each time. | O(N · n) | O(1) |
+| Optimal | Merge neighbouring chains in rounds: `n` chains, then `n / 2`, then `n / 4`, until one is left. | O(N log n) | O(n) |
+
+`N` is the total number of nodes.
+
+## Why It Works
+
+Merging two sorted chains costs the sum of their lengths and keeps the result sorted. When the chains are merged in rounds, the number of chains halves each round, so a node is touched in at most `log₂ n` merges. Folding left to right instead re-walks the growing result every time, which is how a node ends up in up to `n` merges.
+
+## Say It Out Loud
+
+*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
+
+## Dry Run
+
+Chains `[5, 7, 8, 30]`, `[10]`, `[19, 22, 50]`, `[28]`:
+
+| round | chains |
+|---|---|
+| start | `[5, 7, 8, 30]` `[10]` `[19, 22, 50]` `[28]` |
+| 1 | `[5, 7, 8, 10, 30]` `[19, 22, 28, 50]` |
+| 2 | `[5, 7, 8, 10, 19, 22, 28, 30, 50]` |
+
+## Test Cases
+
+* Example: `head = [[5, 7, 8, 30], [10], [19, 22, 50], [28]]` → `[5, 7, 8, 10, 19, 22, 28, 30, 50]`
+* Longer chains: `head = [[5, 7, 8], [10, 20], [19, 22], [28, 40, 45]]` → `[5, 7, 8, 10, 19, 20, 22, 28, 40, 45]`
+* No chains: `head = []` → `[]` (the result is `None`)
+* One chain: `head = [[1, 2, 3]]` → `[1, 2, 3]`
+* Five single nodes, so an odd chain is carried into the next round: `head = [[1], [2], [3], [4], [5]]` → `[1, 2, 3, 4, 5]`
+* Equal values: `head = [[4, 4], [4], [4, 4]]` → `[4, 4, 4, 4, 4]`
+* A long chain under an early head: `head = [[1, 100], [2, 3], [4, 5]]` → `[1, 2, 3, 4, 5, 100]`
+
+## Bugs to Watch
+
+* `head, head.next = head.next, None` rebinds `head` first, so the second assignment clears the wrong node's `next`. Save `nxt = head.next` before cutting.
+* In `merge`, `tail.bottom = a or b` hangs the whole leftover chain at once; stopping at one node drops the rest.
+* With an odd number of chains, the last one must be carried into the next round, or it vanishes.
+* In the brute force, the largest node keeps its old `bottom` unless it is reset, which leaves a stray tail (or a cycle).
+
+## Follow-ups & Variations
+
+* Heap instead of pairs? → Push every head, pop the smallest, push its `bottom`: O(N log n) time and O(n) space, and the same idea as [23. Merge k Sorted Lists](../Divide_and_Conquer/23.Merge_k_Sorted_Lists.md).
+* Flatten recursively (merge `head` with the flattened rest)? → Short, but it recurses `n` deep, which passes Python's default limit at `n = 10^4`, and it is the quadratic fold.
+* Return the result through `next` instead? → Swap the pointer name in `merge`; nothing else changes.
+
+## Related
+
+* [21. Merge Two Sorted Lists](../Two_Pointers/21.Merge_Two_Sorted_Lists.md): the merge step used here
+* [23. Merge k Sorted Lists](../Divide_and_Conquer/23.Merge_k_Sorted_Lists.md): the same job with `next` links instead of `bottom`
+* [GFG 2. Binary Tree to DLL](GFG02.Binary_Tree_to_DLL.md): another in-place relinking of existing nodes
+
+## Code Snippet (Brute Force)
+
+```python
+class Solution:
+    def flatten(self, head):
+        nodes = []
+        while head:  # each head, then the chain under it
+            nxt = head.next
+            head.next = None
+            cur = head
+            while cur:
+                nodes.append(cur)
+                cur = cur.bottom
+            head = nxt
+        nodes.sort(key=lambda node: node.data)
+        for a, b in zip(nodes, nodes[1:]):
+            a.bottom = b
+        if nodes:
+            nodes[-1].bottom = None  # the largest node still points at an old neighbour
+        return nodes[0] if nodes else None
+```
+
+## Code Snippet (Optimized)
+
+```python
+class Solution:
+    def flatten(self, head):
+        chains = []
+        while head:  # cut the `next` links: one entry per chain
+            chains.append(head)
+            nxt = head.next
+            head.next = None
+            head = nxt
+        while len(chains) > 1:  # merge neighbours: n chains, then n / 2, then n / 4 ...
+            merged = [self.merge(chains[i], chains[i + 1]) for i in range(0, len(chains) - 1, 2)]
+            if len(chains) % 2:
+                merged.append(chains[-1])
+            chains = merged
+        return chains[0] if chains else None
+
+    def merge(self, a, b):
+        if a.data > b.data:
+            a, b = b, a
+        head = tail = a  # `a` is now the chain with the smaller first node
+        a = a.bottom
+        while a and b:
+            if a.data <= b.data:
+                tail.bottom = a
+                a = a.bottom
+            else:
+                tail.bottom = b
+                b = b.bottom
+            tail = tail.bottom
+        tail.bottom = a or b  # hang whatever is left
+        return head
+```
+
+## My Attempts
+
+*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

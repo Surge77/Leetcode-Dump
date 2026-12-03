@@ -21,6 +21,7 @@ The pre-commit hook runs `tools/build_index.py --check` on the staged snapshot. 
 |---|---|
 | `<Pattern>/N.Title.md` | One note per problem. The folder is the problem's main pattern (`tools/taxonomy.json`). |
 | `DP_Classics/DPnn.Title.md` | Notes for Striver's DP lectures whose problems are not on LeetCode. See [Notes outside LeetCode](#notes-outside-leetcode). |
+| `GFG_Classics/GFGnn.Title.md` | Notes for problems from the popular DSA sheets that only exist on GeeksforGeeks. Same rules as `DP_Classics/`. |
 | `<Pattern>/README.md` | Pattern page. The prose is hand-written; the problem list between the `generated:ladder` markers is generated. |
 | `INDEX.md`, `SHEETS.md`, `TAGS.md`, `COMPANIES.md` | Generated. Do not edit. |
 | `tools/verify/` | Verification harness and checks (`tests_*.py`), plus `official_examples.json`. |
@@ -79,6 +80,10 @@ problem's own judge and a `**Lecture:**` line instead of a status line.
 2. Add a check to `tools/verify/tests_dp_classics.py` keyed `"DPnn"`: the judge's examples, brute force against
    optimized on random inputs, and one timed run at the maximum constraints.
 3. Run the checks below; `python tools/verify/verify.py DPnn` runs only the new one.
+
+`GFG_Classics/` works the same way for GeeksforGeeks-only problems from the DSA sheets: files `GFGnn.Title.md`, a
+`**Sheets:**` line instead of `**Lecture:**`, a row in `GFG_Classics/README.md`, and checks keyed `"GFGnn"` in
+`tools/verify/tests_gfg_classics.py`.
 
 ## Concept notes
 

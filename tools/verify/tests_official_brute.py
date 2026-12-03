@@ -13,7 +13,7 @@ from tests_official import DATA, SPECIAL, run_design, run_function
 
 # Brute forces that cannot finish some of LeetCode's examples by design (exponential time, or recursion deeper
 # than the interpreter allows): only the examples listed here (0-based) run for them.
-SMALL_EXAMPLES_ONLY = {"552": (0, 1), "902": (0, 2), "935": (0, 1), "1155": (0, 1), "1411": (0,), "1735": (1,),
+SMALL_EXAMPLES_ONLY = {"552": (0, 1), "730": (0,), "902": (0, 2), "935": (0, 1), "1155": (0, 1), "1411": (0,), "1735": (1,),
                        "1922": (0, 1)}
 
 

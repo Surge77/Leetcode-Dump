@@ -13590,5 +13590,769 @@
 "integer[][]"
 ],
 "return": "integer"
+},
+"974": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[4,5,0,-2,-3,1]",
+"5"
+],
+"output": "7"
+},
+{
+"input": [
+"[5]",
+"9"
+],
+"output": "0"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "subarraysDivByK",
+"params": [
+"integer[]",
+"integer"
+],
+"return": "integer"
+},
+"523": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[23,2,4,6,7]",
+"6"
+],
+"output": "true"
+},
+{
+"input": [
+"[23,2,6,4,7]",
+"6"
+],
+"output": "true"
+},
+{
+"input": [
+"[23,2,6,4,7]",
+"13"
+],
+"output": "false"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "checkSubarraySum",
+"params": [
+"integer[]",
+"integer"
+],
+"return": "boolean"
+},
+"1074": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[[0,1,0],[1,1,1],[0,1,0]]",
+"0"
+],
+"output": "4"
+},
+{
+"input": [
+"[[1,-1],[-1,1]]",
+"0"
+],
+"output": "5"
+},
+{
+"input": [
+"[[904]]",
+"0"
+],
+"output": "0"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "numSubmatrixSumTarget",
+"params": [
+"integer[][]",
+"integer"
+],
+"return": "integer"
+},
+"767": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"\"aab\""
+],
+"output": "\"aba\""
+},
+{
+"input": [
+"\"aaab\""
+],
+"output": "\"\""
+}
+],
+"any_order": false,
+"any_answer": true,
+"method": "reorganizeString",
+"params": [
+"string"
+],
+"return": "string"
+},
+"871": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"1",
+"1",
+"[]"
+],
+"output": "0"
+},
+{
+"input": [
+"100",
+"1",
+"[[10,100]]"
+],
+"output": "-1"
+},
+{
+"input": [
+"100",
+"10",
+"[[10,60],[20,30],[30,30],[60,40]]"
+],
+"output": "2"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "minRefuelStops",
+"params": [
+"integer",
+"integer",
+"integer[][]"
+],
+"return": "integer"
+},
+"1642": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[4,2,7,6,9,14,12]",
+"5",
+"1"
+],
+"output": "4"
+},
+{
+"input": [
+"[4,12,2,7,3,18,20,3,19]",
+"10",
+"2"
+],
+"output": "7"
+},
+{
+"input": [
+"[14,3,19,3]",
+"17",
+"0"
+],
+"output": "3"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "furthestBuilding",
+"params": [
+"integer[]",
+"integer",
+"integer"
+],
+"return": "integer"
+},
+"887": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"1",
+"2"
+],
+"output": "2"
+},
+{
+"input": [
+"2",
+"6"
+],
+"output": "3"
+},
+{
+"input": [
+"3",
+"14"
+],
+"output": "4"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "superEggDrop",
+"params": [
+"integer",
+"integer"
+],
+"return": "integer"
+},
+"1884": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"2"
+],
+"output": "2"
+},
+{
+"input": [
+"100"
+],
+"output": "14"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "twoEggDrop",
+"params": [
+"integer"
+],
+"return": "integer"
+},
+"403": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[0,1,3,5,6,8,12,17]"
+],
+"output": "true"
+},
+{
+"input": [
+"[0,1,2,3,4,8,9,11]"
+],
+"output": "false"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "canCross",
+"params": [
+"integer[]"
+],
+"return": "boolean"
+},
+"730": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"\"bccb\""
+],
+"output": "6"
+},
+{
+"input": [
+"\"abcdabcdabcdabcdabcdabcdabcdabcddcbadcbadcbadcbadcbadcbadcbadcba\""
+],
+"output": "104860361"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "countPalindromicSubsequences",
+"params": [
+"string"
+],
+"return": "integer"
+},
+"60": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"3",
+"3"
+],
+"output": "\"213\""
+},
+{
+"input": [
+"4",
+"9"
+],
+"output": "\"2314\""
+},
+{
+"input": [
+"3",
+"1"
+],
+"output": "\"123\""
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "getPermutation",
+"params": [
+"integer",
+"integer"
+],
+"return": "string"
+},
+"645": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[1,2,2,4]"
+],
+"output": "[2,3]"
+},
+{
+"input": [
+"[1,1]"
+],
+"output": "[1,2]"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "findErrorNums",
+"params": [
+"integer[]"
+],
+"return": "integer[]"
+},
+"442": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[4,3,2,7,8,2,3,1]"
+],
+"output": "[2,3]"
+},
+{
+"input": [
+"[1,1,2]"
+],
+"output": "[1]"
+},
+{
+"input": [
+"[1]"
+],
+"output": "[]"
+}
+],
+"any_order": true,
+"any_answer": false,
+"method": "findDuplicates",
+"params": [
+"integer[]"
+],
+"return": "list<integer>"
+},
+"997": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"2",
+"[[1,2]]"
+],
+"output": "2"
+},
+{
+"input": [
+"3",
+"[[1,3],[2,3]]"
+],
+"output": "3"
+},
+{
+"input": [
+"3",
+"[[1,3],[2,3],[3,1]]"
+],
+"output": "-1"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "findJudge",
+"params": [
+"integer",
+"integer[][]"
+],
+"return": "integer"
+},
+"1373": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[1,4,3,2,4,2,5,null,null,null,null,null,null,4,6]"
+],
+"output": "20"
+},
+{
+"input": [
+"[4,3,null,1,2]"
+],
+"output": "2"
+},
+{
+"input": [
+"[-4,-2,-5]"
+],
+"output": "0"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "maxSumBST",
+"params": [
+"TreeNode"
+],
+"return": "integer"
+},
+"2385": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[1,5,3,null,4,10,6,9,2]",
+"3"
+],
+"output": "4"
+},
+{
+"input": [
+"[1]",
+"1"
+],
+"output": "0"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "amountOfTime",
+"params": [
+"TreeNode",
+"integer"
+],
+"return": "integer"
+},
+"2471": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[1,4,3,7,6,8,5,null,null,null,null,9,null,10]"
+],
+"output": "3"
+},
+{
+"input": [
+"[1,3,2,7,6,5,4]"
+],
+"output": "3"
+},
+{
+"input": [
+"[1,2,3,4,5,6]"
+],
+"output": "0"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "minimumOperations",
+"params": [
+"TreeNode"
+],
+"return": "integer"
+},
+"116": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[1,2,3,4,5,6,7]"
+],
+"output": "[1,#,2,3,#,4,5,6,7,#]"
+},
+{
+"input": [
+"[]"
+],
+"output": "[]"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "connect",
+"params": [
+"TreeNode"
+],
+"return": "TreeNode"
+},
+"1552": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[1,2,3,4,7]",
+"3"
+],
+"output": "3"
+},
+{
+"input": [
+"[5,4,3,2,1,1000000000]",
+"2"
+],
+"output": "999999999"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "maxDistance",
+"params": [
+"integer[]",
+"integer"
+],
+"return": "integer"
+},
+"378": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[[1,5,9],[10,11,13],[12,13,15]]",
+"8"
+],
+"output": "13"
+},
+{
+"input": [
+"[[-5]]",
+"1"
+],
+"output": "-5"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "kthSmallest",
+"params": [
+"integer[][]",
+"integer"
+],
+"return": "integer"
+},
+"140": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"\"catsanddog\"",
+"[\"cat\",\"cats\",\"and\",\"sand\",\"dog\"]"
+],
+"output": "[\"cats and dog\",\"cat sand dog\"]"
+},
+{
+"input": [
+"\"pineapplepenapple\"",
+"[\"apple\",\"pen\",\"applepen\",\"pine\",\"pineapple\"]"
+],
+"output": "[\"pine apple pen apple\",\"pineapple pen apple\",\"pine applepen apple\"]"
+},
+{
+"input": [
+"\"catsandog\"",
+"[\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]"
+],
+"output": "[]"
+}
+],
+"any_order": true,
+"any_answer": false,
+"method": "wordBreak",
+"params": [
+"string",
+"list<string>"
+],
+"return": "list<string>"
+},
+"301": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"\"()())()\""
+],
+"output": "[\"(())()\",\"()()()\"]"
+},
+{
+"input": [
+"\"(a)())()\""
+],
+"output": "[\"(a())()\",\"(a)()()\"]"
+},
+{
+"input": [
+"\")(\""
+],
+"output": "[\"\"]"
+}
+],
+"any_order": true,
+"any_answer": false,
+"method": "removeInvalidParentheses",
+"params": [
+"string"
+],
+"return": "list<string>"
+},
+"381": {
+"kind": "design",
+"cases": [
+{
+"input": [
+"[\"RandomizedCollection\",\"insert\",\"insert\",\"insert\",\"getRandom\",\"remove\",\"getRandom\"]",
+"[[],[1],[1],[2],[],[1],[]]"
+],
+"output": "[null, true, false, true, 2, true, 1]"
+}
+],
+"any_order": false,
+"any_answer": false,
+"constructor": [],
+"methods": {
+"insert": [
+"integer"
+],
+"remove": [
+"integer"
+],
+"getRandom": []
+}
+},
+"946": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[1,2,3,4,5]",
+"[4,5,3,2,1]"
+],
+"output": "true"
+},
+{
+"input": [
+"[1,2,3,4,5]",
+"[4,3,5,1,2]"
+],
+"output": "false"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "validateStackSequences",
+"params": [
+"integer[]",
+"integer[]"
+],
+"return": "boolean"
+},
+"1707": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[0,1,2,3,4]",
+"[[3,1],[1,3],[5,6]]"
+],
+"output": "[3,3,7]"
+},
+{
+"input": [
+"[5,2,4,6,6,3]",
+"[[12,4],[8,1],[6,3]]"
+],
+"output": "[15,-1,5]"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "maximizeXor",
+"params": [
+"integer[]",
+"integer[][]"
+],
+"return": "integer[]"
+},
+"445": {
+"kind": "function",
+"cases": [
+{
+"input": [
+"[7,2,4,3]",
+"[5,6,4]"
+],
+"output": "[7,8,0,7]"
+},
+{
+"input": [
+"[2,4,3]",
+"[5,6,4]"
+],
+"output": "[8,0,7]"
+},
+{
+"input": [
+"[0]",
+"[0]"
+],
+"output": "[0]"
+}
+],
+"any_order": false,
+"any_answer": false,
+"method": "addTwoNumbers",
+"params": [
+"ListNode",
+"ListNode"
+],
+"return": "ListNode"
 }
 }

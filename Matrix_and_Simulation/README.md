@@ -13,35 +13,164 @@ No clever algorithm: be precise. Keep explicit boundaries (top, bottom, left, ri
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. Four edges that shrink (Spiral Matrix)
+
 ```python
 def spiral(matrix):
     out = []
-    top, bottom, left, right = 0, len(matrix) - 1, 0, len(matrix[0]) - 1
-    while top <= bottom and left <= right:
-        out += matrix[top][left:right + 1]
-        out += [matrix[r][right] for r in range(top + 1, bottom + 1)]
-        if top < bottom:
-            out += matrix[bottom][left:right][::-1]
-        if left < right:
-            out += [matrix[r][left] for r in range(bottom - 1, top, -1)]
-        top, bottom, left, right = top + 1, bottom - 1, left + 1, right - 1
+    top, bottom, left, right = 0, len(matrix) - 1, 0, len(matrix[0]) - 1  # (1)
+    while top <= bottom and left <= right:  # (2)
+        for j in range(left, right + 1):  # (3)
+            out.append(matrix[top][j])
+        top += 1  # (4)
+        for i in range(top, bottom + 1):  # (5)
+            out.append(matrix[i][right])
+        right -= 1
+        if top <= bottom:  # (6)
+            for j in range(right, left - 1, -1):  # (7)
+                out.append(matrix[bottom][j])
+        bottom -= 1
+        if left <= right:  # (8)
+            for i in range(bottom, top - 1, -1):  # (9)
+                out.append(matrix[i][left])
+        left += 1
     return out
 
 
-def rotate(matrix):  # 90° clockwise, in place
-    n = len(matrix)
-    for i in range(n):
-        for j in range(i + 1, n):
-            matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]  # transpose
-    for row in matrix:
-        row.reverse()
-
-
 assert spiral([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == [1, 2, 3, 6, 9, 8, 7, 4, 5]
-m = [[1, 2], [3, 4]]
-rotate(m)
-assert m == [[3, 1], [4, 2]]
+assert spiral([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]) == [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]
+assert spiral([[1, 2, 3]]) == [1, 2, 3] and spiral([[1], [2], [3]]) == [1, 2, 3]
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | The four edges of the part not yet visited, all inclusive | Inclusive on both ends, so a single row has `top == bottom` and a single column has `left == right`. |
+| 2 | Go on while that part still has a cell | `<=`, not `<`: one remaining row or column is still a rectangle with cells. Both tests are needed because the height and the width run out at different times. |
+| 3 | Top row, left to right | `right + 1` because `range` excludes its end. |
+| 4 | That row is done: move `top` down | Moving an edge straight after its side is walked means the next side starts below the corner that was just printed, so no corner is printed twice. `right`, `bottom` and `left` move the same way after their sides. |
+| 5 | Right column, top to bottom | Starts at the new `top`, below the corner already printed. |
+| 6 | Is there a bottom row left? | After line 4 the rectangle can have no rows. For `[[1, 2, 3]]` without this test the bottom row would be walked again, backwards, and print `1 2 3 2 1`. |
+| 7 | Bottom row, right to left | `right` was already moved in, so the corner is not repeated. The stop is `left - 1` so that `left` itself is included. |
+| 8 | Is there a left column left? | For `[[1], [2], [3]]` the right column eats the whole column; without this test the left column would print `2` a second time. |
+| 9 | Left column, bottom to top | The stop is `top - 1`: the top-left corner was printed by line 3, so it is excluded. |
+
+### Trace: `[[1, 2, 3], [4, 5, 6], [7, 8, 9]]`
+
+| pass | edges (top, bottom, left, right) | top row | right column | bottom row | left column |
+|---|---|---|---|---|---|
+| 1 | 0, 2, 0, 2 | 1 2 3 | 6 9 | 8 7 | 4 |
+| 2 | 1, 1, 1, 1 | 5 | none | skipped (line 6) | skipped (line 8) |
+
+Result **[1, 2, 3, 6, 9, 8, 7, 4, 5]**.
+
+### B. Two states in one cell (Game of Life)
+
+```python
+def game_of_life(board):  # in place: bit 0 is the current state, bit 1 the next one
+    m, n = len(board), len(board[0])
+    for i in range(m):
+        for j in range(n):
+            live = sum(board[r][c] & 1 for r in range(max(0, i - 1), min(m, i + 2))  # (1)
+                       for c in range(max(0, j - 1), min(n, j + 2))) - board[i][j]  # (2)
+            if live == 3 or (live == 2 and board[i][j]):  # (3)
+                board[i][j] |= 2  # (4)
+    for i in range(m):
+        for j in range(n):
+            board[i][j] >>= 1  # (5)
+
+
+b = [[0, 1, 0], [0, 0, 1], [1, 1, 1], [0, 0, 0]]
+game_of_life(b)
+assert b == [[0, 0, 0], [1, 0, 1], [0, 1, 1], [0, 1, 0]]
+b = [[1, 1, 1]]
+game_of_life(b)
+assert b == [[0, 1, 0]]
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Add up the 3x3 window around the cell, reading only bit 0 | Cells earlier in this pass may already hold their next state in bit 1. `& 1` ignores it and reads the **old** state; without it a cell holding 3 would count as 3 neighbours. `max` and `min` clip the window at the edges, so there are no bounds checks. |
+| 2 | Take the cell itself out of the sum | The window includes the centre. Its bit 1 is written only after this line, so `board[i][j]` is still 0 or 1 here. |
+| 3 | The rules: 3 neighbours always lives, 2 keeps a live cell alive | `live == 3` covers both a birth and a survival. Every other case is a death or stays dead, which needs no write because bit 1 starts at 0. |
+| 4 | Record the next state in bit 1 | Bit 0 is untouched, so cells not yet processed still see this cell's old state. Writing 0 or 1 straight into the cell would corrupt them. |
+| 5 | Shift every cell right by one | Bit 1 becomes the state and the old state falls off: 3 becomes 1, 2 becomes 1, 1 becomes 0, 0 stays 0. |
+
+### Trace: `[[1, 1, 1]]`
+
+| cell | value now | neighbours read with `& 1` | action | value after the pass |
+|---|---|---|---|---|
+| (0, 0) | 1 | 1 | `live == 1`: no write | 1 |
+| (0, 1) | 1 | 2 | `live == 2` and alive: `\|= 2` | 3 |
+| (0, 2) | 1 | 1 (the 3 next to it reads as 1) | no write | 1 |
+
+The second loop shifts `1, 3, 1` to `0, 1, 0`: **[[0, 1, 0]]**.
+
+### C. Walk a table of symbols (Integer to Roman, Roman to Integer)
+
+```python
+TOKENS = ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"),
+          (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"))  # (1)
+
+
+def int_to_roman(num):
+    parts = []
+    for value, symbol in TOKENS:  # (2)
+        count, num = divmod(num, value)  # (3)
+        parts.append(symbol * count)  # (4)
+    return "".join(parts)  # (5)
+
+
+VALUE = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}  # (6)
+
+
+def roman_to_int(s):
+    total = 0
+    for i, ch in enumerate(s):
+        if i + 1 < len(s) and VALUE[ch] < VALUE[s[i + 1]]:  # (7)
+            total -= VALUE[ch]  # (8)
+        else:
+            total += VALUE[ch]  # (9)
+    return total
+
+
+assert int_to_roman(1994) == "MCMXCIV" and int_to_roman(58) == "LVIII" and int_to_roman(4) == "IV"
+assert roman_to_int("MCMXCIV") == 1994 and roman_to_int("LVIII") == 58 and roman_to_int("IV") == 4
+assert all(roman_to_int(int_to_roman(n)) == n for n in range(1, 4000))
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Symbols from largest to smallest, with the six subtractive forms as entries of their own | With 900 (`CM`) and 4 (`IV`) in the table, the subtractive rule becomes plain greedy, with no special case in the loop. The order is what makes greedy correct: a larger entry must be tried first. |
+| 2 | Walk the table from the top | Each entry is used as often as it fits, then the loop moves to the next smaller one and never goes back. |
+| 3 | How many times it fits, and what is left | One `divmod` gives both, and `num` only shrinks. |
+| 4 | Add the symbol that many times | An entry that does not fit gives `symbol * 0`, the empty string, so there is no `if`. Because 4 and 9 are in the table, no symbol repeats more than three times. |
+| 5 | Join once at the end | Building the string with `+=` in a loop is quadratic. |
+| 6 | Symbol to value | A dictionary lookup replaces a chain of `if`s. |
+| 7 | A symbol directly before a larger one | `IV`, `IX`, `XL`, ...: the subtractive pairs. `i + 1 < len(s)` keeps the last character from reading past the end. |
+| 8 | Subtract it | Its larger neighbour is added on the next step, so `IV` gives -1 + 5 = 4. |
+| 9 | Otherwise add it | The common case, including a smaller symbol that comes last. |
+
+### Trace: `int_to_roman(1994)`
+
+| value | symbol | `divmod(num, value)` | `parts` after |
+|---|---|---|---|
+| 1000 | M | (1, 994) | M |
+| 900 | CM | (1, 94) | M, CM |
+| 90 | XC | (1, 4) | M, CM, XC |
+| 4 | IV | (1, 0) | M, CM, XC, IV |
+
+Every other entry fits 0 times and adds an empty string: **MCMXCIV**.
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| The part still to visit | A: lines 1-2 | the four edges for Spiral Matrix; for Rotate Image no edges are needed: `matrix.reverse()`, then swap `[i][j]` with `[j][i]` for `j > i`, turns it 90 degrees clockwise in place |
+| Where the next state is kept | B: lines 4-5 | bit 1 of each cell (Game of Life). Set Matrix Zeroes has the same shape: pass one only **marks** the rows and columns that hold a zero, pass two changes the cells |
+| What the table holds | C: lines 1, 6 | value and symbol pairs for Integer to Roman; symbol and value for Roman to Integer |
+| Rules that are not a table | | Zigzag Conversion: `step` flips to +1 at the top row and to -1 at the bottom row; Count and Say: `itertools.groupby` on the previous term; Text Justification: pack words greedily, then `divmod(spaces, gaps)` gives the gap width and how many left gaps get one extra space |
 
 ## Pitfalls
 

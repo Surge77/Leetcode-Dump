@@ -14,30 +14,100 @@ Spend O(n) memory to turn a search into an O(1) lookup. Pick the key carefully: 
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. Remember what you have seen (Two Sum)
+
 ```python
-from collections import Counter, defaultdict
-
-
 def two_sum(nums, k):
-    seen = {}  # value -> index
+    seen = {}  # (1)
     for i, x in enumerate(nums):
-        if k - x in seen:
-            return [seen[k - x], i]
-        seen[x] = i
+        if k - x in seen:  # (2)
+            return [seen[k - x], i]  # (3)
+        seen[x] = i  # (4)
     return []
 
 
-def group_anagrams(words):
-    groups = defaultdict(list)
-    for w in words:
-        groups[tuple(sorted(w))].append(w)  # canonical key
-    return list(groups.values())
-
-
-assert two_sum([2, 7, 11, 15], 9) == [0, 1]
-assert sorted(map(sorted, group_anagrams(["eat", "tea", "tan"]))) == [["eat", "tea"], ["tan"]]
-assert Counter("banana").most_common(1) == [("a", 3)]
+assert two_sum([2, 7, 11, 15], 9) == [0, 1] and two_sum([3, 2, 4], 6) == [1, 2]
+assert two_sum([3, 3], 6) == [0, 1] and two_sum([1, 2], 9) == []
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | A dict from value to the index where it was seen | O(1) lookups are what turn the nested loop into one pass. The index is what the answer needs. |
+| 2 | Is the partner that completes the pair already stored? | A pair is found when its **later** element arrives, so the partner is always an earlier element. |
+| 3 | Return the partner's index, then the current one | `seen[k - x]` is older than `i`, so the order is `[earlier, later]`. |
+| 4 | Store `x` **after** the lookup | Stored first, `x` could pair with itself when `2 * x == k`: `two_sum([3, 2, 4], 6)` would return `[0, 0]`. |
+
+### Trace: `two_sum([3, 2, 4], 6)`
+
+| i | `x` | `k - x` | in `seen`? | `seen` after |
+|---|---|---|---|---|
+| 0 | 3 | 3 | no (empty) | {3: 0} |
+| 1 | 2 | 4 | no | {3: 0, 2: 1} |
+| 2 | 4 | 2 | yes, at 1 | return **[1, 2]** |
+
+### B. Count, then spend or compare (Ransom Note)
+
+```python
+from collections import Counter
+
+
+def can_construct(note, magazine):
+    left = Counter(magazine)  # (1)
+    for ch in note:  # (2)
+        if left[ch] == 0:  # (3)
+            return False
+        left[ch] -= 1  # (4)
+    return True
+
+
+assert can_construct("aab", "baa") and not can_construct("aa", "ab") and can_construct("", "")
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Count every letter of the magazine once | One O(n) pass. Calling `magazine.count(ch)` inside the loop would be O(n * m). |
+| 2 | Take the note's letters one at a time | Each letter needs its own copy. |
+| 3 | No copy left: fail at once | A `Counter` answers 0 for a missing key without inserting it, so no separate `in` test is needed. One missing copy settles the answer. |
+| 4 | Spend one copy | Without this line `"aa"` against `"ab"` would pass, because the single `a` would be counted twice. |
+
+Trace of `can_construct("aa", "ab")`: `left = {a: 1, b: 1}`; first `a` finds 1 and leaves 0; second `a` finds 0, so **False**.
+
+### C. Group by a canonical key (Group Anagrams)
+
+```python
+from collections import defaultdict
+
+
+def group_anagrams(words):
+    groups = defaultdict(list)  # (1)
+    for w in words:
+        groups["".join(sorted(w))].append(w)  # (2)
+    return list(groups.values())  # (3)
+
+
+assert group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]) == [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]]
+assert group_anagrams([""]) == [[""]] and group_anagrams([]) == []
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Key to the list of items that have it | `defaultdict(list)` makes the empty list on first use, so there is no `if key not in groups`. |
+| 2 | Key by the sorted letters, then append the word | Anagrams, and only anagrams, sort to the same string. A key must be hashable and equal exactly when items belong together: use a string or a tuple, never a list or a set (`frozenset` is fine). |
+| 3 | The groups, in the order their key first appeared | Dicts keep insertion order. |
+
+Trace: `eat` and `tea` and `ate` all sort to `aet`, `tan` and `nat` to `ant`, `bat` to `abt`; three keys, so **[[eat, tea, ate], [tan, nat], [bat]]**.
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| What is remembered | A: line 1 | the latest index (Contains Duplicate II checks `i - last[x] <= k`; the newest copy is the nearest); a bare `set` (Contains Duplicate); one map per direction (Isomorphic Strings, Word Pattern) |
+| What is looked up | A: line 2 | the complement `k - x`; `x` itself (Contains Duplicate); what this letter was paired with before (Isomorphic Strings) |
+| Count, then spend or compare | B | `+1` for one string and `-1` for the other, then `not any(counts)` (Valid Anagram); a table of counts of counts (Unique Number of Occurrences: `len(set(counts)) == len(counts)`; Find Lucky Integer; Determine if Two Strings Are Close; Longest Palindrome) |
+| The key | C: line 2 | sorted letters; digit sum (Count Largest Group); `(r // 3, c // 3)` for the box (Valid Sudoku keeps a set per row, column and box); `tuple(row)` (Equal Row and Column Pairs counts rows, then looks up each column) |
+| No map needed | | Longest Consecutive Sequence: a set, and only start counting at `x` when `x - 1` is absent; First Missing Positive, Find All Duplicates, Set Mismatch: swap each value to index `value - 1`; Majority Element: Boyer-Moore voting |
 
 ## Pitfalls
 

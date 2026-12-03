@@ -14,36 +14,162 @@ A heap gives the min (or max) in O(1) and updates in O(log n). Keep a **min-heap
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way. Python's `heapq` is a min-heap: the smallest item is always `heap[0]`.
+
+### A. A heap of size k: keep the k best (Kth Largest Element in an Array, K Closest Points to Origin)
+
 ```python
 import heapq
-from collections import Counter
 
 
-def k_largest(nums, k):
-    heap = []
+def kth_largest(nums, k):
+    heap = []  # (1)
     for x in nums:
-        heapq.heappush(heap, x)
+        heapq.heappush(heap, x)  # (2)
+        if len(heap) > k:  # (3)
+            heapq.heappop(heap)  # (4)
+    return heap[0]  # (5)
+
+
+def k_closest(points, k):  # the k points nearest the origin, nearest first
+    heap = []  # (6)
+    for x, y in points:
+        heapq.heappush(heap, (-(x * x + y * y), x, y))  # (7)
         if len(heap) > k:
-            heapq.heappop(heap)  # drop the smallest of the k + 1
-    return sorted(heap, reverse=True)
+            heapq.heappop(heap)
+    return [[x, y] for _, x, y in sorted(heap, reverse=True)]
 
 
-def merge_sorted(lists):
-    heap = [(lst[0], i, 0) for i, lst in enumerate(lists) if lst]
-    heapq.heapify(heap)
-    out = []
-    while heap:
-        val, i, j = heapq.heappop(heap)
-        out.append(val)
-        if j + 1 < len(lists[i]):
-            heapq.heappush(heap, (lists[i][j + 1], i, j + 1))
-    return out
-
-
-assert k_largest([3, 1, 5, 12, 2, 11], 3) == [12, 11, 5]
-assert merge_sorted([[1, 4], [2, 3], []]) == [1, 2, 3, 4]
-assert [w for w, _ in Counter("aabbbc").most_common(2)] == ["b", "a"]
+assert kth_largest([3, 1, 5, 12, 2, 11], 3) == 5 and kth_largest([3, 2, 1, 5, 6, 4], 2) == 5
+assert k_closest([[3, 3], [5, -1], [-2, 4]], 2) == [[3, 3], [-2, 4]]
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | An empty min-heap that will hold the k largest numbers seen so far | Its root is the **smallest of the k best**: the one to throw out when a better number arrives. A max-heap would put the best number at the root, which is the one we never need. |
+| 2 | Push every number | The heap may briefly hold k + 1 items. Push first, then trim: if `x` is itself the smallest it goes in and straight out again, with no separate comparison to write. (`heappushpop` does both in one call.) |
+| 3 | Too many items? | The size is capped at k, so every push and pop costs O(log k), O(n log k) in all. Letting the heap grow to n is a slower way of sorting. |
+| 4 | Remove the smallest | Of k + 1 numbers, the smallest cannot be among the k largest. |
+| 5 | The root is the answer | It is the smallest of the k largest: the k-th largest. `heap[-1]` is not the largest, a heap array is only partly ordered. |
+| 6 | For the k **smallest**, keep a max-heap | The root must be the worst item kept (the farthest point), so that it is the one evicted. |
+| 7 | Push `(-distance, x, y)` | `heapq` has no max-heap, so the key is negated: the largest distance becomes the smallest key and sits at the root. Pushing the plain distance would evict the nearest point. The tuple is compared left to right: ties on distance fall to `x, y`, which are ints. A payload that cannot be compared (an object, a dict) needs an index in between, or the first tie raises `TypeError`. |
+
+### Trace of `kth_largest`: `nums = [3, 1, 5, 12, 2, 11]`, `k = 3`
+
+| `x` | after the push | after the trim | the heap holds |
+|---|---|---|---|
+| 3 | 1 item | | {3} |
+| 1 | 2 items | | {1, 3} |
+| 5 | 3 items | | {1, 3, 5} |
+| 12 | 4 items | pop 1 | {3, 5, 12} |
+| 2 | 4 items | pop 2 | {3, 5, 12} |
+| 11 | 4 items | pop 3 | {5, 11, 12} |
+
+The root is **5**, the third largest.
+
+### B. A heap as a frontier: pop the best, push its successor (Find K Pairs with Smallest Sums)
+
+```python
+import heapq
+
+
+def k_smallest_pairs(nums1, nums2, k):  # both lists sorted
+    heap = [(nums1[i] + nums2[0], i, 0) for i in range(min(k, len(nums1)))]  # (1)
+    heapq.heapify(heap)  # (2)
+    result = []
+    while heap and len(result) < k:  # (3)
+        _, i, j = heapq.heappop(heap)  # (4)
+        result.append([nums1[i], nums2[j]])  # (5)
+        if j + 1 < len(nums2):  # (6)
+            heapq.heappush(heap, (nums1[i] + nums2[j + 1], i, j + 1))  # (7)
+    return result
+
+
+assert k_smallest_pairs([1, 7, 11], [2, 4, 6], 3) == [[1, 2], [1, 4], [1, 6]]
+assert k_smallest_pairs([1, 1, 2], [1, 2, 3], 2) == [[1, 1], [1, 1]]
+assert k_smallest_pairs([1, 2], [3], 5) == [[1, 3], [2, 3]]
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | One entry per row of the grid `nums1[i] + nums2[j]`: `(sum, i, 0)` | Each row is sorted, so its first cell is its smallest. The heap holds the front cell of every row: the candidates for the next smallest pair. The whole grid is never built. Rows after the k-th are left out, because k pairs from earlier rows are already no larger. |
+| 2 | Heapify | O(m) for m entries, against O(m log m) for m pushes. |
+| 3 | Stop at k pairs, or when the heap is empty | With fewer than k pairs in total the loop must end on its own; popping an empty heap raises. |
+| 4 | Pop the smallest sum and keep its position | The sum alone does not say where to go next, so `i` and `j` travel with it. The sum comes first so the heap orders by it. Ties fall to `i, j`, which are ints, so two entries can always be compared. |
+| 5 | Output the pair | |
+| 6 | Is there a next cell in this row? | The row is exhausted at `j + 1 == len(nums2)`. Indexing past it raises `IndexError`. |
+| 7 | Push the next cell of the same row | Only the successor goes in: it is at least as large as the cell just popped, and the other candidates are already there. One in for one out, so the heap never grows beyond one entry per row. |
+
+### Trace: `nums1 = [1, 7, 11]`, `nums2 = [2, 4, 6]`, `k = 3`
+
+| pop `(sum, i, j)` | pair recorded | pushed | heap after (sums) |
+|---|---|---|---|
+| (start) | | | 3, 9, 13 |
+| (3, 0, 0) | [1, 2] | (5, 0, 1) | 5, 9, 13 |
+| (5, 0, 1) | [1, 4] | (7, 0, 2) | 7, 9, 13 |
+| (7, 0, 2) | [1, 6] | nothing: row 0 is used up | 9, 13 |
+
+Three pairs are recorded, so the loop stops: **[[1, 2], [1, 4], [1, 6]]**.
+
+### C. Two heaps: a running median (Find Median from Data Stream)
+
+```python
+import heapq
+
+
+class MedianFinder:
+    def __init__(self):
+        self.low = []  # (1)
+        self.high = []  # (2)
+
+    def add(self, num):
+        heapq.heappush(self.high, -heapq.heappushpop(self.low, -num))  # (3)
+        if len(self.high) > len(self.low):  # (4)
+            heapq.heappush(self.low, -heapq.heappop(self.high))  # (5)
+
+    def median(self):
+        if len(self.low) > len(self.high):  # (6)
+            return float(-self.low[0])
+        return (-self.low[0] + self.high[0]) / 2  # (7)
+
+
+finder = MedianFinder()
+for x in [5, 2, 8, 1]:
+    finder.add(x)
+assert finder.median() == 3.5  # 1, 2, 5, 8
+finder.add(3)
+assert finder.median() == 3.0
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | `low` is the smaller half, stored negated | Negating turns the min-heap into a max-heap: `-low[0]` is the **largest** of the small half. |
+| 2 | `high` is the larger half | `high[0]` is the **smallest** of the large half. The median is always one of the two roots, or their average. |
+| 3 | Send the new number through `low`, and what comes out goes to `high` | `heappushpop` pushes and then removes the largest of `low`. That value is at least as big as everything left in `low`, so every value in `low` stays at most every value in `high`, whichever half `num` belongs to. Pushing straight into one heap would first need a comparison with the roots, and a wrong guess breaks the order between the halves. |
+| 4 | Is `high` bigger than `low`? | The rule is `len(low) == len(high)` or one more. Line 3 always adds one to `high`, so it can be one too many. |
+| 5 | Move the smallest of `high` into `low` | It restores the sizes, and the order between the halves holds because that value is the smallest of the large half. |
+| 6 | Odd count: `low` has the extra element | The median is the largest of the small half. `float` keeps the return type the same as line 7. |
+| 7 | Even count: the average of the two roots | `-self.low[0]` undoes the negation. |
+
+### Trace: add 5, 2, 8, 1
+
+| add | what happens | `low` holds | `high` holds | median |
+|---|---|---|---|---|
+| 5 | goes through `low` into `high`, then line 5 moves it back | {5} | {} | 5.0 |
+| 2 | enters `low` and pushes 5 out into `high` | {2} | {5} | 3.5 |
+| 8 | passes straight through `low` into `high`; `high` is too big, so line 5 moves 5 | {2, 5} | {8} | 5.0 |
+| 1 | enters `low` and pushes 5 out into `high` | {1, 2} | {5, 8} | 3.5 |
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| Which end is the root | A: lines 1, 6-7 | min-heap keeps the k largest (Kth Largest Element in an Array, in a Stream); a negated key keeps the k smallest (K Closest Points to Origin) or makes a max-heap (Last Stone Weight, Reorganize String) |
+| What one item is | A: line 7; B: line 4 | `(key, payload)`; `(sum, row, col)`; `(-count, word)` so that ties fall to the alphabetical order (Top K Frequent Words) |
+| When to evict | A: lines 3-4 | size above k (`heappushpop` in Kth Largest Element in a Stream); Maximum Subsequence Score sorts by `nums2` descending and keeps the k largest `nums1` in the heap |
+| The frontier | B: lines 1, 7 | the rows of a grid (Find K Pairs with Smallest Sums); the head of each of k lists (Smallest Range Covering Elements from K Lists, Merge k Sorted Lists); each user's latest tweet (Design Twitter); the cheapest workers at both ends (Total Cost to Hire K Workers) |
+| Two halves | C: lines 1-5 | the running median (Find Median from Data Stream): small half in a max-heap, large half in a min-heap |
+| No heap at all | | Top K Frequent Elements: bucket the values by frequency and read the buckets from the top, O(n) |
 
 ## Pitfalls
 

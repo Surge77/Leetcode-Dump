@@ -12,33 +12,125 @@ Sort first. By **start** to merge or insert (only the last merged interval can o
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. Sort by start and extend the last interval (Merge Intervals)
+
+```python
+def merge(intervals):
+    out = []
+    for start, end in sorted(intervals):  # (1)
+        if out and start <= out[-1][1]:  # (2)
+            out[-1][1] = max(out[-1][1], end)  # (3)
+        else:
+            out.append([start, end])  # (4)
+    return out  # (5)
+
+
+assert merge([[1, 3], [8, 10], [2, 6], [9, 9]]) == [[1, 6], [8, 10]]
+assert merge([[1, 4], [4, 5]]) == [[1, 5]] and merge([[1, 10], [2, 3]]) == [[1, 10]] and merge([]) == []
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Visit the intervals in order of start | Once sorted, only the last merged interval can overlap the next one; every earlier one ends before the last one starts. Unsorted, a late interval could bridge several earlier ones that this line never compares it with. |
+| 2 | The new interval starts no later than the last merged one ends | `out and` covers the first interval. `<=` merges intervals that only touch (`[1, 4]` and `[4, 5]`); use `<` when touching does not count as overlap. |
+| 3 | Overlap: push the end out to the larger of the two ends | It has to be `max`. A later interval can sit entirely inside the last one (`[1, 10]` then `[2, 3]`); assigning `end` would shrink the merged interval to 3. |
+| 4 | Gap: start a new merged interval | A fresh `[start, end]` list, so editing `out` never changes the caller's lists. |
+| 5 | The merged intervals, already in order | Sorting by start made the output sorted too. |
+
+### Trace: `[[1, 3], [8, 10], [2, 6], [9, 9]]`, sorted to `[1, 3], [2, 6], [8, 10], [9, 9]`
+
+| (start, end) | last merged | `start <= last end`? | action | `out` after |
+|---|---|---|---|---|
+| (1, 3) | none | | new interval | [[1, 3]] |
+| (2, 6) | [1, 3] | 2 <= 3, yes | `end = max(3, 6)` | [[1, 6]] |
+| (8, 10) | [1, 6] | 8 <= 6, no | new interval | [[1, 6], [8, 10]] |
+| (9, 9) | [8, 10] | 9 <= 10, yes | `end = max(10, 9)`, stays 10 | [[1, 6], [8, 10]] |
+
+### B. Keep the most intervals: sort by end (Non-overlapping Intervals)
+
+```python
+def erase_overlap(intervals):  # fewest intervals to remove so the rest do not overlap
+    removed, last_end = 0, float("-inf")  # (1)
+    for start, end in sorted(intervals, key=lambda p: p[1]):  # (2)
+        if start < last_end:  # (3)
+            removed += 1  # (4)
+        else:
+            last_end = end  # (5)
+    return removed  # (6)
+
+
+assert erase_overlap([[1, 2], [2, 3], [3, 4], [1, 3]]) == 1
+assert erase_overlap([[1, 2], [1, 2], [1, 2]]) == 2 and erase_overlap([]) == 0
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Count removals; `last_end` is the end of the last interval kept | Starting at minus infinity means the first interval always fits, so there is no special case for the first one or for empty input. |
+| 2 | Visit the intervals by end time | Greedy: the interval that finishes first leaves the most room for the rest. Sorting by start is the classic wrong greedy: one long interval that starts first blocks many short ones. |
+| 3 | The interval starts before the last kept one ends: overlap | Strict `<`: starting exactly when another ends is fine. Minimum Arrows flips it: touching balloons share an arrow, so its test is `start > arrow_x`. |
+| 4 | Drop it and count it | It ends no earlier than the kept interval (sorted by end), so dropping it is never worse than dropping the kept one. |
+| 5 | No overlap: keep it and move the boundary | `last_end` changes only on a keep. Updating it on a removal would push the boundary later and wrongly reject intervals that fit. |
+| 6 | The number removed | The number kept is `len(intervals) - removed`. Minimum Arrows returns that kept count: its `arrows += 1` is this keep branch. |
+
+### Trace: `[[1, 2], [2, 3], [3, 4], [1, 3]]`, sorted by end to `[1, 2], [2, 3], [1, 3], [3, 4]`
+
+| (start, end) | `last_end` before | `start < last_end`? | action | removed after |
+|---|---|---|---|---|
+| (1, 2) | -inf | no | keep, `last_end = 2` | 0 |
+| (2, 3) | 2 | 2 < 2, no | keep, `last_end = 3` | 0 |
+| (1, 3) | 3 | 1 < 3, yes | remove | 1 |
+| (3, 4) | 3 | 3 < 3, no | keep, `last_end = 4` | 1 |
+
+### C. How many are open at once: a heap of end times (Meeting Rooms II)
+
 ```python
 import heapq
 
 
-def merge(intervals):
-    out = []
-    for start, end in sorted(intervals):
-        if out and start <= out[-1][1]:
-            out[-1][1] = max(out[-1][1], end)
-        else:
-            out.append([start, end])
-    return out
-
-
 def min_rooms(meetings):
-    ends = []  # min-heap of end times of meetings in progress
-    for start, end in sorted(meetings):
-        if ends and ends[0] <= start:
-            heapq.heapreplace(ends, end)  # reuse the room that frees up first
+    ends = []  # (1)
+    for start, end in sorted(meetings):  # (2)
+        if ends and ends[0] <= start:  # (3)
+            heapq.heapreplace(ends, end)  # (4)
         else:
-            heapq.heappush(ends, end)
-    return len(ends)
+            heapq.heappush(ends, end)  # (5)
+    return len(ends)  # (6)
 
 
-assert merge([[1, 3], [2, 6], [8, 10], [9, 9]]) == [[1, 6], [8, 10]]
 assert min_rooms([[0, 30], [5, 10], [15, 20]]) == 2
+assert min_rooms([[1, 5], [5, 8]]) == 1 and min_rooms([[7, 10], [2, 4]]) == 1 and min_rooms([]) == 0
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | A min-heap holding the end time of each meeting that has a room | `ends[0]` is the room that frees up first, found in O(1) and kept up to date in O(log n). A plain list would need a scan per meeting. |
+| 2 | Visit the meetings in order of start | Each meeting asks one question at the moment it begins: is a room free right now? |
+| 3 | The room that frees first is already free | `<=`: a meeting that ends at 10 and one that starts at 10 can share a room. If the earliest room is still busy, every other room is too. |
+| 4 | Reuse it: replace that end time with the new one | `heapreplace` pops and pushes in one step. Pushing without popping would leave the old end behind and count the room twice. |
+| 5 | Nothing is free: open a new room | The heap grows only when every room is busy. |
+| 6 | The heap size is the rooms needed | Entries are replaced, never removed, so the size at the end equals the peak. |
+
+### Trace: `[[0, 30], [5, 10], [15, 20]]`
+
+| (start, end) | `ends[0]` | free? | action | `ends` after |
+|---|---|---|---|---|
+| (0, 30) | none | | push 30 | [30] |
+| (5, 10) | 30 | 30 <= 5, no | push 10 | [10, 30] |
+| (15, 20) | 10 | 10 <= 15, yes | replace 10 with 20 | [20, 30] |
+
+Two rooms.
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| Sort key | A: line 1, B and C: line 2 | **start** to merge or sweep (Merge Intervals, Meeting Rooms, Employee Free Time); **end** to keep the most (Non-overlapping Intervals, Minimum Arrows) |
+| Overlap test | A: line 2, B: line 3, C: line 3 | `<=` merges touching intervals; Meeting Rooms returns False only when `start < previous end`; Minimum Arrows opens a new arrow when `start > arrow_x` |
+| What the loop remembers | A: `out[-1][1]`, B: `last_end`, C: `ends` | a reach, an end, or a heap of ends. Employee Free Time keeps one `reach` and records the gap `reach` to `start` when `start > reach`, then `reach = max(reach, end)` |
+| Input already sorted | | Insert Interval needs no sort: copy those that end before the new one, merge the overlapping ones with `min` of starts and `max` of ends, copy the rest |
+| Queries against intervals | | Number of Flowers in Full Bloom: two sorted lists and `bisect`; Minimum Interval to Include Each Query: sort queries too and keep a heap of `(size, right)` |
 
 ## Pitfalls
 

@@ -14,37 +14,167 @@ KMP's prefix function `pi[i]` = length of the longest proper prefix of `s[:i + 1
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. Prefix function, then match with it (Find the Index of the First Occurrence)
+
 ```python
-def prefix_function(s):
-    pi = [0] * len(s)
-    for i in range(1, len(s)):
-        k = pi[i - 1]
-        while k and s[i] != s[k]:
-            k = pi[k - 1]  # fall back to the next shorter border
-        pi[i] = k + (s[i] == s[k])
+def prefix_function(p):
+    pi = [0] * len(p)  # (1)
+    k = 0  # (2)
+    for i in range(1, len(p)):  # (3)
+        while k and p[i] != p[k]:  # (4)
+            k = pi[k - 1]  # (5)
+        if p[i] == p[k]:  # (6)
+            k += 1
+        pi[i] = k  # (7)
     return pi
 
 
-def find_all(text, pattern):
-    pi = prefix_function(pattern + "\x00" + text)  # separator never matches
-    m = len(pattern)
-    return [i - 2 * m for i, v in enumerate(pi) if v == m]
+def find_first(haystack, needle):  # index of the first occurrence, or -1 (needle is not empty)
+    pi = prefix_function(needle)
+    j = 0  # (8)
+    for i, c in enumerate(haystack):
+        while j and c != needle[j]:  # (9)
+            j = pi[j - 1]
+        if c == needle[j]:
+            j += 1
+        if j == len(needle):  # (10)
+            return i - j + 1
+    return -1
 
 
-def longest_palindrome(s):  # expand around each centre: O(n^2), easy to get right
-    best = ""
-    for centre in range(2 * len(s) - 1):
-        lo, hi = centre // 2, (centre + 1) // 2
-        while lo >= 0 and hi < len(s) and s[lo] == s[hi]:
-            lo, hi = lo - 1, hi + 1
-        best = max(best, s[lo + 1:hi], key=len)
+assert prefix_function("aabaaab") == [0, 1, 0, 1, 2, 2, 3] and prefix_function("abab") == [0, 0, 1, 2]
+assert find_first("sadbutsad", "sad") == 0 and find_first("leetcode", "leeto") == -1
+assert find_first("abababc", "ababc") == 2 and find_first("aaa", "aaaa") == -1
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | `pi[i]` is the length of the longest proper prefix of `p[:i + 1]` that is also its suffix (a border) | Proper means shorter than the string itself, so `pi[0]` is 0. |
+| 2 | `k` is the border length of the previous prefix, which is also how many characters currently match | It is carried from one step to the next instead of being recomputed. That carrying is what makes the whole table O(n). |
+| 3 | Start at 1 | A one-character string has no proper border. Starting at 0 would match the string with itself and give `pi[0] = 1`. |
+| 4 | While there is a border and the next character does not extend it | `k and` stops the fall-back at 0: with no border left there is nothing shorter to try. |
+| 5 | Fall back to the next shorter border | `pi[k - 1]` is the longest border of the matched part `p[:k]`, and a border of a border is a border of the whole. Stepping down with `k -= 1` is wrong: the next shorter border is whatever `pi[k - 1]` says, not necessarily `k - 1`. |
+| 6 | The character extends the border: one more matches | `if`, not `while`: after the fall-back loop, either `k` is 0 or the characters are equal, so one step is all there is to do. |
+| 7 | Record the border length for this prefix | Later steps and the matcher read it as `pi[k - 1]`. |
+| 8 | `j` is how many characters of `needle` are matched at the current text position | The text index `i` never moves back. Each mismatch only shrinks `j`, so the total work is O(n + m). |
+| 9 | Mismatch: fall back through the needle's own borders | The table says how much of the matched part is still a valid match, so no text character is read twice. |
+| 10 | The whole needle matched | `i - j + 1` is where it starts. To list every occurrence, record it here and set `j = pi[j - 1]` instead of returning. |
+
+### Trace: `prefix_function("aabaaab")`
+
+| i | `p[i]` | `k` on entry | what happens | `pi[i]` |
+|---|---|---|---|---|
+| 1 | a | 0 | equals `p[0]`, so `k = 1` | 1 |
+| 2 | b | 1 | `b != p[1]`, fall back to `pi[0] = 0`, `b != p[0]` | 0 |
+| 3 | a | 0 | equals `p[0]`, so `k = 1` | 1 |
+| 4 | a | 1 | equals `p[1]`, so `k = 2` | 2 |
+| 5 | a | 2 | `a != p[2]`, fall back to `pi[1] = 1`, equals `p[1]`, so `k = 2` | 2 |
+| 6 | b | 2 | equals `p[2]`, so `k = 3` | 3 |
+
+Result **[0, 1, 0, 1, 2, 2, 3]**.
+
+### B. Rolling hash and binary search on the length (Longest Duplicate Substring)
+
+```python
+MOD, BASE = (1 << 61) - 1, 131
+
+
+def repeat_start(s, length):  # start of a second copy of some substring of this length, or -1
+    power = pow(BASE, length, MOD)  # (1)
+    h = 0
+    for i in range(length):
+        h = (h * BASE + ord(s[i])) % MOD  # (2)
+    seen = {h: [0]}  # (3)
+    for i in range(1, len(s) - length + 1):
+        h = (h * BASE - ord(s[i - 1]) * power + ord(s[i + length - 1])) % MOD  # (4)
+        for j in seen.get(h, ()):
+            if s[j:j + length] == s[i:i + length]:  # (5)
+                return i
+        seen.setdefault(h, []).append(i)  # (6)
+    return -1
+
+
+def longest_repeat(s):  # longest substring that occurs at least twice (copies may overlap)
+    best, lo, hi = "", 1, len(s) - 1
+    while lo <= hi:  # (7)
+        mid = (lo + hi) // 2
+        start = repeat_start(s, mid)
+        if start != -1:  # (8)
+            best, lo = s[start:start + mid], mid + 1
+        else:
+            hi = mid - 1  # (9)
     return best
 
 
-assert prefix_function("aabaaab") == [0, 1, 0, 1, 2, 2, 3]
-assert find_all("abababa", "aba") == [0, 2, 4]
-assert longest_palindrome("babad") in ("bab", "aba")
+assert longest_repeat("banana") == "ana" and longest_repeat("abcd") == "" and longest_repeat("aaaaa") == "aaaa"
+assert longest_repeat("a") == "" and repeat_start("abcabc", 3) == 3 and repeat_start("abcabc", 4) == -1
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | `BASE` to the power `length`, modulo `MOD` | It is the weight of the character that leaves the window. The third argument of `pow` keeps every number below `MOD`; `BASE ** length` alone would be enormous. |
+| 2 | Hash of the first window, one character at a time | A polynomial hash: shift everything one place left (`* BASE`) and add the next character, so the first character carries the highest power. |
+| 3 | Map from hash to the start positions that produced it | A list, not a single position, because two different substrings can share a hash. |
+| 4 | Slide one place: shift, remove the left character, add the right one | O(1) per window instead of hashing `length` characters again. The `% MOD` also repairs a negative result (Python's `%` is never negative; in Java add `MOD` before the final `%`). |
+| 5 | Same hash: compare the real text | A match of hashes can be a collision. The direct comparison makes the answer exact and costs O(length) only when the hashes agree. |
+| 6 | Remember this window **after** looking it up | Stored first, a window would find itself and every length would report a repeat. |
+| 7 | Binary search on the length | If a substring of length L repeats, its first L - 1 characters repeat too, so "some copy of length L exists" is true up to a point and false after it. That halves the range each time. |
+| 8 | Found one: keep it and try a longer length | `best` is saved now because a later step may find nothing. |
+| 9 | None of this length: try shorter | No repeat of length `mid` means none of any greater length either. |
+
+### Trace: `longest_repeat("banana")`
+
+| lo | hi | `mid` | windows of length `mid` | repeat? | action |
+|---|---|---|---|---|---|
+| 1 | 5 | 3 | ban, ana, nan, ana | yes: `ana` at 1 and 3 | `best = "ana"`, `lo = 4` |
+| 4 | 5 | 4 | bana, anan, nana | no | `hi = 3` |
+
+`lo > hi`, so the answer is **"ana"**.
+
+### C. One pass with a depth counter (Remove Outermost Parentheses)
+
+```python
+def remove_outer(s):  # drop the outermost pair of every primitive "(...)"
+    kept, depth = [], 0  # (1)
+    for ch in s:
+        if ch == "(":
+            if depth > 0:  # (2)
+                kept.append(ch)
+            depth += 1  # (3)
+        else:
+            depth -= 1  # (4)
+            if depth > 0:  # (5)
+                kept.append(ch)
+    return "".join(kept)  # (6)
+
+
+assert remove_outer("(()())(())") == "()()()" and remove_outer("(())()") == "()"
+assert remove_outer("(()())(())(()(()))") == "()()()()(())" and remove_outer("()()") == ""
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | A list for the output and one number for the position in the nesting | `depth` is all the state this needs. The list is joined once at the end because `+=` on a string in a loop is quadratic. |
+| 2 | An opening bracket that is already inside another one is kept | The test comes **before** the increment: the outermost `(` is seen at depth 0 and skipped. |
+| 3 | Step one level in | After the test, for the reason in line 2. |
+| 4 | A closing bracket: step one level out first | The opposite order from an opener. Decrementing first makes the outermost `)` bring `depth` back to 0. |
+| 5 | Keep it if it is still inside a bracket | The mirror image of line 2: the outer pair is exactly the opener seen at depth 0 and the closer that returns to depth 0. |
+| 6 | Join the kept characters | |
+
+Trace of `"(())()"`: the first `(` is seen at depth 0 and skipped (depth 1); the second is kept (depth 2); the first `)` drops the depth to 1 and is kept; the second `)` drops it to 0 and is skipped; the last pair is a primitive of its own, so both of its brackets are skipped. Result **"()"**.
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| What the table is run on | A: lines 1-7 | the needle (Find the Index of the First Occurrence); the string itself (Longest Happy Prefix: `s[:pi[-1]]`); `s + "#" + s[::-1]` (Shortest Palindrome: `pi[-1]` is the longest palindromic prefix of `s`); Sum of Scores of Built Strings uses the Z-function: for every start, how far the text matches the prefix |
+| What a window is hashed from | B: lines 2, 4 | characters (Longest Duplicate Substring); numbers (Maximum Length of Repeated Subarray adds 1 to each value so a 0 still changes the hash); Repeated DNA Sequences packs 2 bits per letter under a mask, which is exact and needs no collision check |
+| What the hash map keeps | B: lines 3, 5, 6 | start positions of one string; a set of the first array's hashes, with the second array streamed against it (Maximum Length of Repeated Subarray); the hashes common to every path, shortest path first (Longest Common Subpath) |
+| Choosing the base | B: line 1 | a fixed `BASE` can be attacked with colliding inputs; Longest Common Subpath and Maximum Length of Repeated Subarray pick it at random |
+| The one running number | C: lines 1-5 | the nesting depth: Maximum Nesting Depth keeps `best = max(best, depth)` after each `(`; String to Integer keeps the number so far and checks `result > (limit - digit) // 10` **before** multiplying by 10, to catch overflow |
+| Scans that need no template | | Length of Last Word and Largest Odd Number walk from the end; Longest Common Prefix goes column by column; Palindromic Substrings uses Manacher: put `#` between the characters so every palindrome has odd length, and start each centre from its mirror inside the palindrome already known |
 
 ## Pitfalls
 

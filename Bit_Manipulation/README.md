@@ -14,34 +14,157 @@ XOR cancels pairs (`x ^ x = 0`, `x ^ 0 = x`). `x & (x - 1)` clears the lowest se
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. XOR cancels pairs (Single Number, Missing Number, Single Number III)
+
 ```python
-def single_number(nums):
-    out = 0
+def single_number(nums):  # every value appears twice except one
+    out = 0  # (1)
     for x in nums:
-        out ^= x  # pairs cancel
+        out ^= x  # (2)
     return out
 
 
+def missing_number(nums):  # nums holds 0..n with one value missing
+    out = len(nums)  # (3)
+    for i, x in enumerate(nums):
+        out ^= i ^ x  # (4)
+    return out
+
+
+def two_singles(nums):  # two values appear once, every other value twice
+    diff = 0
+    for x in nums:
+        diff ^= x  # (5)
+    low = diff & -diff  # (6)
+    a = 0
+    for x in nums:
+        if x & low:  # (7)
+            a ^= x
+    return [a, diff ^ a]  # (8)
+
+
+assert single_number([4, 1, 2, 1, 2]) == 4 and single_number([7]) == 7
+assert missing_number([3, 0, 1]) == 2 and missing_number([0]) == 1 and missing_number([1]) == 0
+assert sorted(two_singles([1, 2, 1, 3, 2, 5])) == [3, 5]
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Start at 0 | `0 ^ x == x`, so 0 is the neutral start: it changes nothing. |
+| 2 | Fold every value in with XOR | `x ^ x == 0`, and XOR does not care about order, so each pair cancels wherever it sits. A set or a counter would also work but needs O(n) memory. |
+| 3 | Start at `n`, the one value no index will supply | The values are `0..n` but the indices are only `0..n - 1`. Folding in `n` first makes the two groups line up. |
+| 4 | Fold in each index and each value | Every number that is present shows up once as an index and once as a value and cancels. Only the missing number is left. Unlike `n * (n + 1) // 2 - sum(nums)`, it cannot overflow in a fixed-width language. |
+| 5 | XOR everything: pairs cancel, `a ^ b` is left | The two singles are different, so `diff` is not 0 and has at least one set bit. |
+| 6 | Isolate the lowest set bit of `diff` | `-diff` keeps the lowest set bit and the zeros below it and flips every bit above, so the AND leaves only that one bit. `a` and `b` differ at this bit. |
+| 7 | Split the numbers by that bit | `a` and `b` land in different groups; each pair stays together because equal values share every bit. XOR of one group is `a` alone. |
+| 8 | The other single is `diff ^ a` | `(a ^ b) ^ a == b`. |
+
+### Trace: `single_number([4, 1, 2, 1, 2])`
+
+| x | `out` before (binary) | `x` (binary) | `out` after (binary) |
+|---|---|---|---|
+| 4 | 000 | 100 | 100 |
+| 1 | 100 | 001 | 101 |
+| 2 | 101 | 010 | 111 |
+| 1 | 111 | 001 | 110 |
+| 2 | 110 | 010 | 100 |
+
+The two 1s and the two 2s cancel; **4** is left.
+
+### B. Clear the lowest set bit (Number of 1 Bits, Power of Two, Minimum Bit Flips)
+
+```python
 def count_bits(x):
     count = 0
-    while x:
-        x &= x - 1  # drop the lowest set bit
-        count += 1
+    while x:  # (1)
+        x &= x - 1  # (2)
+        count += 1  # (3)
     return count
 
 
-def all_subsets(items):
-    return [[items[i] for i in range(len(items)) if mask >> i & 1] for mask in range(1 << len(items))]
+def is_power_of_two(n):
+    return n > 0 and (n & (n - 1)) == 0  # (4)
 
 
-assert single_number([4, 1, 2, 1, 2]) == 4
-assert count_bits(0b1011) == 3 and bin(11).count("1") == 3
-assert len(all_subsets("abc")) == 8 and (16 & 15) == 0  # 16 is a power of two
+def min_bit_flips(start, goal):
+    return count_bits(start ^ goal)  # (5)
+
+
+assert count_bits(0b101100) == 3 and count_bits(0) == 0 and count_bits(2**31 - 1) == 31
+assert is_power_of_two(1) and is_power_of_two(64) and not is_power_of_two(0) and not is_power_of_two(12)
+assert min_bit_flips(10, 7) == 3 and min_bit_flips(3, 4) == 3 and min_bit_flips(5, 5) == 0
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Loop while any bit is set | The loop runs once per **set** bit, not once per bit position: `1 << 30` takes one round, not 31. |
+| 2 | Drop the lowest set bit | Subtracting 1 turns the lowest set bit into 0 and every 0 below it into 1; AND with the original clears exactly that one bit and keeps the rest. `0b1100 - 1 = 0b1011`, and `0b1100 & 0b1011 = 0b1000`. |
+| 3 | Count it | One round, one bit. |
+| 4 | Exactly one set bit means clearing it leaves 0 | `n > 0` is needed: 0 has no set bit, so `0 & (0 - 1)` is 0 and would pass the AND test. |
+| 5 | Count the positions where the two numbers differ | XOR is 1 exactly where the bits differ, so the count of set bits of the XOR is the number of flips. |
+
+### Trace: `count_bits(0b101100)`
+
+| round | `x` before | `x - 1` | `x & (x - 1)` | count |
+|---|---|---|---|---|
+| 1 | 101100 | 101011 | 101000 | 1 |
+| 2 | 101000 | 100111 | 100000 | 2 |
+| 3 | 100000 | 011111 | 000000 | 3 |
+
+`x` is 0, so the loop ends with **3**.
+
+### C. Add with a carry loop and a 32-bit mask (Sum of Two Integers)
+
+```python
+def get_sum(a, b):  # a + b without using +
+    mask, max_int = 0xFFFFFFFF, 0x7FFFFFFF  # (1)
+    while b:  # (2)
+        carry = (a & b) << 1  # (3)
+        a = (a ^ b) & mask  # (4)
+        b = carry & mask  # (5)
+    return a if a <= max_int else ~(a ^ mask)  # (6)
+
+
+assert get_sum(5, 3) == 8 and get_sum(1, 2) == 3 and get_sum(0, 0) == 0
+assert get_sum(-2, 3) == 1 and get_sum(2, -3) == -1 and get_sum(-5, -7) == -12
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | A 32-bit mask, and the largest positive 32-bit value | Python integers never overflow: a negative number behaves like an endless run of 1s on the left, so without the mask the carry never dies out and the loop never ends. |
+| 2 | Repeat until there is no carry left | Each round pushes the carry at least one position to the left, so at most 32 rounds. |
+| 3 | Carry: the columns where both bits are 1, moved one place left | `1 + 1` is `10` in binary: the 1 moves up a column. |
+| 4 | Sum of every column ignoring carries: XOR | `0 + 0`, `0 + 1`, `1 + 0` give 0, 1, 1: exactly XOR. |
+| 5 | The carry is the next number to add | Masked for the same reason as line 4: a carry shifted past bit 31 has to be thrown away. |
+| 6 | Turn the 32-bit pattern back into a Python integer | If bit 31 is set, the value is negative. `a ^ mask` flips the low 32 bits, then `~` flips everything above them, which gives `a - 2**32`. |
+
+### Trace: `get_sum(5, 3)`
+
+| round | `a` | `b` | carry = `(a & b) << 1` | `a ^ b` |
+|---|---|---|---|---|
+| 1 | 0101 | 0011 | 0010 | 0110 |
+| 2 | 0110 | 0010 | 0100 | 0100 |
+| 3 | 0100 | 0100 | 1000 | 0000 |
+| 4 | 0000 | 1000 | 0000 | 1000 |
+
+After round 4 `b` is 0 and `a` is 1000, which is **8**.
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| What is folded with XOR | A: lines 2, 4 | the values (Single Number); the values and the indices (Missing Number); two counters `ones` and `twos` when everything else appears three times (Single Number II) |
+| Splitting two unknowns | A: lines 6-8 | the lowest set bit of `a ^ b` tells the two groups apart (Single Number III) |
+| What is counted after a bit trick | B: lines 2, 5 | set bits (Number of 1 Bits); set bits of `start ^ goal` (Minimum Bit Flips); of `(a \| b) ^ c` plus `a & b & diff` (Minimum Flips to Make a OR b Equal to c) |
+| Building a table of counts | | Counting Bits: `dp[i] = dp[i >> 1] + (i & 1)` reuses the answer for `i` with its last bit dropped |
+| Fixed width | C: lines 1, 4-6 | the same mask for Reverse Bits; Divide Two Integers tries shifts 31 down to 0 and sets quotient bits with `\|= 1 << shift`; Bitwise AND of Numbers Range shifts both ends right until they match, then shifts back |
+| Subsets as integers | | `for mask in range(1 << n)` and test `mask >> i & 1`; no note in this folder needs it yet |
 
 ## Pitfalls
 
-* Operator precedence: `x & 1 == 0` parses as `x & (1 == 0)`; write `(x & 1) == 0`.
+* Operator precedence differs by language: Python reads `x & 1 == 0` as `(x & 1) == 0`, but C and Java bind `==` first (`x & (1 == 0)`). Write `(x & 1) == 0` so the code means the same everywhere.
 * Python ints are unbounded: emulate 32-bit with `& 0xFFFFFFFF` and fix the sign for negatives.
 * `>>` on negatives is arithmetic (keeps the sign) in both Python and Java (`>>>` is logical in Java).
 

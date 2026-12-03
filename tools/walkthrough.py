@@ -28,12 +28,14 @@ sys.path.insert(0, str(HERE))
 from notebook.model import REPO, note_paths, taxonomy  # noqa: E402
 
 TITLE = "Code, line by line"
-# Folders whose every note must have the section; grows as the backfill continues.
-REQUIRED_FOLDERS = ("Binary_Search", "DP", "DP_Advanced", "DP_Grid_and_Strings", "DP_Knapsack", "Graphs", "Greedy",
-                    "Math", "Prefix_Sum", "Sliding_Window", "Stack", "Trees", "Two_Pointers")
+# Every pattern folder: each note must have the section.
+REQUIRED_FOLDERS = tuple(taxonomy()["folders"])
 # Pattern pages whose template is explained line by line, so a note may build on them.
-TEMPLATE_PAGES = ("Binary_Search", "DP", "DP_Advanced", "DP_Grid_and_Strings", "DP_Knapsack", "Graphs", "Greedy",
-                  "Math", "Prefix_Sum", "Sliding_Window", "Stack", "Trees", "Two_Pointers")
+TEMPLATE_PAGES = ("Arrays_and_Hashing", "Backtracking", "Binary_Search", "Bit_Manipulation", "DP", "DP_Advanced",
+                  "DP_Grid_and_Strings", "DP_Knapsack", "Design", "Divide_and_Conquer", "Graph_Advanced",
+                  "Graph_Shortest_Path", "Graphs", "Greedy", "Intervals", "Linked_List", "Math",
+                  "Matrix_and_Simulation", "Prefix_Sum", "Range_Queries", "Sliding_Window", "Stack", "Strings",
+                  "Top_K_Elements", "Trees", "Trie", "Two_Pointers")
 ROWS = {"optimized": (2, 8), "brute": (1, 3)}
 HEADINGS = {"optimized": "**Optimized solution**", "brute": "**Brute force**"}
 CODE_RE = re.compile(r"^([ \t]*)```python[ \t]*\n(.*?)^\1```", re.S | re.M)

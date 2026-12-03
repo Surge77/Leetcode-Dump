@@ -14,30 +14,137 @@ A stack remembers what's still waiting for its match. A monotonic stack keeps in
 
 ## Template
 
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. Monotonic stack: next greater element (Daily Temperatures)
+
 ```python
-def next_greater(nums):
-    out, stack = [-1] * len(nums), []  # stack holds indices with decreasing values
-    for i, x in enumerate(nums):
-        while stack and nums[stack[-1]] < x:
-            out[stack.pop()] = x
-        stack.append(i)
-    return out
+def daily_temperatures(temps):  # days to wait until a warmer day, 0 if there is none
+    answer, stack = [0] * len(temps), []  # (1)
+    for i, t in enumerate(temps):  # (2)
+        while stack and temps[stack[-1]] < t:  # (3)
+            j = stack.pop()  # (4)
+            answer[j] = i - j  # (5)
+        stack.append(i)  # (6)
+    return answer  # (7)
 
 
-def valid_parentheses(s):
-    pairs, stack = {")": "(", "]": "[", "}": "{"}, []
-    for ch in s:
-        if ch in pairs:
-            if not stack or stack.pop() != pairs[ch]:
+assert daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73]) == [1, 1, 4, 2, 1, 1, 0, 0]
+assert daily_temperatures([30, 30, 30]) == [0, 0, 0] and daily_temperatures([]) == []
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | The answers, and a stack of **indices** still waiting | Every answer starts as 0 ("never"), so days left on the stack need no cleanup. Their temperatures never rise from bottom to top. |
+| 2 | Visit each day once; `t` is today | Today is the candidate answer for every day still waiting. |
+| 3 | While the newest waiting day is colder than today | Today is the first warmer day for it. `<` is strict: an equal temperature keeps waiting. If the top is not colder, nothing below it is either, because the stack is ordered. |
+| 4 | Take that day off the stack | Its question is answered, so it never comes back. |
+| 5 | Record the wait | `i - j` is a distance, which is why indices are stored and not values. |
+| 6 | Today starts waiting | Pushed after the loop, so the order of the stack is kept. |
+| 7 | Done | Each index is pushed once and popped at most once: O(n) in total. |
+
+### Trace: `[73, 74, 75, 71, 69, 72, 76, 73]`
+
+| i | `t` | popped (day: wait) | stack after |
+|---|---|---|---|
+| 0 | 73 | | [0] |
+| 1 | 74 | 0: 1 | [1] |
+| 2 | 75 | 1: 1 | [2] |
+| 3 | 71 | | [2, 3] |
+| 4 | 69 | | [2, 3, 4] |
+| 5 | 72 | 4: 1, 3: 2 | [2, 5] |
+| 6 | 76 | 5: 1, 2: 4 | [6] |
+| 7 | 73 | | [6, 7] |
+
+Result **[1, 1, 4, 2, 1, 1, 0, 0]**. Days 6 and 7 stay on the stack, so they keep 0.
+
+### B. Monotonic stack: how far each element reaches (Largest Rectangle in Histogram)
+
+```python
+def largest_rectangle(heights):
+    best, stack = 0, []  # (1)
+    for i, h in enumerate(heights + [0]):  # (2)
+        while stack and heights[stack[-1]] > h:  # (3)
+            height = heights[stack.pop()]  # (4)
+            left = stack[-1] if stack else -1  # (5)
+            best = max(best, height * (i - left - 1))  # (6)
+        stack.append(i)  # (7)
+    return best
+
+
+assert largest_rectangle([2, 1, 5, 6, 2, 3]) == 10
+assert largest_rectangle([2, 4]) == 4 and largest_rectangle([3, 3, 3]) == 9 and largest_rectangle([]) == 0
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Best area, and a stack of indices whose bars never get shorter from bottom to top | A bar stays on the stack while its right boundary is still unknown. |
+| 2 | Append a bar of height 0 | A zero is lower than every real bar, so on the last step it pops everything: no cleanup loop after the `for`. |
+| 3 | Pop while the top bar is taller than the new bar | The new bar is the first one on the right that is shorter than the top: its right boundary. |
+| 4 | The popped bar sets the height | The rectangle that this bar limits is as tall as the bar. |
+| 5 | Left boundary: the bar now on top, or -1 | After the pop, the top is the nearest shorter bar on the left (the stack rises). Everything between it and `i` is at least as tall. |
+| 6 | Width is `i - left - 1`, area is height times width | The bars strictly between the two boundaries. |
+| 7 | Push the new bar | It waits for its own right boundary. |
+
+### Trace: `[2, 1, 5, 6, 2, 3]` (with the 0 appended)
+
+| i | `h` | height popped | left | width | area |
+|---|---|---|---|---|---|
+| 1 | 1 | 2 | -1 | 1 | 2 |
+| 4 | 2 | 6 | 2 | 1 | 6 |
+| 4 | 2 | 5 | 1 | 2 | **10** |
+| 6 | 0 | 3 | 4 | 1 | 3 |
+| 6 | 0 | 2 | 1 | 4 | 8 |
+| 6 | 0 | 1 | -1 | 6 | 6 |
+
+Bars 5 and 6 (indices 2 and 3) are popped by the 2 at index 4: a rectangle of height 5 and width 2 is the best, **10**.
+
+### C. Match and undo with a stack (Valid Parentheses)
+
+```python
+def is_valid(s):
+    pairs, stack = {")": "(", "]": "[", "}": "{"}, []  # (1)
+    for ch in s:  # (2)
+        if ch in pairs:  # (3)
+            if not stack or stack.pop() != pairs[ch]:  # (4)
                 return False
         else:
-            stack.append(ch)
-    return not stack
+            stack.append(ch)  # (5)
+    return not stack  # (6)
 
 
-assert next_greater([2, 1, 2, 4, 3]) == [4, 2, 4, -1, -1]
-assert valid_parentheses("([]{})") and not valid_parentheses("(]")
+assert is_valid("{[]}") and is_valid("") and not is_valid("([)]") and not is_valid("((") and not is_valid(")")
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Closer to opener map, and a stack of openers not yet closed | A dictionary replaces a chain of `if`s. The top of the stack is the innermost bracket still open. |
+| 2 | One pass, left to right | Each character is decided on the spot. |
+| 3 | A closing bracket | Openers wait; a closer has to resolve the newest one. |
+| 4 | The newest open bracket must be this closer's partner | `not stack` catches `)` with nothing open. The popped value catches `(]`. The `or` short-circuits, so `pop()` never runs on an empty stack. |
+| 5 | An opening bracket: push | Innermost on top, so closers have to arrive in nested order. |
+| 6 | Valid only if nothing is left open | `((` ends with two openers on the stack. |
+
+### Trace: `"{[]}"`, then `"([)]"`
+
+| ch | action | stack after |
+|---|---|---|
+| `{` | push | [`{`] |
+| `[` | push | [`{`, `[`] |
+| `]` | top is `[`: match, pop | [`{`] |
+| `}` | top is `{`: match, pop | [] |
+
+The stack is empty at the end: valid. In `"([)]"` the `)` meets `[` on top of the stack: not a pair, so **False**.
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| What goes on the stack | A: line 6; C: line 5 | indices (Daily Temperatures); values (Next Greater Element I); `(price, span)` pairs (Online Stock Span); openers (Valid Parentheses); numbers (Evaluate RPN); `(result so far, sign)` (Basic Calculator); `(text so far, repeat count)` (Decode String); indices with a `-1` base (Longest Valid Parentheses) |
+| When to pop | A: line 3; B: line 3; C: line 3 | a smaller value; a taller bar; a closer, `*`, `..`, an operator |
+| What a pop produces | A: line 5; B: lines 4-6; C: line 4 | the answer for the popped item; a rectangle; a match check or a combined value |
+| Ties | A: line 3; B: line 3 | `<` or `<=` on one side only, so equal values are not counted twice (Sum of Subarray Minimums pops on `>=`) |
+| Flush at the end | B: line 2 | append a sentinel (height 0, a final `0`), or loop to `2 * n` for a circular array (Next Greater Element II) |
 
 ## Pitfalls
 

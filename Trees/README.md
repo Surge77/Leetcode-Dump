@@ -11,9 +11,107 @@ Recursion on left and right subtrees (DFS) or level by level (BFS); BST order gi
 
 ## Core idea
 
-Most tree problems are one recursive function: compute something for the left and right subtrees, combine them, and return it to the parent. Decide what each call returns versus what you record globally (e.g. return the height, record the best diameter).
+Most tree problems are one recursive function: compute something for the left and right subtrees, combine them, and return it to the parent. Decide what each call returns versus what you record globally (e.g. return the height, record the best diameter). Blocks B and D are the recursive walks rewritten with an explicit stack, which most notes here use because Python stops recursing at depth 1000.
 
 ## Template
+
+Every line that matters is numbered; the table under each block says what it does and why it is written that way.
+
+### A. Return a value up the tree (Diameter of Binary Tree)
+
+```python
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+
+def diameter(root):  # edges on the longest path between any two nodes
+    best = 0  # (1)
+
+    def height(node):  # nodes on the longest path from `node` down to a leaf
+        nonlocal best  # (2)
+        if not node:  # (3)
+            return 0
+        left, right = height(node.left), height(node.right)  # (4)
+        best = max(best, left + right)  # (5)
+        return 1 + max(left, right)  # (6)
+
+    height(root)  # (7)
+    return best
+
+
+t = TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))
+assert diameter(t) == 3 and diameter(TreeNode(1)) == 0 and diameter(None) == 0
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | The answer, kept outside the recursion | What a call returns (a height) is not what the problem asks for (the best path that bends at some node), so the answer is recorded on the side. |
+| 2 | Let the inner function rebind `best` | Without `nonlocal`, line 5 would create a local `best` and the outer one would stay 0. |
+| 3 | An empty subtree has height 0 | One base case lets every node treat both children alike: no `if node.left` tests anywhere. |
+| 4 | Ask both children first | Post-order: a node can only be computed once its subtrees are. |
+| 5 | Record the path that bends at this node | It goes down the left side and down the right side, so its length in edges is `left + right`. |
+| 6 | Return the height to the parent | A parent can extend only one side, so it receives the taller one plus this node. Returned and recorded values differ: that is the whole idea. |
+| 7 | Run it for its side effect | Only `best` is wanted; the returned height of the root is thrown away. |
+
+### Trace: the tree `1 / (2 / (4, 5), 3)`
+
+| node | left | right | `best` after | returns |
+|---|---|---|---|---|
+| 4 | 0 | 0 | 0 | 1 |
+| 5 | 0 | 0 | 0 | 1 |
+| 2 | 1 | 1 | 2 | 2 |
+| 3 | 0 | 0 | 2 | 1 |
+| 1 | 2 | 1 | 3 | 3 |
+
+The longest path is 4, 2, 1, 3: **3** edges. Balanced Binary Tree, Binary Tree Maximum Path Sum and Maximum Sum BST have the same shape; the notes here run it without recursion (an `order` list built from the root, then `for node in reversed(order)` with `height = {None: 0}`) so deep trees cannot overflow the stack.
+
+### B. Carry state down with an explicit stack (Path Sum)
+
+```python
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+
+def has_path_sum(root, target):  # does a root-to-leaf path add up to target?
+    stack = [(root, target)] if root else []  # (1)
+    while stack:  # (2)
+        node, rest = stack.pop()  # (3)
+        rest -= node.val  # (4)
+        if not node.left and not node.right and rest == 0:  # (5)
+            return True
+        for child in (node.left, node.right):  # (6)
+            if child:  # (7)
+                stack.append((child, rest))  # (8)
+    return False  # (9)
+
+
+t = TreeNode(5, TreeNode(4), TreeNode(8, TreeNode(13), TreeNode(4)))
+assert has_path_sum(t, 17) and has_path_sum(t, 9) and not has_path_sum(t, 5) and not has_path_sum(None, 0)
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | A stack of `(node, state)` pairs | The state a node needs from its ancestors travels with it, like a parameter of a recursive call. `if root else []` handles the empty tree. |
+| 2 | Loop until nothing is waiting | This replaces the recursion, and the depth is no longer limited by Python's recursion limit. |
+| 3 | Take the newest node with its state | `pop()` is last in, first out, so the walk goes depth first. |
+| 4 | Fold this node into the state | The state is a function of the path from the root: here the sum still needed. |
+| 5 | Leaf test, then the check | A leaf has **no** children; a node with one child is not a leaf. This is the usual wrong answer. |
+| 6 | Visit both children | The order only decides which side is walked first. |
+| 7 | Skip a missing child | Pushing `None` would crash at `node.val` on line 4. |
+| 8 | The child gets this node's state | Both children start from the same `rest`; they never see each other's. |
+| 9 | No leaf matched | Reached only after every root-to-leaf path was checked. |
+
+### Trace: `target = 17` on the tree `5 / (4, 8 / (13, 4))`
+
+| pop | `rest` after line 4 | leaf? | pushed |
+|---|---|---|---|
+| 5 | 12 | no | (4, 12), (8, 12) |
+| 8 | 4 | no | (13, 4), (4, 4) |
+| 4 (under 8) | 0 | yes, and `rest == 0` | return **True** |
+
+### C. Level by level with a queue (Binary Tree Level Order Traversal)
 
 ```python
 from collections import deque
@@ -24,34 +122,98 @@ class TreeNode:
         self.val, self.left, self.right = val, left, right
 
 
-def diameter(root):
-    best = 0
-
-    def height(node):  # returns the height, records the best path through node
-        nonlocal best
-        if not node:
-            return 0
-        l, r = height(node.left), height(node.right)
-        best = max(best, l + r)
-        return 1 + max(l, r)
-
-    height(root)
-    return best
-
-
-def levels(root):
-    out, q = [], deque([root] if root else [])
-    while q:
-        out.append([node.val for node in q])
-        for _ in range(len(q)):
-            node = q.popleft()
-            q.extend(child for child in (node.left, node.right) if child)
+def level_order(root):
+    out, q = [], deque([root] if root else [])  # (1)
+    while q:  # (2)
+        level = []  # (3)
+        for _ in range(len(q)):  # (4)
+            node = q.popleft()  # (5)
+            level.append(node.val)  # (6)
+            for child in (node.left, node.right):  # (7)
+                if child:
+                    q.append(child)  # (8)
+        out.append(level)  # (9)
     return out
 
 
 t = TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))
-assert diameter(t) == 3 and levels(t) == [[1], [2, 3], [4, 5]]
+assert level_order(t) == [[1], [2, 3], [4, 5]] and level_order(None) == []
 ```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | A queue holding the current level; the answer list | `deque` makes `popleft` O(1); `list.pop(0)` is O(n). An empty tree gives an empty queue. |
+| 2 | One pass of the loop per level | When the queue is empty there are no deeper levels. |
+| 3 | A fresh record for this level | This is what separates levels in the output. |
+| 4 | Take exactly the nodes that are in the queue now | `len(q)` is read once, before line 8 adds the next level, so the loop sees this level and nothing else. |
+| 5 | Oldest node first | First in, first out is what keeps the levels in order. |
+| 6 | The per-node action | The one line that changes between problems. |
+| 7 | Both children, left first | Left to right order within the next level. |
+| 8 | Children join the back | They are processed only after every node of this level. |
+| 9 | Close the level | `len(out)` is the number of levels, which is the depth. |
+
+### Trace: the tree `1 / (2 / (4, 5), 3)`
+
+| level | queue at the start | recorded | queue after |
+|---|---|---|---|
+| 1 | [1] | [1] | [2, 3] |
+| 2 | [2, 3] | [2, 3] | [4, 5] |
+| 3 | [4, 5] | [4, 5] | [] |
+
+### D. A BST in sorted order with an explicit stack (Kth Smallest Element in a BST)
+
+```python
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+
+def kth_smallest(root, k):  # k counts from 1
+    stack, node = [], root  # (1)
+    while stack or node:  # (2)
+        while node:  # (3)
+            stack.append(node)
+            node = node.left
+        node = stack.pop()  # (4)
+        k -= 1  # (5)
+        if k == 0:  # (6)
+            return node.val
+        node = node.right  # (7)
+
+
+t = TreeNode(5, TreeNode(3, TreeNode(2), TreeNode(4)), TreeNode(6))
+assert [kth_smallest(t, k) for k in range(1, 6)] == [2, 3, 4, 5, 6]
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | `stack` holds ancestors still to be visited; `node` is where we are | The stack replaces the recursion. `node` is the next subtree to explore, or `None`. |
+| 2 | Continue while either has work | `node` is `None` after walking off a leaf, but the stack may still hold ancestors. |
+| 3 | Go left as far as possible, stacking every node passed | The smallest values are at the far left, and every ancestor comes after its left subtree. |
+| 4 | Pop: the next node in sorted order | Everything smaller (its left subtree and the earlier ancestors) has already been visited. |
+| 5 | Count this node | Lines 3-4 hand out nodes smallest first, so the k-th one counted is the k-th smallest. |
+| 6 | The action at a visit | Stop early: O(h + k) instead of walking the whole tree. |
+| 7 | Move to the right subtree | Its values are larger than this node and smaller than the ancestors still on the stack; line 3 then runs again on it. |
+
+### Trace: `k = 3` on the BST `5 / (3 / (2, 4), 6)`
+
+| pop | stack before the pop | `k` after | next |
+|---|---|---|---|
+| 2 | [5, 3, 2] | 2 | right child of 2 is empty |
+| 3 | [5, 3] | 1 | go right to 4 |
+| 4 | [5, 4] | 0 | return **4** |
+
+### The slots each problem fills in
+
+| Slot | Where | Examples |
+|---|---|---|
+| Value passed up | A: lines 4-6 | a height; a height plus a recorded best (Diameter, Max Path Sum with `max(0, gain)`); a tuple `(min, max, sum)` (Maximum Sum BST) |
+| State passed down | B: lines 1, 4, 8 | sum still needed (Path Sum); number so far `number * 10 + val` (Sum Root to Leaf); maximum so far (Count Good Nodes); `(lo, hi)` bounds (Validate BST, Construct BST from Preorder) |
+| Action at a node | B: line 5, C: line 6, D: line 6 | leaf check; the node's value, a running sum, the last node of the level (Right Side View) |
+| Undo on the way out | B: line 3 | push `(node, state, True)` before the children and undo on that entry (Path Sum II, III) |
+| What to record per level | C: lines 3, 6, 9 | the values; their sum or average; the number of levels (Maximum Depth); a flipped direction (Zigzag) |
+| Sorted order or a path down a BST | D | in-order for k-th smallest, minimum gap, iterator; for search, insert, LCA of a BST and successor, no stack: `node = node.left if val < node.val else node.right` |
+| Parents | B: line 8 | store `parent[child] = node` while walking, then BFS as in Graphs (LCA, Distance K, Amount of Time) |
 
 ## Pitfalls
 

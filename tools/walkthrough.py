@@ -29,10 +29,11 @@ from notebook.model import REPO, note_paths, taxonomy  # noqa: E402
 
 TITLE = "Code, line by line"
 # Folders whose every note must have the section; grows as the backfill continues.
-REQUIRED_FOLDERS = ("DP", "DP_Advanced", "DP_Knapsack", "Greedy", "Sliding_Window", "Two_Pointers")
+REQUIRED_FOLDERS = ("Binary_Search", "DP", "DP_Advanced", "DP_Grid_and_Strings", "DP_Knapsack", "Graphs", "Greedy",
+                    "Math", "Prefix_Sum", "Sliding_Window", "Stack", "Trees", "Two_Pointers")
 # Pattern pages whose template is explained line by line, so a note may build on them.
-TEMPLATE_PAGES = ("Binary_Search", "DP", "DP_Advanced", "DP_Knapsack", "Graphs", "Greedy", "Prefix_Sum",
-                  "Sliding_Window", "Two_Pointers")
+TEMPLATE_PAGES = ("Binary_Search", "DP", "DP_Advanced", "DP_Grid_and_Strings", "DP_Knapsack", "Graphs", "Greedy",
+                  "Math", "Prefix_Sum", "Sliding_Window", "Stack", "Trees", "Two_Pointers")
 ROWS = {"optimized": (2, 8), "brute": (1, 3)}
 HEADINGS = {"optimized": "**Optimized solution**", "brute": "**Brute force**"}
 CODE_RE = re.compile(r"^([ \t]*)```python[ \t]*\n(.*?)^\1```", re.S | re.M)

@@ -222,6 +222,7 @@ constraint fails one, or without it you get duplicates).
 
 * [SQL index](README.md)
 * Previous: [Classic Interview Problems](07_Classic_Problems.md)
+* Next: [SQL Basics: Command Families, Filters and Set Operators](09_Basics_Filters_and_Set_Operators.md)
 * [DBMS: The Relational Model and Keys](../DBMS/02_Relational_Model_and_Keys.md)
 * [DBMS: Transactions and Serializability](../DBMS/04_Transactions_and_Serializability.md)
 

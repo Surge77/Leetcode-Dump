@@ -59,6 +59,15 @@ These descriptions come from unofficial guides and candidate reports, and the mi
 hiring drive. Infosys's most frequently reported LeetCode problems, including SQL problems, are listed in
 [COMPANIES.md](../COMPANIES.md#infosys).
 
+## Support and operations roles
+
+Application-support, service-desk and operations interviews (typically an HR round plus a technical or manager
+round) test basic SQL and how you handle a customer's problem more than algorithms. Read the [SQL](SQL/README.md)
+pages in the support reading order listed there, from [SQL Basics](SQL/09_Basics_Filters_and_Set_Operators.md) to
+[Support and Troubleshooting Queries](SQL/11_Support_Troubleshooting.md) and
+[Changing Data Safely](SQL/12_Safe_Changes_and_Errors.md), then the DBMS basics (keys, normalization, transactions)
+and [HR_Round.md](HR_Round.md). The SQL index also maps LeetCode's Top SQL 50 to those pages.
+
 ## Live-coding habits
 
 * Restate the problem and confirm the input and output format before writing code.

@@ -38,103 +38,103 @@ the note format and this page's table; `python tools/new_note.py sql N --difficu
 
 <!-- generated:sql-progress -->
 
-**0 of 57 written; 0 marked Solved.**
+**57 of 57 written; 0 marked Solved.**
 
 ### Select
 
 | # | Problem | Difficulty | Status | Theory |
 |---|---|---|---|---|
-| 1757 | [Recyclable and Low Fat Products](https://leetcode.com/problems/recyclable-and-low-fat-products/) (no note yet) | | | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
-| 584 | [Find Customer Referee](https://leetcode.com/problems/find-customer-referee/) (no note yet) | | | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
-| 595 | [Big Countries](https://leetcode.com/problems/big-countries/) (no note yet) | | | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
-| 1148 | [Article Views I](https://leetcode.com/problems/article-views-i/) (no note yet) | | | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
-| 1683 | [Invalid Tweets](https://leetcode.com/problems/invalid-tweets/) (no note yet) | | | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
+| 1757 | [Recyclable and Low Fat Products](1757.Recyclable_and_Low_Fat_Products.md) | Easy | Needs review | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
+| 584 | [Find Customer Referee](584.Find_Customer_Referee.md) | Easy | Needs review | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
+| 595 | [Big Countries](595.Big_Countries.md) | Easy | Needs review | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
+| 1148 | [Article Views I](1148.Article_Views_I.md) | Easy | Needs review | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
+| 1683 | [Invalid Tweets](1683.Invalid_Tweets.md) | Easy | Needs review | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
 
 ### Basic Joins
 
 | # | Problem | Difficulty | Status | Theory |
 |---|---|---|---|---|
-| 1378 | [Replace Employee ID With The Unique Identifier](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 1581 | [Customer Who Visited but Did Not Make Any Transactions](https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 197 | [Rising Temperature](https://leetcode.com/problems/rising-temperature/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 1661 | [Average Time of Process per Machine](https://leetcode.com/problems/average-time-of-process-per-machine/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 577 | [Employee Bonus](https://leetcode.com/problems/employee-bonus/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 1280 | [Students and Examinations](https://leetcode.com/problems/students-and-examinations/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 1934 | [Confirmation Rate](https://leetcode.com/problems/confirmation-rate/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1378 | [Replace Employee ID With The Unique Identifier](1378.Replace_Employee_ID_With_The_Unique_Identifier.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 1068 | [Product Sales Analysis I](1068.Product_Sales_Analysis_I.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 1581 | [Customer Who Visited but Did Not Make Any Transactions](1581.Customer_Who_Visited_but_Did_Not_Make_Any_Transactions.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 197 | [Rising Temperature](197.Rising_Temperature.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 1661 | [Average Time of Process per Machine](1661.Average_Time_of_Process_per_Machine.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 577 | [Employee Bonus](577.Employee_Bonus.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 1280 | [Students and Examinations](1280.Students_and_Examinations.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 570 | [Managers with at Least 5 Direct Reports](570.Managers_with_at_Least_5_Direct_Reports.md) | Medium | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 1934 | [Confirmation Rate](1934.Confirmation_Rate.md) | Medium | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
 
 ### Basic Aggregate Functions
 
 | # | Problem | Difficulty | Status | Theory |
 |---|---|---|---|---|
-| 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) (no note yet) | | | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
-| 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
-| 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
-| 1633 | [Percentage of Users Attended a Contest](https://leetcode.com/problems/percentage-of-users-attended-a-contest/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
-| 1211 | [Queries Quality and Percentage](https://leetcode.com/problems/queries-quality-and-percentage/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
-| 1193 | [Monthly Transactions I](https://leetcode.com/problems/monthly-transactions-i/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
-| 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) (no note yet) | | | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
-| 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) (no note yet) | | | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
+| 620 | [Not Boring Movies](620.Not_Boring_Movies.md) | Easy | Needs review | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
+| 1251 | [Average Selling Price](1251.Average_Selling_Price.md) | Easy | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1075 | [Project Employees I](1075.Project_Employees_I.md) | Easy | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1633 | [Percentage of Users Attended a Contest](1633.Percentage_of_Users_Attended_a_Contest.md) | Easy | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1211 | [Queries Quality and Percentage](1211.Queries_Quality_and_Percentage.md) | Easy | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1193 | [Monthly Transactions I](1193.Monthly_Transactions_I.md) | Medium | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1174 | [Immediate Food Delivery II](1174.Immediate_Food_Delivery_II.md) | Medium | Needs review | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
+| 550 | [Game Play Analysis IV](550.Game_Play_Analysis_IV.md) | Medium | Needs review | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
 
 ### Sorting and Grouping
 
 | # | Problem | Difficulty | Status | Theory |
 |---|---|---|---|---|
-| 2356 | [Number of Unique Subjects Taught by Each Teacher](https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
-| 1141 | [User Activity for the Past 30 Days I](https://leetcode.com/problems/user-activity-for-the-past-30-days-i/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
-| 1070 | [Product Sales Analysis III](https://leetcode.com/problems/product-sales-analysis-iii/) (no note yet) | | | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
-| 596 | [Classes With at Least 5 Students](https://leetcode.com/problems/classes-with-at-least-5-students/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
-| 1729 | [Find Followers Count](https://leetcode.com/problems/find-followers-count/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
-| 619 | [Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
-| 1045 | [Customers Who Bought All Products](https://leetcode.com/problems/customers-who-bought-all-products/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 2356 | [Number of Unique Subjects Taught by Each Teacher](2356.Number_of_Unique_Subjects_Taught_by_Each_Teacher.md) | Easy | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1141 | [User Activity for the Past 30 Days I](1141.User_Activity_for_the_Past_30_Days_I.md) | Easy | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1070 | [Product Sales Analysis III](1070.Product_Sales_Analysis_III.md) | Medium | Needs review | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
+| 596 | [Classes With at Least 5 Students](596.Classes_With_at_Least_5_Students.md) | Easy | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1729 | [Find Followers Count](1729.Find_Followers_Count.md) | Easy | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 619 | [Biggest Single Number](619.Biggest_Single_Number.md) | Easy | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1045 | [Customers Who Bought All Products](1045.Customers_Who_Bought_All_Products.md) | Medium | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
 
 ### Advanced Select and Joins
 
 | # | Problem | Difficulty | Status | Theory |
 |---|---|---|---|---|
-| 1731 | [The Number of Employees Which Report to Each Employee](https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 1789 | [Primary Department for Each Employee](https://leetcode.com/problems/primary-department-for-each-employee/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 610 | [Triangle Judgement](https://leetcode.com/problems/triangle-judgement/) (no note yet) | | | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
-| 180 | [Consecutive Numbers](https://leetcode.com/problems/consecutive-numbers/) (no note yet) | | | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
-| 1164 | [Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) (no note yet) | | | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
-| 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) (no note yet) | | | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
-| 1907 | [Count Salary Categories](https://leetcode.com/problems/count-salary-categories/) (no note yet) | | | [03](../Interview_Prep/SQL/03_Aggregation.md) |
+| 1731 | [The Number of Employees Which Report to Each Employee](1731.The_Number_of_Employees_Which_Report_to_Each_Employee.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 1789 | [Primary Department for Each Employee](1789.Primary_Department_for_Each_Employee.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 610 | [Triangle Judgement](610.Triangle_Judgement.md) | Easy | Needs review | [09](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md) |
+| 180 | [Consecutive Numbers](180.Consecutive_Numbers.md) | Medium | Needs review | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
+| 1164 | [Product Price at a Given Date](1164.Product_Price_at_a_Given_Date.md) | Medium | Needs review | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
+| 1204 | [Last Person to Fit in the Bus](1204.Last_Person_to_Fit_in_the_Bus.md) | Medium | Needs review | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
+| 1907 | [Count Salary Categories](1907.Count_Salary_Categories.md) | Medium | Needs review | [03](../Interview_Prep/SQL/03_Aggregation.md) |
 
 ### Subqueries
 
 | # | Problem | Difficulty | Status | Theory |
 |---|---|---|---|---|
-| 1978 | [Employees Whose Manager Left the Company](https://leetcode.com/problems/employees-whose-manager-left-the-company/) (no note yet) | | | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
-| 626 | [Exchange Seats](https://leetcode.com/problems/exchange-seats/) (no note yet) | | | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
-| 1341 | [Movie Rating](https://leetcode.com/problems/movie-rating/) (no note yet) | | | [07](../Interview_Prep/SQL/07_Classic_Problems.md) |
-| 1321 | [Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) (no note yet) | | | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
-| 602 | [Friend Requests II: Who Has the Most Friends](https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/) (no note yet) | | | [07](../Interview_Prep/SQL/07_Classic_Problems.md) |
-| 585 | [Investments in 2016](https://leetcode.com/problems/investments-in-2016/) (no note yet) | | | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
-| 185 | [Department Top Three Salaries](https://leetcode.com/problems/department-top-three-salaries/) (no note yet) | | | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
+| 1978 | [Employees Whose Manager Left the Company](1978.Employees_Whose_Manager_Left_the_Company.md) | Easy | Needs review | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
+| 626 | [Exchange Seats](626.Exchange_Seats.md) | Medium | Needs review | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
+| 1341 | [Movie Rating](1341.Movie_Rating.md) | Medium | Needs review | [07](../Interview_Prep/SQL/07_Classic_Problems.md) |
+| 1321 | [Restaurant Growth](1321.Restaurant_Growth.md) | Medium | Needs review | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
+| 602 | [Friend Requests II: Who Has the Most Friends](602.Friend_Requests_II_Who_Has_the_Most_Friends.md) | Medium | Needs review | [07](../Interview_Prep/SQL/07_Classic_Problems.md) |
+| 585 | [Investments in 2016](585.Investments_in_2016.md) | Medium | Needs review | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
+| 185 | [Department Top Three Salaries](185.Department_Top_Three_Salaries.md) | Hard | Needs review | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
 
 ### Advanced String Functions / Regex / Clause
 
 | # | Problem | Difficulty | Status | Theory |
 |---|---|---|---|---|
-| 1667 | [Fix Names in a Table](https://leetcode.com/problems/fix-names-in-a-table/) (no note yet) | | | [10](../Interview_Prep/SQL/10_Functions_and_Dialects.md) |
-| 1527 | [Patients With a Condition](https://leetcode.com/problems/patients-with-a-condition/) (no note yet) | | | [10](../Interview_Prep/SQL/10_Functions_and_Dialects.md) |
-| 196 | [Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/) (no note yet) | | | [07](../Interview_Prep/SQL/07_Classic_Problems.md) |
-| 176 | [Second Highest Salary](https://leetcode.com/problems/second-highest-salary/) (no note yet) | | | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
-| 1484 | [Group Sold Products By The Date](https://leetcode.com/problems/group-sold-products-by-the-date/) (no note yet) | | | [10](../Interview_Prep/SQL/10_Functions_and_Dialects.md) |
-| 1327 | [List the Products Ordered in a Period](https://leetcode.com/problems/list-the-products-ordered-in-a-period/) (no note yet) | | | [10](../Interview_Prep/SQL/10_Functions_and_Dialects.md) |
-| 1517 | [Find Users With Valid E-Mails](https://leetcode.com/problems/find-users-with-valid-e-mails/) (no note yet) | | | [10](../Interview_Prep/SQL/10_Functions_and_Dialects.md) |
+| 1667 | [Fix Names in a Table](1667.Fix_Names_in_a_Table.md) | Easy | Needs review | [10](../Interview_Prep/SQL/10_Functions_and_Dialects.md) |
+| 1527 | [Patients With a Condition](1527.Patients_With_a_Condition.md) | Easy | Needs review | [10](../Interview_Prep/SQL/10_Functions_and_Dialects.md) |
+| 196 | [Delete Duplicate Emails](196.Delete_Duplicate_Emails.md) | Easy | Needs review | [07](../Interview_Prep/SQL/07_Classic_Problems.md) |
+| 176 | [Second Highest Salary](176.Second_Highest_Salary.md) | Medium | Needs review | [04](../Interview_Prep/SQL/04_Subqueries_and_EXISTS.md) |
+| 1484 | [Group Sold Products By The Date](1484.Group_Sold_Products_By_The_Date.md) | Easy | Needs review | [10](../Interview_Prep/SQL/10_Functions_and_Dialects.md) |
+| 1327 | [List the Products Ordered in a Period](1327.List_the_Products_Ordered_in_a_Period.md) | Easy | Needs review | [10](../Interview_Prep/SQL/10_Functions_and_Dialects.md) |
+| 1517 | [Find Users With Valid E-Mails](1517.Find_Users_With_Valid_E_Mails.md) | Easy | Needs review | [10](../Interview_Prep/SQL/10_Functions_and_Dialects.md) |
 
 ### Classic Problems (not in the study plan)
 
 | # | Problem | Difficulty | Status | Theory |
 |---|---|---|---|---|
-| 175 | [Combine Two Tables](https://leetcode.com/problems/combine-two-tables/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 181 | [Employees Earning More Than Their Managers](https://leetcode.com/problems/employees-earning-more-than-their-managers/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 183 | [Customers Who Never Order](https://leetcode.com/problems/customers-who-never-order/) (no note yet) | | | [02](../Interview_Prep/SQL/02_Joins.md) |
-| 182 | [Duplicate Emails](https://leetcode.com/problems/duplicate-emails/) (no note yet) | | | [07](../Interview_Prep/SQL/07_Classic_Problems.md) |
-| 184 | [Department Highest Salary](https://leetcode.com/problems/department-highest-salary/) (no note yet) | | | [07](../Interview_Prep/SQL/07_Classic_Problems.md) |
-| 177 | [Nth Highest Salary](https://leetcode.com/problems/nth-highest-salary/) (no note yet) | | | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
-| 178 | [Rank Scores](https://leetcode.com/problems/rank-scores/) (no note yet) | | | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
+| 175 | [Combine Two Tables](175.Combine_Two_Tables.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 181 | [Employees Earning More Than Their Managers](181.Employees_Earning_More_Than_Their_Managers.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 183 | [Customers Who Never Order](183.Customers_Who_Never_Order.md) | Easy | Needs review | [02](../Interview_Prep/SQL/02_Joins.md) |
+| 182 | [Duplicate Emails](182.Duplicate_Emails.md) | Easy | Needs review | [07](../Interview_Prep/SQL/07_Classic_Problems.md) |
+| 184 | [Department Highest Salary](184.Department_Highest_Salary.md) | Medium | Needs review | [07](../Interview_Prep/SQL/07_Classic_Problems.md) |
+| 177 | [Nth Highest Salary](177.Nth_Highest_Salary.md) | Medium | Needs review | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
+| 178 | [Rank Scores](178.Rank_Scores.md) | Medium | Needs review | [05](../Interview_Prep/SQL/05_Window_Functions.md) |
 
 <!-- /generated:sql-progress -->

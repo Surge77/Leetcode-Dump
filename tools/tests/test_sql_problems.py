@@ -1,0 +1,196 @@
+"""SQL_Problems tooling: the note parser and linter, the dialect rules, the Pandas runner and `new_note.py sql`.
+No database is needed: run_example is driven through a fake cursor."""
+import datetime as dt
+import importlib.util
+import sys
+import tempfile
+import unittest
+from decimal import Decimal
+from pathlib import Path
+from types import SimpleNamespace
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(REPO / "tools"), str(REPO / "tools" / "verify")]
+
+import new_note  # noqa: E402
+import sql_check  # noqa: E402
+import sql_engines as eng  # noqa: E402
+import sql_pandas  # noqa: E402
+from notebook import sql_problems as sp  # noqa: E402
+from notebook.sql_tables import (Example, Table, format_result, format_tables, parse_result,  # noqa: E402
+                                 parse_tables, split_cells)
+
+HAS_PANDAS = importlib.util.find_spec("pandas") is not None
+SOLUTIONS = {"MySQL": "SELECT id FROM T WHERE ok = 'Y';", "PostgreSQL": "SELECT id FROM T WHERE ok = 'Y';",
+             "SQL Server": "SELECT id FROM T WHERE ok = 'Y';", "Oracle": "SELECT id FROM T WHERE ok = 'Y'",
+             "Pandas": "import pandas as pd\n\n\ndef pick(t: pd.DataFrame) -> pd.DataFrame:\n"
+                       "    return t[t['ok'] == 'Y'][['id']]\n"}
+
+
+def note_text(**front):
+    fields = {"difficulty": "Easy", "order": "any", **front}
+    head = "".join(f"{k}: {v}\n" for k, v in fields.items())
+    body = [f"---\n{head}---\n", "# 1757. Recyclable and Low Fat Products\n",
+            "**Link:** [LeetCode 1757](https://leetcode.com/problems/recyclable-and-low-fat-products/)",
+            "**Status:** Needs review", "**Theory:** [09. Basics](../Interview_Prep/SQL/09_Basics.md)\n",
+            "## Problem\n\nPick rows.\n", "## Example\n\n```tables\nT (id INT, ok ENUM('Y', 'N'))\n1 | Y\n2 | N\n```\n",
+            "```result\nid\n1\n```\n", "## Approach\n\nFilter.\n"]
+    for name, code in SOLUTIONS.items():
+        body.append(f"## {name}\n\n```{'python' if name == 'Pandas' else 'sql'}\n{code}\n```\n")
+    body += [f"## {name}\n\nText.\n" for name in ("Dialect Differences", "Traps", "Say It Out Loud", "My Attempts")]
+    return "\n".join(body)
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        (self.tmp / "Interview_Prep" / "SQL").mkdir(parents=True)
+        (self.tmp / "Interview_Prep" / "SQL" / "09_Basics.md").write_text("# Basics\n", encoding="utf-8")
+        (self.tmp / "SQL_Problems").mkdir()
+
+    def write(self, text, name="1757.Recyclable_and_Low_Fat_Products.md"):
+        path = self.tmp / "SQL_Problems" / name
+        path.write_text(text, encoding="utf-8")
+        return path
+
+
+class TablesTest(unittest.TestCase):
+    def test_cells_round_trip_nulls_quotes_and_pipes(self):
+        self.assertEqual(split_cells('a | NULL | " padded " | "x | y" | "NULL"'), ["a", None, " padded ", "x | y", "NULL"])
+        table = Table("T", (("a", "INT"), ("b", "VARCHAR(9)")), (("1", " x"), ("2", None), ("3", "")))
+        self.assertEqual(parse_tables(format_tables([table], "2")), ((table,), "2"))
+        self.assertEqual(parse_result(format_result(("a",), (("1",), (None,)))), (("a",), (("1",), (None,))))
+
+    def test_bad_blocks_are_rejected(self):
+        for block in ("T id INT\n1\n", "T (id INT)\n1 | 2\n", "T (id int)\n1\n"):
+            with self.assertRaises(ValueError, msg=block):
+                parse_tables(block)
+        with self.assertRaises(ValueError):
+            parse_result("a | b\n1\n")
+
+
+class NoteTest(Fixture):
+    def test_a_well_formed_note_parses(self):
+        note, errors = sp.parse(self.write(note_text()))
+        self.assertEqual(errors, [])
+        assert note is not None
+        self.assertEqual((note.number, note.order, note.kind, len(note.examples)), (1757, "any", "query", 1))
+        self.assertEqual(note.examples[0].rows, (("1",),))
+
+    def test_format_errors_are_reported(self):
+        cases = {"order must be one of": note_text(order="sometimes"),
+                 "kind: delete needs": note_text(kind="delete"),
+                 "missing the section '## Traps'": note_text().replace("## Traps", "## Trap"),
+                 "## Oracle needs exactly one": note_text().replace(SOLUTIONS["Oracle"], ""),
+                 "Theory": note_text().replace("09_Basics.md", "99_Missing.md"),
+                 "pairs of ```tables": note_text().replace("```result\nid\n1\n```\n", ""),
+                 "link line": note_text().replace("recyclable-and-low-fat-products/", "other/"),
+                 "still says TODO": note_text().replace("Pick rows.", "TODO")}
+        for expected, text in cases.items():
+            _, errors = sp.parse(self.write(text))
+            self.assertTrue(any(expected in e for e in errors), (expected, errors))
+
+    def test_the_progress_table_needs_its_markers(self):
+        with self.assertRaises(ValueError):
+            sp.readme_with_progress("# no markers\n", [])
+        text = sp.readme_with_progress(f"x\n{sp.README_START}\nSTALE-ROW\n{sp.README_END}\n", [])
+        self.assertIn("1757", text)
+        self.assertNotIn("STALE-ROW", text)
+
+
+class EnginesTest(unittest.TestCase):
+    def test_column_types_follow_leetcodes_setup_per_dialect(self):
+        self.assertEqual(eng.column_type("SQL Server", "ENUM('open_session', 'end')"), "VARCHAR(12)")
+        self.assertEqual(eng.column_type("MySQL", "ENUM('Y', 'N')"), "ENUM('Y', 'N')")
+        self.assertEqual(eng.column_type("Oracle", "FLOAT(2, 1)"), "NUMBER(2, 1)")
+        self.assertEqual(eng.column_type("PostgreSQL", "DATETIME"), "TIMESTAMP")
+        self.assertEqual(eng.column_type("Oracle", "DATETIME"), "DATE")
+
+    def test_inserts_use_typed_values_and_driver_placeholders(self):
+        table = Table("T", (("d", "DATE"), ("x", "DECIMAL(3, 2)")), (("2020-01-02", "3.50"), (None, None)))
+        self.assertEqual(eng.insert("Oracle", table),
+                         ("INSERT INTO T VALUES (:1, :2)", [(dt.date(2020, 1, 2), Decimal("3.50")), (None, None)]))
+        self.assertEqual(eng.insert("MySQL", table)[0], "INSERT INTO T VALUES (%s, %s)")
+
+    def test_statements_keep_plsql_semicolons_only(self):
+        self.assertEqual(eng.statement("MySQL", "SELECT 1;\n"), "SELECT 1")
+        self.assertEqual(eng.statement("Oracle", "BEGIN\n  NULL;\nEND;\n/\n"), "BEGIN\n  NULL;\nEND;")
+        self.assertEqual(eng.function_name("CREATE OR REPLACE FUNCTION NthHighestSalary(N INT)"), "NthHighestSalary")
+        self.assertEqual(eng.call_function("SQL Server", "f", "2"), "SELECT dbo.f(2)")
+
+    def test_values_compare_across_engines(self):
+        self.assertEqual([eng.canon(v) for v in (None, 2.5, Decimal("2.50"), "2.50", 3.0, dt.datetime(2020, 1, 2))],
+                         ["NULL", "2.5", "2.5", "2.5", "3", "2020-01-02"])
+        self.assertIsNone(eng.compare(("id",), (("1",), ("2",)), ["ID"], [(2,), (1,)], ordered=False))
+        self.assertIn("rows", eng.compare(("id",), (("1",), ("2",)), ["id"], [(2,), (1,)], ordered=True) or "")
+        self.assertIn("columns", eng.compare(("id",), (), ["x"], [], ordered=False) or "")
+        self.assertIsNone(eng.compare(("f(2)",), (("200",),), ["salary"], [(200,)], False, check_header=False))
+
+
+class FakeCursor:
+    def __init__(self, log, result):
+        self.log, self.result, self.description = log, result, [("id",)]
+
+    def execute(self, sql):
+        self.log.append(sql)
+
+    def executemany(self, sql, rows):
+        self.log.append((sql, rows))
+
+    def fetchall(self):
+        return self.result
+
+
+class RunExampleTest(unittest.TestCase):
+    def test_tables_are_rebuilt_then_the_solution_runs(self):
+        log = []
+        con = SimpleNamespace(cursor=lambda: FakeCursor(log, [(1,)]))
+        example = Example((Table("T", (("id", "INT"),), (("1",),)),), None, ("id",), (("1",),))
+        note = SimpleNamespace(kind="delete", table="T", solutions={"MySQL": "DELETE FROM T WHERE id > 1;"},
+                               examples=(example,), order="any", number=196)
+        self.assertEqual(sql_check.run_example(con, "MySQL", note, example), (["id"], [(1,)]))
+        self.assertEqual(log, ["DROP TABLE IF EXISTS T", "CREATE TABLE T (id INT)",
+                               ("INSERT INTO T VALUES (%s)", [(1,)]), "DELETE FROM T WHERE id > 1",
+                               "SELECT * FROM T"])
+        self.assertEqual(sql_check.check_note(note, "MySQL", con), [])
+
+
+@unittest.skipUnless(HAS_PANDAS, "pandas not installed")
+class PandasTest(unittest.TestCase):
+    def note(self, code, kind="query", table=None):
+        return SimpleNamespace(number=1, kind=kind, table=table, solutions={"Pandas": code})
+
+    def test_frames_get_leetcodes_dtypes_and_the_first_def_runs(self):
+        example = Example((Table("T", (("id", "INT"), ("d", "DATE"), ("ok", "ENUM('Y', 'N')")),
+                                 (("1", "2020-01-02", "Y"), ("2", None, "N"))),), None, ("id",), ())
+        frame = sql_pandas.frame(example.tables[0])
+        self.assertEqual([str(t) for t in frame.dtypes], ["Int64", "datetime64[ns]", "object"])
+        header, rows = sql_pandas.run(self.note(SOLUTIONS["Pandas"]), example)
+        self.assertEqual((header, rows), (["id"], [(1,)]))
+
+    def test_delete_and_function_kinds(self):
+        example = Example((Table("P", (("id", "INT"),), (("1",), ("2",))),), "2", ("id",), ())
+        code = "def drop(p, n):\n    p.drop(p[p['id'] == n].index, inplace=True)\n"
+        self.assertEqual(sql_pandas.run(self.note(code, "delete", "P"), example)[1], [(1,)])
+        with self.assertRaises(TypeError):
+            sql_pandas.run(self.note("def f(p, n):\n    return 5\n"), example)
+
+
+class NewNoteTest(Fixture):
+    def test_sql_scaffold_uses_the_plan(self):
+        (self.tmp / "tools").mkdir()
+        (self.tmp / "tools" / "sql_plan.json").write_text(
+            '{"sections": [{"name": "Select", "problems": [{"number": 1757, "title": "Recyclable and Low Fat '
+            'Products", "theory": "09_Basics.md"}]}]}', encoding="utf-8")
+        note = new_note.scaffold_sql(1757, "Easy", repo=self.tmp)
+        self.assertEqual(note.name, "1757.Recyclable_and_Low_Fat_Products.md")
+        text = note.read_text(encoding="utf-8")
+        self.assertIn("**Theory:** [09. Basics](../Interview_Prep/SQL/09_Basics.md)", text)
+        self.assertNotIn("{{", text)
+        for args in ((1757, "Easy"), (1, "Easy"), (1757, "Trivial")):
+            with self.assertRaises(SystemExit):
+                new_note.scaffold_sql(*args, repo=self.tmp)
+
+
+if __name__ == "__main__":
+    unittest.main()

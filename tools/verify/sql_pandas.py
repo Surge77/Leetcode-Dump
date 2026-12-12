@@ -39,10 +39,11 @@ def plain(value):
     import pandas as pd  # pyright: ignore[reportMissingImports]
     if value is None or (not isinstance(value, (list, tuple)) and pd.isna(value)):
         return None
-    if isinstance(value, pd.Timestamp):
-        return value.to_pydatetime()
-    item = getattr(value, "item", None)
-    return item() if callable(item) else value
+    for convert in ("to_pydatetime", "item"):  # pandas Timestamp, then numpy scalars
+        method = getattr(value, convert, None)
+        if callable(method):
+            return method()
+    return value
 
 
 def run(note, example):

@@ -136,6 +136,8 @@ def main(argv):
     only = [a for a in argv[argv.index("--only") + 1:] if not a.startswith("--")] if "--only" in argv else []
     numbers = {int(a) for a in argv if a.isdigit()}
     notes, errors = load()
+    if numbers:  # checking a few notes: only their format errors stop the run
+        errors = [e for e in errors if any(e.startswith(f"SQL_Problems/{n}.") for n in numbers)]
     if errors:
         print("SQL note format errors (python tools/build_index.py --check):\n  " + "\n  ".join(errors))
         return 1

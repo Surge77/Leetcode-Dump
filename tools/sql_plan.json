@@ -1,0 +1,331 @@
+{
+ "source": "https://leetcode.com/studyplan/top-sql-50/",
+ "about": "LeetCode's Top SQL 50 study plan in its own section order, plus seven classic database problems. theory = the Interview_Prep/SQL page that teaches the pattern. Read by tools/notebook/sql_problems.py.",
+ "sections": [
+  {
+   "name": "Select",
+   "problems": [
+    {
+     "number": 1757,
+     "title": "Recyclable and Low Fat Products",
+     "theory": "09_Basics_Filters_and_Set_Operators.md"
+    },
+    {
+     "number": 584,
+     "title": "Find Customer Referee",
+     "theory": "09_Basics_Filters_and_Set_Operators.md"
+    },
+    {
+     "number": 595,
+     "title": "Big Countries",
+     "theory": "09_Basics_Filters_and_Set_Operators.md"
+    },
+    {
+     "number": 1148,
+     "title": "Article Views I",
+     "theory": "09_Basics_Filters_and_Set_Operators.md"
+    },
+    {
+     "number": 1683,
+     "title": "Invalid Tweets",
+     "theory": "09_Basics_Filters_and_Set_Operators.md"
+    }
+   ]
+  },
+  {
+   "name": "Basic Joins",
+   "problems": [
+    {
+     "number": 1378,
+     "title": "Replace Employee ID With The Unique Identifier",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 1068,
+     "title": "Product Sales Analysis I",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 1581,
+     "title": "Customer Who Visited but Did Not Make Any Transactions",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 197,
+     "title": "Rising Temperature",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 1661,
+     "title": "Average Time of Process per Machine",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 577,
+     "title": "Employee Bonus",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 1280,
+     "title": "Students and Examinations",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 570,
+     "title": "Managers with at Least 5 Direct Reports",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 1934,
+     "title": "Confirmation Rate",
+     "theory": "03_Aggregation.md"
+    }
+   ]
+  },
+  {
+   "name": "Basic Aggregate Functions",
+   "problems": [
+    {
+     "number": 620,
+     "title": "Not Boring Movies",
+     "theory": "09_Basics_Filters_and_Set_Operators.md"
+    },
+    {
+     "number": 1251,
+     "title": "Average Selling Price",
+     "theory": "03_Aggregation.md"
+    },
+    {
+     "number": 1075,
+     "title": "Project Employees I",
+     "theory": "03_Aggregation.md"
+    },
+    {
+     "number": 1633,
+     "title": "Percentage of Users Attended a Contest",
+     "theory": "03_Aggregation.md"
+    },
+    {
+     "number": 1211,
+     "title": "Queries Quality and Percentage",
+     "theory": "03_Aggregation.md"
+    },
+    {
+     "number": 1193,
+     "title": "Monthly Transactions I",
+     "theory": "03_Aggregation.md"
+    },
+    {
+     "number": 1174,
+     "title": "Immediate Food Delivery II",
+     "theory": "04_Subqueries_and_EXISTS.md"
+    },
+    {
+     "number": 550,
+     "title": "Game Play Analysis IV",
+     "theory": "04_Subqueries_and_EXISTS.md"
+    }
+   ]
+  },
+  {
+   "name": "Sorting and Grouping",
+   "problems": [
+    {
+     "number": 2356,
+     "title": "Number of Unique Subjects Taught by Each Teacher",
+     "theory": "03_Aggregation.md"
+    },
+    {
+     "number": 1141,
+     "title": "User Activity for the Past 30 Days I",
+     "theory": "03_Aggregation.md"
+    },
+    {
+     "number": 1070,
+     "title": "Product Sales Analysis III",
+     "theory": "04_Subqueries_and_EXISTS.md"
+    },
+    {
+     "number": 596,
+     "title": "Classes With at Least 5 Students",
+     "theory": "03_Aggregation.md"
+    },
+    {
+     "number": 1729,
+     "title": "Find Followers Count",
+     "theory": "03_Aggregation.md"
+    },
+    {
+     "number": 619,
+     "title": "Biggest Single Number",
+     "theory": "03_Aggregation.md"
+    },
+    {
+     "number": 1045,
+     "title": "Customers Who Bought All Products",
+     "theory": "03_Aggregation.md"
+    }
+   ]
+  },
+  {
+   "name": "Advanced Select and Joins",
+   "problems": [
+    {
+     "number": 1731,
+     "title": "The Number of Employees Which Report to Each Employee",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 1789,
+     "title": "Primary Department for Each Employee",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 610,
+     "title": "Triangle Judgement",
+     "theory": "09_Basics_Filters_and_Set_Operators.md"
+    },
+    {
+     "number": 180,
+     "title": "Consecutive Numbers",
+     "theory": "05_Window_Functions.md"
+    },
+    {
+     "number": 1164,
+     "title": "Product Price at a Given Date",
+     "theory": "04_Subqueries_and_EXISTS.md"
+    },
+    {
+     "number": 1204,
+     "title": "Last Person to Fit in the Bus",
+     "theory": "05_Window_Functions.md"
+    },
+    {
+     "number": 1907,
+     "title": "Count Salary Categories",
+     "theory": "03_Aggregation.md"
+    }
+   ]
+  },
+  {
+   "name": "Subqueries",
+   "problems": [
+    {
+     "number": 1978,
+     "title": "Employees Whose Manager Left the Company",
+     "theory": "04_Subqueries_and_EXISTS.md"
+    },
+    {
+     "number": 626,
+     "title": "Exchange Seats",
+     "theory": "05_Window_Functions.md"
+    },
+    {
+     "number": 1341,
+     "title": "Movie Rating",
+     "theory": "07_Classic_Problems.md"
+    },
+    {
+     "number": 1321,
+     "title": "Restaurant Growth",
+     "theory": "05_Window_Functions.md"
+    },
+    {
+     "number": 602,
+     "title": "Friend Requests II: Who Has the Most Friends",
+     "theory": "07_Classic_Problems.md"
+    },
+    {
+     "number": 585,
+     "title": "Investments in 2016",
+     "theory": "04_Subqueries_and_EXISTS.md"
+    },
+    {
+     "number": 185,
+     "title": "Department Top Three Salaries",
+     "theory": "05_Window_Functions.md"
+    }
+   ]
+  },
+  {
+   "name": "Advanced String Functions / Regex / Clause",
+   "problems": [
+    {
+     "number": 1667,
+     "title": "Fix Names in a Table",
+     "theory": "10_Functions_and_Dialects.md"
+    },
+    {
+     "number": 1527,
+     "title": "Patients With a Condition",
+     "theory": "10_Functions_and_Dialects.md"
+    },
+    {
+     "number": 196,
+     "title": "Delete Duplicate Emails",
+     "theory": "07_Classic_Problems.md"
+    },
+    {
+     "number": 176,
+     "title": "Second Highest Salary",
+     "theory": "04_Subqueries_and_EXISTS.md"
+    },
+    {
+     "number": 1484,
+     "title": "Group Sold Products By The Date",
+     "theory": "10_Functions_and_Dialects.md"
+    },
+    {
+     "number": 1327,
+     "title": "List the Products Ordered in a Period",
+     "theory": "10_Functions_and_Dialects.md"
+    },
+    {
+     "number": 1517,
+     "title": "Find Users With Valid E-Mails",
+     "theory": "10_Functions_and_Dialects.md"
+    }
+   ]
+  },
+  {
+   "name": "Classic Problems (not in the study plan)",
+   "problems": [
+    {
+     "number": 175,
+     "title": "Combine Two Tables",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 181,
+     "title": "Employees Earning More Than Their Managers",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 183,
+     "title": "Customers Who Never Order",
+     "theory": "02_Joins.md"
+    },
+    {
+     "number": 182,
+     "title": "Duplicate Emails",
+     "theory": "07_Classic_Problems.md"
+    },
+    {
+     "number": 184,
+     "title": "Department Highest Salary",
+     "theory": "07_Classic_Problems.md"
+    },
+    {
+     "number": 177,
+     "title": "Nth Highest Salary",
+     "theory": "05_Window_Functions.md"
+    },
+    {
+     "number": 178,
+     "title": "Rank Scores",
+     "theory": "05_Window_Functions.md"
+    }
+   ]
+  }
+ ]
+}

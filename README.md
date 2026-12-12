@@ -32,8 +32,9 @@ Browsable version: <https://surge77.github.io/Leetcode-Dump/> (rebuilt from `mas
 | [`DP_Classics/`](DP_Classics/README.md) | Striver's DP series (DP 1-56) mapped lecture by lecture to notes, plus notes for its 16 GeeksforGeeks-only problems (0/1 knapsack, matrix chain multiplication, boolean parenthesization...). |
 | [`GFG_Classics/`](GFG_Classics/README.md) | Eleven GeeksforGeeks-only problems that most of the popular Indian DSA sheets include (tree views, flatten a linked list, m-coloring, job sequencing, fractional knapsack, celebrity...). |
 | [`Infosys_SP_DSE/`](Infosys_SP_DSE/README.md) | Ten mock tests of original stdin/stdout problems, with reference solutions and an offline judge. |
+| [`SQL_Problems/`](SQL_Problems/README.md) | LeetCode's Top SQL 50 plus seven classics, each solved in MySQL, PostgreSQL, SQL Server, Oracle and Pandas and checked on all five engines. |
 | [`Interview_Prep/`](Interview_Prep/README.md) | CS fundamentals (DBMS, SQL, OOP, operating systems, networks, system design) as one note per topic, plus low-level design, language internals, projects and behavioral questions. |
-| [`LeetcodeTemplates/`](LeetcodeTemplates/ActiveTemplate.md) | The note template. |
+| [`LeetcodeTemplates/`](LeetcodeTemplates/ActiveTemplate.md) | The note templates (DSA, [SQL](LeetcodeTemplates/SqlTemplate.md), [concept](LeetcodeTemplates/ConceptTemplate.md)). |
 | `tools/` | The drill, note linter and index generator, verification harness, mock judge and site builder. |
 
 ## Requirements

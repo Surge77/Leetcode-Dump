@@ -1,0 +1,71 @@
+name: sql-check
+
+# Every SQL_Problems note's five solutions against LeetCode's examples (tools/verify/sql_check.py). Runs only when
+# the notes, their tools or this file change, plus weekly: the database images are large.
+on:
+  push:
+    branches: [master]
+    paths:
+      - "SQL_Problems/**"
+      - "tools/notebook/sql_*.py"
+      - "tools/verify/sql_*.py"
+      - "tools/sql_plan.json"
+      - "requirements-sql.txt"
+      - ".github/workflows/sql-check.yml"
+  pull_request:
+    paths:
+      - "SQL_Problems/**"
+      - "tools/notebook/sql_*.py"
+      - "tools/verify/sql_*.py"
+      - "tools/sql_plan.json"
+      - "requirements-sql.txt"
+      - ".github/workflows/sql-check.yml"
+  schedule:
+    - cron: "41 4 * * 1" # weekly (Monday 04:41 UTC): surfaces runner or image changes even when nothing is pushed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are pinned to full commit SHAs and images to digests (tags can be moved). The passwords below protect
+# throwaway containers that live only for this job; sql_check.py's defaults match them.
+jobs:
+  sql:
+    runs-on: ubuntu-24.04 # ships MySQL 8.0 and PostgreSQL 16, both stopped until started below
+    timeout-minutes: 25
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-latest@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: LeetCode_Dump_2026
+        ports: ["1433:1433"]
+      oracle:
+        image: gvenzl/oracle-free:23-slim@sha256:48a3d9db7fa7c2a2fdbdf5fff7502c93e807349a2d625718fe61668cc3daa844
+        env:
+          ORACLE_PASSWORD: LeetCodeDump2026
+          APP_USER: lc
+          APP_USER_PASSWORD: LeetCodeDump2026
+        ports: ["1521:1521"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Start the runner's MySQL (root/root) and PostgreSQL (postgres/postgres)
+        run: |
+          sudo systemctl start mysql.service
+          sudo systemctl start postgresql.service
+          sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres'"
+      - name: Install the pinned drivers and pandas
+        run: python -m pip install --require-hashes --no-deps -r requirements-sql.txt
+      - name: Note format
+        run: python tools/build_index.py --check
+      - name: Every solution on MySQL, PostgreSQL, SQL Server, Oracle and Pandas (waits for the containers)
+        run: python tools/verify/sql_check.py --require

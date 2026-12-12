@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from notebook import concepts, links, pages, render  # noqa: E402
+from notebook import concepts, links, pages, render, sql_problems  # noqa: E402
 from notebook.model import (DIFFICULTIES, HEADER_RE, REPO, STATUSES, Note, load_notes,  # noqa: E402,F401
                             note_paths, parse, taxonomy)
 from notebook.render import STATS_END, STATS_START, render_stats  # noqa: E402,F401
@@ -41,6 +41,19 @@ def check_concepts():
         sys.exit("Concept note errors:\n  " + "\n  ".join(errors))
 
 
+def sql_readme():
+    """{SQL_Problems/README.md: its text with a fresh progress table}, or SystemExit listing SQL note errors."""
+    notes, errors = sql_problems.load()
+    if errors:
+        sys.exit("SQL note errors (format: tools/notebook/sql_problems.py):\n  " + "\n  ".join(errors))
+    path = sql_problems.FOLDER / "README.md"
+    try:
+        return {path: sql_problems.readme_with_progress(path.read_text(encoding="utf-8").replace("\r\n", "\n"),
+                                                        notes)}
+    except ValueError as err:
+        sys.exit(str(err))
+
+
 def note_titles():
     """{number: title} read straight from each note's '# N. Title' line (works before the full lint passes)."""
     titles = {}
@@ -60,6 +73,7 @@ def generated(notes):
     if companies is not None:
         out[REPO / "COMPANIES.md"] = companies
     out.update(pages.pattern_pages(notes))
+    out.update(sql_readme())
     return out
 
 

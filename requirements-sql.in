@@ -1,0 +1,11 @@
+# SQL_Problems checks only (python tools/verify/sql_check.py). Lock: requirements-sql.txt, regenerate with
+#   uv pip compile --generate-hashes --python-version 3.11 --python-platform linux requirements-sql.in -o requirements-sql.txt
+# Versions are held at releases at least two weeks old (supply-chain hygiene); Dependabot proposes updates.
+# pandas stays on 2.2.x to match LeetCode's Pandas judge (pandas 3 changed string dtypes and copy semantics).
+PyMySQL==1.2.4
+pg8000==1.31.6
+pymssql==2.4.6
+oracledb==26.2.0
+pandas==2.2.3
+numpy==2.2.6
+cryptography==50.0.2  # transitive (oracledb); held back from 51.x (released < 2 weeks ago)

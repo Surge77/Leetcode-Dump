@@ -66,7 +66,8 @@ round) test basic SQL and how you handle a customer's problem more than algorith
 pages in the support reading order listed there, from [SQL Basics](SQL/09_Basics_Filters_and_Set_Operators.md) to
 [Support and Troubleshooting Queries](SQL/11_Support_Troubleshooting.md) and
 [Changing Data Safely](SQL/12_Safe_Changes_and_Errors.md), then the DBMS basics (keys, normalization, transactions)
-and [HR_Round.md](HR_Round.md). The SQL index also maps LeetCode's Top SQL 50 to those pages.
+and [HR_Round.md](HR_Round.md). LeetCode's Top SQL 50 has its own notes in
+[SQL_Problems](../SQL_Problems/README.md), solved in five dialects and linked back to those pages.
 
 ## Live-coding habits
 

@@ -14,8 +14,14 @@ Concept notes (Interview_Prep/<Subject>/, see tools/notebook/concepts.py) use th
 
 It writes Interview_Prep/<Subject>/NN_Title.md from LeetcodeTemplates/ConceptTemplate.md as a Stub and adds its
 row to the subject README's topic table.
+
+SQL notes (SQL_Problems/, see tools/notebook/sql_problems.py) use the `sql` subcommand; the problem must be listed
+in tools/sql_plan.json, which supplies the title and the theory page:
+
+    python tools/new_note.py sql 1757 --difficulty Easy
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -27,6 +33,7 @@ from notebook.concepts import ASKED_BY, PREP_DIR, SUBJECTS, TOPIC_RE  # noqa: E4
 from notebook.model import DIFFICULTIES, REPO, check_tags, leetcode_slug, note_paths, taxonomy  # noqa: E402
 
 TEMPLATE = REPO / "LeetcodeTemplates" / "ActiveTemplate.md"
+SQL_TEMPLATE = REPO / "LeetcodeTemplates" / "SqlTemplate.md"
 CONCEPT_TEMPLATE = REPO / "LeetcodeTemplates" / "ConceptTemplate.md"
 VERIFY = REPO / "tools" / "verify"
 STUB = '''
@@ -121,6 +128,37 @@ def scaffold(number, title, difficulty, folder, tags, slug=None, repo=REPO, veri
     return note, tests
 
 
+def scaffold_sql(number, difficulty, repo=REPO):
+    """Create SQL_Problems/<N>.<Title>.md from the SQL template; return its path. SystemExit on bad input."""
+    if difficulty not in DIFFICULTIES:
+        raise SystemExit(f"--difficulty must be one of {DIFFICULTIES}")
+    plan = json.loads((Path(repo) / "tools" / "sql_plan.json").read_text(encoding="utf-8"))
+    entry = next((p for s in plan["sections"] for p in s["problems"] if p["number"] == number), None)
+    if entry is None:
+        raise SystemExit(f"#{number} is not in tools/sql_plan.json: add it to a section first")
+    folder = Path(repo) / "SQL_Problems"
+    if list(folder.glob(f"{number}.*.md")):
+        raise SystemExit(f"#{number} already has a note in SQL_Problems/")
+    page = Path(repo) / "Interview_Prep" / "SQL" / entry["theory"]
+    theory_title = f"{entry['theory'][:2]}. {page.read_text(encoding='utf-8').split(chr(10), 1)[0].removeprefix('# ')}"
+    note = folder / file_name(number, re.sub(r"[^0-9A-Za-z ]+", " ", entry["title"]))
+    note.write_text(fill(SQL_TEMPLATE, {"number": str(number), "title": entry["title"], "difficulty": difficulty,
+                                        "slug": slug_of(entry["title"]), "theory": entry["theory"],
+                                        "theory_title": theory_title}), encoding="utf-8", newline="\n")
+    return note
+
+
+def sql_main(argv):
+    p = argparse.ArgumentParser(prog="new_note.py sql", description="Create a SQL_Problems note.")
+    p.add_argument("number", type=int)
+    p.add_argument("--difficulty", required=True, choices=DIFFICULTIES)
+    args = p.parse_args(argv)
+    note = scaffold_sql(args.number, args.difficulty)
+    print(f"created {note.relative_to(REPO).as_posix()}\nnext: fill it in, then "
+          f"`python tools/build_index.py` and `python tools/verify/sql_check.py {args.number}`")
+    return 0
+
+
 def concept_main(argv):
     p = argparse.ArgumentParser(prog="new_note.py concept", description="Create a Stub concept note.")
     p.add_argument("subject", choices=SUBJECTS)
@@ -138,6 +176,8 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["concept"]:
         return concept_main(argv[1:])
+    if argv[:1] == ["sql"]:
+        return sql_main(argv[1:])
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("number", type=int)
     p.add_argument("title")

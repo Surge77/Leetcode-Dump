@@ -1,12 +1,15 @@
 """Stage the repo's Markdown into site_src/ for the Zensical site (it cannot build from the repo root).
 
-    python tools/site/build_site.py      # writes site_src/ (gitignored)
-    zensical build --clean               # writes site/ (gitignored); config: zensical.toml
+    python tools/site/build_site.py                      # writes site_src/ and zensical.site.toml (gitignored)
+    zensical build --clean -f zensical.site.toml         # writes site/ (gitignored)
 
 What staging changes, so the same Markdown reads well on GitHub and on the site:
 * README.md becomes index.md (the home page); folder READMEs stay README.md (section index pages).
-* A note's difficulty is added to its tags, so the site's tag list can filter by difficulty too.
+* A note's difficulty is added to its tags (SQL notes also get `sql`), so the tag list can filter by them.
 * Links to files the site does not contain (code, JSON, LICENSE, folders) point at GitHub instead.
+* Notes get a chip header, warning boxes and literal problem numbers in lists (page_transforms.py); SQL notes get
+  engine tabs and real example tables (sql_page.py); assets/ is copied in for the styles they use.
+* zensical.site.toml is zensical.toml plus a nav in numeric and learning order (nav.py).
 """
 import re
 import shutil
@@ -14,14 +17,20 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+import nav
+import page_transforms
+import sql_page
+
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "site_src"
+ASSETS = Path(__file__).resolve().parent / "assets"
 GITHUB = "https://github.com/Surge77/Leetcode-Dump"
 SKIP_TOP = {"tools", "LeetcodeTemplates", ".github", ".githooks", ".git", ".idea", ".claude", ".vscode", "practice", "exports", "site",
             "site_src"}
 SKIP_NAMES = {"CLAUDE.md", "CLAUDE.local.md"}
 LINK_RE = re.compile(r"(\]\()(?!https?://|#|mailto:)([^()\s]*?(?:\([^()\s]*\)[^()\s]*?)*)(#[^)\s]*)?(\))")
 TAGS_RE = re.compile(r"\A(---\ndifficulty: (\w+)\ntags: \[)([^\]]*)(\]\n---\n)")
+UNTAGGED_RE = re.compile(r"\A(---\ndifficulty: (\w+)\n)((?:(?!tags:).*\n)*?---\n)")
 
 
 def sources(repo=REPO):
@@ -58,12 +67,24 @@ def rewrite_links(text, rel, staged, repo=REPO):
     return LINK_RE.sub(repl, text)
 
 
-def add_difficulty_tag(text):
+def add_difficulty_tag(text, extra=()):
+    """Append the difficulty (and `extra` tags) to the front matter's tags, adding a tags line if it has none."""
     def repl(m):
         tags = [t.strip() for t in m.group(3).split(",") if t.strip()]
-        return f"{m.group(1)}{', '.join(tags + [m.group(2).lower()])}{m.group(4)}"
+        return f"{m.group(1)}{', '.join(tags + list(extra) + [m.group(2).lower()])}{m.group(4)}"
 
-    return TAGS_RE.sub(repl, text, count=1)
+    if TAGS_RE.match(text):
+        return TAGS_RE.sub(repl, text, count=1)
+    return UNTAGGED_RE.sub(lambda m: f"{m.group(1)}tags: [{', '.join(list(extra) + [m.group(2).lower()])}]\n{m.group(3)}",
+                           text, count=1)
+
+
+def render(text, rel, staged, repo=REPO):
+    """A page's Markdown as the site shows it."""
+    text = rewrite_links(text, rel, staged, repo)
+    if sql_page.is_sql_note(rel):
+        return page_transforms.transform(sql_page.transform(add_difficulty_tag(text, ["sql"])))
+    return page_transforms.transform(add_difficulty_tag(text))
 
 
 def stage(repo=REPO, out=OUT):
@@ -73,17 +94,18 @@ def stage(repo=REPO, out=OUT):
     staged = {p.relative_to(repo) for p in files}
     for path in files:
         rel = path.relative_to(repo)
-        text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
-        text = add_difficulty_tag(rewrite_links(text, rel, staged, repo))
+        text = render(path.read_text(encoding="utf-8").replace("\r\n", "\n"), rel, staged, repo)
         dest = out / staged_name(rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8", newline="\n")
+    shutil.copytree(ASSETS, out, dirs_exist_ok=True)
     return len(files)
 
 
 def main():
     count = stage()
-    print(f"staged {count} pages into {OUT.relative_to(REPO)}/; now run `zensical build --clean`")
+    config = nav.write_config(OUT, REPO)
+    print(f"staged {count} pages into {OUT.relative_to(REPO)}/; now run `zensical build --clean -f {config.name}`")
     return 0
 
 

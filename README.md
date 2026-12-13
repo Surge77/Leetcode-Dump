@@ -113,7 +113,7 @@ Every push and pull request runs the following, and the same jobs run weekly:
 | Java solutions against the official examples | `python tools/verify/java_check.py` |
 | Unit tests for the tooling | `python -m unittest discover -s tools/tests` |
 | Mock judge against its reference solutions | `python tools/judge/judge.py --self-test` |
-| Site build in strict mode | `python tools/site/build_site.py && zensical build --strict` |
+| Site build in strict mode | `python tools/site/build_site.py && zensical build --strict -f zensical.site.toml` |
 
 `verify.py` enforces the time limits only when `VERIFY_TIMING=1` is set, because CI runners vary in speed. The
 drill's `check` command always enforces them.

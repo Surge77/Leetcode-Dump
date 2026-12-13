@@ -1,0 +1,98 @@
+/* LeetCode-Dump site styles (zensical.toml extra_css), copied into site_src/ by tools/site/build_site.py.
+   The markup they style comes from tools/site/page_transforms.py and tools/site/sql_page.py. */
+
+/* A wider reading column: about 100 characters of code fit beside both sidebars. */
+.md-grid {
+  max-width: 70rem;
+}
+
+/* Note header: difficulty and status chips, then the problem and theory links. */
+.md-typeset .nb-meta > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin: 0.2rem 0 1.4rem;
+}
+
+.md-typeset .nb-chip {
+  display: inline-block;
+  padding: 0.05rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* LeetCode's difficulty colours, darkened on the light theme to keep the text readable. */
+.nb-chip--easy { color: #00796b; background-color: rgb(0 184 163 / 14%); }
+.nb-chip--medium { color: #8a5a00; background-color: rgb(255 192 30 / 24%); }
+.nb-chip--hard { color: #c2183f; background-color: rgb(255 55 95 / 13%); }
+.nb-chip--solved { color: #1a7f37; background-color: rgb(26 127 55 / 12%); }
+.nb-chip--review { color: var(--md-default-fg-color--light); background-color: var(--md-default-fg-color--lightest); }
+
+[data-md-color-scheme="slate"] .nb-chip--easy { color: #00b8a3; background-color: rgb(0 184 163 / 16%); }
+[data-md-color-scheme="slate"] .nb-chip--medium { color: #ffc01e; background-color: rgb(255 192 30 / 16%); }
+[data-md-color-scheme="slate"] .nb-chip--hard { color: #ff5c7c; background-color: rgb(255 55 95 / 16%); }
+[data-md-color-scheme="slate"] .nb-chip--solved { color: #3fb950; background-color: rgb(63 185 80 / 16%); }
+
+.md-typeset .nb-meta__item {
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* SQL examples: input and output tables. */
+.md-typeset .nb-example {
+  margin: 0 0 0.6rem;
+}
+
+.md-typeset .nb-example__title {
+  margin: 1.2rem 0 0.2rem;
+  font-weight: 700;
+}
+
+.md-typeset .nb-example__label {
+  margin: 0.9rem 0 0.2rem;
+  font-weight: 600;
+}
+
+.md-typeset .nb-example__name {
+  margin: 0.5rem 0 0.3rem;
+}
+
+.md-typeset .nb-example__schema {
+  margin-left: 0.4rem;
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Several input tables sit side by side when they fit. */
+.md-typeset .nb-example__inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 1.6rem;
+}
+
+.md-typeset .nb-example table {
+  margin: 0 0 0.4rem;
+}
+
+/* Compact rows: the theme's default cell padding suits prose tables, not data. */
+.md-typeset .nb-example table:not([class]) th,
+.md-typeset .nb-example table:not([class]) td {
+  min-width: 0;
+  padding: 0.4em 1.1em;
+}
+
+.md-typeset .nb-null {
+  font-style: italic;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Under a SQL tab: which other engines run the same query. */
+.md-typeset .nb-dialect-note {
+  margin-top: -0.4rem;
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+}

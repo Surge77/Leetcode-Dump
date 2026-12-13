@@ -2,7 +2,7 @@
 
 SQL: the schema is the first `sql` block of Interview_Prep/SQL/README.md; every `sql` block in a topic page
 (SQL/NN_*.md) is a query that must be followed by a **Result** Markdown table (header row, `| --- |` row, one
-row per result row; NULL for SQL NULL, `\|` for a pipe in a value). OOP: every `python` block in
+row per result row; NULL for SQL NULL, `\\|` for a pipe in a value). OOP: every `python` block in
 Interview_Prep/OOP/NN_*.md runs and asserts its own claims."""
 import re
 import sqlite3

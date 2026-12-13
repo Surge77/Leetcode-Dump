@@ -121,6 +121,15 @@ class LinksTest(unittest.TestCase):
         self.assertIn("* [140. Word Break II](", out)
         self.assertIn("99999. Unknown (in this repo)", out, "unknown numbers are left alone")
 
+    def test_leetcode_links_point_at_the_note_once_it_exists(self):
+        text = ("* [139. Word Break](https://leetcode.com/problems/word-break/): prefix DP\n"
+                "* [99999. Unknown](https://leetcode.com/problems/unknown/)\n"
+                "**Link:** [LeetCode 139](https://leetcode.com/problems/word-break/)\n")
+        out = links.link_leetcode_to_notes(text, REPO / "Trie", self.index)
+        self.assertIn("* [139. Word Break](../DP/139.Word_Break.md): prefix DP", out)
+        self.assertIn("[99999. Unknown](https://leetcode.com/problems/unknown/)", out)
+        self.assertIn("**Link:** [LeetCode 139](https://leetcode.com/problems/word-break/)", out)
+
     def test_paths_with_parentheses_are_encoded(self):
         number = next(n for n, (p, _) in self.index.items() if "(" in p.name)
         link = links.rel_link(self.index[number][0], REPO)

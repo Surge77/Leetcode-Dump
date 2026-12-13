@@ -4,6 +4,8 @@
   note between folders never breaks a link.
 * A related-problem bullet `* 132. Palindrome Partitioning II (minimum cuts) (in this repo)` becomes
   `* [132. Palindrome Partitioning II](../DP/132.Palindrome_Partitioning_II.md) (minimum cuts)`.
+* A LeetCode link written as `[740. Delete and Earn](https://leetcode.com/problems/delete-and-earn/)` is
+  pointed at the note instead once the repo has a note for 740.
 """
 import os
 import re
@@ -14,6 +16,7 @@ from notebook.model import REPO, note_paths
 
 NOTE_LINK_RE = re.compile(r"\]\((?!https?://|#)([^()\s]*?(?:\([^()\s]*\)[^()\s]*?)*\.md)(#[^)\s]*)?\)")
 MENTION_RE = re.compile(r"^(\s*[*-] )(\d+)\\?\. (.+?) \(in this repo\)(.*)$", re.M)
+LEETCODE_LINK_RE = re.compile(r"\[(\d+)\. ([^\]]+)\]\(https://leetcode\.com/problems/[\w-]+/?\)")
 GENERATED = {"INDEX.md", "SHEETS.md", "TAGS.md", "COMPANIES.md"}
 
 
@@ -60,6 +63,17 @@ def link_mentions(text, from_dir, index, titles):
     return MENTION_RE.sub(repl, text)
 
 
+def link_leetcode_to_notes(text, from_dir, index):
+    """Point `[N. Title](leetcode.com/...)` links at the note for N, when there is one."""
+    def repl(m):
+        number = int(m.group(1))
+        if number not in index:
+            return m.group(0)
+        return f"[{number}. {m.group(2)}]({rel_link(index[number][0], from_dir)})"
+
+    return LEETCODE_LINK_RE.sub(repl, text)
+
+
 def markdown_files(repo=REPO):
     """Every hand-written Markdown file whose links we maintain."""
     skip = {"tools", ".github", ".githooks", "practice", "exports", "site", "site_src", "docs_src"}
@@ -75,7 +89,8 @@ def updated_files(titles=None, repo=REPO):
     out = {}
     for path in markdown_files(repo):
         text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
-        new = fix_note_links(link_mentions(text, path.parent, index, titles), path.parent, index)
+        new = link_mentions(text, path.parent, index, titles)
+        new = fix_note_links(link_leetcode_to_notes(new, path.parent, index), path.parent, index)
         if new != text:
             out[path] = new
     return out

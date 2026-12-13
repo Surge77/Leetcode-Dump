@@ -13,11 +13,20 @@ docs_dir = "site_src"
 site_dir = "site"
 # Chips, SQL example tables and the wider column (tools/site/assets/, copied in by build_site.py).
 extra_css = ["stylesheets/extra.css"]
+# Practice mode, the dry-run stepper and sortable problem lists (tools/site/assets/javascripts/study.js).
+extra_javascript = ["javascripts/study.js"]
 
 [project.theme]
 language = "en"
 features = [
   "navigation.sections",
+  # Previous / next links under each page, and pages that load without a full reload.
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  # Hover definitions for the acronyms in tools/site/study_pages.py GLOSSARY, and code annotations.
+  "content.tooltips",
+  "content.code.annotate",
   "navigation.indexes",
   "navigation.top",
   "navigation.tracking",

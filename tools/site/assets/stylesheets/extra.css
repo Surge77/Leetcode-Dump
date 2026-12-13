@@ -124,3 +124,128 @@
   font-size: 0.68rem;
   color: var(--md-default-fg-color--light);
 }
+
+/* Practice mode (study.js): the answer sections blur until clicked. */
+.md-typeset .nb-practice-toggle {
+  padding: 0.05rem 0.7rem;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 1rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+}
+
+.md-typeset .nb-practice-toggle[aria-pressed="true"] {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
+
+.nb-practice .nb-hide:not(.nb-shown) {
+  filter: blur(0.3rem);
+  opacity: 0.6;
+  cursor: pointer;
+  user-select: none;
+  transition: filter 150ms, opacity 150ms;
+}
+
+.nb-practice .nb-hide:not(.nb-shown):hover {
+  filter: blur(0.22rem);
+  opacity: 0.75;
+}
+
+/* Dry-run stepper (study.js): one row at a time. */
+.md-typeset .nb-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.4rem 0;
+  font-size: 0.64rem;
+}
+
+.md-typeset .nb-stepper button {
+  padding: 0.1rem 0.6rem;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  cursor: pointer;
+}
+
+.md-typeset .nb-stepper button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.md-typeset .nb-step-label {
+  min-width: 5.5rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset tr.nb-step-hidden {
+  visibility: hidden;
+}
+
+.md-typeset tr.nb-step-current td {
+  background-color: var(--md-accent-fg-color--transparent);
+  font-weight: 600;
+}
+
+/* Problem lists (study.js): a filter box and sortable headers. */
+.md-typeset .nb-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.6rem 0;
+}
+
+.md-typeset .nb-filter input {
+  flex: 0 1 22rem;
+  padding: 0.3rem 0.6rem;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  font-size: 0.68rem;
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .nb-filter-count {
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset th.nb-sortable {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.md-typeset th.nb-sortable[aria-sort="ascending"]::after { content: " \2191"; }
+.md-typeset th.nb-sortable[aria-sort="descending"]::after { content: " \2193"; }
+
+/* Home page: a card per pattern with a solved bar. */
+.md-typeset .nb-patterns .nb-bar {
+  display: block;
+  height: 0.25rem;
+  margin-top: 0.4rem;
+  border-radius: 0.2rem;
+  background-color: var(--md-default-fg-color--lightest);
+  overflow: hidden;
+}
+
+.md-typeset .nb-patterns .nb-bar > span {
+  display: block;
+  height: 100%;
+  background-color: #1a7f37;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .nb-patterns .nb-bar > span { background-color: #3fb950; }
+
+/* "Edit this page on GitHub" at the bottom of each page. */
+.md-typeset .nb-edit {
+  margin-top: 2rem;
+  font-size: 0.64rem;
+  text-align: right;
+}
+
+.md-typeset .nb-edit a {
+  color: var(--md-default-fg-color--light);
+}

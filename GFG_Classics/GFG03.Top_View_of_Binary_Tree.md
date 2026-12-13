@@ -18,7 +18,8 @@ Look at a binary tree from above. Give each node a column: the root is column `0
 
 ## Recognition Signal
 
-"What is visible from above, below or the side of a tree" → give every node a column and run BFS, because BFS meets nodes from the top down.
+> [!TIP]
+> "What is visible from above, below or the side of a tree" → give every node a column and run BFS, because BFS meets nodes from the top down.
 
 ## Clarifying Questions
 
@@ -72,10 +73,11 @@ Columns `-2..2` give `[40, 20, 10, 30, 100]`.
 
 ## Bugs to Watch
 
-* `if col not in top` keeps the first node; overwriting always (as the bottom view does) would show the deepest instead.
-* Adding to the answer when a column is first seen gives discovery order, not left-to-right. Keep a dict and read the columns in order.
-* Use `deque.popleft()`. `list.pop(0)` is `O(n)` and turns a `10^5` node tree into a quadratic loop.
-* "Left spine, root, right spine" is not the top view: a node in a right-hanging branch of the left subtree can stick out past the root (the last test case).
+> [!WARNING]
+> * `if col not in top` keeps the first node; overwriting always (as the bottom view does) would show the deepest instead.
+> * Adding to the answer when a column is first seen gives discovery order, not left-to-right. Keep a dict and read the columns in order.
+> * Use `deque.popleft()`. `list.pop(0)` is `O(n)` and turns a `10^5` node tree into a quadratic loop.
+> * "Left spine, root, right spine" is not the top view: a node in a right-hanging branch of the left subtree can stick out past the root (the last test case).
 
 ## Follow-ups & Variations
 

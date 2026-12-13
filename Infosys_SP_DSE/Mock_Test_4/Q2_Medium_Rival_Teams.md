@@ -1,6 +1,7 @@
 # Mock 4 · Q2 (Medium): Rival Teams
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 2
+
 **Status:** Needs review
 
 ## Problem Statement

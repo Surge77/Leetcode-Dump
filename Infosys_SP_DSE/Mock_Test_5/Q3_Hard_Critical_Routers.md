@@ -1,6 +1,7 @@
 # Mock 5 · Q3 (Hard): Critical Routers
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 3
+
 **Status:** Needs review
 
 ## Problem Statement

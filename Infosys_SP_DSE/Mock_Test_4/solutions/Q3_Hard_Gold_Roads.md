@@ -34,8 +34,8 @@
 
 * **Belongs To:** Graph — Advanced (SCC)
 * **Common Problems Using This:**
-  * 1857. Largest Color Value in a Directed Graph (in this repo — DAG DP)
-  * 2360. Longest Cycle in a Graph
+  * 1857\. Largest Color Value in a Directed Graph (in this repo — DAG DP)
+  * 2360\. Longest Cycle in a Graph
   * CSES "Coin Collector" (classic)
 
 ## Tricks & Patterns Used

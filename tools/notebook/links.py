@@ -13,7 +13,7 @@ from urllib.parse import quote, unquote
 from notebook.model import REPO, note_paths
 
 NOTE_LINK_RE = re.compile(r"\]\((?!https?://|#)([^()\s]*?(?:\([^()\s]*\)[^()\s]*?)*\.md)(#[^)\s]*)?\)")
-MENTION_RE = re.compile(r"^(\s*[*-] )(\d+)\. (.+?) \(in this repo\)(.*)$", re.M)
+MENTION_RE = re.compile(r"^(\s*[*-] )(\d+)\\?\. (.+?) \(in this repo\)(.*)$", re.M)
 GENERATED = {"INDEX.md", "SHEETS.md", "TAGS.md", "COMPANIES.md"}
 
 

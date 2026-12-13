@@ -1,6 +1,7 @@
 # Mock 7 · Q3 (Hard): Lantern Paths
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 7, Question 3
+
 **Status:** Needs review
 
 ## Problem Statement

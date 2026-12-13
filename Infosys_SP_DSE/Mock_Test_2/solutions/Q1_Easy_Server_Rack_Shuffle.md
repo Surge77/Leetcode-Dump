@@ -31,9 +31,9 @@
 
 * **Belongs To:** Sliding Window
 * **Common Problems Using This:**
-  * 2134. Minimum Swaps to Group All 1's Together II
-  * 1151. Minimum Swaps to Group All 1's Together
-  * 918. Maximum Sum Circular Subarray
+  * 2134\. Minimum Swaps to Group All 1's Together II
+  * 1151\. Minimum Swaps to Group All 1's Together
+  * 918\. Maximum Sum Circular Subarray
 
 ## Tricks & Patterns Used
 

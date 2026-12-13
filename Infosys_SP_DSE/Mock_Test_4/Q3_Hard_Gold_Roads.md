@@ -1,6 +1,7 @@
 # Mock 4 · Q3 (Hard): Gold Roads
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 3
+
 **Status:** Needs review
 
 ## Problem Statement

@@ -48,6 +48,10 @@ class SectionsTest(unittest.TestCase):
         self.assertEqual(sections.approach(SAMPLE), "hash the complements")
         self.assertEqual(sections.complexity(SAMPLE), "time O(n) · space O(n)")
 
+    def test_github_alert_markup_is_not_shown(self):
+        text = "## Recognition Signal\n\n> [!TIP]\n> Pick or skip each house.\n>\n> * second line\n\n## Next\n"
+        self.assertEqual(sections.signal(text), "Pick or skip each house.\n\n* second line")
+
     def test_every_note_has_a_statement_for_the_quiz(self):
         missing = [p.name for p in build_index.note_paths()
                    if not sections.statement(p.read_text(encoding="utf-8"))]

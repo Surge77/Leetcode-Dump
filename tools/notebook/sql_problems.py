@@ -16,10 +16,8 @@ A note (LeetcodeTemplates/SqlTemplate.md) starts with front matter, then its tit
 * `order` is `any` (rows compared as a set) or `required` (the problem fixes the row order).
 * `kind` is optional: `query` (default), `delete` (the solution changes `table`, which is then compared) or
   `function` (the solution creates a function, called with the example's `argument`).
-* `## Example` holds one or more pairs of a ```tables block and a ```result block. A tables block is an optional
-  `argument = N` line, then per table a `Name (col TYPE, ...)` line (MySQL types, as LeetCode lists them) and
-  one `a | b | c` line per row; tables are separated by a blank line. A result block is a header line and rows.
-  `NULL` is SQL NULL; wrap a value in double quotes to keep spaces or a `|` (JSON string syntax).
+* `## Example` holds one or more examples as Markdown tables: `**Input**`, a `` `Name (col TYPE, ...)` `` schema
+  line and a table per input table, then `**Output**` and its table (format: tools/notebook/sql_tables.py).
 * Every section in REQUIRED_SECTIONS is present, plus one section per solution in SOLUTIONS, each holding exactly
   one code block. SQL dialects whose queries are identical share one heading, listed in DIALECTS order
   (`## MySQL, PostgreSQL, SQL Server`): two separate dialect sections with the same query are an error.
@@ -29,8 +27,8 @@ import re
 from dataclasses import dataclass
 
 from notebook.model import (DIFFICULTIES, EMOJI_RE, HEADER_RE, LINK_LINE_RE, REPO, STATUS_RE, STATUSES,
-                            front_matter, leetcode_slug, note_paths, title_letters)
-from notebook.sql_tables import Example, parse_result, parse_tables
+                            front_matter, leetcode_slug, note_paths, number_bullet_errors, title_letters)
+from notebook.sql_tables import parse_examples
 
 FOLDER = REPO / "SQL_Problems"
 PLAN_FILE = REPO / "tools" / "sql_plan.json"
@@ -42,7 +40,6 @@ REQUIRED_SECTIONS = ("Problem", "Example", "Approach", "Dialect Differences", "T
 KINDS = ("query", "delete", "function")
 ORDERS = ("any", "required")
 THEORY_RE = re.compile(r"^\*\*Theory:\*\* \[[^\]]+\]\((\.\./Interview_Prep/SQL/[\w.-]+\.md)\)$", re.M)
-BLOCK_RE = re.compile(r"^```(tables|result)\n(.*?)^```$", re.M | re.S)
 README_START, README_END = "<!-- generated:sql-progress -->", "<!-- /generated:sql-progress -->"
 
 
@@ -117,19 +114,6 @@ def plan():
     return json.loads(PLAN_FILE.read_text(encoding="utf-8"))
 
 
-def parse_examples(text):
-    blocks = BLOCK_RE.findall(text)
-    kinds = [kind for kind, _ in blocks]
-    if not blocks or kinds != ["tables", "result"] * (len(blocks) // 2) or len(blocks) % 2:
-        raise ValueError("## Example needs pairs of ```tables then ```result blocks")
-    examples = []
-    for (_, tables), (_, result) in zip(blocks[::2], blocks[1::2]):
-        parsed, argument = parse_tables(tables)
-        header, rows = parse_result(result)
-        examples.append(Example(parsed, argument, header, rows))
-    return tuple(examples)
-
-
 def check_head(fields, body, path, number):
     """Front matter, title, link, status and theory errors."""
     errors = []
@@ -187,6 +171,7 @@ def parse(path):
     emoji = EMOJI_RE.search(body)
     if emoji:
         errors.append(f"emoji {emoji.group()!r} in the body: use plain text")
+    errors += number_bullet_errors(body)
     if re.search(r"\bTODO\b", body):
         errors.append("unfinished: the note still says TODO")
     if errors or header is None:

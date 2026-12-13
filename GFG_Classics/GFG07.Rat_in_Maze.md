@@ -18,7 +18,8 @@ A square grid has `1` for open cells and `0` for blocked ones. A rat starts at t
 
 ## Recognition Signal
 
-"List every path" on a small grid with "no cell twice" → DFS with a visited mark that is set on entry and cleared on exit (backtracking).
+> [!TIP]
+> "List every path" on a small grid with "no cell twice" → DFS with a visited mark that is set on entry and cleared on exit (backtracking).
 
 ## Clarifying Questions
 
@@ -72,11 +73,12 @@ Backing out to `(1, 0)`, the move `R` leads to `(1, 1)`, and then `D`, `D`, `R`,
 
 ## Bugs to Watch
 
-* Clear the cell when you back out (`seen[r][c] = False`); without it only the first path is ever found.
-* Return as soon as the destination is reached, before marking or expanding it.
-* Check the start and end cells first: a blocked start must give `[]`, not a crash or a path.
-* Move order matters for the output: `D, L, R, U`. The common `U, D, L, R` order gives unsorted results, and you would have to sort at the end.
-* Join the move letters with `"".join(path)` only when recording; the list is shared and mutated.
+> [!WARNING]
+> * Clear the cell when you back out (`seen[r][c] = False`); without it only the first path is ever found.
+> * Return as soon as the destination is reached, before marking or expanding it.
+> * Check the start and end cells first: a blocked start must give `[]`, not a crash or a path.
+> * Move order matters for the output: `D, L, R, U`. The common `U, D, L, R` order gives unsorted results, and you would have to sort at the end.
+> * Join the move letters with `"".join(path)` only when recording; the list is shared and mutated.
 
 ## Follow-ups & Variations
 

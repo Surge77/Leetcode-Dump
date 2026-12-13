@@ -30,9 +30,9 @@
 
 * **Belongs To:** Game Theory
 * **Common Problems Using This:**
-  * 292. Nim Game (in this repo — one pile, K = 3)
-  * 1908. Game of Nim
-  * 877. Stone Game
+  * 292\. Nim Game (in this repo — one pile, K = 3)
+  * 1908\. Game of Nim
+  * 877\. Stone Game
 
 ## Tricks & Patterns Used
 

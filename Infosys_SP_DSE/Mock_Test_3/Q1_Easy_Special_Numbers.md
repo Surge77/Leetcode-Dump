@@ -1,6 +1,7 @@
 # Mock 3 · Q1 (Easy): Special Numbers
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 3, Question 1
+
 **Status:** Needs review
 
 ## Problem Statement

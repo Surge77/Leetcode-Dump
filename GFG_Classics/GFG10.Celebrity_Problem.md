@@ -18,7 +18,8 @@ At a party of `n` people, `mat[i][j] = 1` means person `i` knows person `j`. A c
 
 ## Recognition Signal
 
-"One special element that everyone points to and that points to nobody" → each question "does `a` know `b`?" eliminates one of the two, so `n − 1` questions leave one candidate.
+> [!TIP]
+> "One special element that everyone points to and that points to nobody" → each question "does `a` know `b`?" eliminates one of the two, so `n − 1` questions leave one candidate.
 
 ## Clarifying Questions
 
@@ -66,11 +67,12 @@ For `[[1, 1], [1, 1]]` the elimination leaves person `1`, but `mat[1][0] = 1` fa
 
 ## Bugs to Watch
 
-* The two-pointer loop only produces a candidate; skipping the verification pass returns a wrong index for `[[1, 1], [1, 1]]`.
-* Verify both halves: the row (`mat[a][i]` must be `0`) and the column (`mat[i][a]` must be `1`). Checking only one half accepts a person nobody knows, or someone who knows people.
-* Skip `i == a` in the check, because `mat[a][a] = 1` would otherwise fail the row test.
-* When `a` knows `b`, discard `a`, not `b`; mixing it up leaves the wrong candidate.
-* Return `-1`, not `None` or `0`, when there is no celebrity.
+> [!WARNING]
+> * The two-pointer loop only produces a candidate; skipping the verification pass returns a wrong index for `[[1, 1], [1, 1]]`.
+> * Verify both halves: the row (`mat[a][i]` must be `0`) and the column (`mat[i][a]` must be `1`). Checking only one half accepts a person nobody knows, or someone who knows people.
+> * Skip `i == a` in the check, because `mat[a][a] = 1` would otherwise fail the row test.
+> * When `a` knows `b`, discard `a`, not `b`; mixing it up leaves the wrong candidate.
+> * Return `-1`, not `None` or `0`, when there is no celebrity.
 
 ## Follow-ups & Variations
 

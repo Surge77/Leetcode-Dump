@@ -3,7 +3,8 @@
 * solution_tabs: the dialect sections (`## MySQL, PostgreSQL`, `## Oracle`, `## Pandas`) become one `## Solution`
   section with a tab per engine, as on LeetCode. Tabs are linked (`content.tabs.link`), so the engine picked on
   one note stays picked on the next; a tab whose query is shared says which engines share it.
-* example_tables: each ```tables / ```result pair under `## Example` becomes HTML input and output tables.
+* example_tables: the Markdown tables under `## Example` become HTML input tables side by side, then the output,
+  with each table's column types beside its name.
 """
 import html
 import re
@@ -12,8 +13,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from notebook.sql_problems import BLOCK_RE, DIALECT_SEP, DIALECTS, SOLUTIONS  # noqa: E402
-from notebook.sql_tables import format_cell, parse_result, parse_tables  # noqa: E402
+from notebook.sql_problems import DIALECT_SEP, DIALECTS, SOLUTIONS  # noqa: E402
+from notebook.sql_tables import format_cell, parse_examples  # noqa: E402
 from page_transforms import FRONT_RE, section_spans  # noqa: E402
 
 CODE_RE = re.compile(r"^```(sql|python)\n(.*?)^```$", re.M | re.S)
@@ -82,13 +83,12 @@ def html_table(header, rows):
     return out + ["</tbody>", "</table>"]
 
 
-def input_html(block):
-    tables, argument = parse_tables(block)
+def input_html(example):
     out = ['<p class="nb-example__label">Input</p>']
-    if argument is not None:
-        out.append(f'<p class="nb-example__name">Argument <code>{html.escape(argument)}</code></p>')
+    if example.argument is not None:
+        out.append(f'<p class="nb-example__name">Argument <code>{html.escape(example.argument)}</code></p>')
     out.append('<div class="nb-example__inputs">')
-    for table in tables:
+    for table in example.tables:
         schema = ", ".join(f"{c} {t}" for c, t in table.columns)
         out += ['<div class="nb-example__table">',
                 f'<p class="nb-example__name"><code>{table.name}</code> '
@@ -97,10 +97,9 @@ def input_html(block):
     return out + ["</div>"]
 
 
-def output_html(block, fields):
-    header, rows = parse_result(block)
+def output_html(example, fields):
     label = f"{fields['table']} after the query" if fields.get("kind") == "delete" else "Output"
-    return [f'<p class="nb-example__label">{html.escape(label)}</p>'] + html_table(header, rows)
+    return [f'<p class="nb-example__label">{html.escape(label)}</p>'] + html_table(example.header, example.rows)
 
 
 def example_tables(text):
@@ -110,22 +109,16 @@ def example_tables(text):
     span = next((s for s in section_spans(lines) if s[0] == "Example"), None)
     if span is None:
         return text
-    body = "\n".join(lines[span[1] + 1:span[2]])
-    blocks = list(BLOCK_RE.finditer(body))
-    pairs = len(blocks) // 2
-    count = iter(range(1, pairs + 1))
-
-    def render(match):
-        kind, content = match.group(1), match.group(2)
-        if kind == "tables":
-            title = [f'<p class="nb-example__title">Example {next(count)}</p>'] if pairs > 1 else []
-            inner = title + input_html(content)
-        else:
-            inner = output_html(content, fields)
-        return "\n".join(['<div class="nb-example">'] + inner + ["</div>"])
-
-    body = BLOCK_RE.sub(render, body)
-    return "\n".join(lines[:span[1] + 1] + [body] + lines[span[2]:])
+    try:
+        examples = parse_examples("\n".join(lines[span[1] + 1:span[2]]))
+    except ValueError:
+        return text  # not in the note format: leave the Markdown as written
+    html_lines = [""]
+    for k, example in enumerate(examples, 1):
+        title = [f'<p class="nb-example__title">Example {k}</p>'] if len(examples) > 1 else []
+        html_lines += ['<div class="nb-example">'] + title + input_html(example) + output_html(example, fields)
+        html_lines += ["</div>", ""]
+    return "\n".join(lines[:span[1] + 1] + html_lines + lines[span[2]:])
 
 
 def transform(text):

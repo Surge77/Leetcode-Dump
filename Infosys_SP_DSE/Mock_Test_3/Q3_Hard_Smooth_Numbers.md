@@ -1,6 +1,7 @@
 # Mock 3 · Q3 (Hard): Smooth Numbers
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 3, Question 3
+
 **Status:** Needs review
 
 ## Problem Statement

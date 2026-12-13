@@ -2,9 +2,10 @@
 
 * meta_header: the `**Link:**`, `**Status:**`, `**Theory:**` and `**Lecture:**` lines under a note's title, which
   Markdown would run together into one line, become one row of chips: difficulty, status, then the links.
-* escape_numbered_bullets: `* 740. Delete and Earn` is a bullet holding an ordered list that starts at 740, which
-  the theme numbers "a."; escaping the dot keeps the problem number as text.
-* warning_callouts: the `## Bugs to Watch` and `## Traps` sections are drawn as warning boxes.
+* escape_numbered_bullets: a safety net for pages the linter does not check. `* 740. Delete and Earn` is a bullet
+  holding an ordered list that starts at 740 (the theme numbers it "a."); notes write `740\\.` already.
+* github_alerts: GitHub's alert blocks (`> [!TIP]` then `> ` lines), which the notes use for Recognition Signal,
+  Bugs to Watch, Traps and Dialect Differences, become the theme's admonitions of the same kind and title.
 """
 import re
 
@@ -13,7 +14,8 @@ META_RE = re.compile(r"^\*\*(Link|Status|Theory|Lecture):\*\* (.+)$")
 FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 DIFFICULTY_RE = re.compile(r"^difficulty: (Easy|Medium|Hard)$", re.M)
 BULLET_NUMBER_RE = re.compile(r"^(\s*[*+-]\s+)(\d+)\.(?=\s)")
-CALLOUT_SECTIONS = ("Bugs to Watch", "Traps")
+ALERT_RE = re.compile(r"^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$")
+ADMONITIONS = {"NOTE": "note", "TIP": "tip", "IMPORTANT": "info", "WARNING": "warning", "CAUTION": "danger"}
 STATUS_CHIPS = {"Solved": "solved", "Needs review": "review"}
 
 
@@ -96,20 +98,24 @@ def escape_numbered_bullets(text):
                      for line, code in zip(lines, code_lines(lines)))
 
 
-def warning_callouts(text, names=CALLOUT_SECTIONS):
+def github_alerts(text):
     lines = text.split("\n")
-    for name, start, end in reversed(section_spans(lines)):
-        if name not in names:
+    flags = code_lines(lines)
+    out, i = [], 0
+    while i < len(lines):
+        match = None if flags[i] else ALERT_RE.match(lines[i])
+        if not match:
+            out.append(lines[i])
+            i += 1
             continue
-        body = lines[start + 1:end]
-        while body and not body[0].strip():
-            body.pop(0)
-        while body and not body[-1].strip():
-            body.pop()
-        if body:
-            lines[start + 1:end] = ["", '!!! warning ""', ""] + [f"    {b}" if b.strip() else "" for b in body] + [""]
-    return "\n".join(lines)
+        kind = match.group(1)
+        body, i = [], i + 1
+        while i < len(lines) and lines[i].startswith(">"):
+            body.append(re.sub(r"^> ?", "", lines[i]))
+            i += 1
+        out += [f'!!! {ADMONITIONS[kind]} "{kind.title()}"', ""] + [f"    {b}" if b.strip() else "" for b in body] + [""]
+    return "\n".join(out)
 
 
 def transform(text):
-    return warning_callouts(escape_numbered_bullets(meta_header(text)))
+    return github_alerts(escape_numbered_bullets(meta_header(text)))

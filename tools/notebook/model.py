@@ -21,6 +21,8 @@ Every LeetCode note starts with front matter, then its title, link and status:
 * The link line is exactly `**Link:** [LeetCode N](https://leetcode.com/problems/<slug>/)`, the title is
   LeetCode's (its slug is the link's), and the file name spells the title (punctuation aside).
 * Related problems that have a note here are links, not "(in this repo)" text.
+* A bullet that starts with a problem number escapes its dot (`* 740\\. Delete and Earn`): unescaped, Markdown
+  reads it as a numbered list, which GitHub shows in Roman numerals ("dccxl.") and the site as "a.".
 """
 import json
 import re
@@ -47,6 +49,15 @@ REQUIRED_SECTIONS = ("Problem Statement", "Recognition Signal", "Clarifying Ques
                      "Related") + PERSONAL_SECTIONS
 MAX_TAGS = 4
 EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⭕]")  # pictographs and dingbats
+NUMBER_BULLET_RE = re.compile(r"^\s*[*+-]\s+(\d+)\.\s", re.M)
+FENCED_RE = re.compile(r"^```.*?^```$", re.M | re.S)
+
+
+def number_bullet_errors(body):
+    """A bullet starting 'N. ' holds a numbered list starting at N: GitHub shows 740 as 'dccxl.', the site as 'a.'."""
+    numbers = NUMBER_BULLET_RE.findall(FENCED_RE.sub("", body))
+    return [f"a bullet starts '{numbers[0]}. ' ({len(numbers)} in all): write '{numbers[0]}\\. ' so the number shows "
+            "as text, not as a list number"] if numbers else []
 
 
 @dataclass(frozen=True)
@@ -174,6 +185,7 @@ def parse(path):
         errors.append(f"emoji {emoji.group()!r} in the body (line {line} after the front matter): use plain text")
     if "(in this repo)" in body:
         errors.append("'(in this repo)' mention: run `python tools/build_index.py` to turn it into a link")
+    errors += number_bullet_errors(body)
     if errors or header is None or link is None:
         return None, [f"{rel}: {e}" for e in errors]
     assert isinstance(tags, list) and isinstance(difficulty, str)

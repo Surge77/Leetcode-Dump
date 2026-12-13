@@ -1,6 +1,7 @@
 # Mock 2 · Q1 (Easy): Server Rack Shuffle
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 1
+
 **Status:** Needs review
 
 ## Problem Statement

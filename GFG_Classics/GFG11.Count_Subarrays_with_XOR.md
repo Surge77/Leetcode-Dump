@@ -18,7 +18,8 @@ Given an integer array `arr` and a number `k`, count the contiguous subarrays wh
 
 ## Recognition Signal
 
-"Count subarrays whose XOR (or sum) is exactly `k`" → prefix values plus a count map: a subarray is a pair of prefixes, and the pair has the right XOR when one prefix equals the other XOR `k`.
+> [!TIP]
+> "Count subarrays whose XOR (or sum) is exactly `k`" → prefix values plus a count map: a subarray is a pair of prefixes, and the pair has the right XOR when one prefix equals the other XOR `k`.
 
 ## Clarifying Questions
 
@@ -66,10 +67,11 @@ XOR cancels itself (`x ^ x = 0`), so `prefix[j] ^ prefix[i]` is the XOR of `arr[
 
 ## Bugs to Watch
 
-* Seed the map with `{0: 1}`; without it, every subarray that starts at index `0` is missed.
-* Look up `p ^ k` before inserting the current prefix. Inserting first makes `k = 0` count each position against itself.
-* Use `^`, not `-`: the sum version needs `p - k`; XOR needs `p ^ k`.
-* Read with `seen.get(p ^ k, 0)` (or a `Counter`); indexing a missing key raises `KeyError`, and a `defaultdict` read quietly adds an entry per lookup.
+> [!WARNING]
+> * Seed the map with `{0: 1}`; without it, every subarray that starts at index `0` is missed.
+> * Look up `p ^ k` before inserting the current prefix. Inserting first makes `k = 0` count each position against itself.
+> * Use `^`, not `-`: the sum version needs `p - k`; XOR needs `p ^ k`.
+> * Read with `seen.get(p ^ k, 0)` (or a `Counter`); indexing a missing key raises `KeyError`, and a `defaultdict` read quietly adds an entry per lookup.
 
 ## Follow-ups & Variations
 

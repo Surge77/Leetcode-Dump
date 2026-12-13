@@ -1,6 +1,7 @@
 # Mock 7 · Q2 (Medium): Price Volatility
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 7, Question 2
+
 **Status:** Needs review
 
 ## Problem Statement

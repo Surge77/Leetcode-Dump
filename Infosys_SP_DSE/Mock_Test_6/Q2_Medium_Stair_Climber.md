@@ -1,6 +1,7 @@
 # Mock 6 · Q2 (Medium): Stair Climber
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 2
+
 **Status:** Needs review
 
 ## Problem Statement

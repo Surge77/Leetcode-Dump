@@ -33,10 +33,10 @@ WHERE salary < (SELECT MAX(salary) FROM employees);
 ```
 
 **Result**
-```text
-second_highest
-150000
-```
+
+| second_highest |
+| -------------- |
+| 150000         |
 
 * Works even when the top salary is shared. Returns `NULL` if there is no second value.
 * Alternative: `SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;`
@@ -51,12 +51,12 @@ ORDER BY salary DESC;
 ```
 
 **Result**
-```text
-name | salary
-Meera | 160000
-Asha | 150000
-Kiran | 110000
-```
+
+| name  | salary |
+| ----- | ------ |
+| Meera | 160000 |
+| Asha  | 150000 |
+| Kiran | 110000 |
 
 ### Correlated subquery: above the department average
 
@@ -68,12 +68,12 @@ ORDER BY e.dept_id, e.salary DESC;
 ```
 
 **Result**
-```text
-name | dept_id | salary
-Meera | 1 | 160000
-Asha | 1 | 150000
-Kiran | 2 | 110000
-```
+
+| name  | dept_id | salary |
+| ----- | ------- | ------ |
+| Meera | 1       | 160000 |
+| Asha  | 1       | 150000 |
+| Kiran | 2       | 110000 |
 
 The inner query refers to `e.dept_id`, so it depends on the outer row. Sam is never compared: his department is
 `NULL`, so the inner `WHERE x.dept_id = NULL` matches nothing and the average is `NULL`.
@@ -90,12 +90,12 @@ ORDER BY e.dept_id, e.salary DESC;
 ```
 
 **Result**
-```text
-name | dept_id | salary
-Meera | 1 | 160000
-Asha | 1 | 150000
-Kiran | 2 | 110000
-```
+
+| name  | dept_id | salary |
+| ----- | ------- | ------ |
+| Meera | 1       | 160000 |
+| Asha  | 1       | 150000 |
+| Kiran | 2       | 110000 |
 
 ### `IN` vs `EXISTS`
 
@@ -108,11 +108,11 @@ ORDER BY id;
 ```
 
 **Result**
-```text
-name
-Engineering
-Sales
-```
+
+| name        |
+| ----------- |
+| Engineering |
+| Sales       |
 
 ```sql
 SELECT d.name FROM departments d
@@ -121,11 +121,11 @@ ORDER BY d.id;
 ```
 
 **Result**
-```text
-name
-Engineering
-Sales
-```
+
+| name        |
+| ----------- |
+| Engineering |
+| Sales       |
 
 For the positive case both give the same answer, and modern optimizers plan them the same way (a semi-join).
 They differ for the negative case: `NOT IN` breaks on `NULL`s, `NOT EXISTS` does not
@@ -160,13 +160,13 @@ ORDER BY d.id;
 ```
 
 **Result**
-```text
-name | staff | top_salary
-Engineering | 4 | 160000
-Sales | 3 | 110000
-HR | 1 | 60000
-Research | 0 | NULL
-```
+
+| name        | staff | top_salary |
+| ----------- | ----- | ---------- |
+| Engineering | 4     | 160000     |
+| Sales       | 3     | 110000     |
+| HR          | 1     | 60000      |
+| Research    | 0     | NULL       |
 
 Readable for one or two values; for many it repeats work that one `LEFT JOIN ... GROUP BY` does in a single pass.
 

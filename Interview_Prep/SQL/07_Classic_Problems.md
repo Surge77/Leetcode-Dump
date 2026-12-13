@@ -42,12 +42,12 @@ ORDER BY department;
 ```
 
 **Result**
-```text
-department | name | salary
-Engineering | Meera | 160000
-HR | Divya | 60000
-Sales | Kiran | 110000
-```
+
+| department  | name  | salary |
+| ----------- | ----- | ------ |
+| Engineering | Meera | 160000 |
+| HR          | Divya | 60000  |
+| Sales       | Kiran | 110000 |
 
 ### Second-highest salary in each department
 
@@ -65,11 +65,11 @@ ORDER BY department;
 ```
 
 **Result**
-```text
-department | salary
-Engineering | 150000
-Sales | 75000
-```
+
+| department  | salary |
+| ----------- | ------ |
+| Engineering | 150000 |
+| Sales       | 75000  |
 
 HR has one employee, so it has no second-highest salary and drops out. Sales' 75,000 appears once even though
 Neha and Arjun both earn it, because of the `GROUP BY`. To show HR with `NULL`, start from `departments` and `LEFT
@@ -85,10 +85,10 @@ HAVING COUNT(*) > 1;
 ```
 
 **Result**
-```text
-email | copies
-ravi@corp.in | 2
-```
+
+| email        | copies |
+| ------------ | ------ |
+| ravi@corp.in | 2      |
 
 ### Delete duplicates, keep the lowest id
 
@@ -100,10 +100,10 @@ SELECT COUNT(*) AS remaining FROM employees;
 ```
 
 **Result**
-```text
-remaining
-8
-```
+
+| remaining |
+| --------- |
+| 8         |
 
 * MySQL refuses a subquery on the table being deleted from; wrap it: `... NOT IN (SELECT id FROM (SELECT MIN(id) AS id FROM employees GROUP BY email) keep)`.
 
@@ -117,11 +117,11 @@ ORDER BY a.salary DESC;
 ```
 
 **Result**
-```text
-first | second | salary
-Ravi | Ravi K | 90000
-Neha | Arjun | 75000
-```
+
+| first | second | salary |
+| ----- | ------ | ------ |
+| Ravi  | Ravi K | 90000  |
+| Neha  | Arjun  | 75000  |
 
 `a.id < b.id` keeps each pair once and stops a row pairing with itself.
 
@@ -138,12 +138,12 @@ ORDER BY payroll DESC;
 ```
 
 **Result**
-```text
-department | payroll | pct
-Engineering | 490000 | 60.5
-Sales | 260000 | 32.1
-HR | 60000 | 7.4
-```
+
+| department  | payroll | pct  |
+| ----------- | ------- | ---- |
+| Engineering | 490000  | 60.5 |
+| Sales       | 260000  | 32.1 |
+| HR          | 60000   | 7.4  |
 
 `100.0` forces decimal division; `100 * SUM(...) / total` would be integer division in SQLite and PostgreSQL. The
 window form `SUM(SUM(e.salary)) OVER ()` gives the total without a second scan.
@@ -163,12 +163,12 @@ ORDER BY band;
 ```
 
 **Result**
-```text
-band | employees
-A | 2
-B | 3
-C | 4
-```
+
+| band | employees |
+| ---- | --------- |
+| A    | 2         |
+| B    | 3         |
+| C    | 4         |
 
 ## Interview Questions
 

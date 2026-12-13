@@ -38,13 +38,13 @@ ORDER BY status;
 ```
 
 **Result**
-```text
-status | tickets
-Closed | 2
-In Progress | 1
-Open | 3
-Resolved | 2
-```
+
+| status      | tickets |
+| ----------- | ------- |
+| Closed      | 2       |
+| In Progress | 1       |
+| Open        | 3       |
+| Resolved    | 2       |
 
 A filter on `'resolved'` or `'In progress'` would match nothing in a case-sensitive database; copy the values
 exactly as stored.
@@ -57,10 +57,10 @@ SELECT id, status, resolved_at FROM tickets_backup;
 ```
 
 **Result**
-```text
-id | status | resolved_at
-3 | In Progress | NULL
-```
+
+| id  | status      | resolved_at |
+| --- | ----------- | ----------- |
+| 3   | In Progress | NULL        |
 
 `CREATE TABLE ... AS SELECT` works in Oracle, MySQL, PostgreSQL and SQLite; SQL Server writes `SELECT * INTO
 tickets_backup FROM tickets WHERE id = 3`. In Oracle and MySQL, `CREATE TABLE` commits any open transaction, so take
@@ -80,10 +80,10 @@ SELECT id, status, resolved_at FROM tickets WHERE id = 3;
 ```
 
 **Result**
-```text
-id | status | resolved_at
-3 | Resolved | 2025-03-10 18:00:00
-```
+
+| id  | status   | resolved_at         |
+| --- | -------- | ------------------- |
+| 3   | Resolved | 2025-03-10 18:00:00 |
 
 The extra `status = 'In Progress'` guard makes a repeated run change nothing. Before `COMMIT`, read the rows-affected
 count the client prints: 1 is expected; 0 means the row was not in the state you assumed, and anything larger means
@@ -98,10 +98,10 @@ SELECT COUNT(*) AS now_resolved FROM tickets WHERE status = 'Resolved';
 ```
 
 **Result**
-```text
-now_resolved
-8
-```
+
+| now_resolved |
+| ------------ |
+| 8            |
 
 Eight rows instead of one: this is the moment to `ROLLBACK`. MySQL's safe-updates mode (`SET SQL_SAFE_UPDATES = 1`,
 on by default in MySQL Workbench) refuses an `UPDATE` or `DELETE` whose `WHERE` does not use a key. In most

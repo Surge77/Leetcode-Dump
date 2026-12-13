@@ -20,7 +20,9 @@ A note (LeetcodeTemplates/SqlTemplate.md) starts with front matter, then its tit
   `argument = N` line, then per table a `Name (col TYPE, ...)` line (MySQL types, as LeetCode lists them) and
   one `a | b | c` line per row; tables are separated by a blank line. A result block is a header line and rows.
   `NULL` is SQL NULL; wrap a value in double quotes to keep spaces or a `|` (JSON string syntax).
-* Every section in REQUIRED_SECTIONS is present; each dialect section holds exactly one code block.
+* Every section in REQUIRED_SECTIONS is present, plus one section per solution in SOLUTIONS, each holding exactly
+  one code block. SQL dialects whose queries are identical share one heading, listed in DIALECTS order
+  (`## MySQL, PostgreSQL, SQL Server`): two separate dialect sections with the same query are an error.
 """
 import json
 import re
@@ -34,8 +36,9 @@ FOLDER = REPO / "SQL_Problems"
 PLAN_FILE = REPO / "tools" / "sql_plan.json"
 DIALECTS = ("MySQL", "PostgreSQL", "SQL Server", "Oracle")
 SOLUTIONS = DIALECTS + ("Pandas",)
-REQUIRED_SECTIONS = ("Problem", "Example", "Approach") + SOLUTIONS + (
-    "Dialect Differences", "Traps", "Say It Out Loud", "My Attempts")
+DIALECT_SEP = ", "
+REQUIRED_SECTIONS = ("Problem", "Example", "Approach", "Dialect Differences", "Traps", "Say It Out Loud",
+                     "My Attempts")
 KINDS = ("query", "delete", "function")
 ORDERS = ("any", "required")
 THEORY_RE = re.compile(r"^\*\*Theory:\*\* \[[^\]]+\]\((\.\./Interview_Prep/SQL/[\w.-]+\.md)\)$", re.M)
@@ -65,6 +68,49 @@ def sections(body):
 
 def code_blocks(text, lang):
     return re.findall(rf"^```{lang}\n(.*?)^```$", text, re.M | re.S)
+
+
+def dialect_headings(found):
+    """({dialect: heading}, errors) for the headings that name only SQL dialects, e.g. 'MySQL, Oracle'."""
+    owner, errors = {}, []
+    for heading in found:
+        names = heading.split(DIALECT_SEP)
+        if not all(name in DIALECTS for name in names):
+            continue
+        if sorted(names, key=DIALECTS.index) != names or len(set(names)) != len(names):
+            errors.append(f"'## {heading}': list each dialect once, in the order {DIALECT_SEP.join(DIALECTS)}")
+        for name in names:
+            if name in owner and owner[name] != heading:
+                errors.append(f"{name} is under both '## {owner[name]}' and '## {heading}'")
+            owner.setdefault(name, heading)
+    return owner, errors
+
+
+def solution_blocks(found):
+    """({solution: code}, errors): one code block per solution, from its own or a shared dialect heading."""
+    owner, errors = dialect_headings(found)
+    solutions, first = {}, {}
+    for name in SOLUTIONS:
+        heading = owner.get(name, name)
+        if heading not in found:
+            errors.append(f"missing the section '## {name}' (identical dialects share one heading, "
+                          f"e.g. '## MySQL{DIALECT_SEP}PostgreSQL')")
+            continue
+        blocks = code_blocks(found[heading], "python" if name == "Pandas" else "sql")
+        if len(blocks) != 1 or not blocks[0].strip():
+            errors.append(f"## {heading} needs exactly one non-empty code block")
+            continue
+        solutions[name] = blocks[0]
+        if name in DIALECTS:
+            first.setdefault(heading, blocks[0].strip())
+    seen = {}
+    for heading, code in first.items():
+        if code in seen:
+            names = sorted(seen[code].split(DIALECT_SEP) + heading.split(DIALECT_SEP), key=DIALECTS.index)
+            errors.append(f"'## {seen[code]}' and '## {heading}' hold the same query: "
+                          f"write it once under '## {DIALECT_SEP.join(names)}'")
+        seen.setdefault(code, heading)
+    return solutions, errors
 
 
 def plan():
@@ -131,13 +177,8 @@ def parse(path):
     found = sections(body)
     errors += [f"missing the section '## {name}' (see LeetcodeTemplates/SqlTemplate.md)"
                for name in REQUIRED_SECTIONS if name not in found]
-    solutions = {}
-    for name in SOLUTIONS:
-        blocks = code_blocks(found.get(name, ""), "python" if name == "Pandas" else "sql")
-        if len(blocks) != 1 or not blocks[0].strip():
-            errors.append(f"## {name} needs exactly one non-empty code block")
-        else:
-            solutions[name] = blocks[0]
+    solutions, problems = solution_blocks(found)
+    errors += problems
     examples = ()
     try:
         examples = parse_examples(found.get("Example", ""))

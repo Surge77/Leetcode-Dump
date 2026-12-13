@@ -34,13 +34,13 @@ ORDER BY employees DESC, department;
 ```
 
 **Result**
-```text
-department | employees | avg_salary
-Engineering | 4 | 122500
-Sales | 3 | 86666.67
-HR | 1 | 60000
-Research | 0 | NULL
-```
+
+| department  | employees | avg_salary |
+| ----------- | --------- | ---------- |
+| Engineering | 4         | 122500     |
+| Sales       | 3         | 86666.67   |
+| HR          | 1         | 60000      |
+| Research    | 0         | NULL       |
 
 * `COUNT(e.id)` counts matched employees only, so `Research` shows 0. `COUNT(*)` would show 1 for it (the NULL-padded row).
 
@@ -55,11 +55,11 @@ HAVING COUNT(*) > 2;
 ```
 
 **Result**
-```text
-department | employees
-Engineering | 4
-Sales | 3
-```
+
+| department  | employees |
+| ----------- | --------- |
+| Engineering | 4         |
+| Sales       | 3         |
 
 * `WHERE` filters rows **before** grouping; `HAVING` filters groups **after** aggregation.
 
@@ -74,10 +74,10 @@ FROM employees;
 ```
 
 **Result**
-```text
-employees | distinct_salaries | departments_used | distinct_emails
-9 | 7 | 3 | 8
-```
+
+| employees | distinct_salaries | departments_used | distinct_emails |
+| --------- | ----------------- | ---------------- | --------------- |
+| 9         | 7                 | 3                | 8               |
 
 Nine employees share seven salaries, `COUNT(DISTINCT dept_id)` ignores Sam's `NULL`, and two employees share an
 email (see [duplicates](07_Classic_Problems.md)).
@@ -96,13 +96,13 @@ ORDER BY d.id;
 ```
 
 **Result**
-```text
-name | staff | earning_100k_plus | joined_since_2023
-Engineering | 4 | 2 | 1
-Sales | 3 | 1 | 1
-HR | 1 | 0 | 1
-Research | 0 | 0 | 0
-```
+
+| name        | staff | earning_100k_plus | joined_since_2023 |
+| ----------- | ----- | ----------------- | ----------------- |
+| Engineering | 4     | 2                 | 1                 |
+| Sales       | 3     | 1                 | 1                 |
+| HR          | 1     | 0                 | 1                 |
+| Research    | 0     | 0                 | 0                 |
 
 PostgreSQL also has `COUNT(*) FILTER (WHERE salary >= 100000)`, which reads better; the `CASE` form works
 everywhere.
@@ -118,17 +118,17 @@ ORDER BY dept_id, year;
 ```
 
 **Result**
-```text
-dept_id | year | hires
-1 | 2019 | 1
-1 | 2020 | 1
-1 | 2021 | 1
-1 | 2024 | 1
-2 | 2018 | 1
-2 | 2022 | 1
-2 | 2023 | 1
-3 | 2024 | 1
-```
+
+| dept_id | year | hires |
+| ------- | ---- | ----- |
+| 1       | 2019 | 1     |
+| 1       | 2020 | 1     |
+| 1       | 2021 | 1     |
+| 1       | 2024 | 1     |
+| 2       | 2018 | 1     |
+| 2       | 2022 | 1     |
+| 2       | 2023 | 1     |
+| 3       | 2024 | 1     |
 
 One row per (department, year) pair that has at least one hire. Subtotals and a grand total per level come from
 `GROUP BY ROLLUP (dept_id, year)` in PostgreSQL, MySQL (`WITH ROLLUP`) and SQL Server; SQLite has no `ROLLUP`, so you

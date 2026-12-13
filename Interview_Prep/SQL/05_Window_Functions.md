@@ -40,18 +40,18 @@ ORDER BY salary DESC, id;
 ```
 
 **Result**
-```text
-name | salary | row_num | rnk | dense
-Meera | 160000 | 1 | 1 | 1
-Asha | 150000 | 2 | 2 | 2
-Kiran | 110000 | 3 | 3 | 3
-Ravi | 90000 | 4 | 4 | 4
-Ravi K | 90000 | 5 | 4 | 4
-Neha | 75000 | 6 | 6 | 5
-Arjun | 75000 | 7 | 6 | 5
-Divya | 60000 | 8 | 8 | 6
-Sam | 50000 | 9 | 9 | 7
-```
+
+| name   | salary | row_num | rnk | dense |
+| ------ | ------ | ------- | --- | ----- |
+| Meera  | 160000 | 1       | 1   | 1     |
+| Asha   | 150000 | 2       | 2   | 2     |
+| Kiran  | 110000 | 3       | 3   | 3     |
+| Ravi   | 90000  | 4       | 4   | 4     |
+| Ravi K | 90000  | 5       | 4   | 4     |
+| Neha   | 75000  | 6       | 6   | 5     |
+| Arjun  | 75000  | 7       | 6   | 5     |
+| Divya  | 60000  | 8       | 8   | 6     |
+| Sam    | 50000  | 9       | 9   | 7     |
 
 `ROW_NUMBER` breaks ties arbitrarily unless its `ORDER BY` has a tie-breaker; `id` here makes Ravi 4th and
 Ravi K 5th on every run.
@@ -68,10 +68,10 @@ WHERE rnk = 3;
 ```
 
 **Result**
-```text
-salary
-110000
-```
+
+| salary |
+| ------ |
+| 110000 |
 
 * `DENSE_RANK` gives tied salaries the same rank and leaves **no gaps**; `RANK` would skip numbers after ties; `ROW_NUMBER` never ties.
 
@@ -90,14 +90,14 @@ ORDER BY department, salary DESC;
 ```
 
 **Result**
-```text
-department | name | salary
-Engineering | Meera | 160000
-Engineering | Asha | 150000
-HR | Divya | 60000
-Sales | Kiran | 110000
-Sales | Neha | 75000
-```
+
+| department  | name  | salary |
+| ----------- | ----- | ------ |
+| Engineering | Meera | 160000 |
+| Engineering | Asha  | 150000 |
+| HR          | Divya | 60000  |
+| Sales       | Kiran | 110000 |
+| Sales       | Neha  | 75000  |
 
 ### Running total of salaries by joining date
 
@@ -110,13 +110,13 @@ LIMIT 4;
 ```
 
 **Result**
-```text
-name | joining_date | salary | running_total
-Kiran | 2018-11-20 | 110000 | 110000
-Asha | 2019-04-01 | 150000 | 260000
-Meera | 2020-01-10 | 160000 | 420000
-Ravi | 2021-07-15 | 90000 | 510000
-```
+
+| name  | joining_date | salary | running_total |
+| ----- | ------------ | ------ | ------------- |
+| Kiran | 2018-11-20   | 110000 | 110000        |
+| Asha  | 2019-04-01   | 150000 | 260000        |
+| Meera | 2020-01-10   | 160000 | 420000        |
+| Ravi  | 2021-07-15   | 90000  | 510000        |
 
 ### Frames: moving average and group totals on every row
 
@@ -130,13 +130,13 @@ ORDER BY joining_date;
 ```
 
 **Result**
-```text
-name | joining_date | salary | moving_avg_2 | dept_payroll
-Asha | 2019-04-01 | 150000 | 150000 | 490000
-Meera | 2020-01-10 | 160000 | 155000 | 490000
-Ravi | 2021-07-15 | 90000 | 125000 | 490000
-Ravi K | 2024-06-01 | 90000 | 90000 | 490000
-```
+
+| name   | joining_date | salary | moving_avg_2 | dept_payroll |
+| ------ | ------------ | ------ | ------------ | ------------ |
+| Asha   | 2019-04-01   | 150000 | 150000       | 490000       |
+| Meera  | 2020-01-10   | 160000 | 155000       | 490000       |
+| Ravi   | 2021-07-15   | 90000  | 125000       | 490000       |
+| Ravi K | 2024-06-01   | 90000  | 90000        | 490000       |
 
 With an `ORDER BY` and no explicit frame, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`
 (a running total, where rows tied on the ordering value are included together). Without `ORDER BY`, the frame is
@@ -155,12 +155,12 @@ ORDER BY joining_date;
 ```
 
 **Result**
-```text
-name | joining_date | previous_hire | days_since_previous
-Kiran | 2018-11-20 | NULL | NULL
-Arjun | 2022-09-30 | 2018-11-20 | 1410
-Neha | 2023-02-01 | 2022-09-30 | 124
-```
+
+| name  | joining_date | previous_hire | days_since_previous |
+| ----- | ------------ | ------------- | ------------------- |
+| Kiran | 2018-11-20   | NULL          | NULL                |
+| Arjun | 2022-09-30   | 2018-11-20    | 1410                |
+| Neha  | 2023-02-01   | 2022-09-30    | 124                 |
 
 `julianday` is SQLite's way to subtract dates; PostgreSQL writes `joining_date - LAG(joining_date) OVER (...)`.
 
@@ -185,13 +185,13 @@ ORDER BY user_id, streak_start;
 ```
 
 **Result**
-```text
-user_id | streak_start | streak_end | days
-1 | 2026-03-01 | 2026-03-03 | 3
-1 | 2026-03-05 | 2026-03-06 | 2
-2 | 2026-03-01 | 2026-03-01 | 1
-2 | 2026-03-03 | 2026-03-03 | 1
-```
+
+| user_id | streak_start | streak_end | days |
+| ------- | ------------ | ---------- | ---- |
+| 1       | 2026-03-01   | 2026-03-03 | 3    |
+| 1       | 2026-03-05   | 2026-03-06 | 2    |
+| 2       | 2026-03-01   | 2026-03-01 | 1    |
+| 2       | 2026-03-03   | 2026-03-03 | 1    |
 
 User 1 logged in 3 days, missed a day, then 2 more; user 2 never logged in on consecutive days.
 

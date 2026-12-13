@@ -48,10 +48,10 @@ WHERE name <> TRIM(name) OR SUBSTR(name, 1, 1) <> UPPER(SUBSTR(name, 1, 1));
 ```
 
 **Result**
-```text
-id | stored | len | trimmed_len
-5 | [rohan mehta ] | 12 | 11
-```
+
+| id  | stored         | len | trimmed_len |
+| --- | -------------- | --- | ----------- |
+| 5   | [rohan mehta ] | 12  | 11          |
 
 The brackets make the trailing space visible. To repair the first letter, `UPPER(SUBSTR(TRIM(name), 1, 1)) ||
 SUBSTR(TRIM(name), 2)`; Oracle and PostgreSQL also have `INITCAP`, which capitalises every word.
@@ -67,15 +67,15 @@ ORDER BY id;
 ```
 
 **Result**
-```text
-id | phone_masked
-1 | XXXXXX3210
-2 | XXXXXX1122
-3 | XXXXXX2345
-4 | no phone
-5 | XXXXXX2233
-6 | XXXXXX2100
-```
+
+| id  | phone_masked |
+| --- | ------------ |
+| 1   | XXXXXX3210   |
+| 2   | XXXXXX1122   |
+| 3   | XXXXXX2345   |
+| 4   | no phone     |
+| 5   | XXXXXX2233   |
+| 6   | XXXXXX2100   |
 
 A negative start counts from the right (Oracle and MySQL agree; SQL Server writes `RIGHT(phone, 4)`). Customer 4 has
 no phone, and `'XXXXXX' || NULL` is `NULL`, so `COALESCE` supplies the fallback. Oracle is the exception: it treats
@@ -92,11 +92,11 @@ ORDER BY customers DESC, domain;
 ```
 
 **Result**
-```text
-domain | customers
-mail.com | 4
-corp.in | 1
-```
+
+| domain   | customers |
+| -------- | --------- |
+| mail.com | 4         |
+| corp.in  | 1         |
 
 `INSTR` finds the `@`, and `SUBSTR` from one past it returns the domain; `SUBSTR(email, 1, INSTR(email, '@') - 1)`
 returns the user name.
@@ -108,10 +108,10 @@ SELECT 7 / 2 AS int_div, 7 / 2.0 AS real_div, 7 % 2 AS remainder, ROUND(7 / 2.0)
 ```
 
 **Result**
-```text
-int_div | real_div | remainder | rounded | abs_val
-3 | 3.5 | 1 | 4 | 5
-```
+
+| int_div | real_div | remainder | rounded | abs_val |
+| ------- | -------- | --------- | ------- | ------- |
+| 3       | 3.5      | 1         | 4       | 5       |
 
 Two integers divide to an integer in SQLite, PostgreSQL and SQL Server, so `7 / 2` is 3 there; MySQL and Oracle
 return 3.5. Multiply by `1.0` or `CAST` one side before dividing whenever the answer is a rate or a percentage.
@@ -129,15 +129,15 @@ ORDER BY id;
 ```
 
 **Result**
-```text
-id | contact
-1 | aarav@mail.com
-2 | priya.nair@mail.com
-3 | 9890012345
-4 | sneha@corp.in
-5 | rohan@mail.com
-6 | kavya@mail.com
-```
+
+| id  | contact             |
+| --- | ------------------- |
+| 1   | aarav@mail.com      |
+| 2   | priya.nair@mail.com |
+| 3   | 9890012345          |
+| 4   | sneha@corp.in       |
+| 5   | rohan@mail.com      |
+| 6   | kavya@mail.com      |
 
 ### Ticket age in hours
 
@@ -150,13 +150,13 @@ ORDER BY age_hours DESC;
 ```
 
 **Result**
-```text
-id | priority | opened_at | age_hours
-3 | P1 | 2025-03-06 10:00:00 | 104
-2 | P1 | 2025-03-09 09:00:00 | 33
-7 | P2 | 2025-03-10 08:00:00 | 10
-5 | P4 | 2025-03-10 12:00:00 | 6
-```
+
+| id  | priority | opened_at           | age_hours |
+| --- | -------- | ------------------- | --------- |
+| 3   | P1       | 2025-03-06 10:00:00 | 104       |
+| 2   | P1       | 2025-03-09 09:00:00 | 33        |
+| 7   | P2       | 2025-03-10 08:00:00 | 10        |
+| 5   | P4       | 2025-03-10 12:00:00 | 6         |
 
 `julianday` turns a timestamp into a day count with a fraction, so the difference times 24 is hours. The same
 question is `(SYSDATE - opened_at) * 24` in Oracle (for `DATE` columns), `TIMESTAMPDIFF(HOUR, opened_at, NOW())` in
@@ -174,11 +174,11 @@ ORDER BY month;
 ```
 
 **Result**
-```text
-month | attempts | collected
-2025-02 | 2 | 7600
-2025-03 | 8 | 22900
-```
+
+| month   | attempts | collected |
+| ------- | -------- | --------- |
+| 2025-02 | 2        | 7600      |
+| 2025-03 | 8        | 22900     |
 
 ```sql
 SELECT id, strftime('%d-%m-%Y %H:%M', paid_at) AS paid, status
@@ -188,14 +188,14 @@ ORDER BY paid_at;
 ```
 
 **Result**
-```text
-id | paid | status
-5 | 05-03-2025 11:30 | SUCCESS
-6 | 05-03-2025 11:31 | SUCCESS
-4 | 08-03-2025 14:05 | PENDING
-7 | 09-03-2025 20:45 | FAILED
-10 | 10-03-2025 09:30 | PENDING
-```
+
+| id  | paid             | status  |
+| --- | ---------------- | ------- |
+| 5   | 05-03-2025 11:30 | SUCCESS |
+| 6   | 05-03-2025 11:31 | SUCCESS |
+| 4   | 08-03-2025 14:05 | PENDING |
+| 7   | 09-03-2025 20:45 | FAILED  |
+| 10  | 10-03-2025 09:30 | PENDING |
 
 The filter compares the raw column with a computed bound, so an index on `paid_at` can still be used. Writing
 `WHERE date(paid_at) = '2025-03-05'` works but wraps the column in a function, which stops an ordinary index from

@@ -49,12 +49,12 @@ ORDER BY d.id, a.salary DESC;
 ```
 
 **Result**
-```text
-department | name | salary
-Engineering | Meera | 160000
-Engineering | Asha | 150000
-Sales | Kiran | 110000
-```
+
+| department  | name  | salary |
+| ----------- | ----- | ------ |
+| Engineering | Meera | 160000 |
+| Engineering | Asha  | 150000 |
+| Sales       | Kiran | 110000 |
 
 ### Walking the management hierarchy
 
@@ -74,17 +74,17 @@ ORDER BY path;
 ```
 
 **Result**
-```text
-level | name | path
-0 | Asha | Asha
-1 | Meera | Asha > Meera
-1 | Ravi | Asha > Ravi
-1 | Ravi K | Asha > Ravi K
-0 | Divya | Divya
-0 | Kiran | Kiran
-1 | Arjun | Kiran > Arjun
-1 | Neha | Kiran > Neha
-```
+
+| level | name   | path          |
+| ----- | ------ | ------------- |
+| 0     | Asha   | Asha          |
+| 1     | Meera  | Asha > Meera  |
+| 1     | Ravi   | Asha > Ravi   |
+| 1     | Ravi K | Asha > Ravi K |
+| 0     | Divya  | Divya         |
+| 0     | Kiran  | Kiran         |
+| 1     | Arjun  | Kiran > Arjun |
+| 1     | Neha   | Kiran > Neha  |
 
 The anchor picks the top managers; each recursive step finds the people reporting to the previous level. The
 `path` column is the usual trick for printing a tree in order and for **cycle detection**: stop when the next name
@@ -108,21 +108,21 @@ ORDER BY months.m;
 ```
 
 **Result**
-```text
-month | hires
-2024-01 | 0
-2024-02 | 0
-2024-03 | 1
-2024-04 | 0
-2024-05 | 0
-2024-06 | 1
-2024-07 | 0
-2024-08 | 0
-2024-09 | 0
-2024-10 | 0
-2024-11 | 0
-2024-12 | 0
-```
+
+| month   | hires |
+| ------- | ----- |
+| 2024-01 | 0     |
+| 2024-02 | 0     |
+| 2024-03 | 1     |
+| 2024-04 | 0     |
+| 2024-05 | 0     |
+| 2024-06 | 1     |
+| 2024-07 | 0     |
+| 2024-08 | 0     |
+| 2024-09 | 0     |
+| 2024-10 | 0     |
+| 2024-11 | 0     |
+| 2024-12 | 0     |
 
 PostgreSQL has `generate_series('2024-01-01'::date, '2024-12-01', interval '1 month')` built in; SQLite and MySQL
 use a recursive CTE like this one.

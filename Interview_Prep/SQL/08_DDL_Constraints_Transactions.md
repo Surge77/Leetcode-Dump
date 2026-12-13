@@ -75,11 +75,11 @@ SELECT id, name, salary FROM employees WHERE id IN (2, 3) ORDER BY id;
 ```
 
 **Result**
-```text
-id | name | salary
-2 | Ravi | 100000
-3 | Meera | 150000
-```
+
+| id  | name  | salary |
+| --- | ----- | ------ |
+| 2   | Ravi  | 100000 |
+| 3   | Meera | 150000 |
 
 If anything fails between `BEGIN` and `COMMIT`, `ROLLBACK` undoes both updates. Long multi-step jobs can use
 `SAVEPOINT name` and `ROLLBACK TO name` to undo part of the work without abandoning the whole transaction.
@@ -93,14 +93,14 @@ SELECT id, name FROM departments ORDER BY id;
 ```
 
 **Result**
-```text
-id | name
-1 | Engineering
-2 | Sales and Partnerships
-3 | HR
-4 | Research
-5 | Legal
-```
+
+| id  | name                   |
+| --- | ---------------------- |
+| 1   | Engineering            |
+| 2   | Sales and Partnerships |
+| 3   | HR                     |
+| 4   | Research               |
+| 5   | Legal                  |
 
 PostgreSQL and SQLite write `ON CONFLICT ... DO UPDATE` (or `DO NOTHING`); MySQL writes `INSERT ... ON DUPLICATE KEY
 UPDATE`. An upsert needs a unique constraint to detect the conflict, and it is atomic, unlike a `SELECT` followed by
@@ -116,10 +116,10 @@ SELECT name, salary FROM employees WHERE dept_id = 3;
 ```
 
 **Result**
-```text
-name | salary
-Divya | 65000
-```
+
+| name  | salary |
+| ----- | ------ |
+| Divya | 65000  |
 
 PostgreSQL (and SQLite 3.33+) can also join directly in an `UPDATE`:
 
@@ -143,11 +143,11 @@ SELECT name FROM sqlite_master WHERE type = 'index' ORDER BY name;
 ```
 
 **Result**
-```text
-name
-idx_employees_dept
-idx_employees_email
-```
+
+| name                |
+| ------------------- |
+| idx_employees_dept  |
+| idx_employees_email |
 
 Adding a `NOT NULL` column needs a `DEFAULT` so existing rows get a value. A **partial** unique index enforces
 uniqueness only for the rows it covers; a full unique index on `email` would fail here because Ravi and Ravi K share

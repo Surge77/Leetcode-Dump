@@ -43,11 +43,11 @@ LIMIT 5;
 ```
 
 **Result**
-```text
-id | amount | status | ref_no | paid_at
-4 | 3100 | PENDING | UTR1004 | 2025-03-08 14:05:00
-9 | 3100 | SUCCESS | UTR1009 | 2025-02-08 13:00:00
-```
+
+| id  | amount | status  | ref_no  | paid_at             |
+| --- | ------ | ------- | ------- | ------------------- |
+| 4   | 3100   | PENDING | UTR1004 | 2025-03-08 14:05:00 |
+| 9   | 3100   | SUCCESS | UTR1009 | 2025-02-08 13:00:00 |
 
 The March payment is `PENDING`, not failed: the bank has the money and the confirmation has not arrived. Tell the
 customer that, quote reference UTR1004, give the turnaround time, and raise it with the payments team. Do not ask
@@ -66,10 +66,10 @@ ORDER BY p.paid_at;
 ```
 
 **Result**
-```text
-id | name | amount | paid_at | hours_pending
-4 | Imran Khan | 3100 | 2025-03-08 14:05:00 | 52
-```
+
+| id  | name       | amount | paid_at             | hours_pending |
+| --- | ---------- | ------ | ------------------- | ------------- |
+| 4   | Imran Khan | 3100   | 2025-03-08 14:05:00 | 52            |
 
 Payment 10 is also pending but is only a few hours old, so the 24-hour threshold leaves it out.
 
@@ -85,10 +85,10 @@ HAVING COUNT(*) > 1;
 ```
 
 **Result**
-```text
-customer_id | amount | day | debits | first_ref | last_ref
-4 | 5600 | 2025-03-05 | 2 | UTR1005 | UTR1006
-```
+
+| customer_id | amount | day        | debits | first_ref | last_ref |
+| ----------- | ------ | ---------- | ------ | --------- | -------- |
+| 4           | 5600   | 2025-03-05 | 2      | UTR1005   | UTR1006  |
 
 Two successful 5,600 payments a minute apart: one is a refund case. To list every reference in one cell, use
 `GROUP_CONCAT` (MySQL, SQLite), `LISTAGG` (Oracle) or `STRING_AGG` (SQL Server, PostgreSQL). Systems prevent this
@@ -113,10 +113,10 @@ WHERE f.status = 'FAILED'
 ```
 
 **Result**
-```text
-failed_payment | name | amount | paid_at
-7 | rohan mehta | 2500 | 2025-03-09 20:45:00
-```
+
+| failed_payment | name        | amount | paid_at             |
+| -------------- | ----------- | ------ | ------------------- |
+| 7              | rohan mehta | 2500   | 2025-03-09 20:45:00 |
 
 Priya's failure at 09:00 on 2 March was followed by a success at 09:20, so only Rohan's remains.
 
@@ -138,13 +138,13 @@ ORDER BY hours_taken DESC;
 ```
 
 **Result**
-```text
-id | priority | status | sla_hours | hours_taken
-3 | P1 | In Progress | 4 | 104
-6 | P3 | Resolved | 24 | 103.5
-2 | P1 | Open | 4 | 33
-7 | P2 | Open | 8 | 10
-```
+
+| id  | priority | status      | sla_hours | hours_taken |
+| --- | -------- | ----------- | --------- | ----------- |
+| 3   | P1       | In Progress | 4         | 104         |
+| 6   | P3       | Resolved    | 24        | 103.5       |
+| 2   | P1       | Open        | 4         | 33          |
+| 7   | P2       | Open        | 8         | 10          |
 
 The CTE computes each value once so the outer `WHERE` can use it; without it the whole `CASE` and the date
 arithmetic would be repeated in the filter. In a real system the targets live in an SLA table joined on priority.
@@ -162,13 +162,13 @@ ORDER BY pending DESC, category;
 ```
 
 **Result**
-```text
-category | total | pending | p1
-Payment | 3 | 2 | 2
-Login | 2 | 1 | 0
-Statement | 2 | 1 | 0
-KYC | 1 | 0 | 0
-```
+
+| category  | total | pending | p1  |
+| --------- | ----- | ------- | --- |
+| Payment   | 3     | 2       | 2   |
+| Login     | 2     | 1       | 0   |
+| Statement | 2     | 1       | 0   |
+| KYC       | 1     | 0       | 0   |
 
 Workload per agent, counting unassigned tickets too (`LEFT JOIN`, then `COALESCE` for the missing name):
 
@@ -182,12 +182,12 @@ ORDER BY open_tickets DESC, agent;
 ```
 
 **Result**
-```text
-agent | open_tickets
-Unassigned | 2
-Arjun | 1
-Neha | 1
-```
+
+| agent      | open_tickets |
+| ---------- | ------------ |
+| Unassigned | 2            |
+| Arjun      | 1            |
+| Neha       | 1            |
 
 Customers with no successful payment this month, for the collections call list:
 
@@ -205,12 +205,12 @@ ORDER BY c.id;
 ```
 
 **Result**
-```text
-id | name
-3 | Imran Khan
-5 | rohan mehta
-6 | Kavya Iyer
-```
+
+| id  | name        |
+| --- | ----------- |
+| 3   | Imran Khan  |
+| 5   | rohan mehta |
+| 6   | Kavya Iyer  |
 
 ## Interview Questions
 

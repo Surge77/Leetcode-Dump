@@ -35,18 +35,18 @@ ORDER BY e.id;
 ```
 
 **Result**
-```text
-name | dept
-Asha | Engineering
-Ravi | Engineering
-Meera | Engineering
-Kiran | Sales
-Neha | Sales
-Arjun | Sales
-Divya | HR
-Ravi K | Engineering
-Sam | NULL
-```
+
+| name   | dept        |
+| ------ | ----------- |
+| Asha   | Engineering |
+| Ravi   | Engineering |
+| Meera  | Engineering |
+| Kiran  | Sales       |
+| Neha   | Sales       |
+| Arjun  | Sales       |
+| Divya  | HR          |
+| Ravi K | Engineering |
+| Sam    | NULL        |
 
 With `INNER JOIN` instead, Sam's row disappears, because nothing matches his `NULL` `dept_id`.
 
@@ -64,13 +64,13 @@ ORDER BY d.id;
 ```
 
 **Result**
-```text
-name | high_earners
-Engineering | 2
-Sales | 1
-HR | 0
-Research | 0
-```
+
+| name        | high_earners |
+| ----------- | ------------ |
+| Engineering | 2            |
+| Sales       | 1            |
+| HR          | 0            |
+| Research    | 0            |
 
 ```sql
 SELECT d.name, COUNT(e.id) AS high_earners
@@ -82,11 +82,11 @@ ORDER BY d.id;
 ```
 
 **Result**
-```text
-name | high_earners
-Engineering | 2
-Sales | 1
-```
+
+| name        | high_earners |
+| ----------- | ------------ |
+| Engineering | 2            |
+| Sales       | 1            |
 
 The second query lost HR and Research.
 
@@ -102,10 +102,10 @@ WHERE e.salary > m.salary;
 ```
 
 **Result**
-```text
-employee | manager | salary | manager_salary
-Meera | Asha | 160000 | 150000
-```
+
+| employee | manager | salary | manager_salary |
+| -------- | ------- | ------ | -------------- |
+| Meera    | Asha    | 160000 | 150000         |
 
 ### Anti-join, three ways
 
@@ -118,10 +118,10 @@ WHERE e.id IS NULL;
 ```
 
 **Result**
-```text
-name
-Research
-```
+
+| name     |
+| -------- |
+| Research |
 
 ```sql
 SELECT d.name FROM departments d
@@ -129,10 +129,10 @@ WHERE NOT EXISTS (SELECT 1 FROM employees e WHERE e.dept_id = d.id);
 ```
 
 **Result**
-```text
-name
-Research
-```
+
+| name     |
+| -------- |
+| Research |
 
 ```sql
 SELECT name FROM departments
@@ -140,10 +140,10 @@ WHERE id IN (SELECT id FROM departments EXCEPT SELECT dept_id FROM employees);
 ```
 
 **Result**
-```text
-name
-Research
-```
+
+| name     |
+| -------- |
+| Research |
 
 `NOT IN (SELECT dept_id FROM employees)` would return nothing here, because of Sam's `NULL`; see
 [the NOT IN trap](01_Execution_Order_and_NULLs.md).
@@ -170,19 +170,19 @@ ORDER BY dept, name;
 ```
 
 **Result**
-```text
-name | dept
-Sam | NULL
-Asha | Engineering
-Ravi | Engineering
-Meera | Engineering
-Ravi K | Engineering
-Divya | HR
-NULL | Research
-Kiran | Sales
-Neha | Sales
-Arjun | Sales
-```
+
+| name   | dept        |
+| ------ | ----------- |
+| Sam    | NULL        |
+| Asha   | Engineering |
+| Ravi   | Engineering |
+| Meera  | Engineering |
+| Ravi K | Engineering |
+| Divya  | HR          |
+| NULL   | Research    |
+| Kiran  | Sales       |
+| Neha   | Sales       |
+| Arjun  | Sales       |
 
 ### Row multiplication
 
@@ -195,10 +195,10 @@ JOIN employees e ON e.dept_id = d.id;
 ```
 
 **Result**
-```text
-naive | departments_with_staff
-8 | 3
-```
+
+| naive | departments_with_staff |
+| ----- | ---------------------- |
+| 8     | 3                      |
 
 Spot it by comparing `COUNT(*)` before and after adding a join. Fix it by aggregating the many side first in a
 subquery, then joining, or by using `EXISTS` when you only need to know whether a match exists.
@@ -220,11 +220,11 @@ WHERE e.id IS NULL;
 ```
 
 **Result**
-```text
-kind | name
-employee | Sam
-department | Research
-```
+
+| kind       | name     |
+| ---------- | -------- |
+| employee   | Sam      |
+| department | Research |
 
 * `LEFT JOIN … WHERE right.id IS NULL` is the standard "anti-join". `UNION ALL` keeps duplicates; `UNION` removes them (and costs a sort/hash).
 

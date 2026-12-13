@@ -20,6 +20,7 @@ from urllib.parse import unquote
 import nav
 import page_transforms
 import sql_page
+import study_pages
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "site_src"
@@ -79,12 +80,37 @@ def add_difficulty_tag(text, extra=()):
                            text, count=1)
 
 
-def render(text, rel, staged, repo=REPO):
+GENERATED_PAGES = {"INDEX.md", "SHEETS.md", "TAGS.md", "COMPANIES.md"}
+
+
+def pattern_cards():
+    """[(title, link, notes, solved)] per pattern folder in learning order, then SQL_Problems, for the home page."""
+    from notebook import model, sql_problems
+    notes, _ = model.load_notes()
+    out = []
+    for folder, info in model.taxonomy()["folders"].items():
+        mine = [n for n in notes if n.folder == folder]
+        if mine:
+            out.append((info["title"], f"{folder}/README.md", len(mine), sum(n.status == "solved" for n in mine)))
+    sql, _ = sql_problems.load()
+    if sql:
+        out.append(("SQL Problems", "SQL_Problems/README.md", len(sql), sum(n.status == "solved" for n in sql)))
+    return out
+
+
+def render(text, rel, staged, repo=REPO, cards=()):
     """A page's Markdown as the site shows it."""
     text = rewrite_links(text, rel, staged, repo)
     if sql_page.is_sql_note(rel):
-        return page_transforms.transform(sql_page.transform(add_difficulty_tag(text, ["sql"])))
-    return page_transforms.transform(add_difficulty_tag(text))
+        text = page_transforms.transform(sql_page.transform(add_difficulty_tag(text, ["sql"])))
+    else:
+        text = page_transforms.transform(add_difficulty_tag(text))
+    text = study_pages.code_annotations(study_pages.solution_tabs(text))
+    if rel == Path("README.md"):
+        text = study_pages.dashboard(text, list(cards))
+    if not (rel.parent == Path(".") and rel.name in GENERATED_PAGES):
+        text = study_pages.edit_link(text, rel)
+    return study_pages.glossary(text)
 
 
 def stage(repo=REPO, out=OUT):
@@ -92,9 +118,10 @@ def stage(repo=REPO, out=OUT):
         shutil.rmtree(out)
     files = sources(repo)
     staged = {p.relative_to(repo) for p in files}
+    cards = pattern_cards() if repo == REPO else []
     for path in files:
         rel = path.relative_to(repo)
-        text = render(path.read_text(encoding="utf-8").replace("\r\n", "\n"), rel, staged, repo)
+        text = render(path.read_text(encoding="utf-8").replace("\r\n", "\n"), rel, staged, repo, cards)
         dest = out / staged_name(rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8", newline="\n")

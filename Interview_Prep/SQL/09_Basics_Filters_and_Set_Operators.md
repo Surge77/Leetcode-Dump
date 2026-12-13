@@ -48,12 +48,12 @@ ORDER BY id;
 ```
 
 **Result**
-```text
-id | paid_at
-1 | 2025-03-01 10:15:00
-2 | 2025-03-02 09:00:00
-3 | 2025-03-02 09:20:00
-```
+
+| id  | paid_at             |
+| --- | ------------------- |
+| 1   | 2025-03-01 10:15:00 |
+| 2   | 2025-03-02 09:00:00 |
+| 3   | 2025-03-02 09:20:00 |
 
 Payments 5 and 6 were made on 5 March at 11:30, which is later than `'2025-03-05'` (midnight), so `BETWEEN` drops
 them. A half-open range includes the whole last day and works the same for `DATE`, `DATETIME` and `TIMESTAMP`:
@@ -66,14 +66,14 @@ ORDER BY id;
 ```
 
 **Result**
-```text
-id | paid_at
-1 | 2025-03-01 10:15:00
-2 | 2025-03-02 09:00:00
-3 | 2025-03-02 09:20:00
-5 | 2025-03-05 11:30:00
-6 | 2025-03-05 11:31:00
-```
+
+| id  | paid_at             |
+| --- | ------------------- |
+| 1   | 2025-03-01 10:15:00 |
+| 2   | 2025-03-02 09:00:00 |
+| 3   | 2025-03-02 09:20:00 |
+| 5   | 2025-03-05 11:30:00 |
+| 6   | 2025-03-05 11:31:00 |
 
 ### `LIKE` patterns
 
@@ -85,11 +85,11 @@ ORDER BY id;
 ```
 
 **Result**
-```text
-id | name | email
-1 | Aarav Shah | aarav@mail.com
-6 | Kavya Iyer | kavya@mail.com
-```
+
+| id  | name       | email          |
+| --- | ---------- | -------------- |
+| 1   | Aarav Shah | aarav@mail.com |
+| 6   | Kavya Iyer | kavya@mail.com |
 
 `'_a%'` means "any one character, then `a`, then anything". SQLite, and MySQL and SQL Server with their default
 collations, compare `LIKE` case-insensitively; Oracle and PostgreSQL are case-sensitive (PostgreSQL adds `ILIKE`). To match a literal `%` or
@@ -107,13 +107,13 @@ ORDER BY id;
 ```
 
 **Result**
-```text
-id | priority | status
-2 | P1 | Open
-3 | P1 | In Progress
-5 | P4 | Open
-7 | P2 | Open
-```
+
+| id  | priority | status      |
+| --- | -------- | ----------- |
+| 2   | P1       | Open        |
+| 3   | P1       | In Progress |
+| 5   | P4       | Open        |
+| 7   | P2       | Open        |
 
 `AND` is evaluated first, so this returns every open ticket plus in-progress P1s, including P2 and P4 tickets.
 Parentheses, or `IN`, say what was meant:
@@ -126,11 +126,11 @@ ORDER BY id;
 ```
 
 **Result**
-```text
-id | priority | status
-2 | P1 | Open
-3 | P1 | In Progress
-```
+
+| id  | priority | status      |
+| --- | -------- | ----------- |
+| 2   | P1       | Open        |
+| 3   | P1       | In Progress |
 
 ### Sorting by several keys and keeping the first rows
 
@@ -145,12 +145,12 @@ LIMIT 3;
 ```
 
 **Result**
-```text
-id | priority | opened_at
-3 | P1 | 2025-03-06 10:00:00
-2 | P1 | 2025-03-09 09:00:00
-7 | P2 | 2025-03-10 08:00:00
-```
+
+| id  | priority | opened_at           |
+| --- | -------- | ------------------- |
+| 3   | P1       | 2025-03-06 10:00:00 |
+| 2   | P1       | 2025-03-09 09:00:00 |
+| 7   | P2       | 2025-03-10 08:00:00 |
 
 | Database | First three rows |
 |---|---|
@@ -175,13 +175,13 @@ ORDER BY customer_id;
 ```
 
 **Result**
-```text
-customer_id
-1
-2
-3
-5
-```
+
+| customer_id |
+| ----------- |
+| 1           |
+| 2           |
+| 3           |
+| 5           |
 
 Swap in `UNION ALL` and customer 5 appears twice (1, 2, 3, 5, 5), because it is in both lists. `INTERSECT` keeps
 only the customers in both lists (5). `EXCEPT` keeps those with a failed payment but no open ticket; Oracle
@@ -194,10 +194,10 @@ SELECT customer_id FROM tickets WHERE status = 'Open';
 ```
 
 **Result**
-```text
-customer_id
-2
-```
+
+| customer_id |
+| ----------- |
+| 2           |
 
 Each branch must return the same number of columns with compatible types, the column names come from the first
 branch, and `ORDER BY` appears once, after the last branch. MySQL supports `INTERSECT` and `EXCEPT` from 8.0.31.
@@ -217,11 +217,11 @@ SELECT id, status FROM tickets WHERE id IN (1, 6) ORDER BY id;
 ```
 
 **Result**
-```text
-id | status
-1 | Closed
-6 | Resolved
-```
+
+| id  | status   |
+| --- | -------- |
+| 1   | Closed   |
+| 6   | Resolved |
 
 Ticket 1 keeps the change made before the savepoint; ticket 6 is back to `Resolved`. DCL is not available in
 SQLite; in PostgreSQL, Oracle and MySQL a read-only support login is created along these lines:

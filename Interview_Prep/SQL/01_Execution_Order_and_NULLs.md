@@ -41,13 +41,13 @@ ORDER BY joining_date DESC;
 ```
 
 **Result**
-```text
-name | joining_date
-Sam | 2025-01-05
-Ravi K | 2024-06-01
-Divya | 2024-03-18
-Neha | 2023-02-01
-```
+
+| name   | joining_date |
+| ------ | ------------ |
+| Sam    | 2025-01-05   |
+| Ravi K | 2024-06-01   |
+| Divya  | 2024-03-18   |
+| Neha   | 2023-02-01   |
 
 * ISO dates (`YYYY-MM-DD`) compare correctly as text; in MySQL/PostgreSQL use a real `DATE` column.
 
@@ -63,11 +63,11 @@ ORDER BY n DESC, dept_id;
 ```
 
 **Result**
-```text
-dept_id | n | top_salary
-1 | 4 | 160000
-2 | 3 | 110000
-```
+
+| dept_id | n   | top_salary |
+| ------- | --- | ---------- |
+| 1       | 4   | 160000     |
+| 2       | 3   | 110000     |
 
 ### Three-valued logic
 
@@ -86,10 +86,10 @@ FROM employees;
 ```
 
 **Result**
-```text
-equals_null | is_null | all_rows | with_dept | with_manager
-0 | 1 | 9 | 8 | 5
-```
+
+| equals_null | is_null | all_rows | with_dept | with_manager |
+| ----------- | ------- | -------- | --------- | ------------ |
+| 0           | 1       | 9        | 8         | 5            |
 
 `= NULL` matches nothing; `IS NULL` finds Sam. `COUNT(column)` skips `NULL`s, and so do `SUM`, `AVG`, `MIN` and
 `MAX`, which means `AVG` divides by the number of non-null values.
@@ -104,9 +104,9 @@ WHERE id NOT IN (SELECT dept_id FROM employees);
 ```
 
 **Result**
-```text
-name
-```
+
+| name |
+| ---- |
 
 No rows. Sam's `dept_id` is `NULL`, so for Research the test becomes `4 <> 1 AND ... AND 4 <> NULL`, which is
 unknown, never true. Use `NOT EXISTS`, which only asks whether a matching row exists:
@@ -117,10 +117,10 @@ WHERE NOT EXISTS (SELECT 1 FROM employees e WHERE e.dept_id = d.id);
 ```
 
 **Result**
-```text
-name
-Research
-```
+
+| name     |
+| -------- |
+| Research |
 
 ### Replacing `NULL`s
 
@@ -132,13 +132,13 @@ ORDER BY id;
 ```
 
 **Result**
-```text
-name | dept | reports_to
-Asha | 1 | 1
-Kiran | 2 | 4
-Divya | 3 | 7
-Sam | 0 | 9
-```
+
+| name  | dept | reports_to |
+| ----- | ---- | ---------- |
+| Asha  | 1    | 1          |
+| Kiran | 2    | 4          |
+| Divya | 3    | 7          |
+| Sam   | 0    | 9          |
 
 `COALESCE(a, b, ...)` returns the first non-null argument. `NULLIF(a, b)` returns `NULL` when `a = b`, handy for
 avoiding division by zero: `total / NULLIF(count, 0)`.

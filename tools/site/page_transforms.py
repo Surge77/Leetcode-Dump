@@ -6,6 +6,7 @@
   holding an ordered list that starts at 740 (the theme numbers it "a."); notes write `740\\.` already.
 * github_alerts: GitHub's alert blocks (`> [!TIP]` then `> ` lines), which the notes use for Recognition Signal,
   Bugs to Watch, Traps and Dialect Differences, become the theme's admonitions of the same kind and title.
+* glance_card: the `| At a glance | |` table under a note's header is wrapped so it is styled as a compact card.
 """
 import re
 
@@ -117,5 +118,18 @@ def github_alerts(text):
     return "\n".join(out)
 
 
+def glance_card(text):
+    lines = text.split("\n")
+    flags = code_lines(lines)
+    start = next((i for i, line in enumerate(lines) if not flags[i] and line.startswith("| At a glance |")), None)
+    if start is None:
+        return text
+    end = start
+    while end < len(lines) and lines[end].startswith("|"):
+        end += 1
+    return "\n".join(lines[:start] + ['<div class="nb-glance" markdown>', ""] + lines[start:end] + ["", "</div>"]
+                     + lines[end:])
+
+
 def transform(text):
-    return github_alerts(escape_numbered_bullets(meta_header(text)))
+    return glance_card(github_alerts(escape_numbered_bullets(meta_header(text))))

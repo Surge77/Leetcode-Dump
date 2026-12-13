@@ -60,10 +60,16 @@ def meta_header(text):
     while start < len(lines) and not lines[start].strip():
         start += 1
     fields: dict[str, str] = {}
-    end = start
-    while end < len(lines) and (match := META_RE.match(lines[end])):
-        fields[match.group(1)] = match.group(2)
-        end += 1
+    end = scan = start
+    while scan < len(lines):  # meta lines, possibly separated by blank lines
+        match = META_RE.match(lines[scan])
+        if match:
+            fields[match.group(1)] = match.group(2)
+            end = scan = scan + 1
+        elif not lines[scan].strip():
+            scan += 1
+        else:
+            break
     if end == start:
         return text
     items = []
@@ -74,6 +80,8 @@ def meta_header(text):
     status = fields.get("Status", "").strip()
     if status in STATUS_CHIPS:
         items.append(chip(STATUS_CHIPS[status], status))
+    elif status:  # a free-form status (e.g. a template's "Memorise ...") stays readable
+        items.append(f'<span class="nb-meta__item">Status: {status}</span>')
     for key in ("Link", "Lecture", "Theory"):
         if key in fields:
             label = "" if key == "Link" else f"{key}: "

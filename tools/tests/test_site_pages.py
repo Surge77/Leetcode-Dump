@@ -57,6 +57,17 @@ class MetaHeaderTest(unittest.TestCase):
         self.assertIn("Theory: [05](../a.md)", out)
         self.assertNotIn("nb-chip--", out)  # no front matter, no status: no chips
 
+    def test_blank_lines_between_meta_lines_are_allowed(self):
+        text = "---\ndifficulty: Easy\n---\n\n# 141. X\n\n**Link:** [LeetCode 141](https://l)\n\n**Status:** Solved\n\n## A\n"
+        out = pt.meta_header(text)
+        self.assertIn('<span class="nb-chip nb-chip--solved">Solved</span>', out)
+        self.assertNotIn("**Status:**", out)
+        self.assertIn("</div>\n\n## A", out)
+
+    def test_a_free_form_status_stays_visible(self):
+        out = pt.meta_header("# Template\n\n**Status:** Memorise it before the exam.\n")
+        self.assertIn('<span class="nb-meta__item">Status: Memorise it before the exam.</span>', out)
+
     def test_pages_without_meta_lines_are_unchanged(self):
         text = "# Title\n\nProse **Link:** inline.\n"
         self.assertEqual(pt.meta_header(text), text)
@@ -148,6 +159,14 @@ class SqlPageTest(unittest.TestCase):
         self.assertIn('    <p class="nb-dialect-note">Same query as SQL Server.</p>', out)
         self.assertIn('    <p class="nb-dialect-note">Same query as MySQL.</p>', out)
         self.assertIn('=== "Pandas"\n\n    ```python\n    def f(person):\n        return None\n    ```', out)
+
+    def test_prose_in_solution_sections_and_sections_between_them_survive(self):
+        text = SQL_NOTE.replace("DELETE FROM Person\n```\n", "DELETE FROM Person\n```\n\nOracle needs no alias.\n")
+        text = text.replace("## Pandas", "## Aside\n\nKept.\n\n## Pandas")
+        out = sql_page.solution_tabs(text)
+        self.assertIn('=== "Oracle"\n\n    ```sql\n    DELETE FROM Person\n    ```\n\n    Oracle needs no alias.', out)
+        self.assertIn("## Aside\n\nKept.", out)
+        self.assertLess(out.index("## Solution"), out.index("## Aside"))
 
     def test_examples_become_escaped_html_tables(self):
         out = sql_page.example_tables(SQL_NOTE)

@@ -34,9 +34,13 @@ def shared_note(dialect, group):
     return f"Same query as {spoken_list([d for d in group if d != dialect])}."
 
 
-def tab(label, lang, code, note=None):
-    lines = [f'=== "{label}"', "", f"    ```{lang}"] + [f"    {c}" if c else "" for c in code.rstrip("\n").split("\n")]
-    lines += ["    ```", ""]
+def tab(label, body, note=None):
+    """A content tab holding a solution section's whole body (code and any prose), indented under its label."""
+    while body and not body[0].strip():
+        body = body[1:]
+    while body and not body[-1].strip():
+        body = body[:-1]
+    lines = [f'=== "{label}"', ""] + [f"    {b}" if b.strip() else "" for b in body] + [""]
     if note:
         lines += [f'    <p class="nb-dialect-note">{note}</p>', ""]
     return lines
@@ -48,21 +52,22 @@ def solution_tabs(text):
              if s[0] == "Pandas" or all(n in DIALECTS for n in s[0].split(DIALECT_SEP))]
     if not spans:
         return text
-    code, group = {}, {}
+    body, group = {}, {}
     for heading, start, end in spans:
-        match = CODE_RE.search("\n".join(lines[start + 1:end]) + "\n")
-        if not match:
+        if not CODE_RE.search("\n".join(lines[start + 1:end]) + "\n"):
             return text
         for name in heading.split(DIALECT_SEP):
-            code[name], group[name] = match.group(2), heading.split(DIALECT_SEP)
-    if set(code) != set(SOLUTIONS):
+            body[name], group[name] = lines[start + 1:end], heading.split(DIALECT_SEP)
+    if set(body) != set(SOLUTIONS):
         return text
     block = ["## Solution", ""]
     for name in SOLUTIONS:
         note = shared_note(name, group[name]) if name != "Pandas" and len(group[name]) > 1 else None
-        block += tab(name, "python" if name == "Pandas" else "sql", code[name], note)
+        block += tab(name, body[name], note)
     first, last = spans[0][1], spans[-1][2]
-    return "\n".join(lines[:first] + block + lines[last:])
+    inside = {i for _, start, end in spans for i in range(start, end)}
+    between = [lines[i] for i in range(first, last) if i not in inside]  # other sections among the solutions
+    return "\n".join(lines[:first] + block + between + lines[last:])
 
 
 def cell(value, tag="td"):

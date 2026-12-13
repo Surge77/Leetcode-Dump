@@ -17,8 +17,7 @@ import sql_check  # noqa: E402
 import sql_engines as eng  # noqa: E402
 import sql_pandas  # noqa: E402
 from notebook import sql_problems as sp  # noqa: E402
-from notebook.sql_tables import (Example, Table, format_result, format_tables, parse_result,  # noqa: E402
-                                 parse_tables, split_cells)
+from notebook.sql_tables import Example, Table, format_examples, parse_examples, row_cells  # noqa: E402
 
 HAS_PANDAS = importlib.util.find_spec("pandas") is not None
 SOLUTIONS = {"MySQL": "SELECT id FROM T WHERE ok = 'Y';", "PostgreSQL": "SELECT id FROM T WHERE ok = 'Y';",
@@ -37,8 +36,9 @@ def note_text(headings=(", ".join(SHARED), "Oracle", "Pandas"), **front):
     body = [f"---\n{head}---\n", "# 1757. Recyclable and Low Fat Products\n",
             "**Link:** [LeetCode 1757](https://leetcode.com/problems/recyclable-and-low-fat-products/)",
             "**Status:** Needs review", "**Theory:** [09. Basics](../Interview_Prep/SQL/09_Basics.md)\n",
-            "## Problem\n\nPick rows.\n", "## Example\n\n```tables\nT (id INT, ok ENUM('Y', 'N'))\n1 | Y\n2 | N\n```\n",
-            "```result\nid\n1\n```\n", "## Approach\n\nFilter.\n"]
+            "## Problem\n\nPick rows.\n", "## Example\n\n**Input**\n\n`T (id INT, ok ENUM('Y', 'N'))`\n",
+            "| id | ok |\n| --- | --- |\n| 1 | Y |\n| 2 | N |\n", "**Output**\n\n| id |\n| --- |\n| 1 |\n",
+            "## Approach\n\nFilter.\n"]
     for heading in headings:
         name = heading.split(", ")[0]
         body.append(f"## {heading}\n\n```{'python' if name == 'Pandas' else 'sql'}\n{SOLUTIONS[name]}\n```\n")
@@ -61,17 +61,24 @@ class Fixture(unittest.TestCase):
 
 class TablesTest(unittest.TestCase):
     def test_cells_round_trip_nulls_quotes_and_pipes(self):
-        self.assertEqual(split_cells('a | NULL | " padded " | "x | y" | "NULL"'), ["a", None, " padded ", "x | y", "NULL"])
-        table = Table("T", (("a", "INT"), ("b", "VARCHAR(9)")), (("1", " x"), ("2", None), ("3", "")))
-        self.assertEqual(parse_tables(format_tables([table], "2")), ((table,), "2"))
-        self.assertEqual(parse_result(format_result(("a",), (("1",), (None,)))), (("a",), (("1",), (None,))))
+        self.assertEqual(row_cells('| a | NULL | " padded " | x \\| y | "NULL" | "" |'),
+                         ["a", None, " padded ", "x | y", "NULL", ""])
+        table = Table("T", (("a", "INT"), ("b", "VARCHAR(9)")), (("1", " x"), ("2", None), ("3", ""), ("4", "p|q")))
+        examples = (Example((table,), "2", ("a",), (("1",), (None,))), Example((table,), None, ("b",), ()))
+        text = format_examples(examples)
+        self.assertIn("### Example 2", text)
+        self.assertIn("| 4   | p\\|q |", text)
+        self.assertEqual(parse_examples(text), examples)
 
-    def test_bad_blocks_are_rejected(self):
-        for block in ("T id INT\n1\n", "T (id INT)\n1 | 2\n", "T (id int)\n1\n"):
-            with self.assertRaises(ValueError, msg=block):
-                parse_tables(block)
-        with self.assertRaises(ValueError):
-            parse_result("a | b\n1\n")
+    def test_bad_examples_are_rejected(self):
+        good = "**Input**\n\n`T (id INT)`\n\n| id |\n| --- |\n| 1 |\n\n**Output**\n\n| id |\n| --- |\n"
+        self.assertEqual(len(parse_examples(good)), 1)
+        bad = {"prose": good + "\nSome prose.\n", "header": good.replace("| id |\n| --- |\n| 1", "| x |\n| --- |\n| 1", 1),
+               "no output": good[:good.index("**Output**")], "no separator": good.replace("| --- |\n| 1 |", "| 1 |", 1),
+               "row width": good.replace("| 1 |", "| 1 | 2 |"), "type": good.replace("id INT", "id int")}
+        for name, text in bad.items():
+            with self.assertRaises(ValueError, msg=name):
+                parse_examples(text)
 
 
 class NoteTest(Fixture):
@@ -88,7 +95,7 @@ class NoteTest(Fixture):
                  "missing the section '## Traps'": note_text().replace("## Traps", "## Trap"),
                  "## Oracle needs exactly one": note_text().replace(SOLUTIONS["Oracle"], ""),
                  "Theory": note_text().replace("09_Basics.md", "99_Missing.md"),
-                 "pairs of ```tables": note_text().replace("```result\nid\n1\n```\n", ""),
+                 "## Example": note_text().replace("**Output**\n\n| id |\n| --- |\n| 1 |\n", ""),
                  "link line": note_text().replace("recyclable-and-low-fat-products/", "other/"),
                  "still says TODO": note_text().replace("Pick rows.", "TODO")}
         for expected, text in cases.items():

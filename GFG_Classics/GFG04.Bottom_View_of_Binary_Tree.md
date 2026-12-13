@@ -18,7 +18,8 @@ Look at a binary tree from below. Give each node a column: the root is column `0
 
 ## Recognition Signal
 
-The mirror of the top view: "visible from below" → column labels plus BFS, where a later node in a column replaces an earlier one.
+> [!TIP]
+> The mirror of the top view: "visible from below" → column labels plus BFS, where a later node in a column replaces an earlier one.
 
 ## Clarifying Questions
 
@@ -71,10 +72,11 @@ Columns `-2..2` give `[4, 2, 5, 3, 6]`.
 
 ## Bugs to Watch
 
-* Always overwrite (`bottom[col] = node.data`). The top view's `if col not in top` guard here would keep the shallowest.
-* Equal depth needs the later node: with a DFS, replace on `depth >= best` (not `>`), because preorder meets the left one first.
-* Use `deque.popleft()`; `list.pop(0)` makes a `10^5` node tree quadratic.
-* The answer is read by column, `min..max`, not in the order the dict was filled.
+> [!WARNING]
+> * Always overwrite (`bottom[col] = node.data`). The top view's `if col not in top` guard here would keep the shallowest.
+> * Equal depth needs the later node: with a DFS, replace on `depth >= best` (not `>`), because preorder meets the left one first.
+> * Use `deque.popleft()`; `list.pop(0)` makes a `10^5` node tree quadratic.
+> * The answer is read by column, `min..max`, not in the order the dict was filled.
 
 ## Follow-ups & Variations
 

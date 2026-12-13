@@ -18,7 +18,8 @@ Item `i` weighs `wt[i]` and is worth `val[i]`; the bag holds at most `capacity` 
 
 ## Recognition Signal
 
-"Knapsack, but items can be split" → value per unit of weight is all that matters: sort by it, take the best first, and split only the last item.
+> [!TIP]
+> "Knapsack, but items can be split" → value per unit of weight is all that matters: sort by it, take the best first, and split only the last item.
 
 ## Clarifying Questions
 
@@ -64,11 +65,12 @@ Per unit of weight, item `i` is worth `val[i] / wt[i]`. If the bag holds some we
 
 ## Bugs to Watch
 
-* Sort by `val / wt`. Sorting by value (or weight) alone fails on the fourth test: the heavy item has the higher value but the lower ratio.
-* Use true division: `val[i] * take // wt[i]` truncates the fraction.
-* Stop when the room reaches `0`; and take `min(wt[i], room)` so a capacity above the total weight does not overshoot.
-* GFG's second example prints `166.670000` for `500 · 10 / 30`, which is two-decimal rounding, although the statement says six places. The note follows the statement (`166.666667`). If the judge rejects that case, switch to `round(total, 2)`.
-* Float ratios are safe here: two different ratios `a / b` and `c / d` with weights up to `10^4` differ by at least `10^-8`, far above float error.
+> [!WARNING]
+> * Sort by `val / wt`. Sorting by value (or weight) alone fails on the fourth test: the heavy item has the higher value but the lower ratio.
+> * Use true division: `val[i] * take // wt[i]` truncates the fraction.
+> * Stop when the room reaches `0`; and take `min(wt[i], room)` so a capacity above the total weight does not overshoot.
+> * GFG's second example prints `166.670000` for `500 · 10 / 30`, which is two-decimal rounding, although the statement says six places. The note follows the statement (`166.666667`). If the judge rejects that case, switch to `round(total, 2)`.
+> * Float ratios are safe here: two different ratios `a / b` and `c / d` with weights up to `10^4` differ by at least `10^-8`, far above float error.
 
 ## Follow-ups & Variations
 

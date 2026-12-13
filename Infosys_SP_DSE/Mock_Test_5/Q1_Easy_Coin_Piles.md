@@ -1,6 +1,7 @@
 # Mock 5 · Q1 (Easy): Coin Piles
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 1
+
 **Status:** Needs review
 
 ## Problem Statement

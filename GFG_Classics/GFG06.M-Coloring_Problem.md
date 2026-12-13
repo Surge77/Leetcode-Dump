@@ -18,7 +18,8 @@ An undirected graph has `V` vertices numbered `0..V-1`, given as an adjacency li
 
 ## Recognition Signal
 
-"Can this be assigned with some rule between neighbours" and `V ≤ 10` → place one vertex at a time, try each allowed colour, undo on failure: backtracking.
+> [!TIP]
+> "Can this be assigned with some rule between neighbours" and `V ≤ 10` → place one vertex at a time, try each allowed colour, undo on failure: backtracking.
 
 ## Clarifying Questions
 
@@ -71,11 +72,12 @@ All four placed, so `True`. For the triangle with `m = 2`: vertices `0, 1` get `
 
 ## Bugs to Watch
 
-* Reset `color[u] = 0` after a failed branch; a stale colour blocks later attempts.
-* Read neighbours from the symmetrised sets: a one-way adjacency list would let a later vertex ignore an earlier one.
-* Pass `max(used, c)` down, not `used + 1`; otherwise the range grows even when an old colour was reused.
-* Colour every vertex in `0..V-1`, not only those reachable from vertex `0`.
-* A neighbour that is not coloured yet reads `0`, which no colour in `1..m` equals, so it never blocks anything.
+> [!WARNING]
+> * Reset `color[u] = 0` after a failed branch; a stale colour blocks later attempts.
+> * Read neighbours from the symmetrised sets: a one-way adjacency list would let a later vertex ignore an earlier one.
+> * Pass `max(used, c)` down, not `used + 1`; otherwise the range grows even when an old colour was reused.
+> * Colour every vertex in `0..V-1`, not only those reachable from vertex `0`.
+> * A neighbour that is not coloured yet reads `0`, which no colour in `1..m` equals, so it never blocks anything.
 
 ## Follow-ups & Variations
 

@@ -47,6 +47,17 @@ class FrontMatterTest(unittest.TestCase):
         self.assertIsNone(note)
         self.assertTrue(any("missing the section '## Dry Run'" in e for e in errors), errors)
 
+    def test_a_bullet_starting_with_an_unescaped_number_is_an_error(self):
+        text = BY_NUMBER[139].path.read_text(encoding="utf-8") + "\n* 740. Delete and Earn\n\n```\n* 5. in code\n```\n"
+        with tempfile.TemporaryDirectory(dir=REPO) as tmp:
+            path = Path(tmp) / "139.Word_Break.md"
+            path.write_text(text, encoding="utf-8")
+            note, errors = model.parse(path)
+            self.assertIsNone(note)
+            self.assertTrue(any("'740. ' (1 in all)" in e and "740\\. " in e for e in errors), errors)
+            path.write_text(text.replace("* 740. ", "* 740\\. "), encoding="utf-8")
+            self.assertFalse([e for e in model.parse(path)[1] if "bullet" in e])
+
     def test_emoji_in_a_note_is_an_error(self):
         text = BY_NUMBER[139].path.read_text(encoding="utf-8").replace("## Dry Run\n", "## \U0001F539 Dry Run\n")
         with tempfile.TemporaryDirectory(dir=REPO) as tmp:
@@ -104,9 +115,10 @@ class LinksTest(unittest.TestCase):
         self.assertEqual(fixed, "see [139](139.Word_Break.md#why) and [ext](https://x.y/1.md)")
 
     def test_in_repo_mentions_become_links_and_keep_the_remark(self):
-        text = "* 139. Word Break (prefix DP) (in this repo)\n* 99999. Unknown (in this repo)\n"
-        out = links.link_mentions(text, REPO / "Trie", self.index, {139: "Word Break"})
+        text = "* 139. Word Break (prefix DP) (in this repo)\n* 99999. Unknown (in this repo)\n* 140\\. Word Break II (in this repo)\n"
+        out = links.link_mentions(text, REPO / "Trie", self.index, {139: "Word Break", 140: "Word Break II"})
         self.assertIn("* [139. Word Break](../DP/139.Word_Break.md) (prefix DP)", out)
+        self.assertIn("* [140. Word Break II](", out)
         self.assertIn("99999. Unknown (in this repo)", out, "unknown numbers are left alone")
 
     def test_paths_with_parentheses_are_encoded(self):

@@ -30,8 +30,8 @@
 
 * **Belongs To:** Range Queries — Sparse Table
 * **Common Problems Using This:**
-  * 239. Sliding Window Maximum (in this repo — fixed-size windows)
-  * 307. Range Sum Query - Mutable (in this repo — when updates exist)
+  * 239\. Sliding Window Maximum (in this repo — fixed-size windows)
+  * 307\. Range Sum Query - Mutable (in this repo — when updates exist)
   * LCA via Euler tour + sparse table
 
 ## Tricks & Patterns Used

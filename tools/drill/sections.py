@@ -2,6 +2,7 @@
 import re
 
 H2_RE = re.compile(r"^## (.+)$", re.M)
+ALERT_RE = re.compile(r"\A> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\n")
 LINK_RE = re.compile(r"https://leetcode\.com/problems/[\w-]+/?")
 
 
@@ -20,12 +21,20 @@ def sections(text):
     return out
 
 
+def unalert(body):
+    """A GitHub alert block (`> [!TIP]` then `> ` lines) as plain text; any other body unchanged."""
+    if not ALERT_RE.match(body):
+        return body
+    return "\n".join(re.sub(r"^> ?", "", line) for line in body.split("\n")[1:])
+
+
 def section(text, *names):
-    """Body of the first section whose heading starts with one of `names` (case-insensitive), or ''."""
+    """Body of the first section whose heading starts with one of `names` (case-insensitive), or ''.
+    A section written as a GitHub alert (`> [!TIP]`) is returned without the alert markup."""
     wanted = tuple(n.lower() for n in names)
     for heading, body in sections(text).items():
         if heading.lower().startswith(wanted):
-            return body.strip()
+            return unalert(body.strip()).strip()
     return ""
 
 

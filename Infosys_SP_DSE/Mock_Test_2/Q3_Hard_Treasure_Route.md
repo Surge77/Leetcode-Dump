@@ -1,6 +1,7 @@
 # Mock 2 · Q3 (Hard): Treasure Route
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 3
+
 **Status:** Needs review
 
 ## Problem Statement

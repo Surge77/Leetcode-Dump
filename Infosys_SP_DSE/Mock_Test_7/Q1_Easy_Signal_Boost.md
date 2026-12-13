@@ -1,6 +1,7 @@
 # Mock 7 · Q1 (Easy): Signal Boost
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 7, Question 1
+
 **Status:** Needs review
 
 ## Problem Statement

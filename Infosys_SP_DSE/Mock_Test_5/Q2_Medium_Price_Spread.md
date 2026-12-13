@@ -1,6 +1,7 @@
 # Mock 5 · Q2 (Medium): Price Spread
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 2
+
 **Status:** Needs review
 
 ## Problem Statement

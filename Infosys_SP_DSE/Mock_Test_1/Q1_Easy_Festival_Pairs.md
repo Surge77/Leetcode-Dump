@@ -1,6 +1,7 @@
 # Mock 1 · Q1 (Easy): Festival Pairs
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 1
+
 **Status:** Needs review
 
 ## Problem Statement

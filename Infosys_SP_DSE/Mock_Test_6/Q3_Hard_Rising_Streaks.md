@@ -1,6 +1,7 @@
 # Mock 6 · Q3 (Hard): Rising Streaks
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 3
+
 **Status:** Needs review
 
 ## Problem Statement

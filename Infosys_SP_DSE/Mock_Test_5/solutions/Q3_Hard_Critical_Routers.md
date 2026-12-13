@@ -33,8 +33,8 @@
 
 * **Belongs To:** Graph — Advanced (low-link)
 * **Common Problems Using This:**
-  * 1192. Critical Connections in a Network (in this repo — bridges)
-  * 1568. Minimum Number of Days to Disconnect Island
+  * 1192\. Critical Connections in a Network (in this repo — bridges)
+  * 1568\. Minimum Number of Days to Disconnect Island
 
 ## Tricks & Patterns Used
 

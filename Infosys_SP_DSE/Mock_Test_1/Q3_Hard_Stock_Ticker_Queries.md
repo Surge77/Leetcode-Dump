@@ -1,6 +1,7 @@
 # Mock 1 · Q3 (Hard): Stock Ticker Queries
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 3
+
 **Status:** Needs review
 
 ## Problem Statement

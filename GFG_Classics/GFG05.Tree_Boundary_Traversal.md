@@ -18,7 +18,8 @@ Return the outline of a binary tree, anticlockwise, as three parts glued togethe
 
 ## Recognition Signal
 
-"The outline of a tree" → three separate walks (left edge down, leaves across, right edge up), with leaves left out of the two edge walks so nothing is listed twice.
+> [!TIP]
+> "The outline of a tree" → three separate walks (left edge down, leaves across, right edge up), with leaves left out of the two edge walks so nothing is listed twice.
 
 ## Clarifying Questions
 
@@ -69,11 +70,12 @@ Joined: `[1, 2, 4, 8, 9, 6, 7, 3]`.
 
 ## Bugs to Watch
 
-* Both edge walks stop at a leaf (`not is_leaf`); letting them add leaves lists every edge leaf twice.
-* Reverse only the right edge, not the leaves.
-* Step with `node.left or node.right` on the left edge and `node.right or node.left` on the right edge; the preference matters when a node has one child.
-* The single-node tree must return early, otherwise the root is added as the root and again as a leaf.
-* Deep chains: the iterative edge loops and the explicit leaf stack avoid recursion; the brute force recurses and is only for small trees.
+> [!WARNING]
+> * Both edge walks stop at a leaf (`not is_leaf`); letting them add leaves lists every edge leaf twice.
+> * Reverse only the right edge, not the leaves.
+> * Step with `node.left or node.right` on the left edge and `node.right or node.left` on the right edge; the preference matters when a node has one child.
+> * The single-node tree must return early, otherwise the root is added as the root and again as a leaf.
+> * Deep chains: the iterative edge loops and the explicit leaf stack avoid recursion; the brute force recurses and is only for small trees.
 
 ## Follow-ups & Variations
 

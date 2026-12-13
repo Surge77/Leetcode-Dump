@@ -18,7 +18,8 @@ You have jobs, each with a deadline and a profit. Every job takes exactly one un
 
 ## Recognition Signal
 
-"Unit-time jobs with deadlines and profits" → sort by profit, give each job the latest free slot at or before its deadline, skip it if there is none.
+> [!TIP]
+> "Unit-time jobs with deadlines and profits" → sort by profit, give each job the latest free slot at or before its deadline, skip it if there is none.
 
 ## Clarifying Questions
 
@@ -68,11 +69,12 @@ The answer is `[3, 100]`.
 
 ## Bugs to Watch
 
-* A deadline above `n` indexes past the array; use `min(deadline[i], n)`.
-* Slot `0` is the sentinel for "none free"; count a job only when the slot found is positive.
-* After using `slot`, link it to `slot - 1`, not `slot + 1`, or taken slots get reused.
-* Sorting by deadline first and then taking the biggest profits is wrong without evictions; sort by profit.
-* Compress the path inside `latest`, or long runs of taken slots make each lookup linear.
+> [!WARNING]
+> * A deadline above `n` indexes past the array; use `min(deadline[i], n)`.
+> * Slot `0` is the sentinel for "none free"; count a job only when the slot found is positive.
+> * After using `slot`, link it to `slot - 1`, not `slot + 1`, or taken slots get reused.
+> * Sorting by deadline first and then taking the biggest profits is wrong without evictions; sort by profit.
+> * Compress the path inside `latest`, or long runs of taken slots make each lookup linear.
 
 ## Follow-ups & Variations
 

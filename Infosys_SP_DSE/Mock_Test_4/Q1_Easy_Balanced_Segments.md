@@ -1,6 +1,7 @@
 # Mock 4 · Q1 (Easy): Balanced Segments
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 1
+
 **Status:** Needs review
 
 ## Problem Statement

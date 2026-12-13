@@ -18,7 +18,8 @@ A list of lists: `n` head nodes are chained through `next`, and under each head 
 
 ## Recognition Signal
 
-"Several sorted sequences, one sorted result" → merge. With many sequences, merge them in pairs (as merge sort does) instead of folding them in one at a time.
+> [!TIP]
+> "Several sorted sequences, one sorted result" → merge. With many sequences, merge them in pairs (as merge sort does) instead of folding them in one at a time.
 
 ## Clarifying Questions
 
@@ -67,10 +68,11 @@ Chains `[5, 7, 8, 30]`, `[10]`, `[19, 22, 50]`, `[28]`:
 
 ## Bugs to Watch
 
-* `head, head.next = head.next, None` rebinds `head` first, so the second assignment clears the wrong node's `next`. Save `nxt = head.next` before cutting.
-* In `merge`, `tail.bottom = a or b` hangs the whole leftover chain at once; stopping at one node drops the rest.
-* With an odd number of chains, the last one must be carried into the next round, or it vanishes.
-* In the brute force, the largest node keeps its old `bottom` unless it is reset, which leaves a stray tail (or a cycle).
+> [!WARNING]
+> * `head, head.next = head.next, None` rebinds `head` first, so the second assignment clears the wrong node's `next`. Save `nxt = head.next` before cutting.
+> * In `merge`, `tail.bottom = a or b` hangs the whole leftover chain at once; stopping at one node drops the rest.
+> * With an odd number of chains, the last one must be carried into the next round, or it vanishes.
+> * In the brute force, the largest node keeps its old `bottom` unless it is reset, which leaves a stray tail (or a cycle).
 
 ## Follow-ups & Variations
 

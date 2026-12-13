@@ -30,9 +30,9 @@
 
 * **Belongs To:** Combinatorics (nCr mod p) + DP over sorted points
 * **Common Problems Using This:**
-  * 62. Unique Paths (in this repo — the no-obstacle formula)
-  * 63. Unique Paths II (small grid, plain DP)
-  * 2400. Number of Ways to Reach a Position After Exactly k Steps (in this repo — nCr mod p)
+  * 62\. Unique Paths (in this repo — the no-obstacle formula)
+  * 63\. Unique Paths II (small grid, plain DP)
+  * 2400\. Number of Ways to Reach a Position After Exactly k Steps (in this repo — nCr mod p)
 
 ## Tricks & Patterns Used
 

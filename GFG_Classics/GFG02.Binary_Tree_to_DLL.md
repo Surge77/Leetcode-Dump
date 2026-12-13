@@ -18,7 +18,8 @@ Turn a binary tree into a doubly linked list in place, reusing the same nodes: `
 
 ## Recognition Signal
 
-"Rearrange the nodes of a tree into a list, in place, in sorted or in-order order" → walk in-order and keep a `prev` pointer; each visit links the current node to `prev`.
+> [!TIP]
+> "Rearrange the nodes of a tree into a list, in place, in sorted or in-order order" → walk in-order and keep a `prev` pointer; each visit links the current node to `prev`.
 
 ## Clarifying Questions
 
@@ -71,10 +72,11 @@ The last node's `right` was already `None`, so the list ends cleanly.
 
 ## Bugs to Watch
 
-* Link at visit time, after the left subtree is finished. Overwriting `cur.left` while still descending cuts the path to the left subtree.
-* Only the first node has no `prev`, so it is the one that sets `head`; do not set `head` on every visit.
-* Both directions need to be right. A forward walk can look correct while a `left` link is stale, so check the list backwards from the tail too.
-* The last node's `right` must be `None`; it is, because the last in-order node has no right child, but a version that builds a new list must set it.
+> [!WARNING]
+> * Link at visit time, after the left subtree is finished. Overwriting `cur.left` while still descending cuts the path to the left subtree.
+> * Only the first node has no `prev`, so it is the one that sets `head`; do not set `head` on every visit.
+> * Both directions need to be right. A forward walk can look correct while a `left` link is stale, so check the list backwards from the tail too.
+> * The last node's `right` must be `None`; it is, because the last in-order node has no right child, but a version that builds a new list must set it.
 
 ## Follow-ups & Variations
 

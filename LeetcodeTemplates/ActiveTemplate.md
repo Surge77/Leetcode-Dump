@@ -6,6 +6,7 @@ tags: [{{tags}}]
 # {{number}}. {{title}}
 
 **Link:** [LeetCode {{number}}](https://leetcode.com/problems/{{slug}}/)
+
 **Status:** Needs review
 
 <!-- Created by `python tools/new_note.py`, which fills the {{…}} fields. difficulty: Easy | Medium | Hard.
@@ -21,7 +22,8 @@ A 2-4 sentence paraphrase. Never copy LeetCode's wording.
 
 ## Recognition Signal
 
-One line: the clue in the statement → the pattern, phrased for spotting it in a NEW problem.
+> [!TIP]
+> One line: the clue in the statement → the pattern, phrased for spotting it in a NEW problem.
 
 ## Clarifying Questions
 
@@ -55,7 +57,8 @@ A short trace of the optimal approach on one small example (a table works well).
 
 ## Bugs to Watch
 
-* A pitfall tied to a specific line or boundary of the optimized code.
+> [!WARNING]
+> * A pitfall tied to a specific line or boundary of the optimized code.
 
 ## Follow-ups & Variations
 

@@ -28,9 +28,13 @@ tags: [dp-1d]
 
 ## Bugs to Watch
 
-* Update both values at once.
+> [!WARNING]
+> * Update both values at once.
+>
+> Second paragraph.
 
 ```python
+> [!TIP]
 ## not a heading
 ```
 
@@ -81,12 +85,11 @@ class BulletsAndCalloutsTest(unittest.TestCase):
         self.assertIn("* 12. in code", out)
         self.assertIn("1. a real list", out)
 
-    def test_bugs_to_watch_becomes_a_warning_box(self):
-        out = pt.warning_callouts(NOTE)
-        section = out[out.index("## Bugs to Watch"):out.index("## Related")]
-        self.assertIn('!!! warning ""\n\n    * Update both values at once.', section)
-        self.assertIn("    ## not a heading", section)  # the fence moved into the box, not split at it
-        self.assertNotIn("!!!", out[out.index("## Related"):])
+    def test_github_alerts_become_admonitions_of_the_same_kind(self):
+        out = pt.github_alerts(NOTE)
+        self.assertIn('!!! warning "Warning"\n\n    * Update both values at once.\n\n    Second paragraph.\n', out)
+        self.assertNotIn("> [!WARNING]", out)
+        self.assertIn("```python\n> [!TIP]\n## not a heading", out)  # alert markup inside code is code
 
     def test_fences_hide_headings(self):
         lines = ["## A", "```", "## B", "```", "~~~~", "```", "~~~~", "## C"]
@@ -104,16 +107,20 @@ table: Person
 
 ## Example
 
-```tables
-Person (id INT, email VARCHAR(255))
-1 | "a<b@x | y"
-2 | NULL
-```
+**Input**
 
-```result
-id | email
-1 | "a<b@x | y"
-```
+`Person (id INT, email VARCHAR(255))`
+
+| id | email |
+| --- | --- |
+| 1 | a<b@x \\| y |
+| 2 | NULL |
+
+**Output**
+
+| id | email |
+| --- | --- |
+| 1 | a<b@x \\| y |
 
 ## Approach
 
@@ -170,16 +177,17 @@ class SqlPageTest(unittest.TestCase):
 
     def test_examples_become_escaped_html_tables(self):
         out = sql_page.example_tables(SQL_NOTE)
-        self.assertNotIn("```tables", out)
-        self.assertIn("<td>&quot;a&lt;b@x | y&quot;</td>", out)
+        self.assertNotIn("**Input**", out)
+        self.assertIn("<td>a&lt;b@x | y</td>", out)
         self.assertIn('<td class="nb-null">null</td>', out)
         self.assertIn('<code>Person</code> <span class="nb-example__schema">id INT, email VARCHAR(255)</span>', out)
         self.assertIn('<p class="nb-example__label">Person after the query</p>', out)
         self.assertNotIn("Example 1", out)  # a single example is not numbered
 
     def test_several_examples_are_numbered_and_arguments_shown(self):
-        pair = "```tables\nargument = 2\nT (a INT)\n1\n```\n\n```result\nf(2)\nNULL\n```\n"
-        text = f"---\ndifficulty: Easy\norder: any\nkind: function\n---\n\n# 1. X\n\n## Example\n\n{pair}\n{pair}\n## Approach\n"
+        pair = "**Input**\n\n**Argument:** `2`\n\n`T (a INT)`\n\n| a |\n| --- |\n| 1 |\n\n**Output**\n\n| f(2) |\n| --- |\n| NULL |\n"
+        body = f"### Example 1\n\n{pair}\n### Example 2\n\n{pair}"
+        text = f"---\ndifficulty: Easy\norder: any\nkind: function\n---\n\n# 1. X\n\n## Example\n\n{body}\n## Approach\n"
         out = sql_page.example_tables(text)
         self.assertEqual(re.findall(r"Example (\d)</p>", out), ["1", "2"])
         self.assertIn("Argument <code>2</code>", out)
@@ -194,7 +202,11 @@ class SqlPageTest(unittest.TestCase):
             tabs = re.findall(r'^=== "([^"\n]+)"\n\n    ```\w+\n(.*?)^    ```$', out, re.M | re.S)
             shown = {name: re.sub(r"^    ", "", code, flags=re.M) for name, code in tabs}
             self.assertEqual(shown, dict(note.solutions), path.name)
-            self.assertNotIn("```tables", out, path.name)
+            self.assertNotIn("**Input**", out, path.name)
+
+    def test_an_example_section_out_of_format_is_left_as_written(self):
+        text = SQL_NOTE.replace("**Output**", "Some prose.\n\n**Output**")
+        self.assertEqual(sql_page.example_tables(text), text)
 
     def test_sql_notes_get_tags_for_the_tag_index(self):
         out = build_site.add_difficulty_tag(SQL_NOTE, ["sql"])

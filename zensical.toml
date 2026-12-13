@@ -1,7 +1,8 @@
 # Site for https://surge77.github.io/Leetcode-Dump/ (built by .github/workflows/site.yml).
 # Local preview: pip install --require-hashes -r requirements-docs.txt (Linux) or
 #   pip install -r requirements-docs.in, then
-#   python tools/site/build_site.py && zensical serve
+#   python tools/site/build_site.py && zensical serve -f zensical.site.toml
+# build_site.py writes zensical.site.toml: this file plus the generated nav (tools/site/nav.py).
 [project]
 site_name = "LeetCode-Dump"
 site_description = "Pattern notes with verified brute-force and optimized solutions, a spaced-repetition drill, and interview prep."
@@ -10,6 +11,8 @@ repo_url = "https://github.com/Surge77/Leetcode-Dump"
 repo_name = "Surge77/Leetcode-Dump"
 docs_dir = "site_src"
 site_dir = "site"
+# Chips, SQL example tables and the wider column (tools/site/assets/, copied in by build_site.py).
+extra_css = ["stylesheets/extra.css"]
 
 [project.theme]
 language = "en"
@@ -21,6 +24,8 @@ features = [
   "navigation.path",
   "search.highlight",
   "content.code.copy",
+  # The SQL engine picked in one note's tabs stays picked on the next note.
+  "content.tabs.link",
   "toc.follow",
 ]
 
@@ -51,5 +56,8 @@ pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]
 pymdownx.highlight.anchor_linenums = true
+# SQL notes show one tab per engine (tools/site/sql_page.py).
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
 pymdownx.inlinehilite = {}
 pymdownx.tasklist.custom_checkbox = true

@@ -27,7 +27,11 @@ SOLUTIONS = {"MySQL": "SELECT id FROM T WHERE ok = 'Y';", "PostgreSQL": "SELECT 
                        "    return t[t['ok'] == 'Y'][['id']]\n"}
 
 
-def note_text(**front):
+SHARED = ("MySQL", "PostgreSQL", "SQL Server")  # the dialects whose fixture query is identical
+
+
+def note_text(headings=(", ".join(SHARED), "Oracle", "Pandas"), **front):
+    """A well-formed note; each entry of `headings` is a solution section, its code that of its first name."""
     fields = {"difficulty": "Easy", "order": "any", **front}
     head = "".join(f"{k}: {v}\n" for k, v in fields.items())
     body = [f"---\n{head}---\n", "# 1757. Recyclable and Low Fat Products\n",
@@ -35,8 +39,9 @@ def note_text(**front):
             "**Status:** Needs review", "**Theory:** [09. Basics](../Interview_Prep/SQL/09_Basics.md)\n",
             "## Problem\n\nPick rows.\n", "## Example\n\n```tables\nT (id INT, ok ENUM('Y', 'N'))\n1 | Y\n2 | N\n```\n",
             "```result\nid\n1\n```\n", "## Approach\n\nFilter.\n"]
-    for name, code in SOLUTIONS.items():
-        body.append(f"## {name}\n\n```{'python' if name == 'Pandas' else 'sql'}\n{code}\n```\n")
+    for heading in headings:
+        name = heading.split(", ")[0]
+        body.append(f"## {heading}\n\n```{'python' if name == 'Pandas' else 'sql'}\n{SOLUTIONS[name]}\n```\n")
     body += [f"## {name}\n\nText.\n" for name in ("Dialect Differences", "Traps", "Say It Out Loud", "My Attempts")]
     return "\n".join(body)
 
@@ -88,6 +93,23 @@ class NoteTest(Fixture):
                  "still says TODO": note_text().replace("Pick rows.", "TODO")}
         for expected, text in cases.items():
             _, errors = sp.parse(self.write(text))
+            self.assertTrue(any(expected in e for e in errors), (expected, errors))
+
+    def test_identical_dialects_share_one_heading(self):
+        note, errors = sp.parse(self.write(note_text()))
+        self.assertEqual(errors, [])
+        assert note is not None
+        self.assertEqual({d: note.solutions[d].strip() for d in sp.SOLUTIONS},
+                         {d: code.strip() for d, code in SOLUTIONS.items()})
+
+    def test_dialect_headings_are_checked(self):
+        cases = {"write it once under '## MySQL, PostgreSQL, SQL Server'":
+                 ("MySQL", "PostgreSQL, SQL Server", "Oracle", "Pandas"),
+                 "MySQL is under both": ("MySQL, PostgreSQL, SQL Server", "MySQL, Oracle", "Pandas"),
+                 "in the order MySQL, PostgreSQL, SQL Server, Oracle": ("SQL Server, MySQL, PostgreSQL", "Oracle", "Pandas"),
+                 "missing the section '## Oracle'": ("MySQL, PostgreSQL, SQL Server", "Pandas")}
+        for expected, headings in cases.items():
+            _, errors = sp.parse(self.write(note_text(headings)))
             self.assertTrue(any(expected in e for e in errors), (expected, errors))
 
     def test_the_progress_table_needs_its_markers(self):

@@ -12,6 +12,8 @@ order: any
 <!-- Created by `python tools/new_note.py sql N`. order: any (rows compared as a set) | required (the problem
      fixes the row order). For a DELETE problem add `kind: delete` and `table: Name`; for a CREATE FUNCTION
      problem add `kind: function` and an `argument = N` first line in each tables block.
+     Dialects whose queries are identical share one heading (`## MySQL, PostgreSQL, SQL Server, Oracle`); give a
+     dialect its own heading only when its query differs.
      `python tools/build_index.py --check` enforces the format; `python tools/verify/sql_check.py N` runs it.
      Delete this comment. -->
 
@@ -39,19 +41,7 @@ id
 The idea in 2-4 sentences, clause by clause in the order SQL runs them (FROM/JOIN, WHERE, GROUP BY, HAVING,
 SELECT, ORDER BY).
 
-## MySQL
-
-```sql
-SELECT 1;
-```
-
-## PostgreSQL
-
-```sql
-SELECT 1;
-```
-
-## SQL Server
+## MySQL, PostgreSQL, SQL Server
 
 ```sql
 SELECT 1;

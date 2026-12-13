@@ -41,3 +41,4 @@ __pycache__/
 ### Site build output ###
 /site/
 /site_src/
+/zensical.site.toml

@@ -41,6 +41,34 @@
   color: var(--md-default-fg-color--light);
 }
 
+/* "At a glance" card under a note's header: full width, compact rows, muted labels. */
+.md-typeset .nb-glance .md-typeset__table,
+.md-typeset .nb-glance table:not([class]) {
+  display: table;
+  width: 100%;
+}
+
+.md-typeset .nb-glance table:not([class]) {
+  margin: 0 0 0.4rem;
+  font-size: 0.68rem;
+}
+
+.md-typeset .nb-glance table:not([class]) th,
+.md-typeset .nb-glance table:not([class]) td {
+  min-width: 0;
+  padding: 0.5em 1em;
+}
+
+.md-typeset .nb-glance table:not([class]) th {
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .nb-glance table:not([class]) td:first-child {
+  width: 7.5rem;
+  white-space: nowrap;
+  color: var(--md-default-fg-color--light);
+}
+
 /* SQL examples: input and output tables. */
 .md-typeset .nb-example {
   margin: 0 0 0.6rem;

@@ -78,3 +78,9 @@ def _(h):
     timed_call(lambda: [same.insert(9) for _ in range(100_000)], 2)
     timed_call(lambda: [same.remove(9) for _ in range(100_000)], 2)
     assert same.remove(9) is False and same.insert(9) is True
+    c = opt_ns["RandomizedCollection"]()  # a value's emptied index set is dropped, so space stays O(n)
+    for v in range(1000):
+        c.insert(v)
+        c.remove(v)
+    c.insert(7)
+    assert c.pos == {7: {0}}, len(c.pos)

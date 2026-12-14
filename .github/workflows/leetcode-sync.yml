@@ -1,0 +1,82 @@
+name: leetcode-sync
+
+# Every night at 00:00 India time, `python tools/review.py sync` turns the newest accepted submissions of the
+# LeetCode user saved in tools/review_state.json into drill reviews (status lines, My Attempts, the state file,
+# the README's practice row). The result goes to one pull request from bot/leetcode-sync, which the job keeps
+# adding to until it is merged; merge it whenever convenient. Pushes made with GITHUB_TOKEN start no workflows,
+# so the job starts the required checks on the branch itself. Finally it rebuilds the site, whose Today page
+# lists the next day's problems.
+#
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+on:
+  schedule:
+    - cron: "30 18 * * *" # 18:30 UTC = 00:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: leetcode-sync
+  cancel-in-progress: false
+
+env:
+  BRANCH: bot/leetcode-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Continue the open sync branch, or start one from master
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            git fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" FETCH_HEAD
+            git merge --no-edit origin/master
+          else
+            git checkout -B "$BRANCH"
+          fi
+      - name: Log the new accepted submissions
+        run: python tools/review.py sync --report "$RUNNER_TEMP/sync.md"
+      - name: Commit, push, open the pull request and start its checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat "$RUNNER_TEMP/sync.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing new: leaving the branch as it is."
+            exit 0
+          fi
+          git add -A
+          git commit -q -m "chore(progress): sync accepted LeetCode submissions" -m "$(cat "$RUNNER_TEMP/sync.md")"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base master --head "$BRANCH" \
+              --title "chore(progress): sync accepted LeetCode submissions" \
+              --body "Nightly sync of accepted LeetCode submissions into the drill (\`python tools/review.py sync\`, see \`.github/workflows/leetcode-sync.yml\`). Each commit lists what it logged; the job keeps adding commits until this is merged. Its checks are started by the sync job, because pushes made with GITHUB_TOKEN start no workflows. @coderabbitai ignore"
+          fi
+          for workflow in verify.yml site.yml; do
+            gh workflow run "$workflow" --ref "$BRANCH"
+          done
+
+  refresh-site:
+    needs: sync
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Rebuild the site from master, so the Today page shows the new day
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref master

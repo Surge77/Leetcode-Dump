@@ -45,7 +45,7 @@ jobs:
             git checkout -B "$BRANCH" FETCH_HEAD
             git merge --no-edit origin/master
           else
-            git checkout -B "$BRANCH"
+            git checkout -B "$BRANCH" origin/master
           fi
       - name: Log the new accepted submissions
         run: python tools/review.py sync --report "$RUNNER_TEMP/sync.md"

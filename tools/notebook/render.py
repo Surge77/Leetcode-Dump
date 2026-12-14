@@ -10,6 +10,7 @@ from urllib.parse import quote
 from notebook.model import DIFFICULTIES, REPO, taxonomy
 
 SHEETS_FILE = REPO / "tools" / "sheets.json"
+STATE_FILE = REPO / "tools" / "review_state.json"
 STATS_START, STATS_END = "<!-- generated:stats -->", "<!-- /generated:stats -->"
 STATUS_LABEL = {"solved": "Solved", "review": "Review"}
 SHEET_SHORT = {"NeetCode 150": "N150", "LeetCode Top Interview 150": "TI150",
@@ -123,6 +124,24 @@ def check_count():
     return len(harness.CASES)
 
 
+def practice_summary(path=STATE_FILE):
+    """The README's practice row: the reviews logged in tools/review_state.json (tools/review.py)."""
+    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    entries = state.get("notes", {})
+    reviews = [h for e in entries.values() for h in e["history"]]
+    user = state.get("leetcode", {}).get("user")
+    synced = f"; accepted submissions on [LeetCode](https://leetcode.com/u/{user}/) are logged nightly" if user else ""
+    if not reviews:
+        return "no reviews logged yet" + synced
+    from_leetcode = sum(h.get("source") == "leetcode" for h in reviews)
+    return (f"{plural(len(reviews), 'review')} of {plural(len(entries), 'note')} ({from_leetcode} from LeetCode), "
+            f"the latest on {max(h['date'] for h in reviews)}" + synced)
+
+
+def plural(count, noun):
+    return f"{count} {noun}{'' if count == 1 else 's'}"
+
+
 def render_stats(notes):
     """The README's numbers table, so they can never drift from the repo."""
     counts = {d: sum(1 for n in notes if n.difficulty == d) for d in DIFFICULTIES}
@@ -140,6 +159,7 @@ def render_stats(notes):
         f"| LeetCode notes | {len(notes)} ({counts['Easy']} easy, {counts['Medium']} medium, {counts['Hard']} hard) "
         f"in {folders} pattern folders |",
         f"| Solved / to review | {solved} / {len(notes) - solved} |",
+        f"| Practice log | {practice_summary()} |",
         f"| Sheet coverage | {'; '.join(coverage)} |",
         f"| Infosys mock problems | {len(mocks)} across {tests} timed tests |",
         f"| Automated checks | {check_count()} |",

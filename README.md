@@ -18,6 +18,7 @@ Browsable version: <https://surge77.github.io/Leetcode-Dump/> (rebuilt from `mas
 |---|---|
 | LeetCode notes | 527 (110 easy, 292 medium, 125 hard) in 27 pattern folders |
 | Solved / to review | 89 / 438 |
+| Practice log | no reviews logged yet; accepted submissions on [LeetCode](https://leetcode.com/u/Surge77/) are logged nightly |
 | Sheet coverage | NeetCode 150 150/150; LeetCode Top Interview 150 150/150; Striver A2Z DSA Sheet (LeetCode problems) 232/232; Grind 169 169/169; LeetCode 75 75/75 |
 | Infosys mock problems | 30 across 10 timed tests |
 | Automated checks | 2485 |

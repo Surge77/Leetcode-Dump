@@ -38,8 +38,11 @@ def normalize_grade(grade):
     return grade
 
 
-def schedule(entry, grade, today, solved_before=False, mins=None, why=None):
-    """Return a NEW entry after a review on `today`. `entry` is None for a note's first review."""
+def schedule(entry, grade, today, solved_before=False, mins=None, why=None, source=None):
+    """Return a NEW entry after a review on `today`. `entry` is None for a note's first review.
+
+    `source` names where the review came from when it was not logged by hand ("leetcode": the sync).
+    """
     grade = normalize_grade(grade)
     if entry is None:
         seeded = solved_before
@@ -57,6 +60,8 @@ def schedule(entry, grade, today, solved_before=False, mins=None, why=None):
         record["mins"] = int(mins)
     if why:
         record["why"] = why
+    if source:
+        record["source"] = source
     return {"step": new_step, "streak": streak, "due": (today + timedelta(days=wait)).isoformat(),
             "history": entry["history"] + [record]}
 

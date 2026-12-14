@@ -6,6 +6,7 @@ from drill.schedule import logged_on
 
 REPO = Path(__file__).resolve().parents[2]
 SHEETS_FILE = REPO / "tools" / "sheets.json"
+DEFAULT_PICKS = 3  # problems a day (review.py today, the site's Today page)
 EXAM_WEIGHT = 3  # new problems from exam-heavy topics are drawn this many times as often
 EXAM_FOLDERS = ("DP", "Graph", "Math", "Range_Queries", "Prefix_Sum", "Binary_Search", "Greedy", "Intervals")
 EXAM_TAGS = {"binary-lifting", "meet-in-the-middle", "string-matching", "rolling-hash", "game-theory", "union-find",

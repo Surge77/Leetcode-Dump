@@ -140,6 +140,29 @@ class Solution:
         return [top[c] for c in range(min(top), max(top) + 1)]
 ```
 
+## Code, line by line
+
+Builds on the [Trees & BST template](../Trees/README.md#template) (block C); only the lines that differ from it are explained.
+
+**Optimized solution**
+
+| Line | Why it is written this way |
+|---|---|
+| `if root is None:` | An empty tree has no view. Return early, because `min(top)` on an empty dict would raise an error. The template did not need this because an empty queue was enough. |
+| `top = {}` | Maps a column to the value of its top node. A dict, because columns can be negative, which a list cannot index. |
+| `queue = deque([(root, 0)])` | The queue holds pairs of node and column. The root is column 0. There is no per-level inner loop as in the template: here the BFS order alone is enough, and level boundaries do not matter. |
+| `if col not in top:` | BFS reaches shallower nodes first, so the first node seen in a column is the topmost. Later ones are below it and must not overwrite it. |
+| `queue.append((node.left, col - 1))` | A left child is one column to the left. Left is added before right, so on equal depth the leftmost node reaches a column first. |
+| `return [top[c] for c in range(min(top), max(top) + 1)]` | Each child is one column from its parent, so the columns have no gaps. Walking from the smallest to the largest column lists them left to right without sorting. `+ 1` because `range` excludes its end. |
+
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `seen.append((col, depth, node.data))` | Depth is recorded as well as the column, because DFS order is not depth order: a deeper node can be reached before a shallower one in the same column. |
+| `for col in sorted({c for c, _, _ in seen}):` | The distinct columns, sorted so the view comes out from left to right. |
+| `if c == col and (best is None or depth < best[0]):` | Strictly shallower replaces the current best. On equal depth the first one seen stays, and preorder visits the left one first, which matches BFS. |
+
 ## My Attempts
 
 *One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

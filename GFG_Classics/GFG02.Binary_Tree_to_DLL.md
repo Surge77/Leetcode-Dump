@@ -134,6 +134,30 @@ class Solution:
         return head
 ```
 
+## Code, line by line
+
+Builds on the [Trees & BST template](../Trees/README.md#template) (block D); only the lines that differ from it are explained.
+
+**Optimized solution**
+
+| Line | Why it is written this way |
+|---|---|
+| `head = prev = None` | `prev` is the node visited just before, `head` will be the first node visited. Both are `None` because nothing has been visited yet. |
+| `cur.left = prev` | In the list, `left` means the previous node. Overwriting is safe: the left subtree is already fully visited, so the old `left` pointer is not needed again. |
+| `prev.right = cur` | Completes the link in the other direction, so the pair points at each other. It runs for every node except the first, which has no `prev`. |
+| `head = cur` | With no `prev`, this is the very first visit, which is the leftmost node: the head of the list. It runs once. |
+| `prev = cur` | After linking, this node becomes the previous one for the next visit. Doing it before the links would link a node to itself. |
+| `cur = cur.right` | The template's `node = node.right`. It still holds the original right child, because `cur.right` is only overwritten at the next visit, after the walk has moved into that subtree. |
+| `return head` | The first node visited. An empty tree never sets it, so it returns `None`. |
+
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `nodes.append(node)` | Placed between the two recursive calls, which is what makes it in-order: left subtree, the node, then the right subtree. |
+| `node.left = nodes[i - 1] if i else None` | The first node has no predecessor. Without the `if i`, `nodes[-1]` would wrap around to the last node. |
+| `node.right = nodes[i + 1] if i + 1 < len(nodes) else None` | The last node has no successor, and `nodes[i + 1]` would be out of range. |
+
 ## My Attempts
 
 *One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

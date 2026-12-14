@@ -127,6 +127,30 @@ class Solution:
         return round(total, 6)
 ```
 
+## Code, line by line
+
+No pattern template fits this solution, so every key line is explained.
+
+**Optimized solution**
+
+| Line | Why it is written this way |
+|---|---|
+| `total, room = 0.0, capacity` | `total` is a float because a part of an item is allowed. `room` is the weight that still fits in the bag. |
+| `for i in sorted(range(len(val)), key=lambda i: val[i] / wt[i], reverse=True):` | The best value per unit of weight goes first. Sorting indexes keeps `val` and `wt` paired. The ratio is the key, not the raw value, because weight is what the bag is short of. |
+| `if room == 0:` | The bag is full, so later items add nothing. This also avoids taking 0 weight from every remaining item. |
+| `take = min(wt[i], room)` | The whole item, or just the part that fits. At most one item is ever split, the first one that does not fit whole, and `min` handles both cases with no `if`. |
+| `total += val[i] * take / wt[i]` | The share `take / wt[i]` of the item's value. When the whole item is taken this is exactly `val[i]`. |
+| `room -= take` | Use up that weight. It reaches 0 right after a split item, which stops the loop at the next check. |
+| `return round(total, 6)` | The problem wants six decimals. Rounding only once at the end keeps rounding error from piling up. |
+
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `if weight > capacity:` | Whole items that do not fit cannot be the base of a bag. Only subsets that fit are tried. |
+| `for j in range(n):` | An optimal bag splits at most one item, so try each item outside the subset as the split one. |
+| `part = min(Fraction(1), Fraction(capacity - weight, wt[j]))` | The share of item `j` that fits in the leftover room, at most 1 (the whole item). `Fraction` keeps the comparison exact, with no float error. |
+
 ## My Attempts
 
 *One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

@@ -120,8 +120,9 @@ def cmd_sync(notes, state, args):
     user = args.user or state["leetcode"].get("user")
     if not user:
         raise SystemExit("no LeetCode user yet: run `python tools/review.py sync --user NAME` once")
+    if user != state["leetcode"].get("user"):  # another account: its submissions start a new watermark
+        state["leetcode"] = {"user": user}
     payload = json.loads(Path(args.from_json).read_text(encoding="utf-8")) if args.from_json else leetcode.fetch(user)
-    state["leetcode"]["user"] = user
     actions = leetcode.run(state, notes, payload, lambda number, day, text: log_review(
         notes, state, day, number, "ok", note_text=text, source="leetcode"))
     save_state(state)
@@ -265,7 +266,7 @@ def utf8_stdout():
 def main(argv=None):
     utf8_stdout()  # before parsing: --help prints non-ASCII text
     args = parser().parse_args(argv)
-    notes, state, today = checked_notes(), load_state(), date.today()
+    notes, state, today = checked_notes(), load_state(), leetcode.practice_today()  # the sync's day boundary
     cmd = args.cmd or "today"
     if cmd in ("today", "plan", "quiz"):
         notes = scope(notes, args.sheet, args.topic, company=args.company)

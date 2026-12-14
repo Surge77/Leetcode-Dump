@@ -66,6 +66,17 @@ class TodayPageTest(unittest.TestCase):
             self.assertEqual(merged["notes"], newer["notes"])
             self.assertEqual(today_page.progress(main, Path(tmp) / "missing.json")["notes"], base["notes"])
 
+    def test_a_divergent_pending_history_never_hides_a_newer_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            main, pending = Path(tmp) / "main.json", Path(tmp) / "pending.json"
+            shared = sched.schedule(None, "ok", D1)
+            here, there = st.empty(), st.empty()
+            here["notes"]["1"] = sched.schedule(shared, "fail", date(2026, 12, 18))
+            there["notes"]["1"] = sched.schedule(sched.schedule(shared, "ok", D2), "ok", date(2026, 12, 17))
+            st.save_state(here, main)
+            st.save_state(there, pending)
+            self.assertEqual(today_page.progress(main, pending)["notes"]["1"], here["notes"]["1"])
+
     def test_the_today_page_comes_right_after_the_home_page(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)

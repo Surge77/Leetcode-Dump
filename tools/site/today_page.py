@@ -4,7 +4,7 @@ build_site.py writes it into site_src/ when it stages the site; it is never comm
 sync workflow rebuilds the site, so the page follows the calendar (India Standard Time, like the sync). It
 shows titles, difficulty and LeetCode links only, never a note's folder: naming the pattern is part of the
 exercise. PRACTICE_STATE may name a second state file, the open sync pull request's copy, which already
-holds the newest submissions; each note keeps whichever copy has the longer history.
+holds the newest submissions; a note takes that copy only when its history extends this one's.
 """
 import os
 import random
@@ -34,7 +34,8 @@ def progress(path=STATE_FILE, pending=None):
         other = load_state(Path(pending))
         for key, entry in other["notes"].items():
             mine = state["notes"].get(key)
-            if mine is None or len(entry["history"]) > len(mine["history"]):
+            if mine is None or (len(entry["history"]) > len(mine["history"])
+                                and entry["history"][:len(mine["history"])] == mine["history"]):
                 state["notes"][key] = entry
         state["leetcode"] = {**state["leetcode"], **other["leetcode"]}
     return state

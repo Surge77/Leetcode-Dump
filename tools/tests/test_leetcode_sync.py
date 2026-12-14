@@ -142,6 +142,19 @@ class SyncCommandTest(unittest.TestCase):
             self.assertEqual(st.load_state(saved)["leetcode"], {"user": "me", "last_submission": ts(D2)})
             self.assertIn("LC 1 Two Sum", (Path(tmp) / "report.md").read_text(encoding="utf-8"))
 
+    def test_another_user_starts_without_the_old_watermark(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "answer.json"
+            source.write_text(json.dumps(answer(("7", "big-countries", D1, "mysql"))))
+            state = st.empty()
+            state["leetcode"] = {"user": "old", "last_submission": ts(D2)}
+            args = argparse.Namespace(user="new", from_json=str(source), report=None)
+            with mock.patch.object(review, "save_state", lambda s: None), \
+                    mock.patch.object(review, "write_index", lambda: 0), mock.patch("builtins.print"):
+                review.cmd_sync([], state, args)
+            self.assertEqual(state["leetcode"], {"user": "new", "last_submission": ts(D1)})
+            self.assertEqual([c["problem"] for c in state["cold"]], ["big-countries"])
+
     def test_without_a_user_it_says_how_to_set_one(self):
         args = argparse.Namespace(user=None, from_json=None, report=None)
         with self.assertRaises(SystemExit) as raised:

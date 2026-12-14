@@ -10,6 +10,7 @@ What staging changes, so the same Markdown reads well on GitHub and on the site:
 * Notes get a chip header, warning boxes and literal problem numbers in lists (page_transforms.py); SQL notes get
   engine tabs and real example tables (sql_page.py); assets/ is copied in for the styles they use.
 * zensical.site.toml is zensical.toml plus a nav in numeric and learning order (nav.py).
+* A Today page with the drill's picks for the day is added (today_page.py); it exists only on the site.
 """
 import re
 import shutil
@@ -21,6 +22,7 @@ import nav
 import page_transforms
 import sql_page
 import study_pages
+import today_page
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "site_src"
@@ -131,6 +133,7 @@ def stage(repo=REPO, out=OUT):
 
 def main():
     count = stage()
+    today_page.write(OUT)
     config = nav.write_config(OUT, REPO)
     print(f"staged {count} pages into {OUT.relative_to(REPO)}/; now run `zensical build --clean -f {config.name}`")
     return 0

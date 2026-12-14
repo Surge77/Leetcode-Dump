@@ -13,6 +13,7 @@
     python tools/review.py cold two-sum pass --mins 12 --difficulty Easy --source contest
     python tools/review.py plan --by 2027-01-15 --sheet neetcode
     python tools/review.py stats
+    python tools/review.py sync --user NAME     # accepted LeetCode submissions become reviews
 
 Today's list shows only the title, difficulty and link, never the folder: naming the pattern is half
 the problem. Reviews are spaced 1 → 3 → 7 → 16 → 35 → 75 → 150 → 300 days (see drill/schedule.py).
@@ -21,6 +22,7 @@ rebuilt either way. Solved notes that were never reviewed are drawn too, so old 
 Progress lives in tools/review_state.json — commit it to keep it across machines.
 """
 import argparse
+import json
 import random
 import re
 import sys
@@ -31,13 +33,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from build_index import REPO, checked_notes, write_index  # noqa: E402
-from drill import attempt, blanks, mutate, plan, quiz, stats  # noqa: E402
-from drill.picks import pick, scope  # noqa: E402
+from drill import attempt, blanks, leetcode, mutate, plan, quiz, stats  # noqa: E402
+from drill.picks import DEFAULT_PICKS, pick, scope  # noqa: E402
 from drill.schedule import GRADES, REASON_HELP, REASONS, logged_on, new_status_after, schedule  # noqa: E402
 from drill.sections import link  # noqa: E402
 from drill.state import load_state, save_state  # noqa: E402
 
-DEFAULT_PICKS = 3
 PRACTICE_DIR = REPO / "practice"  # gitignored scratch space for attempts and debug drills
 STATUS_LINE_RE = re.compile(r"^(\*\*Status:\*\* ).*$", re.M)
 ATTEMPTS_RE = re.compile(r"(^## My Attempts\n)(.*?)(?=^## |\Z)", re.M | re.S)
@@ -97,22 +98,39 @@ def cmd_today(notes, state, today, count):
         print(f"  {note.number:>5}  {note.title:<55} {note.difficulty:<6} {tag:<8} {link_of(note)}")
 
 
-def log_review(notes, state, today, number, grade, mins=None, why=None, note_text=None):
+def log_review(notes, state, today, number, grade, mins=None, why=None, note_text=None, source=None):
     note = find(notes, number)
     entries = state["notes"]
     if logged_on(entries.get(str(number)), today):
         raise SystemExit(f"#{number} was already logged today; one review per day "
                          "(two same-day passes would mark it solved without spacing)")
-    entry = schedule(entries.get(str(number)), grade, today, solved_before=note.status == "solved", mins=mins, why=why)
+    entry = schedule(entries.get(str(number)), grade, today, solved_before=note.status == "solved", mins=mins, why=why,
+                     source=source)
     entries[str(number)] = entry
     save_state(state)
     new_status = new_status_after(grade, entry["streak"])
     changed = new_status is not None and set_status(note.path, new_status)
     add_attempt(note.path, attempt_line(today, grade, mins, why, note_text))
-    if changed:
-        write_index()
+    write_index()  # the README's practice row counts every review
     message = f"#{number}: {grade} → streak {entry['streak']}, next review {entry['due']}"
     print(message + (f"; status → {new_status}" if changed else ""))
+
+
+def cmd_sync(notes, state, args):
+    user = args.user or state["leetcode"].get("user")
+    if not user:
+        raise SystemExit("no LeetCode user yet: run `python tools/review.py sync --user NAME` once")
+    if user != state["leetcode"].get("user"):  # another account: its submissions start a new watermark
+        state["leetcode"] = {"user": user}
+    payload = json.loads(Path(args.from_json).read_text(encoding="utf-8")) if args.from_json else leetcode.fetch(user)
+    actions = leetcode.run(state, notes, payload, lambda number, day, text: log_review(
+        notes, state, day, number, "ok", note_text=text, source="leetcode"))
+    save_state(state)
+    write_index()
+    summary = leetcode.report(actions, {n.number: n.title for n in notes}, user)
+    print(summary)
+    if args.report:
+        Path(args.report).write_text(summary + "\n", encoding="utf-8")
 
 
 def cmd_check(notes, state, today, args):
@@ -199,6 +217,10 @@ def parser():
     log.add_argument("--note", help="what tripped you up; added to the note's My Attempts section")
     sub.add_parser("show", help="reveal a note's path").add_argument("number", type=int)
     sub.add_parser("stats", help="progress, weak topics, timing")
+    sy = sub.add_parser("sync", help="log accepted LeetCode submissions as reviews (see drill/leetcode.py)")
+    sy.add_argument("--user", help="LeetCode username, saved in review_state.json for later runs")
+    sy.add_argument("--from-json", help="read a saved API answer instead of calling LeetCode")
+    sy.add_argument("--report", help="also write the Markdown summary to this file")
     pl = scoped("plan", "daily load needed to finish by a date")
     pl.add_argument("--by", required=True, type=date.fromisoformat, help="deadline, YYYY-MM-DD")
     qz = scoped("quiz", "name the pattern from the statement alone")
@@ -244,7 +266,7 @@ def utf8_stdout():
 def main(argv=None):
     utf8_stdout()  # before parsing: --help prints non-ASCII text
     args = parser().parse_args(argv)
-    notes, state, today = checked_notes(), load_state(), date.today()
+    notes, state, today = checked_notes(), load_state(), leetcode.practice_today()  # the sync's day boundary
     cmd = args.cmd or "today"
     if cmd in ("today", "plan", "quiz"):
         notes = scope(notes, args.sheet, args.topic, company=args.company)
@@ -268,6 +290,8 @@ def main(argv=None):
         return cmd_blanks(notes, args)
     elif cmd == "cold":
         cmd_cold(state, today, args)
+    elif cmd == "sync":
+        cmd_sync(notes, state, args)
     return 0
 
 

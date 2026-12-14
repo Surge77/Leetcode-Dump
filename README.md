@@ -1,27 +1,52 @@
 # LeetCode-Dump
 
 [![verify-solutions](https://github.com/Surge77/Leetcode-Dump/actions/workflows/verify.yml/badge.svg)](https://github.com/Surge77/Leetcode-Dump/actions/workflows/verify.yml)
+[![sql-check](https://github.com/Surge77/Leetcode-Dump/actions/workflows/sql-check.yml/badge.svg)](https://github.com/Surge77/Leetcode-Dump/actions/workflows/sql-check.yml)
 
-A tested collection of interview problem notes and the tooling to practise them. Each LeetCode problem has a note
-with a paraphrased statement, the reasoning behind the approach, and two Python solutions: a brute force and an
-optimized one. CI runs both solutions against LeetCode's official examples, checks the optimized one on random
-inputs against the brute force or an independent reference, and times it at the problem's maximum constraints. A spaced-repetition drill schedules reviews and judges your own
-solutions against the same checks.
+Interview problem notes whose code is tested like software. Each LeetCode problem has a note with a paraphrased
+statement, the reasoning behind the approach, and two Python solutions, a brute force and an optimized one, kept
+in the Markdown itself. CI runs both against LeetCode's official examples, compares the optimized one with the
+brute force (or an independent reference) on random inputs, and times it at the problem's maximum constraints.
+A spaced-repetition drill picks each day's problems, judges my own solutions against the same checks, and logs
+my accepted LeetCode submissions every night.
 
 The repository also contains a practice kit for the Infosys Specialist Programmer / Digital Specialist Engineer
-online test and reference pages for the non-coding interview rounds.
+online test, SQL solutions checked on four database engines and in Pandas, and reference pages for the
+non-coding rounds.
 
-Browsable version: <https://surge77.github.io/Leetcode-Dump/> (rebuilt from `master` on every merge).
+Browsable version: <https://surge77.github.io/Leetcode-Dump/>, with today's problems on its
+[Today page](https://surge77.github.io/Leetcode-Dump/today/).
 
 <!-- generated:stats -->
 | | |
 |---|---|
 | LeetCode notes | 527 (110 easy, 292 medium, 125 hard) in 27 pattern folders |
 | Solved / to review | 89 / 438 |
+| Practice log | no reviews logged yet; accepted submissions on [LeetCode](https://leetcode.com/u/Surge77/) are logged nightly |
 | Sheet coverage | NeetCode 150 150/150; LeetCode Top Interview 150 150/150; Striver A2Z DSA Sheet (LeetCode problems) 232/232; Grind 169 169/169; LeetCode 75 75/75 |
 | Infosys mock problems | 30 across 10 timed tests |
 | Automated checks | 2485 |
 <!-- /generated:stats -->
+
+## How the notes are kept correct
+
+| Check | What it does |
+|---|---|
+| Code lives in the notes | `tools/verify/harness.py` loads each note's `python` blocks and runs them, so a note cannot drift away from code that works. The last block is the reference solution. |
+| Official examples | Every solution must reproduce LeetCode's own examples (`tools/verify/official_examples.json`); a brute force skips only the few too large for it. |
+| Random inputs | The optimized solution must agree with the brute force, or with an independent reference, on random inputs. |
+| Time limits | The optimized solution is timed on inputs at the problem's maximum constraints. |
+| Five SQL engines | The `sql-check` workflow runs every SQL note on MySQL, PostgreSQL, SQL Server and Oracle (containers pinned by digest) and its Pandas version. |
+| Generated files | INDEX, SHEETS, TAGS, COMPANIES, every pattern page's problem ladder and the numbers above are generated; CI fails when one is stale or a note breaks the format. |
+| Mock judge | `tools/judge/` scores a stdin/stdout solution to an Infosys mock out of 100 on small and maximum-size tests, as the exam does. |
+
+## Who wrote what
+
+Most notes, the SQL solutions and the `Interview_Prep/` pages were drafted with an AI assistant (Claude) and are
+held to the checks above. A note's **Status** line says whether I have solved the problem myself: `Solved` means I
+have (the notes I wrote before the drill existed, plus any note with two passing reviews in a row), and
+`Needs review` means not yet. My accepted LeetCode submissions are logged as reviews every night, and each one
+adds a dated line to the note's **My Attempts** section.
 
 ## Contents
 
@@ -55,10 +80,16 @@ python tools/review.py                # today's problems
 ## Practice workflow
 
 `tools/review.py` picks three problems a day: due reviews first, then new problems. It shows only the title,
-difficulty and link, because recognising the pattern is part of the exercise.
+difficulty and link, because recognising the pattern is part of the exercise. The site's
+[Today page](https://surge77.github.io/Leetcode-Dump/today/) shows the same list.
 
-1. Solve each problem in a separate file without opening the note.
-2. Judge the file with the note's checks and record the result:
+1. Solve each problem on LeetCode without opening the note. Every night at midnight (India time) the
+   `leetcode-sync` workflow runs `python tools/review.py sync`: each new accepted submission becomes a passing
+   review of its note (one per note per day), and a problem without a note is logged as a cold solve. The
+   result goes to one pull request, `chore(progress): sync accepted LeetCode submissions`, which the workflow
+   keeps adding to until it is merged. To sync by hand, run `python tools/review.py sync` (the first run takes
+   `--user NAME`, which is saved in `tools/review_state.json`).
+2. Or solve it in a separate file, then judge the file with the note's checks and record the result:
 
    ```bash
    python tools/review.py check 322 my_322.py --log --mins 24

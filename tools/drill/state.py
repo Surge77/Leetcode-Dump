@@ -1,7 +1,8 @@
 """The drill's progress file, tools/review_state.json.
 
 It is committed, so progress follows you across machines. One note (or one cold/quiz record) per line
-keeps git diffs and merges readable.
+keeps git diffs and merges readable. "leetcode" holds the LeetCode sync's settings: the username and the
+timestamp of the newest submission already synced (tools/drill/leetcode.py).
 """
 import json
 import os
@@ -13,7 +14,7 @@ LISTS = ("cold", "quiz")
 
 
 def empty():
-    return {"version": VERSION, "notes": {}, "cold": [], "quiz": []}
+    return {"version": VERSION, "leetcode": {}, "notes": {}, "cold": [], "quiz": []}
 
 
 def load_state(path=STATE_FILE):
@@ -53,7 +54,7 @@ def dumps(state):
         return [f' "{name}": {"{" if closing == "}" else "["}', ",\n".join(rows), f" {closing}"]
 
     notes = sorted(state["notes"].items(), key=lambda kv: int(kv[0]))
-    parts = [f' "version": {VERSION}']
+    parts = [f' "version": {VERSION}', f' "leetcode": {json.dumps(state["leetcode"], ensure_ascii=False)}']
     parts.append("\n".join(block("notes", [f'  "{k}": {json.dumps(v, ensure_ascii=False)}' for k, v in notes], "}")))
     for name in LISTS:
         rows = [f"  {json.dumps(r, ensure_ascii=False)}" for r in state[name]]

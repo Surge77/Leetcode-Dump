@@ -1,0 +1,79 @@
+"""The site's Today page (tools/site/today_page.py) and its place in the nav.
+
+    python -m unittest discover -s tools/tests
+"""
+import json
+import random
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "tools"))
+sys.path.insert(0, str(REPO / "tools" / "site"))
+
+import nav  # noqa: E402
+import today_page  # noqa: E402
+from build_index import Note  # noqa: E402
+from drill import picks, schedule as sched, state as st  # noqa: E402
+
+D1, D2 = date(2026, 12, 15), date(2026, 12, 16)
+
+
+class TodayPageTest(unittest.TestCase):
+    def setUp(self):
+        self.notes = [Note(REPO / "DP" / f"{n}.X.md", n, f"P{n}", "Medium", "review", ("dp-1d",), f"p-{n}")
+                      for n in range(1, 8)]
+
+    def test_lists_the_terminal_picks_with_links_and_no_folder(self):
+        state = st.empty()
+        state["notes"]["3"] = sched.schedule(None, "ok", date(2026, 12, 14))
+        state["leetcode"] = {"user": "me"}
+        page = today_page.render(self.notes, state, D1)
+        expected = picks.pick(self.notes, state["notes"], D1, picks.DEFAULT_PICKS, random.Random(D1.toordinal()))
+        self.assertEqual(len(expected), 3)
+        for note in expected:
+            self.assertIn(f"| {note.number} | [P{note.number}](https://leetcode.com/problems/p-{note.number}/) |",
+                          page)
+        self.assertIn("| 3 | [P3](https://leetcode.com/problems/p-3/) | Medium | review, due 2026-12-15 |", page)
+        self.assertIn("Tuesday 15 December 2026", page)
+        self.assertIn("https://leetcode.com/u/me/", page)
+        self.assertNotIn("DP", page, "the folder names the pattern")
+
+    def test_premium_problems_say_how_to_log_them(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "253.Meeting_Rooms_II.md"
+            path.write_text("# 253. Meeting Rooms II\n\n> LeetCode Premium: practise the free copy.\n", encoding="utf-8")
+            premium = Note(path, 253, "Meeting Rooms II", "Medium", "review", (), "meeting-rooms-ii")
+            self.assertEqual(today_page.why(premium, None, D1), "new; Premium, so the sync cannot see it: solve the "
+                             "free copy, then `review.py log 253 ok`")
+            self.assertEqual(today_page.why(self.notes[0], None, D1), "new", "a note file that is not there: no flag")
+
+    def test_the_pending_sync_state_wins_when_it_has_more_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            main, pending = Path(tmp) / "main.json", Path(tmp) / "pending.json"
+            base = st.empty()
+            base["notes"]["1"] = sched.schedule(None, "ok", D1)
+            st.save_state(base, main)
+            newer = json.loads(json.dumps(base))
+            newer["notes"]["1"] = sched.schedule(base["notes"]["1"], "ok", D2)
+            newer["notes"]["2"] = sched.schedule(None, "fail", D2)
+            newer["leetcode"] = {"user": "me", "last_submission": 9}
+            st.save_state(newer, pending)
+            merged = today_page.progress(main, pending)
+            self.assertEqual(merged["notes"], newer["notes"])
+            self.assertEqual(today_page.progress(main, Path(tmp) / "missing.json")["notes"], base["notes"])
+
+    def test_the_today_page_comes_right_after_the_home_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            for name in ("index.md", "today.md", "SHEETS.md"):  # not INDEX.md: Windows folds case
+                (out / name).write_text("# x\n", encoding="utf-8")
+            self.assertEqual(nav.build_nav(out, REPO)[:3], ["index.md", "today.md", "SHEETS.md"])
+
+
+
+if __name__ == "__main__":
+    unittest.main()

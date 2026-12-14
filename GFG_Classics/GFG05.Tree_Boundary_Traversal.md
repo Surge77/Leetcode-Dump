@@ -32,8 +32,8 @@ Return the outline of a binary tree, anticlockwise, as three parts glued togethe
 
 | Step | Idea | Time | Space |
 |---|---|---|---|
-| Brute force | Three recursive helpers: left edge, leaves, right edge (recursion returns the right edge bottom-up). | O(n) | O(h) call stack |
-| Optimal | The same three parts: both edges as plain loops, leaves with an explicit stack, so a 10^5-deep tree cannot hit Python's recursion limit. | O(n) | O(h) |
+| Brute force | Three recursive helpers: left edge, leaves, right edge (recursion returns the right edge bottom-up). | O(n²) worst case: on a chain each level copies the list built below it | O(n) |
+| Optimal | The same three parts: both edges as plain loops, leaves with an explicit stack, so a 10^5-deep tree cannot hit Python's recursion limit. | O(n) | O(h) for the stack, plus the O(n) lists that form the answer |
 
 The problem is a definition to implement, so there is no middle rung.
 

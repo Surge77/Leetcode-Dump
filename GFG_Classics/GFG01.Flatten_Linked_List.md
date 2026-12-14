@@ -78,7 +78,7 @@ Chains `[5, 7, 8, 30]`, `[10]`, `[19, 22, 50]`, `[28]`:
 
 * Heap instead of pairs? → Push every head, pop the smallest, push its `bottom`: O(N log n) time and O(n) space, and the same idea as [23. Merge k Sorted Lists](../Divide_and_Conquer/23.Merge_k_Sorted_Lists.md).
 * Flatten recursively (merge `head` with the flattened rest)? → Short, but it recurses `n` deep, which passes Python's default limit at `n = 10^4`, and it is the quadratic fold.
-* Return the result through `next` instead? → Swap the pointer name in `merge`; nothing else changes.
+* Return the result through `next` instead? → Swap the pointer name in `merge`, and also relink the paths that never reach `merge`: a list with a single chain, and the odd chain carried to the next round, still hang off `bottom`, so walk the final chain once and copy each `bottom` into `next`.
 
 ## Related
 

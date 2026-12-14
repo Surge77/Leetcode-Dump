@@ -32,9 +32,9 @@ An undirected graph has `V` vertices numbered `0..V-1`, given as an adjacency li
 
 | Step | Idea | Time | Space |
 |---|---|---|---|
-| Brute force | Try all `m^V` assignments and test every edge. | O(m^V · E) | O(V) |
-| Better | Backtracking: colour vertices in order and skip colours used by already coloured neighbours, so a bad prefix dies early. | O(V · m^V) | O(V) |
-| Optimal | The same, but vertex `u` may open at most one new colour (`1..used + 1`), because colours are interchangeable. | O(V · Bell(V)) | O(V) |
+| Brute force | Try all `m^V` assignments and test every edge. | O(m^V · E) | O(V + E) for the edge list |
+| Better | Backtracking: colour vertices in order and skip colours used by already coloured neighbours, so a bad prefix dies early. | O(V · m^V) | O(V + E) for the adjacency lists |
+| Optimal | The same, but vertex `u` may open at most one new colour (`1..used + 1`), because colours are interchangeable. | O(V · Bell(V)) | O(V + E) for the adjacency lists |
 
 `Bell(10) = 115975`, so for `V ≤ 10` the pruned search is small however large `m` is.
 

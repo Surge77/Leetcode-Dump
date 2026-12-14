@@ -122,6 +122,27 @@ class Solution:
         return count
 ```
 
+## Code, line by line
+
+Builds on the [Prefix Sum & Difference Arrays template](../Prefix_Sum/README.md#template) (block B); only the lines that differ from it are explained.
+
+**Optimized solution**
+
+| Line | Why it is written this way |
+|---|---|
+| `seen = {0: 1}` | The template's lines 1 and 2 together: a plain dict that starts with the empty prefix, whose XOR is 0, counted once. Without it, subarrays starting at index 0 are never counted. A plain dict means reads use `.get(..., 0)`. |
+| `prefix ^= x` | `^` replaces `+` as the running combine. `prefix` is the XOR of everything seen so far. |
+| `count += seen.get(prefix ^ k, 0)` | The key line, with `^` in place of subtraction. A subarray ending here has XOR `k` when `prefix ^ earlier == k`. XOR undoes itself, so that means `earlier == prefix ^ k`. `.get(..., 0)` because a missing key means zero earlier prefixes. |
+| `seen[prefix] = seen.get(prefix, 0) + 1` | Stored after counting. Storing first would let this prefix pair with itself, which counts an empty subarray when `k = 0`. |
+
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `acc = 0` | A fresh XOR for every start index `i`. |
+| `for j in range(i, len(arr)):` | `j` starts at `i`, not `i + 1`, because the single element `arr[i]` is a subarray. |
+| `acc ^= arr[j]` | Extend the subarray by one element. A running XOR makes each extension O(1) instead of recomputing from `i`. |
+
 ## My Attempts
 
 *One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

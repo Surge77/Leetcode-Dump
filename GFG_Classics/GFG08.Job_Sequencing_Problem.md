@@ -80,7 +80,7 @@ The answer is `[3, 100]`.
 
 * The classic version that returns the schedule? → Record the job id in the slot you take, then read the slots in order.
 * A heap instead of union-find? → Sort by deadline, push each profit onto a min-heap, and pop the smallest whenever the heap is larger than the current deadline: `O(n log n)`.
-* Jobs that take different times? → The matroid argument breaks; that is [630. Course Schedule III](../Greedy/630.Course_Schedule_III.md), which uses a max-heap and swaps out the longest job.
+* Jobs that take different times? → The matroid argument breaks. [630. Course Schedule III](../Greedy/630.Course_Schedule_III.md) handles durations with a max-heap that swaps out the longest job, but it maximises how many jobs fit, not their profit: with `(time, deadline, profit)` jobs `(2, 2, 100)`, `(1, 2, 1)`, `(1, 2, 1)` that eviction keeps profit 2 instead of 100. With profits it is a knapsack-style DP over time, jobs sorted by deadline.
 * Jobs with start and end times, weighted? → [1235. Maximum Profit in Job Scheduling](../DP/1235.Maximum_Profit_in_Job_Scheduling.md), a DP with binary search.
 
 ## Related

@@ -9,7 +9,8 @@ and asks one of:
 * return: the method is about to return. What does it return?
 Questions are spread over the run: the run is cut into equal parts, which take turns preferring a value and a
 branch question, and each part gets its best moment of that kind: a test that turns out differently from the
-last time it ran (the loop finally shrinks) beats one that repeats, and the first run of a line beats a repeat. Options are display text, formatted as trace-draw.js formats values.
+last time it ran (the loop finally shrinks) beats one that repeats, and the first run of a line beats a repeat.
+Options are display text, formatted as trace-draw.js formats values.
 """
 import ast
 import math
@@ -175,7 +176,8 @@ def branch_question(code, node, at, steps, all_states):
         return None  # while True:
     taken = steps[at + 1]["l"] == body
     options, answer = ordered(["True", "False"], "True" if taken else "False")
-    return {"at": at, "kind": "branch", "loop": isinstance(node, ast.While), "expr": ast.get_source_segment(code, node.test),
+    return {"at": at, "kind": "branch", "loop": isinstance(node, ast.While),
+            "expr": ast.get_source_segment(code, node.test),
             "uses": list(dict.fromkeys(uses)), "options": options, "answer": answer, "taken": taken}
 
 

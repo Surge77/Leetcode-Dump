@@ -1,0 +1,56 @@
+/* Call tree (tools/site/assets/javascripts/trace-tree.js) under a note's Dry Run heading. The box and the
+   controls reuse the pointer animation's styles (trace.css). */
+
+.md-typeset .nb-calls {
+  margin: 0.8rem 0 1.4rem;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  font-size: 0.68rem;
+  overflow: hidden;
+}
+
+.md-typeset .nb-calls [hidden] { display: none !important; }
+.md-typeset .nb-calls:focus-visible { outline: 0.1rem solid var(--md-accent-fg-color); outline-offset: 0.1rem; }
+.md-typeset .nb-calls .nb-trace__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset .nb-ct__tabs { display: flex; gap: 0.35rem; padding: 0.45rem 0.8rem 0; }
+.md-typeset .nb-ct__tabs:empty { display: none; }
+.md-typeset .nb-ct__tab[aria-pressed="true"] { border-color: var(--md-accent-fg-color); font-weight: 700; }
+.md-typeset .nb-ct__scroll { padding: 0.5rem 0.8rem 0; overflow-x: auto; }
+.md-typeset .nb-ct__svg { display: block; max-width: none; }
+
+.md-typeset .nb-ct__edge { stroke: var(--md-default-fg-color--lighter); stroke-width: 1.2; }
+
+.md-typeset .nb-ct__node rect {
+  fill: var(--md-default-bg-color);
+  stroke: var(--md-default-fg-color--lighter);
+  stroke-width: 1.2;
+}
+
+.md-typeset .nb-ct__node--open rect {
+  fill: var(--md-accent-fg-color--transparent);
+  stroke: var(--md-accent-fg-color);
+  stroke-width: 2;
+}
+
+.md-typeset .nb-ct__node--now rect { stroke: var(--md-accent-fg-color); stroke-width: 3; }
+.md-typeset .nb-ct__node--repeat rect { stroke: #e8590c; stroke-dasharray: 4 3; }
+.md-typeset .nb-ct__node--hit rect { fill: var(--md-default-fg-color--lightest); stroke-dasharray: 2 2; }
+.md-typeset .nb-ct__node--hit text { fill: var(--md-default-fg-color--light); }
+[data-md-color-scheme="slate"] .md-typeset .nb-ct__node--repeat rect { stroke: #ff922b; }
+
+.md-typeset .nb-ct__args { font-family: var(--md-code-font-family); font-size: 9px; fill: var(--md-default-fg-color); }
+.md-typeset .nb-ct__ret { font-family: var(--md-code-font-family); font-size: 10px; font-weight: 700; fill: var(--md-accent-fg-color); }
+
+.md-typeset .nb-ct__say { min-height: 1.4em; margin: 0.4rem 0.8rem; }
+.md-typeset .nb-ct__note,
+.md-typeset .nb-ct__legend { margin: 0 0.8rem 0.5rem; color: var(--md-default-fg-color--light); }
+.md-typeset .nb-calls .nb-trace__bar { border-top: 0.05rem solid var(--md-default-fg-color--lightest); }

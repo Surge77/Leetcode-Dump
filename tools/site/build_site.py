@@ -15,10 +15,13 @@ What staging changes, so the same Markdown reads well on GitHub and on the site:
 * Notes whose solution has arrays, a linked list or a lo/hi pair to draw get a pointer animation under their
   Dry Run heading (trace_page.py, recorded by trace_run.py), with a quiz mode (trace_quiz.py); a note with
   nothing to draw still gets the player, code and variables only, when its run makes a quiz.
+* Notes whose brute force or optimized solution recurses get a call tree under Dry Run too (tree_page.py,
+  recorded by tree_run.py).
 * Notes whose brute force and optimized solutions both run on that input get "Brute force vs optimized" at the
   end of their Approach Ladder: steps on the input, and time as n doubles (race_page.py, race_run.py,
   race_pool.py).
 """
+import json
 import re
 import shutil
 import sys
@@ -34,6 +37,7 @@ import sql_page
 import study_pages
 import today_page
 import trace_page
+import tree_page
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "site_src"
@@ -111,16 +115,17 @@ def pattern_cards():
     return out
 
 
-def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None):
-    """A page's Markdown as the site shows it; `trace` is the note's pointer animation and `race` its brute force
-    vs optimized measurements, if it has them."""
+def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=None):
+    """A page's Markdown as the site shows it; `trace` is the note's pointer animation, `race` its brute force
+    vs optimized measurements and `calls` its call tree, if it has them."""
     codes = race_page.solution_codes(text)  # before the solutions become tabs
     text = rewrite_links(text, rel, staged, repo)
     if sql_page.is_sql_note(rel):
         text = page_transforms.transform(sql_page.transform(add_difficulty_tag(text, ["sql"])))
     else:
         text = page_transforms.transform(add_difficulty_tag(text))
-    text = trace_page.inject(study_pages.code_annotations(study_pages.solution_tabs(text)), trace)
+    text = tree_page.inject(study_pages.code_annotations(study_pages.solution_tabs(text)), calls)
+    text = trace_page.inject(text, trace)  # under the heading, so above the call tree
     text = race_page.inject(text, race, codes)
     if rel == Path("README.md"):
         text = study_pages.dashboard(text, list(cards))
@@ -136,11 +141,13 @@ def stage(repo=REPO, out=OUT):
     staged = {p.relative_to(repo) for p in files}
     cards = pattern_cards() if repo == REPO else []
     traces = trace_page.all_traces(repo) if repo == REPO else {}
+    trees = tree_page.all_trees(repo, json.loads(trace_page.EXAMPLES.read_text(encoding="utf-8"))) \
+        if repo == REPO else {}
     races = race_pool.all_races(repo) if repo == REPO else {}
     for path in files:
         rel = path.relative_to(repo)
         text = render(path.read_text(encoding="utf-8").replace("\r\n", "\n"), rel, staged, repo, cards,
-                      traces.get(rel), races.get(rel))
+                      traces.get(rel), races.get(rel), trees.get(rel))
         dest = out / staged_name(rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8", newline="\n")

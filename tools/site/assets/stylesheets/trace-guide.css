@@ -1,0 +1,45 @@
+/* Guidance in the Dry Run players (trace.js, trace-tree.js, trace-help.js): the main Play button, the "What
+   just happened" line, the "How to read this" key, and the label over a note's written dry run. */
+
+/* The main action stands out: Play. */
+.md-typeset .nb-tb--main {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-bg-color);
+  background-color: var(--md-accent-fg-color);
+  font-weight: 700;
+}
+
+/* "What just happened": the last line's effect in words, between the drawing and the controls. */
+.md-typeset .nb-trace__say {
+  min-height: 1.5em;
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border-top: 0.05rem solid var(--nb-trace-line);
+  font-size: 0.66rem;
+  background-color: var(--md-code-bg-color);
+}
+
+/* "How to read this" (trace-help.js). */
+.md-typeset .nb-trace__help-btn { min-width: 1.6rem; font-weight: 700; }
+.md-typeset .nb-trace__help {
+  padding: 0.5rem 0.8rem 0.6rem;
+  border-bottom: 0.05rem solid var(--nb-trace-line);
+  background-color: var(--md-accent-fg-color--transparent);
+}
+.md-typeset .nb-trace__help-title { margin: 0 0 0.3rem; font-weight: 700; }
+.md-typeset .nb-trace__help dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.2rem 1rem;
+  margin: 0 0 0.5rem;
+}
+.md-typeset .nb-trace__help dl > div { display: flex; gap: 0.4rem; }
+.md-typeset .nb-trace__help dt { flex: none; font-weight: 700; }
+.md-typeset .nb-trace__help dd { margin: 0; color: var(--md-default-fg-color--light); }
+
+/* Over the note's own dry run table, when a player sits above it (tools/site/trace_page.py). */
+.md-typeset .nb-written {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+}

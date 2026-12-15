@@ -125,7 +125,7 @@ def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=
     else:
         text = page_transforms.transform(add_difficulty_tag(text))
     text = tree_page.inject(study_pages.code_annotations(study_pages.solution_tabs(text)), calls)
-    text = trace_page.inject(text, trace)  # under the heading, so above the call tree
+    text = trace_page.label_written(trace_page.inject(text, trace))  # under the heading, so above the call tree
     text = race_page.inject(text, race, codes)
     if rel == Path("README.md"):
         text = study_pages.dashboard(text, list(cards))

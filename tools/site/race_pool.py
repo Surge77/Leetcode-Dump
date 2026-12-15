@@ -2,21 +2,35 @@
 
 Each worker takes one note at a time and sends back every part race_run.race_note yields as it comes. A note
 still running after NOTE_SECONDS (a solution stuck inside C code, where a step limit cannot stop it) has its
-worker killed and replaced; the parts it sent are kept.
+worker killed and replaced; the parts it sent are kept. On Linux a worker may use at most WORKER_MEMORY bytes, so
+a brute force building every permutation inside a built-in fails with MemoryError at once instead of filling the
+machine's memory (which stalled the CI runner). After TOTAL_SECONDS every note still waiting is skipped, so the
+site build can never hang here.
 """
 import json
 import multiprocessing
 import os
+import sys
 import time
 from multiprocessing.connection import wait
 
 import race_run
 
-NOTE_SECONDS = 20.0
+NOTE_SECONDS = 10.0
+TOTAL_SECONDS = 600.0
+WORKER_MEMORY = 1_500_000_000
+
+
+def limit_memory():
+    if sys.platform == "win32":  # no resource module
+        return
+    import resource
+    resource.setrlimit(resource.RLIMIT_AS, (WORKER_MEMORY, WORKER_MEMORY))
 
 
 def serve(conn):
     """Worker loop: receive (key, path, entry), send (key, part) for each part, then (key, None)."""
+    limit_memory()
     while True:
         task = conn.recv()
         if task is None:
@@ -40,13 +54,14 @@ class Worker:
         self.conn.send(task)
 
 
-def run_all(tasks, jobs=None, note_seconds=NOTE_SECONDS):
+def run_all(tasks, jobs=None, note_seconds=NOTE_SECONDS, total_seconds=TOTAL_SECONDS):
     """{key: race} for [(key, note path, example entry)], run in `jobs` worker processes."""
     ctx = multiprocessing.get_context("spawn")
     pending, results = list(tasks), {}
     jobs = jobs or max(1, (os.cpu_count() or 2) // 2)  # one per core, not per hyperthread: steadier timings
     workers = [Worker(ctx) for _ in range(min(len(pending), jobs))]
-    while pending or any(w.key for w in workers):
+    deadline = time.monotonic() + total_seconds
+    while (pending or any(w.key for w in workers)) and time.monotonic() < deadline:
         for w in workers:
             if w.key is None and pending:
                 w.give(pending.pop(0))
@@ -55,7 +70,7 @@ def run_all(tasks, jobs=None, note_seconds=NOTE_SECONDS):
             w = busy[id(ready)]
             try:
                 key, part = w.conn.recv()
-            except EOFError:  # the worker died: keep what it sent
+            except (EOFError, OSError):  # the worker died: keep what it sent
                 key, part = w.key, None
                 workers[workers.index(w)] = w = Worker(ctx)
             if part is None:
@@ -67,6 +82,9 @@ def run_all(tasks, jobs=None, note_seconds=NOTE_SECONDS):
                 w.proc.kill()
                 workers[k] = Worker(ctx)
     for w in workers:
+        if w.key:  # still busy at the deadline
+            w.proc.kill()
+            continue
         try:
             w.conn.send(None)
         except OSError:  # it died after its last note

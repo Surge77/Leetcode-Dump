@@ -179,6 +179,28 @@ class Solution:
         self.assertIn("same", out["2"])
 
 
+    def test_the_whole_run_stops_at_its_deadline(self):
+        stuck = ('class Solution:\n    def longestOnes(self, nums, k):\n'
+                 '        return sum(__import__("itertools").repeat(1, 10 ** 15))\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = write_note(tmp, brute=stuck)
+            start = time.monotonic()
+            out = race_pool.run_all([("1", str(bad), None), ("2", str(bad), None)], jobs=1, note_seconds=60,
+                                    total_seconds=3)
+        self.assertLess(time.monotonic() - start, 30)
+        self.assertEqual(out, {})
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "memory limits are set on Linux only")
+    def test_a_worker_cannot_fill_the_memory(self):
+        hog = 'class Solution:\n    def longestOnes(self, nums, k):\n        return len(bytearray(4 * 10 ** 9))\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = write_note(tmp, brute=hog)
+            start = time.monotonic()
+            out = race_pool.run_all([("1", str(bad), None)], jobs=1, note_seconds=60)
+        self.assertLess(time.monotonic() - start, 30)  # MemoryError at once, not a 60 s kill
+        self.assertNotIn("1", out)  # the brute force failed on the note's own input
+
+
 class PageTest(unittest.TestCase):
     def test_hidden_loops_are_named_and_scalar_max_is_not_one(self):
         code = "class S:\n    def f(self, a, k):\n        b = max(a[0:k])\n        c = max(b, 1)\n" \

@@ -7,7 +7,8 @@
  * Each step holds only the variables that changed; the full state of every step is rebuilt once here.
  * A run with questions (data.quiz) gets a "Quiz me" button: trace-quiz.js stops the player on each one.
  * "Full code" stacks the code above the drawing at full width, with no scrolling inside it; the choice is
- * remembered for every note (localStorage).
+ * remembered for every note (localStorage). Under the drawing, "What just happened" says in words what the last
+ * line did (data.say, from tools/site/trace_say.py); "?" opens the key to the drawing (trace-help.js).
  */
 (function () {
   "use strict";
@@ -61,6 +62,15 @@
     return { root: pre, rows: rows };
   }
 
+  /* "What just happened" text with `code` spans, built as nodes (no HTML parsing of recorded values). */
+  function sayInto(node, lead, text) {
+    node.textContent = "";
+    if (lead) node.appendChild(D.el("strong", null, lead));
+    text.split("`").forEach(function (part, i) {
+      if (part) node.appendChild(i % 2 ? D.el("code", null, part) : document.createTextNode(part));
+    });
+  }
+
   function button(label, text) {
     var b = D.el("button", "nb-tb", text);
     b.type = "button";
@@ -83,7 +93,7 @@
       return new D.ArrayView(spec, k * 2);
     });
 
-    var Q = window.NBTraceQuiz, quiz = null;
+    var Q = window.NBTraceQuiz, quiz = null, H = window.NBTraceHelp;
     var head = D.el("div", "nb-trace__head");
     var wide = D.el("button", "nb-tb nb-trace__wide", "Full code");
     wide.type = "button";
@@ -104,8 +114,11 @@
     body.appendChild(stage);
 
     var bar = D.el("div", "nb-trace__bar");
-    var restart = button("Restart (Home)", "⏮"), back = button("Back (Left arrow)", "◀");
-    var play = button("Play (Space)", "▶"), fwd = button("Forward (Right arrow)", "▶│");
+    var restart = button("Restart (Home)", "⏮ Restart"), back = button("Back (Left arrow)", "◀ Back");
+    var play = button("Play (Space)", "▶ Play"), fwd = button("Forward (Right arrow)", "Next ▶");
+    play.classList.add("nb-tb--main");
+    var say = D.el("p", "nb-trace__say");
+    say.setAttribute("aria-live", "polite");
     var scrub = D.el("input", "nb-trace__scrub");
     scrub.type = "range";
     scrub.min = "0";
@@ -115,6 +128,8 @@
     var speed = button("Speed", "1×");
     [restart, back, play, fwd, scrub, label, speed].forEach(function (n) { bar.appendChild(n); });
     head.appendChild(wide);
+    var help = H ? H.create(data, D.el) : null;
+    if (help) head.appendChild(help.button);
     function setWide(on) {
       box.classList.toggle("nb-trace--wide", on);
       wide.setAttribute("aria-pressed", on ? "true" : "false");
@@ -137,7 +152,8 @@
     box.tabIndex = 0;
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", "Animated run of the optimized solution");
-    [head, body].concat(quiz ? [quiz.panel, bar, quiz.live] : [bar]).forEach(function (n) { box.appendChild(n); });
+    [head].concat(help ? [help.panel] : [], [body, say], quiz ? [quiz.panel, bar, quiz.live] : [bar])
+      .forEach(function (n) { box.appendChild(n); });
 
     var at = 0, timer = null, rate = 1;
 
@@ -159,7 +175,11 @@
       result.hidden = !state.done;
       result.textContent = state.done ? "Returns " + D.fmt(data.returned, state.nodes) : "";
       scrub.value = String(at);
-      label.textContent = state.done ? "Done" : "Step " + (at + 1) + " of " + (all.length - 1) + " · line " + state.line;
+      label.textContent = state.done ? "Done" : at === 0 ? "Ready · " + (all.length - 1) + " steps"
+        : "Step " + (at + 1) + " of " + (all.length - 1) + " · line " + state.line;
+      if (at === 0) sayInto(say, "Start here: ", "press ▶ Play or Next to run the code one line at a time. " +
+        "The highlighted line is the one that runs next.");
+      else sayInto(say, "What just happened: ", (data.say || [])[at] || "line " + all[at - 1].line + " ran.");
       back.disabled = restart.disabled = at === 0;
       fwd.disabled = at === all.length - 1;
       if (at === all.length - 1) stop();
@@ -171,13 +191,13 @@
     function stop() {
       if (timer) clearInterval(timer);
       timer = null;
-      play.textContent = "▶";
+      play.textContent = "▶ Play";
       play.setAttribute("aria-label", "Play (Space)");
     }
 
     function start() {
       if (at === all.length - 1) go(0);
-      play.textContent = "❚❚";
+      play.textContent = "❚❚ Pause";
       play.setAttribute("aria-label", "Pause (Space)");
       timer = setInterval(function () {
         if (!document.body.contains(box)) return stop();

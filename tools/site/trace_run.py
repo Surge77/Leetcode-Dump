@@ -20,6 +20,7 @@ from pathlib import Path
 
 import trace_code
 import trace_quiz
+import trace_say
 
 VERIFY = Path(__file__).resolve().parents[1] / "verify"
 if str(VERIFY) not in sys.path:
@@ -218,4 +219,5 @@ def trace_note(path, entry):
             "views": views, "steps": steps, "returned": returned}
     if quiz:
         data["quiz"] = quiz
+    data["say"] = trace_say.narrate(code, func, steps, returned)
     return data

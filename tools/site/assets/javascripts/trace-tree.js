@@ -29,7 +29,8 @@
 
   /* What the step did, in words: "fib(n=3) returns 2". */
   function describe(tree, events, k) {
-    if (k === 0) return "Press Play or Right arrow to make the first call.";
+    if (k === 0) return "Press ▶ Play or Next to make the first call. Each box is one call; its value appears " +
+      "under it when the call returns.";
     var e = events[k - 1], node = tree.nodes[e[1]], call = tree.name + "(" + node.args + ")";
     if (e[0] === "c") return "Call " + call + (node.parent === null ? "" : ", from " + tree.name + "(" +
       tree.nodes[node.parent].args + ")") + ".";
@@ -91,8 +92,9 @@
     say.setAttribute("aria-live", "polite");
     scroll.appendChild(pic.root);
     var bar = el("div", "nb-trace__bar");
-    var restart = button("Restart (Home)", "⏮"), back = button("Back (Left arrow)", "◀");
-    var play = button("Play (Space)", "▶"), fwd = button("Forward (Right arrow)", "▶│");
+    var restart = button("Restart (Home)", "⏮ Restart"), back = button("Back (Left arrow)", "◀ Back");
+    var play = button("Play (Space)", "▶ Play"), fwd = button("Forward (Right arrow)", "Next ▶");
+    play.classList.add("nb-tb--main");
     var scrub = el("input", "nb-trace__scrub"), label = el("span", "nb-trace__label");
     scrub.type = "range";
     scrub.min = "0";
@@ -131,10 +133,10 @@
       if (k === tree.events.length) stop();
     }
     function go(n) { k = Math.max(0, Math.min(tree.events.length, n)); render(); }
-    function stop() { if (timer) clearInterval(timer); timer = null; play.textContent = "▶"; }
+    function stop() { if (timer) clearInterval(timer); timer = null; play.textContent = "▶ Play"; }
     function start() {
       if (k === tree.events.length) go(0);
-      play.textContent = "❚❚";
+      play.textContent = "❚❚ Pause";
       timer = setInterval(function () { if (!document.body.contains(holder)) return stop(); go(k + 1); }, 700);
     }
     restart.addEventListener("click", function () { stop(); go(0); });

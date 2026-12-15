@@ -36,6 +36,23 @@ def inject(text, data):
     return text
 
 
+WRITTEN = ('<p class="nb-written">Below, the dry run written out by hand as a table. '
+           '<strong>Step through</strong> shows it one row at a time.</p>')
+
+
+def label_written(text):
+    """A line over the note's own dry run table when a player sits above it, so the two read as one section."""
+    lines = text.split("\n")
+    for heading, start, end in section_spans(lines):
+        if heading != "Dry Run":
+            continue
+        players = ('<div class="nb-trace"', '<div class="nb-calls"')
+        boxes = [k for k in range(start, end) if lines[k].startswith(players)]
+        if boxes and any(line.startswith("|") for line in lines[boxes[-1]:end]):
+            return "\n".join(lines[:boxes[-1] + 1] + ["", WRITTEN] + lines[boxes[-1] + 1:])
+    return text
+
+
 def all_traces(repo):
     """{note path relative to `repo`: animation data} for every LeetCode note that gets one."""
     from notebook.model import load_notes

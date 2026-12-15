@@ -55,6 +55,20 @@
   .md-typeset .nb-tc { order: 2; max-height: 14rem; }
 }
 
+/* Full code: the code on top at full width, its lines wrapped, nothing scrolled inside it. */
+.md-typeset .nb-trace__wide { margin-left: auto; }
+.md-typeset .nb-trace__head .nb-trace__wide + .nb-quiz-toggle { margin-left: 0; }
+.md-typeset .nb-trace__wide[aria-pressed="true"] { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
+.md-typeset .nb-trace--wide .nb-trace__body { grid-template-columns: minmax(0, 1fr); }
+.md-typeset .nb-trace--wide .nb-tc {
+  order: 0;
+  max-height: none;
+  border-right: 0;
+  border-bottom: 0.05rem solid var(--nb-trace-line);
+  overflow: visible;
+}
+.md-typeset .nb-trace--wide .nb-tc__line { white-space: pre-wrap; padding-left: 2.6rem; text-indent: -2.6rem; }
+
 /* Code panel: the next line to run is highlighted. */
 .md-typeset .nb-tc {
   position: relative;

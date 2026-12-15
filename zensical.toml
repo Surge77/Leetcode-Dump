@@ -17,10 +17,11 @@ extra_css = ["stylesheets/extra.css", "stylesheets/trace.css", "stylesheets/trac
   "stylesheets/trace-quiz.css", "stylesheets/trace-tree.css", "stylesheets/race.css", "stylesheets/metro.css"]
 # Practice mode, the dry-run stepper and sortable problem lists (tools/site/assets/javascripts/study.js); the
 # pointer animation (trace-draw.js and trace-nodes.js draw, trace-quiz.js asks, trace.js plays; in that
-# order); the call tree (trace-tree.js); the metro map.
+# order); the call tree (trace-tree.js); the Visuals switch that folds them (visuals.js, after them);
+# the metro map.
 extra_javascript = ["javascripts/study.js", "javascripts/trace-draw.js", "javascripts/trace-nodes.js",
   "javascripts/trace-quiz.js", "javascripts/trace.js",
-  "javascripts/trace-tree.js", "javascripts/metro.js"]
+  "javascripts/trace-tree.js", "javascripts/visuals.js", "javascripts/metro.js"]
 
 [project.theme]
 language = "en"

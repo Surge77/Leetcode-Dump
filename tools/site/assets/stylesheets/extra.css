@@ -249,3 +249,23 @@
 .md-typeset .nb-edit a {
   color: var(--md-default-fg-color--light);
 }
+
+/* Visuals switch (javascripts/visuals.js): a folded player or box is replaced by a one-line bar. */
+.md-typeset .nb-folded { display: none !important; }
+
+.md-typeset .nb-fold {
+  display: block;
+  width: 100%;
+  margin: 0.6rem 0;
+  padding: 0.35rem 0.8rem;
+  border: 0.05rem dashed var(--md-default-fg-color--lighter);
+  border-radius: 0.4rem;
+  font-size: 0.66rem;
+  text-align: left;
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+}
+
+.md-typeset .nb-fold:hover,
+.md-typeset .nb-fold:focus-visible { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
+.md-typeset .nb-fold[hidden] { display: none; }

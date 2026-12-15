@@ -176,6 +176,7 @@
       tabs.appendChild(t);
     });
     box.addEventListener("keydown", function (event) {
+      if (event.target.tagName === "BUTTON" && (event.key === " " || event.key === "Enter")) return;  /* press it */
       if (event.target.tagName === "INPUT" && event.key !== " ") return;
       var b = current && current.keys[event.key];
       if (b) { b.click(); event.preventDefault(); }

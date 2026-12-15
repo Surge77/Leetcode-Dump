@@ -74,9 +74,12 @@ def goes_wrong(path, entry, bug):
 
 
 def same(a, b):
+    """Equal answers. Only a list of lists (groups, such as triplets) may come in another order; a flat list is
+    positional ([row, column], [first, last]) and must match as it is."""
     if isinstance(a, dict) and "stop" in a or isinstance(b, dict) and "stop" in b:
         return False
-    return a == b or race_run.unordered(a) == race_run.unordered(b)
+    grouped = isinstance(a, list) and a and all(isinstance(x, list) for x in a)
+    return a == b or bool(grouped) and race_run.unordered(a) == race_run.unordered(b)
 
 
 def candidates(note, entry, params, seed):

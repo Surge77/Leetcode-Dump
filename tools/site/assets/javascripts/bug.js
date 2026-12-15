@@ -96,18 +96,19 @@
         [name, x, y].forEach(function (t) { row.appendChild(D.el("td", null, t)); });
         table.appendChild(row);
       });
-      if (k === bug.split) {
+      if (k === last) {
+        sayInto(banner, bug.split === last ? "They differ only in the answer. " : "Result: ", "the correct code " +
+          runs[0].data.end + "; with the bug it " + runs[1].data.end + ".");
+      } else if (k === bug.split) {
         sayInto(banner, "They split here. ", "Until now both runs did the same thing. " + (differ
           ? "Now they hold different values (marked in the table)."
           : "Now they go to different lines next (highlighted in each panel)."));
-      } else if (k === last) {
-        sayInto(banner, "Result: ", "the correct code " + runs[0].data.end + "; with the bug it " + runs[1].data.end + ".");
       } else if (k < bug.split) {
         sayInto(banner, "Same so far. ", "The runs split at step " + bug.split + ". Step on, or jump straight there.");
       } else {
         sayInto(banner, "After the split. ", "Compare what each run does with the values below.");
       }
-      banner.classList.toggle("nb-bug__banner--split", k === bug.split);
+      banner.classList.toggle("nb-bug__banner--split", k === bug.split);  /* at the end too, when only the answer differs */
       scrub.value = String(k);
       label.textContent = "Step " + k + " of " + last;
       back.disabled = restart.disabled = k === 0;
@@ -168,6 +169,7 @@
       tabs.appendChild(t);
     });
     box.addEventListener("keydown", function (event) {
+      if (event.target.tagName === "BUTTON" && (event.key === " " || event.key === "Enter")) return;  /* press it */
       if (event.target.tagName === "INPUT" && event.key !== " ") return;
       var b = current && current.keys[event.key];
       if (b) { b.click(); event.preventDefault(); }

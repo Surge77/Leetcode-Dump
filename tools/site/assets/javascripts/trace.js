@@ -191,6 +191,7 @@
     });
     box.addEventListener("keydown", function (event) {
       if (quiz && quiz.key(event, at)) return event.preventDefault();
+      if (event.target.tagName === "BUTTON" && (event.key === " " || event.key === "Enter")) return;  /* press it */
       if (event.target.tagName === "INPUT" && event.key !== " ") return;
       var keys = { ArrowRight: fwd, ArrowLeft: back, Home: restart, " ": play };
       if (keys[event.key]) { keys[event.key].click(); event.preventDefault(); }

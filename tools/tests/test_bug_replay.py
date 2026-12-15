@@ -88,6 +88,22 @@ class PartialRunTest(unittest.TestCase):
         self.assertEqual(bug_run.split_at(a, a[:2]), 2)
 
 
+class SameTest(unittest.TestCase):
+    def test_flat_lists_keep_their_order_and_groups_do_not(self):
+        self.assertFalse(bug_run.same([0, 1], [1, 0]))  # a coordinate: [1, 0] is another cell
+        self.assertTrue(bug_run.same([[1, 2], [0, 3]], [[0, 3], [1, 2]]))
+        self.assertFalse(bug_run.same(3, {"r": "never finishes", "stop": "loop"}))
+
+    def test_a_bug_that_differs_only_in_the_answer_splits_at_the_end(self):
+        examples = json.loads(bug_replay.EXAMPLES.read_text(encoding="utf-8"))
+        data = bug_run.replay(next(REPO.glob("Binary_Search/2300.*.md")), examples["2300"], bug_replay.load()["2300"][0])
+        good, bad = data["runs"]
+        self.assertEqual(data["split"], len(good["steps"]))
+        self.assertNotEqual(good["end"], bad["end"])
+        js = (REPO / "tools/site/assets/javascripts/bug.js").read_text(encoding="utf-8")
+        self.assertIn("They differ only in the answer", js)
+
+
 class ReplayTest(unittest.TestCase):
     def test_a_real_replay(self):
         examples = json.loads(bug_replay.EXAMPLES.read_text(encoding="utf-8"))

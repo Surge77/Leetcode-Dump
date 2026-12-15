@@ -11,6 +11,7 @@ What staging changes, so the same Markdown reads well on GitHub and on the site:
   engine tabs and real example tables (sql_page.py); assets/ is copied in for the styles they use.
 * zensical.site.toml is zensical.toml plus a nav in numeric and learning order (nav.py).
 * A Today page with the drill's picks for the day is added (today_page.py); it exists only on the site.
+* A Metro map page draws every pattern as a line and every problem as a station (metro_page.py); site only.
 * Notes whose solution has arrays, a linked list or a lo/hi pair to draw get a pointer animation under their
   Dry Run heading (trace_page.py, recorded by trace_run.py).
 """
@@ -20,6 +21,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+import metro_page
 import nav
 import page_transforms
 import sql_page
@@ -139,6 +141,7 @@ def stage(repo=REPO, out=OUT):
 def main():
     count = stage()
     today_page.write(OUT)
+    metro_page.write(OUT)
     config = nav.write_config(OUT, REPO)
     print(f"staged {count} pages into {OUT.relative_to(REPO)}/; now run `zensical build --clean -f {config.name}`")
     return 0

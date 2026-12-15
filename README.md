@@ -18,6 +18,9 @@ Browsable version: <https://surge77.github.io/Leetcode-Dump/>, with today's prob
 [Today page](https://surge77.github.io/Leetcode-Dump/today/). On the site, most notes on arrays, strings,
 linked lists, grids and binary search play their optimized solution step by step under **Dry Run**: the code
 with the line about to run, the pointers moving over the array or list, and every variable as it changes.
+The [Metro map](https://surge77.github.io/Leetcode-Dump/metro/) draws every pattern as a line and every
+problem as a station, easiest first, with an interchange where two patterns share a problem; solved
+stations are lit.
 
 <!-- generated:stats -->
 | | |

@@ -120,7 +120,8 @@ def dashboard(text, folders):
     anchor = "<!-- /generated:stats -->"
     if anchor not in text or not folders:
         return text
-    cards = ['', '## Patterns', '', '<div class="grid cards nb-patterns" markdown>', '']
+    cards = ['', '## Patterns', '', 'All of them on one page, as lines of a [metro map](metro.md).', '',
+             '<div class="grid cards nb-patterns" markdown>', '']
     for title, link, total, solved in folders:
         share = round(100 * solved / total) if total else 0
         cards += [f"-   [**{title}**]({link})", "",

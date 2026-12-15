@@ -1,0 +1,745 @@
+{
+ "4": [
+  {
+   "watch": "`hi = m`, not `m - 1`",
+   "from": "lo, hi = 0, m",
+   "to": "lo, hi = 0, m - 1",
+   "input": {
+    "nums1": [
+     1,
+     3
+    ],
+    "nums2": [
+     2
+    ]
+   }
+  },
+  {
+   "watch": "Use ±∞ sentinels",
+   "from": "a_left = a[i - 1] if i > 0 else float(\"-inf\")",
+   "to": "a_left = a[i - 1]",
+   "input": {
+    "nums1": [
+     4,
+     5
+    ],
+    "nums2": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "watch": "`half = (m + n + 1) // 2`",
+   "from": "half = (m + n + 1) // 2",
+   "to": "half = (m + n) // 2",
+   "input": {
+    "nums1": [
+     1,
+     3
+    ],
+    "nums2": [
+     2
+    ]
+   }
+  }
+ ],
+ "33": [
+  {
+   "watch": "`nums[l] <= nums[mid]` needs `<=`",
+   "from": "if nums[l] <= nums[mid]:",
+   "to": "if nums[l] < nums[mid]:",
+   "input": {
+    "nums": [
+     1,
+     0
+    ],
+    "target": 0
+   }
+  },
+  {
+   "watch": "The range checks must exclude",
+   "from": "if target > nums[mid] or target < nums[l]:",
+   "to": "if target > nums[mid] or target <= nums[l]:",
+   "input": {
+    "nums": [
+     4,
+     5,
+     6,
+     7,
+     0,
+     1,
+     2
+    ],
+    "target": 0
+   }
+  }
+ ],
+ "34": [
+  {
+   "watch": "Check `first == len(nums)`",
+   "from": "if first == len(nums) or nums[first] != target:",
+   "to": "if nums[first] != target:",
+   "input": {
+    "nums": [],
+    "target": 0
+   }
+  },
+  {
+   "watch": "Half-open template",
+   "from": "while lo < hi:",
+   "to": "while lo <= hi:",
+   "input": {
+    "nums": [
+     5,
+     7,
+     7,
+     8,
+     8,
+     10
+    ],
+    "target": 8
+   }
+  }
+ ],
+ "35": [
+  {
+   "watch": "`hi = len(nums)`, not `len(nums) - 1`",
+   "from": "lo, hi = 0, len(nums)",
+   "to": "lo, hi = 0, len(nums) - 1",
+   "input": {
+    "nums": [
+     1,
+     3,
+     5,
+     6
+    ],
+    "target": 7
+   }
+  },
+  {
+   "watch": "switching to `lo <= hi` with `hi = mid` loops forever",
+   "from": "while lo < hi:",
+   "to": "while lo <= hi:",
+   "input": {
+    "nums": [
+     1,
+     3,
+     5,
+     6
+    ],
+    "target": 2
+   }
+  }
+ ],
+ "74": [
+  {
+   "watch": "map with `divmod(mid, n)`",
+   "from": "r, c = divmod(mid, n)",
+   "to": "r, c = divmod(mid, m)",
+   "input": {
+    "matrix": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ]
+    ],
+    "target": 3
+   }
+  }
+ ],
+ "81": [
+  {
+   "watch": "Range checks: left half",
+   "from": "if nums[lo] <= target < nums[mid]:",
+   "to": "if nums[lo] < target < nums[mid]:",
+   "input": {
+    "nums": [
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "target": 0
+   }
+  }
+ ],
+ "153": [
+  {
+   "watch": "Use `nums[m] >= nums[l]` (not `>`)",
+   "from": "if nums[m] >= nums[l]:",
+   "to": "if nums[m] > nums[l]:",
+   "input": {
+    "nums": [
+     2,
+     1
+    ]
+   }
+  }
+ ],
+ "162": [
+  {
+   "watch": "Loop on `lo < hi`",
+   "from": "while lo < hi:",
+   "to": "while lo <= hi:",
+   "input": {
+    "nums": [
+     1,
+     2,
+     1,
+     3,
+     5,
+     6,
+     4
+    ]
+   }
+  },
+  {
+   "watch": "On a falling slope set `hi = mid`",
+   "from": "hi = mid",
+   "to": "hi = mid - 1",
+   "input": {
+    "nums": [
+     1,
+     3,
+     2,
+     1
+    ]
+   }
+  }
+ ],
+ "378": [
+  {
+   "watch": "Count elements `<= mid`, not `< mid`",
+   "from": "matrix[row][col] > x",
+   "to": "matrix[row][col] >= x",
+   "input": {
+    "matrix": [
+     [
+      1,
+      5,
+      9
+     ],
+     [
+      10,
+      11,
+      13
+     ],
+     [
+      12,
+      13,
+      15
+     ]
+    ],
+    "k": 8
+   }
+  },
+  {
+   "watch": "On `count >= k` set `hi = mid`",
+   "from": "hi = mid  #",
+   "to": "hi = mid - 1  #",
+   "input": {
+    "matrix": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "k": 2
+   }
+  }
+ ],
+ "410": [
+  {
+   "watch": "Lower bound is `max(nums)`",
+   "from": "lo, hi = max(nums), sum(nums)",
+   "to": "lo, hi = 1, sum(nums)",
+   "input": {
+    "nums": [
+     5,
+     3,
+     4,
+     13
+    ],
+    "k": 2
+   }
+  },
+  {
+   "watch": "Check `pieces(mid) <= k`",
+   "from": "if pieces(mid) <= k:",
+   "to": "if pieces(mid) == k:",
+   "input": {
+    "nums": [
+     6,
+     17,
+     21,
+     7,
+     10,
+     22,
+     16,
+     12
+    ],
+    "k": 3
+   }
+  },
+  {
+   "watch": "start `count = 1`",
+   "from": "count, cur = 1, 0",
+   "to": "count, cur = 0, 0",
+   "input": {
+    "nums": [
+     7,
+     2,
+     5,
+     10,
+     8
+    ],
+    "k": 2
+   }
+  }
+ ],
+ "540": [
+  {
+   "watch": "Snap with `mid -= mid % 2`",
+   "from": "mid -= mid % 2  # pairs before the single start at even indices",
+   "to": "pass  # mid is not snapped to an even index",
+   "input": {
+    "nums": [
+     3,
+     3,
+     7,
+     7,
+     10,
+     11,
+     11
+    ]
+   }
+  },
+  {
+   "watch": "Move `lo = mid + 2`",
+   "from": "lo = mid + 2",
+   "to": "lo = mid + 1",
+   "input": {
+    "nums": [
+     1,
+     1,
+     2,
+     3,
+     3,
+     4,
+     4,
+     8,
+     8
+    ]
+   }
+  }
+ ],
+ "658": [
+  {
+   "watch": "Compare signed differences",
+   "from": "if x - arr[mid] > arr[mid + k] - x:",
+   "to": "if abs(x - arr[mid]) > abs(arr[mid + k] - x):",
+   "input": {
+    "arr": [
+     1,
+     1,
+     1,
+     1,
+     3
+    ],
+    "k": 2,
+    "x": 3
+   }
+  },
+  {
+   "watch": "Use strict `>`",
+   "from": "if x - arr[mid] > arr[mid + k] - x:",
+   "to": "if x - arr[mid] >= arr[mid + k] - x:",
+   "input": {
+    "arr": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "k": 4,
+    "x": 3
+   }
+  }
+ ],
+ "704": [
+  {
+   "watch": "Loop on `lo <= hi`",
+   "from": "while lo <= hi:",
+   "to": "while lo < hi:",
+   "input": {
+    "nums": [
+     5,
+     9
+    ],
+    "target": 9
+   }
+  },
+  {
+   "watch": "`hi = mid` in this template loops forever",
+   "from": "hi = mid - 1",
+   "to": "hi = mid",
+   "input": {
+    "nums": [
+     -1,
+     0,
+     3,
+     5,
+     9,
+     12
+    ],
+    "target": 2
+   }
+  }
+ ],
+ "875": [
+  {
+   "watch": "Lower bound is 1, not 0",
+   "from": "lo, hi = 1, max(piles)",
+   "to": "lo, hi = 0, max(piles)",
+   "input": {
+    "piles": [
+     3,
+     4
+    ],
+    "h": 8
+   }
+  },
+  {
+   "watch": "Use integer ceiling",
+   "from": "return sum((p + k - 1) // k for p in piles)",
+   "to": "return sum(p // k for p in piles)",
+   "input": {
+    "piles": [
+     3,
+     6,
+     7,
+     11
+    ],
+    "h": 8
+   }
+  },
+  {
+   "watch": "mixing in `hi = mid - 1` skips the answer",
+   "from": "hi = mid  #",
+   "to": "hi = mid - 1  #",
+   "input": {
+    "piles": [
+     30,
+     11,
+     23,
+     4,
+     20
+    ],
+    "h": 6
+   }
+  }
+ ],
+ "878": [
+  {
+   "watch": "Subtract `x // lcm(a, b)`",
+   "from": "both = lcm(a, b)",
+   "to": "both = a * b",
+   "input": {
+    "n": 3,
+    "a": 2,
+    "b": 4
+   }
+  }
+ ],
+ "1011": [
+  {
+   "watch": "Lower bound `max(weights)`",
+   "from": "lo, hi = max(weights), sum(weights)",
+   "to": "lo, hi = 1, sum(weights)",
+   "input": {
+    "weights": [
+     1,
+     2,
+     3,
+     1,
+     1
+    ],
+    "days": 4
+   }
+  },
+  {
+   "watch": "Start `used = 1`",
+   "from": "used, load = 1, 0",
+   "to": "used, load = 0, 0",
+   "input": {
+    "weights": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "days": 5
+   }
+  },
+  {
+   "watch": "Compare `days_needed(mid) <= days`",
+   "from": "if days_needed(mid) <= days:",
+   "to": "if days_needed(mid) == days:",
+   "input": {
+    "weights": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "days": 5
+   }
+  }
+ ],
+ "1201": [
+  {
+   "watch": "The triple term is `lcm(lcm(a, b), c)`",
+   "from": "abc = lcm(ab, c)",
+   "to": "abc = a * b * c",
+   "input": {
+    "n": 6,
+    "a": 2,
+    "b": 4,
+    "c": 6
+   }
+  }
+ ],
+ "1283": [
+  {
+   "watch": "Use the ceiling",
+   "from": "if sum((x + mid - 1) // mid for x in nums) <= threshold:",
+   "to": "if sum(x // mid for x in nums) <= threshold:",
+   "input": {
+    "nums": [
+     1,
+     2,
+     5,
+     9
+    ],
+    "threshold": 6
+   }
+  },
+  {
+   "watch": "First-true template",
+   "from": "hi = mid",
+   "to": "hi = mid - 1",
+   "input": {
+    "nums": [
+     1,
+     2,
+     5,
+     9
+    ],
+    "threshold": 6
+   }
+  }
+ ],
+ "1482": [
+  {
+   "watch": "Reset `run = 0` after counting a bouquet",
+   "from": "run = 0  # a flower can be in only one bouquet",
+   "to": "pass  # the run is not reset after a bouquet",
+   "input": {
+    "bloomDay": [
+     4,
+     10,
+     6,
+     3
+    ],
+    "m": 3,
+    "k": 1
+   }
+  },
+  {
+   "watch": "Bloomed means `bloom <= day`",
+   "from": "run = run + 1 if bloom <= day else 0",
+   "to": "run = run + 1 if bloom < day else 0",
+   "input": {
+    "bloomDay": [
+     1,
+     10,
+     3,
+     10,
+     2
+    ],
+    "m": 3,
+    "k": 1
+   }
+  }
+ ],
+ "1539": [
+  {
+   "watch": "`hi = len(arr)`, not `len(arr) - 1`",
+   "from": "lo, hi = 0, len(arr)",
+   "to": "lo, hi = 0, len(arr) - 1",
+   "input": {
+    "arr": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "k": 2
+   }
+  },
+  {
+   "watch": "The gap count is `arr[mid] - mid - 1`",
+   "from": "if arr[mid] - mid - 1 < k:",
+   "to": "if arr[mid] - mid < k:",
+   "input": {
+    "arr": [
+     2,
+     8
+    ],
+    "k": 2
+   }
+  }
+ ],
+ "1552": [
+  {
+   "watch": "Use `mid = (lo + hi + 1) // 2`",
+   "from": "mid = (lo + hi + 1) // 2",
+   "to": "mid = (lo + hi) // 2",
+   "input": {
+    "position": [
+     1,
+     2,
+     3,
+     4,
+     7
+    ],
+    "m": 3
+   }
+  },
+  {
+   "watch": "compare with `>= d`, not `> d`",
+   "from": "if p - last >= d:",
+   "to": "if p - last > d:",
+   "input": {
+    "position": [
+     1,
+     2,
+     3,
+     4,
+     7
+    ],
+    "m": 3
+   }
+  }
+ ],
+ "1901": [
+  {
+   "watch": "Use the row maximum",
+   "from": "j = row.index(max(row))",
+   "to": "j = 0",
+   "input": {
+    "mat": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      7,
+      8,
+      9
+     ]
+    ]
+   }
+  }
+ ],
+ "2300": [
+  {
+   "watch": "Integer ceiling",
+   "from": "(success + s - 1) // s",
+   "to": "success // s",
+   "input": {
+    "spells": [
+     5,
+     1,
+     3
+    ],
+    "potions": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "success": 7
+   }
+  }
+ ],
+ "2563": [
+  {
+   "watch": "Pass `lo = i + 1` to both bisects",
+   "from": "lo = bisect_left(nums, lower - x, i + 1)",
+   "to": "lo = bisect_left(nums, lower - x)",
+   "input": {
+    "nums": [
+     0,
+     1,
+     7,
+     4,
+     4,
+     5
+    ],
+    "lower": 3,
+    "upper": 6
+   }
+  },
+  {
+   "watch": "Lower bound uses `bisect_left`, upper bound `bisect_right`",
+   "from": "hi = bisect_right(nums, upper - x, i + 1)",
+   "to": "hi = bisect_left(nums, upper - x, i + 1)",
+   "input": {
+    "nums": [
+     0,
+     1,
+     7,
+     4,
+     4,
+     5
+    ],
+    "lower": 3,
+    "upper": 6
+   }
+  }
+ ]
+}

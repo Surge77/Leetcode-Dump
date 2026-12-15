@@ -1,5 +1,5 @@
 /* Visuals switch (zensical.toml extra_javascript, after the players): on a note with a pointer animation, a call
- * tree or the brute force vs optimized box, a "Visuals" toggle in the header row next to Practice mode. Off folds
+ * tree, the brute force vs optimized box or a bug replay, a "Visuals" toggle in the header row next to Practice mode. Off folds
  * each of them to a one-line bar, so the note reads as text and code; a bar opens just that one. The choice is
  * remembered for every note (localStorage).
  */
@@ -8,7 +8,7 @@
 
   var KEY = "nb-visuals";
   var BOXES = [[".nb-trace", "Animation (watch it run)"], [".nb-calls", "Call tree"],
-    [".nb-race", "Brute force vs optimized"]];
+    [".nb-race", "Brute force vs optimized"], [".nb-bugs", "Bug replay"]];
 
   function boxesOf(content) {
     var out = [];

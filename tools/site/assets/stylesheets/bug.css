@@ -1,0 +1,68 @@
+/* Bug replay (tools/site/assets/javascripts/bug.js) at the end of a note's Bugs to Watch: two code panels side
+   by side, the changed line marked, a table of both runs' variables. The head, tabs and controls reuse the
+   players' styles (trace.css, trace-tree.css, trace-guide.css). */
+
+.md-typeset .nb-bugs {
+  --nb-trace-line: var(--md-default-fg-color--lightest);
+  --nb-good: #2f9e44;
+  --nb-bad: #c92a2a;
+  margin: 0.8rem 0 1.4rem;
+  border: 0.05rem solid var(--nb-trace-line);
+  border-radius: 0.4rem;
+  font-size: 0.68rem;
+  overflow: hidden;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .nb-bugs { --nb-good: #51cf66; --nb-bad: #ff6b6b; }
+.md-typeset .nb-bugs [hidden] { display: none !important; }
+.md-typeset .nb-bugs:focus-visible { outline: 0.1rem solid var(--md-accent-fg-color); outline-offset: 0.1rem; }
+
+.md-typeset .nb-bugs .nb-trace__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 0.05rem solid var(--nb-trace-line);
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset .nb-bug__about { padding: 0.4rem 0.8rem 0; }
+.md-typeset .nb-bug__about p { margin: 0 0 0.3rem; }
+.md-typeset .nb-bug__watch { color: var(--md-default-fg-color--light); }
+
+.md-typeset .nb-bug__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 0.05rem solid var(--nb-trace-line); }
+.md-typeset .nb-bug__col + .nb-bug__col { border-left: 0.05rem solid var(--nb-trace-line); }
+.md-typeset .nb-bug__col .nb-tc { max-height: 18rem; border-right: 0; }
+.md-typeset .nb-bug__label { margin: 0; padding: 0.3rem 0.8rem; font-weight: 700; }
+.md-typeset .nb-bug__col--good .nb-bug__label { color: var(--nb-good); }
+.md-typeset .nb-bug__col--bad .nb-bug__label { color: var(--nb-bad); }
+.md-typeset .nb-bug__col--good .nb-bug__changed { box-shadow: inset -0.25rem 0 0 var(--nb-good); }
+.md-typeset .nb-bug__col--bad .nb-bug__changed { box-shadow: inset -0.25rem 0 0 var(--nb-bad); background-color: rgb(201 42 42 / 10%); }
+.md-typeset .nb-bug__say { min-height: 3em; margin: 0; padding: 0.4rem 0.8rem; border-top: 0.05rem solid var(--nb-trace-line); }
+
+.md-typeset .nb-bug__banner {
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border-top: 0.05rem solid var(--nb-trace-line);
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset .nb-bug__banner--split { background-color: rgb(255 212 59 / 35%); }
+
+.md-typeset table.nb-bug__vars {
+  display: table;
+  width: calc(100% - 1.6rem);
+  margin: 0.4rem 0.8rem 0.6rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+}
+
+.md-typeset table.nb-bug__vars td,
+.md-typeset table.nb-bug__vars th { padding: 0.2rem 0.5rem; overflow-wrap: anywhere; }
+.md-typeset table.nb-bug__vars tr.nb-bug__diff td { background-color: rgb(201 42 42 / 12%); font-weight: 700; }
+
+@media screen and (max-width: 60em) {
+  .md-typeset .nb-bug__cols { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .nb-bug__col + .nb-bug__col { border-left: 0; border-top: 0.05rem solid var(--nb-trace-line); }
+}

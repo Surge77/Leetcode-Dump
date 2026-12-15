@@ -12,16 +12,18 @@ repo_name = "Surge77/Leetcode-Dump"
 docs_dir = "site_src"
 site_dir = "site"
 # Chips, SQL example tables and the wider column (tools/site/assets/, copied in by build_site.py); the
-# pointer animation's styles, its quiz mode's and the call tree's; brute force vs optimized; the metro map's.
+# pointer animation's styles, its quiz mode's, the call tree's and the bug replay's; brute force vs optimized;
+# the metro map's.
 extra_css = ["stylesheets/extra.css", "stylesheets/trace.css", "stylesheets/trace-nodes.css",
-  "stylesheets/trace-quiz.css", "stylesheets/trace-guide.css", "stylesheets/trace-tree.css", "stylesheets/race.css", "stylesheets/metro.css"]
+  "stylesheets/trace-quiz.css", "stylesheets/trace-guide.css", "stylesheets/trace-tree.css", "stylesheets/bug.css",
+  "stylesheets/race.css", "stylesheets/metro.css"]
 # Practice mode, the dry-run stepper and sortable problem lists (tools/site/assets/javascripts/study.js); the
 # pointer animation (trace-draw.js and trace-nodes.js draw, trace-quiz.js asks, trace-help.js explains,
-# trace.js plays; in that order); the call tree (trace-tree.js); the Visuals switch that folds them
-# (visuals.js, after them); the metro map.
+# trace.js plays; in that order); the call tree (trace-tree.js); the bug replay (bug.js); the Visuals switch
+# that folds them (visuals.js, after them); the metro map.
 extra_javascript = ["javascripts/study.js", "javascripts/trace-draw.js", "javascripts/trace-nodes.js",
   "javascripts/trace-quiz.js", "javascripts/trace-help.js", "javascripts/trace.js",
-  "javascripts/trace-tree.js", "javascripts/visuals.js", "javascripts/metro.js"]
+  "javascripts/trace-tree.js", "javascripts/bug.js", "javascripts/visuals.js", "javascripts/metro.js"]
 
 [project.theme]
 language = "en"

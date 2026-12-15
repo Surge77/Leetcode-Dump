@@ -36,7 +36,9 @@ jobs:
       - name: Run every note's code against its checks
         run: python tools/verify/verify.py
       - name: Unit tests for the drill, judge and generators
-        run: python -m unittest discover -s tools/tests -v
+        # A hung test fails after 15 minutes with every thread's traceback (SIGABRT + faulthandler) instead of
+        # using up the job's time limit with no log.
+        run: timeout --signal=ABRT 15m python -X faulthandler -m unittest discover -s tools/tests -v
 
   judge-self-test:
     runs-on: ubuntu-latest

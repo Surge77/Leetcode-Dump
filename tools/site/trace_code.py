@@ -3,7 +3,7 @@
 Arrays and the pointers into them come from the method's code, not from naming conventions:
 * a name used as an index points into that array: `nums[left]` gives pointer `left`, `s[i - 1]` gives
   `i - 1` (unless `s[i]` appears too), `nums[i + k]` gives nothing;
-* `grid[r][c]` makes (r, c) a cell pointer into a two-dimensional array;
+* `grid[r][c]` makes (r, c) a cell pointer into a two-dimensional array (`grid[r - 1][c]` keeps its offset);
 * a loop variable of `enumerate(arr)`, or of a `range(...)` built from `len(arr)`, points into `arr`;
 * a name set from an expression on `len(arr)`, as in `right = len(nums) - 1`, points into `arr` (a name set
   to `len(arr)` itself is a length, `n = len(nums)`, unless it is the right end of a WINDOW_PAIRS pair);
@@ -123,7 +123,7 @@ def pointers(func):
             if isinstance(inner, ast.Name):
                 add(inner.id, index_label(node.slice))
             elif isinstance(inner, ast.Subscript) and isinstance(inner.value, ast.Name):
-                row, col = index_name(inner.slice), index_name(node.slice)
+                row, col = index_label(inner.slice), index_label(node.slice)
                 if inner.value.id in arrays and row and col and [row, col] not in cells.setdefault(inner.value.id, []):
                     cells[inner.value.id].append([row, col])
         elif isinstance(node, (ast.For, ast.comprehension)):
@@ -154,8 +154,22 @@ def pointers(func):
                 if isinstance(sub, ast.Name):
                     order.setdefault(sub.id, len(order))
     rank = lambda name: order.get(name, len(order))  # noqa: E731
+    for pairs in cells.values():  # grid[r][c] before grid[r - 1][c]
+        pairs.sort(key=lambda rc: " " in rc[0] or " " in rc[1])
     return dict(sorted(found.items(), key=lambda kv: rank(kv[0]))), \
         {k: v for k, v in sorted(cells.items(), key=lambda kv: rank(kv[0])) if v}
+
+
+def open_ends(func):
+    """Right ends of a WINDOW_PAIRS pair set to len(arr) itself: the window is [lo, hi), hi excluded."""
+    out = set()
+    for node in body_nodes(func):
+        if isinstance(node, ast.Assign):
+            for name, value in assigned(node.targets, node.value):
+                if (name in RIGHT_ENDS and isinstance(value, ast.Call) and isinstance(value.func, ast.Name)
+                        and value.func.id == "len"):
+                    out.add(name)
+    return out
 
 
 def midpoint(func, low, high):

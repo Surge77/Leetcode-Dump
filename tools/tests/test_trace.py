@@ -82,7 +82,20 @@ class ReadCodeTest(unittest.TestCase):
         found, cells = tc.pointers(method(code))
         self.assertEqual(found["nums"], ["hi", "lo"])  # lo only as lo + 1, so the bare partner of hi wins
         self.assertEqual(found["word"], ["i - 1"])  # enumerate(word, 1) counts from 1: no bare i
-        self.assertEqual(cells, {"grid": [["r", "r"]]})
+        self.assertEqual(cells, {"grid": [["r", "r - 1"]]})  # the column keeps its offset
+
+    def test_grid_cells_keep_their_offsets_and_hi_set_to_len_is_an_open_end(self):
+        code = '''class Solution:
+    def f(self, mat, nums):
+        lo, hi = 0, len(nums)
+        right = len(nums) - 1
+        mid, j = 1, 0
+        return mat[mid - 1][j] + mat[mid][j] + nums[lo] + nums[right]
+'''
+        func = method(code)
+        _, cells = tc.pointers(func)
+        self.assertEqual(cells, {"mat": [["mid", "j"], ["mid - 1", "j"]]})  # the bare cell first
+        self.assertEqual(tc.open_ends(func), {"hi"})
 
     def test_the_midpoint_of_a_pair(self):
         self.assertEqual(tc.midpoint(method(ANSWER), "lo", "hi"), "mid")
@@ -138,6 +151,23 @@ class ViewsTest(unittest.TestCase):
         steps, _, _ = tr.record(WINDOW, "longestOnes", {"nums": [0, 1, 1], "k": 1})
         self.assertEqual(tr.views_for(method(WINDOW), steps, False), [
             {"kind": "array", "name": "nums", "pointers": ["left", "right"], "cells": [], "window": ["left", "right"]}])
+
+    def test_a_half_open_search_is_marked_open(self):
+        code = '''class Solution:
+    def searchInsert(self, nums, target):
+        lo, hi = 0, len(nums)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if nums[mid] < target:
+                lo = mid + 1
+            else:
+                hi = mid
+        return lo
+'''
+        steps, returned, _ = tr.record(code, "searchInsert", {"nums": [1, 3, 5, 6], "target": 2})
+        self.assertEqual(returned, 1)
+        view = tr.views_for(method(code), steps, False)[0]
+        self.assertEqual((view["window"], view.get("open")), (["lo", "hi"], True))
 
     def test_binary_search_on_the_answer_gets_a_number_line(self):
         steps, returned, _ = tr.record(ANSWER, "minSpeed", {"piles": [3, 6, 7, 11], "h": 8})

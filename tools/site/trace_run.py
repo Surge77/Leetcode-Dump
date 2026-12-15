@@ -160,8 +160,10 @@ def views_for(func, steps, linked):
             ptrs = found.get(name, [])
             window = next(([a, b] for a, b in WINDOW_PAIRS if a in ptrs and b in ptrs), None)
             ptrs = ((window or []) + [p for p in ptrs if p not in (window or [])])[:4]  # the pair first, in order
-            views.append({"kind": "array", "name": name, "pointers": ptrs, "cells": cells.get(name, [])[:2],
-                          "window": window})
+            view = {"kind": "array", "name": name, "pointers": ptrs, "cells": cells.get(name, [])[:2], "window": window}
+            if window and window[1] in trace_code.open_ends(func):
+                view["open"] = True  # [lo, hi): the band stops before hi
+            views.append(view)
     if not views:
         ints = {n for s in steps for n, v in s["v"].items() if isinstance(v, int) and not isinstance(v, bool)}
         pair = next(([a, b] for a, b in WINDOW_PAIRS if a in ints and b in ints), None)

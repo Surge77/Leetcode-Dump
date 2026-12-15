@@ -103,9 +103,11 @@
     var marks = this.pointers.place(state.vars, items.length, "var(--nb-pitch)");
     var win = this.spec.window;
     var lo = win ? state.vars[win[0]] : null, hi = win ? state.vars[win[1]] : null;
-    var banded = isInt(lo) && isInt(hi) && items.length;
+    /* A half-open window [lo, hi) stops before hi, and is empty once lo reaches hi. */
+    var a = isInt(lo) && isInt(hi) ? Math.max(0, Math.min(lo, hi)) : 0;
+    var b = isInt(lo) && isInt(hi) ? Math.min(items.length - 1, Math.max(lo, hi) - (this.spec.open ? 1 : 0)) : -1;
+    var banded = items.length && b >= a;
     if (banded) {
-      var a = Math.max(0, Math.min(lo, hi)), b = Math.min(items.length - 1, Math.max(lo, hi));
       this.band.style.left = "calc(" + a + " * var(--nb-pitch))";
       this.band.style.width = "calc(" + Math.max(0, b - a + 1) + " * var(--nb-pitch) - var(--nb-gap) + 0.4rem)";
     }
@@ -121,7 +123,9 @@
   };
 
   ArrayView.prototype.updateGrid = function (rows, before, vars) {
-    var pairs = (this.spec.cells || []).map(function (rc) { return [vars[rc[0]], vars[rc[1]]]; });
+    var pairs = (this.spec.cells || []).map(function (rc) {
+      return [pointerValue(rc[0], vars), pointerValue(rc[1], vars)];
+    });
     var rowPtr = this.spec.pointers.map(function (n) { return pointerValue(n, vars); });
     this.grid.textContent = "";
     this.grid.style.gridTemplateColumns = "repeat(" + rows[0].length + ", var(--nb-cell))";

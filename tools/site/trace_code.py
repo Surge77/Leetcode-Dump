@@ -17,7 +17,9 @@ import ast
 import json
 import re
 
-JSON_TYPES = re.compile(r"^(integer|long|double|boolean|string|character|ListNode)(\[\])*$")
+# LeetCode parameter types that are plain JSON: `integer[][]`, `list<list<string>>`, a linked list as its values,
+# a binary tree in level order.
+JSON_TYPES = re.compile(r"^(list<)*(integer|long|double|boolean|string|character|ListNode|TreeNode)(\[\])*(>)*$")
 DRY_RUN_RE = re.compile(r"^## Dry Run\s*$", re.M)
 # Pointer pairs that bound a window or search space; the second of each may be set to len(arr) itself.
 WINDOW_PAIRS = (("left", "right"), ("l", "r"), ("lo", "hi"), ("low", "high"), ("start", "end"))
@@ -197,6 +199,11 @@ def solution_method(code, name=None):
 def list_params(func):
     """Parameters annotated as a linked list."""
     return {a.arg for a in func.args.args[1:] if a.annotation and "ListNode" in ast.unparse(a.annotation)}
+
+
+def tree_params(func):
+    """Parameters annotated as a binary tree."""
+    return {a.arg for a in func.args.args[1:] if a.annotation and "TreeNode" in ast.unparse(a.annotation)}
 
 
 def dry_run_input(text, params):

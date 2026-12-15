@@ -13,7 +13,8 @@ What staging changes, so the same Markdown reads well on GitHub and on the site:
 * A Today page with the drill's picks for the day is added (today_page.py); it exists only on the site.
 * A Metro map page draws every pattern as a line and every problem as a station (metro_page.py); site only.
 * Notes whose solution has arrays, a linked list or a lo/hi pair to draw get a pointer animation under their
-  Dry Run heading (trace_page.py, recorded by trace_run.py).
+  Dry Run heading (trace_page.py, recorded by trace_run.py), with a quiz mode (trace_quiz.py); a note with
+  nothing to draw still gets the player, code and variables only, when its run makes a quiz.
 """
 import re
 import shutil

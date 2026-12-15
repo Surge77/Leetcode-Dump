@@ -8,6 +8,8 @@ to draw:
   pairs; a two-dimensional one is drawn as a grid with its (row, column) cell pointers;
 * list: linked-list nodes, with the variables that point at them;
 * range: no array, but a lo/hi-style pair of integers (binary search on the answer), drawn on a number line.
+A run with nothing to draw still gets the player (code and variables only) when quiz mode has at least
+MIN_QUIZ questions for it (trace_quiz.py).
 """
 import copy
 import json
@@ -17,6 +19,7 @@ import sys
 from pathlib import Path
 
 import trace_code
+import trace_quiz
 
 VERIFY = Path(__file__).resolve().parents[1] / "verify"
 if str(VERIFY) not in sys.path:
@@ -29,6 +32,7 @@ MAX_CELLS = 24  # longer arrays stay text in the variables panel
 MAX_GRID = 10
 MAX_NODES = 30
 MAX_VIEWS = 4
+MIN_QUIZ = 2  # questions a run needs to get the player without anything to draw
 WINDOW_PAIRS = trace_code.WINDOW_PAIRS
 
 
@@ -38,6 +42,10 @@ class TooLong(Exception):
 
 def is_node(value):
     return hasattr(value, "next") and hasattr(value, "val") and not isinstance(value, type)
+
+
+def is_tree(value):
+    return isinstance(value, harness.TreeNode)
 
 
 def scalar(value):
@@ -97,6 +105,8 @@ class Recorder:
                 vals.append(value.val)
                 value = value.next
             return {"r": repr(vals)}
+        if is_tree(value):
+            return {"r": repr(harness.tree_to_list(value))}  # a returned tree reads as its level order
         return self.plain(value)
 
 
@@ -192,14 +202,20 @@ def trace_note(path, entry):
         return None
     types = dict(zip(params, (entry or {}).get("params", [])))
     linked = trace_code.list_params(func) | {p for p, t in types.items() if t == "ListNode"}
+    trees = trace_code.tree_params(func) | {p for p, t in types.items() if t == "TreeNode"}
     shown = trace_code.show_input(args)  # before the run: a solution may change its input in place
-    call = {k: harness.build_list(v) if k in linked and isinstance(v, list) else copy.deepcopy(v) for k, v in args.items()}
+    build = {**{k: harness.build_list for k in linked}, **{k: harness.build_tree for k in trees}}
+    call = {k: build[k](v) if k in build and isinstance(v, list) else copy.deepcopy(v) for k, v in args.items()}
     try:
         steps, returned, nodes = record(code, func.name, call)
     except Exception:  # noqa: BLE001 - over MAX_STEPS, or an input this solution was never meant for
         return None
     views = views_for(func, steps, nodes)
-    if not views or len(steps) < 3:
+    quiz = trace_quiz.questions(code, func, steps, returned)
+    if len(steps) < 3 or not views and len(quiz) < MIN_QUIZ:
         return None
-    return {"input": shown, "source": source, "code": code.rstrip("\n").split("\n"),
+    data = {"input": shown, "source": source, "code": code.rstrip("\n").split("\n"),
             "views": views, "steps": steps, "returned": returned}
+    if quiz:
+        data["quiz"] = quiz
+    return data

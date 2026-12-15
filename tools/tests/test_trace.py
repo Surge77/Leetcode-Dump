@@ -109,7 +109,7 @@ class ReadCodeTest(unittest.TestCase):
     def test_example_input_needs_plain_json_parameters(self):
         entry = {"kind": "function", "cases": [{"input": ["[1,2]", '"ab"']}], "params": ["integer[]", "string"]}
         self.assertEqual(tc.example_input(entry, ["a", "s"]), {"a": [1, 2], "s": "ab"})
-        self.assertIsNone(tc.example_input({**entry, "params": ["TreeNode", "string"]}, ["a", "s"]))
+        self.assertIsNone(tc.example_input({**entry, "params": ["Node", "string"]}, ["a", "s"]))  # a graph node
 
 
 class RecordTest(unittest.TestCase):
@@ -218,9 +218,10 @@ class PageTest(unittest.TestCase):
     def test_the_site_loads_the_player_after_its_views(self):
         config = tomllib.loads((REPO / "zensical.toml").read_text(encoding="utf-8"))["project"]
         scripts = config["extra_javascript"]
-        order = ["javascripts/trace-draw.js", "javascripts/trace-nodes.js", "javascripts/trace.js"]
+        order = ["javascripts/trace-draw.js", "javascripts/trace-nodes.js", "javascripts/trace-quiz.js",
+                 "javascripts/trace.js"]
         self.assertEqual([s for s in scripts if s in order], order)
-        styles = ["stylesheets/trace.css", "stylesheets/trace-nodes.css"]
+        styles = ["stylesheets/trace.css", "stylesheets/trace-nodes.css", "stylesheets/trace-quiz.css"]
         self.assertEqual([s for s in config["extra_css"] if s in styles], styles)
         for asset in order + styles:
             self.assertTrue((REPO / "tools" / "site" / "assets" / asset).is_file(), asset)

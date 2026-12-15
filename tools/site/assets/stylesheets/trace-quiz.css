@@ -1,0 +1,75 @@
+/* Quiz mode in the pointer animation (tools/site/assets/javascripts/trace-quiz.js): the toggle and score in the
+   player's head, the question panel between the stage and the controls. */
+
+.md-typeset .nb-quiz-toggle { margin-left: auto; }
+
+.md-typeset .nb-quiz-toggle[aria-pressed="true"] {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-bg-color);
+  background-color: var(--md-accent-fg-color);
+}
+
+.md-typeset .nb-quiz-tally {
+  font-weight: 700;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .nb-quiz-tally:empty { display: none; }
+
+.md-typeset .nb-quiz {
+  padding: 0.55rem 0.8rem 0.65rem;
+  border-top: 0.05rem solid var(--nb-trace-line);
+  background-color: var(--md-accent-fg-color--transparent);
+}
+
+.md-typeset .nb-quiz p { margin: 0 0 0.35rem; }
+.md-typeset .nb-quiz__ask { font-weight: 700; }
+
+.md-typeset .nb-quiz__expr {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  font-size: 0.64rem;
+}
+
+.md-typeset .nb-quiz__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.md-typeset .nb-quiz__option {
+  padding: 0.2rem 0.6rem;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.25rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.62rem;
+  background-color: var(--md-default-bg-color);
+  cursor: pointer;
+}
+
+.md-typeset .nb-quiz__option:hover:enabled,
+.md-typeset .nb-quiz__option:focus-visible { border-color: var(--md-accent-fg-color); }
+.md-typeset .nb-quiz__option:disabled { color: var(--md-default-fg-color); cursor: default; }
+
+/* Right and wrong carry a mark as well as a colour. */
+.md-typeset .nb-quiz__option--right { border: 0.1rem solid #2f9e44; }
+.md-typeset .nb-quiz__option--right::after { content: " \2713"; color: #2f9e44; }
+.md-typeset .nb-quiz__option--wrong { border: 0.1rem solid #c92a2a; text-decoration: line-through; }
+[data-md-color-scheme="slate"] .md-typeset .nb-quiz__option--right { border-color: #51cf66; }
+[data-md-color-scheme="slate"] .md-typeset .nb-quiz__option--right::after { color: #51cf66; }
+[data-md-color-scheme="slate"] .md-typeset .nb-quiz__option--wrong { border-color: #ff6b6b; }
+
+.md-typeset .nb-quiz__why { color: var(--md-default-fg-color--light); }
+
+/* Forward and play wait for the answer. */
+.md-typeset .nb-tb.nb-quiz-wait { opacity: 0.35; }
+
+.md-typeset .nb-quiz__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

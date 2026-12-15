@@ -15,7 +15,9 @@ online test, SQL solutions checked on four database engines and in Pandas, and r
 non-coding rounds.
 
 Browsable version: <https://surge77.github.io/Leetcode-Dump/>, with today's problems on its
-[Today page](https://surge77.github.io/Leetcode-Dump/today/).
+[Today page](https://surge77.github.io/Leetcode-Dump/today/). On the site, most notes on arrays, strings,
+linked lists, grids and binary search play their optimized solution step by step under **Dry Run**: the code
+with the line about to run, the pointers moving over the array or list, and every variable as it changes.
 
 <!-- generated:stats -->
 | | |

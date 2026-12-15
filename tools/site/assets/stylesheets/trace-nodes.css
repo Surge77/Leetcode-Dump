@@ -1,0 +1,56 @@
+/* Pointer animation, linked-list and number-line views (tools/site/assets/javascripts/trace-nodes.js);
+   the player and the array views are in trace.css. */
+
+/* Linked list: nodes, their next arrows, None. */
+.md-typeset .nb-tl { position: relative; margin: 0.4rem 0; }
+.md-typeset .nb-tl svg { position: absolute; inset: 0; overflow: visible; }
+
+.md-typeset .nb-tl__node,
+.md-typeset .nb-tl__none {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 30px;
+  border: 0.05rem solid var(--md-default-fg-color--light);
+  border-radius: 0.3rem;
+  font-family: var(--md-code-font-family);
+  font-weight: 600;
+  background-color: var(--md-default-bg-color);
+}
+
+.md-typeset .nb-tl__none { border-style: dashed; color: var(--md-default-fg-color--light); font-weight: 400; }
+.md-typeset .nb-tl__arrow { fill: none; stroke: var(--md-default-fg-color--light); stroke-width: 1.5; }
+.md-typeset .nb-tl__arrow--new { stroke: var(--md-accent-fg-color); stroke-width: 2.2; }
+.md-typeset .nb-tl__head { fill: var(--md-default-fg-color--light); }
+.md-typeset .nb-tl__null { font-size: 12px; fill: var(--md-default-fg-color--light); }
+
+/* Number line for a lo/hi pair. */
+.md-typeset .nb-tr {
+  position: relative;
+  height: 0.3rem;
+  margin: 2.2rem 1.5rem 4.4rem;
+  border-radius: 0.2rem;
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .nb-tr__band {
+  position: absolute;
+  top: -0.25rem;
+  height: 0.8rem;
+  border-radius: 0.3rem;
+  background-color: var(--md-accent-fg-color--transparent);
+  border: 0.05rem solid var(--md-accent-fg-color);
+  transition: left 250ms ease, width 250ms ease;
+}
+
+.md-typeset .nb-tr__end {
+  position: absolute;
+  top: -1.2rem;
+  font-size: 0.56rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .nb-tr__end--min { left: 0; transform: translateX(-50%); }
+.md-typeset .nb-tr__end--max { right: 0; transform: translateX(50%); }

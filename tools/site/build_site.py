@@ -11,6 +11,8 @@ What staging changes, so the same Markdown reads well on GitHub and on the site:
   engine tabs and real example tables (sql_page.py); assets/ is copied in for the styles they use.
 * zensical.site.toml is zensical.toml plus a nav in numeric and learning order (nav.py).
 * A Today page with the drill's picks for the day is added (today_page.py); it exists only on the site.
+* Notes whose solution has arrays, a linked list or a lo/hi pair to draw get a pointer animation under their
+  Dry Run heading (trace_page.py, recorded by trace_run.py).
 """
 import re
 import shutil
@@ -23,6 +25,7 @@ import page_transforms
 import sql_page
 import study_pages
 import today_page
+import trace_page
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "site_src"
@@ -100,14 +103,14 @@ def pattern_cards():
     return out
 
 
-def render(text, rel, staged, repo=REPO, cards=()):
-    """A page's Markdown as the site shows it."""
+def render(text, rel, staged, repo=REPO, cards=(), trace=None):
+    """A page's Markdown as the site shows it; `trace` is the note's pointer animation, if it has one."""
     text = rewrite_links(text, rel, staged, repo)
     if sql_page.is_sql_note(rel):
         text = page_transforms.transform(sql_page.transform(add_difficulty_tag(text, ["sql"])))
     else:
         text = page_transforms.transform(add_difficulty_tag(text))
-    text = study_pages.code_annotations(study_pages.solution_tabs(text))
+    text = trace_page.inject(study_pages.code_annotations(study_pages.solution_tabs(text)), trace)
     if rel == Path("README.md"):
         text = study_pages.dashboard(text, list(cards))
     if not (rel.parent == Path(".") and rel.name in GENERATED_PAGES):
@@ -121,9 +124,11 @@ def stage(repo=REPO, out=OUT):
     files = sources(repo)
     staged = {p.relative_to(repo) for p in files}
     cards = pattern_cards() if repo == REPO else []
+    traces = trace_page.all_traces(repo) if repo == REPO else {}
     for path in files:
         rel = path.relative_to(repo)
-        text = render(path.read_text(encoding="utf-8").replace("\r\n", "\n"), rel, staged, repo, cards)
+        text = render(path.read_text(encoding="utf-8").replace("\r\n", "\n"), rel, staged, repo, cards,
+                      traces.get(rel))
         dest = out / staged_name(rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8", newline="\n")

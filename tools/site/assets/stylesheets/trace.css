@@ -1,0 +1,254 @@
+/* Pointer animation (tools/site/assets/javascripts/trace*.js) under a note's Dry Run heading: the player and
+   the array views; trace-nodes.css styles the linked-list and number-line views. */
+
+.md-typeset .nb-trace {
+  --nb-cell: 2.1rem;
+  --nb-gap: 0.25rem;
+  --nb-pitch: calc(var(--nb-cell) + var(--nb-gap));
+  --nb-trace-line: var(--md-default-fg-color--lightest);
+  margin: 0.8rem 0 1.4rem;
+  border: 0.05rem solid var(--nb-trace-line);
+  border-radius: 0.4rem;
+  font-size: 0.68rem;
+  background-color: var(--md-default-bg-color);
+  overflow: hidden;
+}
+
+/* Views set display: flex on some parts; keep the hidden attribute working on all of them. */
+.md-typeset .nb-trace [hidden] { display: none !important; }
+
+.md-typeset .nb-trace:focus-visible {
+  outline: 0.1rem solid var(--md-accent-fg-color);
+  outline-offset: 0.1rem;
+}
+
+.nb-tp--0 { --nb-tp: #e8590c; }
+.nb-tp--1 { --nb-tp: #1c7ed6; }
+.nb-tp--2 { --nb-tp: #2f9e44; }
+.nb-tp--3 { --nb-tp: #ae3ec9; }
+.nb-tp--4 { --nb-tp: #c92a2a; }
+[data-md-color-scheme="slate"] .nb-tp--0 { --nb-tp: #ff922b; }
+[data-md-color-scheme="slate"] .nb-tp--1 { --nb-tp: #4dabf7; }
+[data-md-color-scheme="slate"] .nb-tp--2 { --nb-tp: #51cf66; }
+[data-md-color-scheme="slate"] .nb-tp--3 { --nb-tp: #da77f2; }
+[data-md-color-scheme="slate"] .nb-tp--4 { --nb-tp: #ff6b6b; }
+
+.md-typeset .nb-trace__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 0.05rem solid var(--nb-trace-line);
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset .nb-trace__src { color: var(--md-default-fg-color--light); }
+
+.md-typeset .nb-trace__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+@media screen and (max-width: 60em) {
+  .md-typeset .nb-trace__body { grid-template-columns: minmax(0, 1fr); }
+  .md-typeset .nb-tc { order: 2; max-height: 14rem; }
+}
+
+/* Code panel: the next line to run is highlighted. */
+.md-typeset .nb-tc {
+  position: relative;
+  margin: 0;
+  max-height: 24rem;
+  padding: 0.5rem 0;
+  border-right: 0.05rem solid var(--nb-trace-line);
+  font-size: 0.62rem;
+  line-height: 1.55;
+  background-color: var(--md-code-bg-color);
+  overflow: auto;
+}
+
+.md-typeset .nb-tc__line {
+  display: block;
+  padding: 0 0.6rem 0 0;
+  white-space: pre;
+  border-left: 0.2rem solid transparent;
+}
+
+.md-typeset .nb-tc__line--now {
+  border-left-color: var(--md-accent-fg-color);
+  background-color: var(--md-accent-fg-color--transparent);
+}
+
+.md-typeset .nb-tc__no {
+  display: inline-block;
+  width: 2rem;
+  padding-right: 0.6rem;
+  text-align: right;
+  font-style: normal;
+  color: var(--md-default-fg-color--light);
+  opacity: 0.6;
+  user-select: none;
+}
+
+.md-typeset .nb-tc__kw { color: var(--md-code-hl-keyword-color); font-weight: 600; }
+.md-typeset .nb-tc__num { color: var(--md-code-hl-number-color); }
+.md-typeset .nb-tc__cm { color: var(--md-code-hl-comment-color); font-style: italic; }
+
+/* Stage: the views, the other variables, the return value. */
+.md-typeset .nb-trace__stage {
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  overflow-x: auto;
+}
+
+.md-typeset .nb-tv { margin: 0 0 0.9rem; }
+
+.md-typeset .nb-tv__name {
+  margin-bottom: 0.2rem;
+  font-family: var(--md-code-font-family);
+  font-weight: 700;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .nb-tv__track { position: relative; padding-top: 0.9rem; }
+
+.md-typeset .nb-tv__cells { display: flex; gap: var(--nb-gap); }
+
+.md-typeset .nb-tv__cell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--nb-cell);
+  height: var(--nb-cell);
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.66rem;
+  background-color: var(--md-default-bg-color);
+  overflow: hidden;
+}
+
+.md-typeset .nb-tv__cell b { font-weight: 600; white-space: nowrap; }
+
+.md-typeset .nb-tv__index {
+  position: absolute;
+  top: -0.95rem;
+  left: 0;
+  right: 0;
+  font-size: 0.5rem;
+  font-style: normal;
+  text-align: center;
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .nb-tv__track .nb-tv__cell { overflow: visible; }
+.md-typeset .nb-tv__cell[data-ptr="0"] { border: 0.1rem solid #e8590c; }
+.md-typeset .nb-tv__cell[data-ptr="1"] { border: 0.1rem solid #1c7ed6; }
+.md-typeset .nb-tv__cell[data-ptr="2"] { border: 0.1rem solid #2f9e44; }
+.md-typeset .nb-tv__cell[data-ptr="3"] { border: 0.1rem solid #ae3ec9; }
+.md-typeset .nb-tv__row { background-color: var(--md-default-fg-color--lightest); }
+
+.md-typeset .nb-tv__band {
+  position: absolute;
+  z-index: 1;
+  top: calc(0.9rem - 0.2rem);
+  height: calc(var(--nb-cell) + 0.4rem);
+  margin-left: -0.2rem;
+  padding-right: 0.4rem;
+  box-sizing: border-box;
+  border: 0.1rem solid var(--md-accent-fg-color);
+  border-radius: 0.4rem;
+  background-color: var(--md-accent-fg-color--transparent);
+  pointer-events: none;
+  transition: left 250ms ease, width 250ms ease;
+}
+
+.md-typeset .nb-tv__lanes { position: relative; margin-top: 0.3rem; }
+
+.md-typeset .nb-tv__grid { display: grid; gap: var(--nb-gap); }
+
+/* A pointer: a coloured tag with an arrow up to its cell, sliding between cells. */
+.md-typeset .nb-tp {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 0 0.35rem;
+  border-radius: 0.6rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.1rem;
+  white-space: nowrap;
+  color: #fff;
+  background-color: var(--nb-tp);
+  transition: left 250ms ease, top 250ms ease;
+}
+
+.md-typeset .nb-tv__lanes .nb-tp::before,
+.md-typeset .nb-tl .nb-tp::before {
+  content: "\25B2";
+  margin-right: 0.15rem;
+  font-size: 0.45rem;
+}
+
+.md-typeset .nb-flash { animation: nb-flash 700ms ease-out; }
+
+@keyframes nb-flash {
+  from { background-color: rgb(255 212 59 / 70%); }
+  to { background-color: transparent; }
+}
+
+/* Other variables, then the return value. */
+.md-typeset .nb-trace__vars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 0.25rem;
+  margin: 0.2rem 0 0;
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+}
+
+.md-typeset .nb-trace__vars > div {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.2rem;
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset .nb-trace__vars > .nb-wide { grid-column: 1 / -1; }
+.md-typeset .nb-trace__vars dt { font-weight: 700; color: var(--md-default-fg-color--light); }
+.md-typeset .nb-trace__vars dd { margin: 0; overflow-wrap: anywhere; }
+.md-typeset .nb-trace__result { margin: 0.6rem 0 0; font-weight: 700; color: var(--md-accent-fg-color); }
+
+/* Controls. */
+.md-typeset .nb-trace__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-top: 0.05rem solid var(--nb-trace-line);
+}
+
+.md-typeset .nb-tb {
+  min-width: 2rem;
+  padding: 0.15rem 0.45rem;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.25rem;
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+.md-typeset .nb-tb:disabled { opacity: 0.35; cursor: default; }
+.md-typeset .nb-trace__scrub { flex: 1 1 8rem; accent-color: var(--md-accent-fg-color); }
+.md-typeset .nb-trace__label { min-width: 7.5rem; color: var(--md-default-fg-color--light); }
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .nb-tp,
+  .md-typeset .nb-tv__band,
+  .md-typeset .nb-tr__band { transition: none; }
+  .md-typeset .nb-flash { animation: none; outline: 0.1rem solid rgb(255 212 59); }
+}

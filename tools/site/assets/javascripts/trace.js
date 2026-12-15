@@ -6,6 +6,8 @@
  * play/pause, forward, a scrubber and the speed. Arrow keys step, space plays, Home restarts.
  * Each step holds only the variables that changed; the full state of every step is rebuilt once here.
  * A run with questions (data.quiz) gets a "Quiz me" button: trace-quiz.js stops the player on each one.
+ * "Full code" stacks the code above the drawing at full width, with no scrolling inside it; the choice is
+ * remembered for every note (localStorage).
  */
 (function () {
   "use strict";
@@ -13,6 +15,15 @@
   var D = window.NBTraceDraw;
   var KEYWORDS = /\b(def|class|for|while|if|elif|else|return|in|not|and|or|is|None|True|False|break|continue|lambda|yield|with|as|import|from|pass|nonlocal|global)\b/g;
   var SPEEDS = [0.5, 1, 2, 4];
+  var WIDE_KEY = "nb-trace-wide";
+
+  function stored(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, value);
+    } catch (e) { /* private mode */ }
+    return null;
+  }
 
   function states(data) {
     var vars = {}, nodes = {}, out = [];
@@ -74,6 +85,9 @@
 
     var Q = window.NBTraceQuiz, quiz = null;
     var head = D.el("div", "nb-trace__head");
+    var wide = D.el("button", "nb-tb nb-trace__wide", "Full code");
+    wide.type = "button";
+    wide.title = "Show the whole code above the drawing";
     head.appendChild(D.el("strong", null, "Watch it run"));
     head.appendChild(D.el("code", null, data.input));
     head.appendChild(D.el("span", "nb-trace__src", data.source === "dry run" ? "the Dry Run input"
@@ -100,6 +114,18 @@
     var label = D.el("span", "nb-trace__label");
     var speed = button("Speed", "1×");
     [restart, back, play, fwd, scrub, label, speed].forEach(function (n) { bar.appendChild(n); });
+    head.appendChild(wide);
+    function setWide(on) {
+      box.classList.toggle("nb-trace--wide", on);
+      wide.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    wide.addEventListener("click", function () {
+      var on = !box.classList.contains("nb-trace--wide");
+      stored(WIDE_KEY, on ? "1" : "0");
+      setWide(on);
+      render();
+    });
+    setWide(stored(WIDE_KEY) === "1");
     if (Q && data.quiz && data.quiz.length) {
       quiz = Q.create(data, { el: D.el, fmt: D.fmt, states: all, controls: [play, fwd],
                               go: function (k) { go(k); }, stop: function () { stop(); } });

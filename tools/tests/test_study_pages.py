@@ -103,6 +103,10 @@ class PageExtrasTest(unittest.TestCase):
         config = tomllib.loads((REPO / "zensical.toml").read_text(encoding="utf-8"))["project"]
         self.assertIn("javascripts/study.js", config["extra_javascript"])
         self.assertTrue((REPO / "tools" / "site" / "assets" / "javascripts" / "study.js").is_file())
+        scripts = config["extra_javascript"]
+        players = [s for s in scripts if s.startswith("javascripts/trace")]
+        self.assertGreater(scripts.index("javascripts/visuals.js"), max(map(scripts.index, players)))  # folds them
+        self.assertTrue((REPO / "tools" / "site" / "assets" / "javascripts" / "visuals.js").is_file())
         for feature in ("navigation.footer", "navigation.instant", "content.tooltips", "content.code.annotate"):
             self.assertIn(feature, config["theme"]["features"])
 

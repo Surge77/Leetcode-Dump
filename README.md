@@ -22,6 +22,7 @@ with the line about to run, the pointers moving over the array or list, and ever
 happens next (is this test True, what does this variable hold now, what is returned), then scores you.
 Recursive solutions (about 120 notes) also get a **call tree**: each call appears as it is made, return values
 flow back up, calls a memo answers show as pruned grey branches, and work plain recursion repeats is dashed.
+**Visuals: off** in a note's header folds all of these to one-line bars when you only want the text and code.
 Under each **Approach Ladder**, *Brute force vs optimized* counts the steps both solutions take on the
 note's input and charts their time as the input doubles (about 300 notes get the chart).
 The [Metro map](https://surge77.github.io/Leetcode-Dump/metro/) draws every pattern as a line and every

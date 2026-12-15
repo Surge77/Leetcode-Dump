@@ -1,0 +1,74 @@
+/* "Brute force vs optimized" at the end of a note's Approach Ladder (tools/site/race_page.py): step bars on the
+   note's own input, a log-log chart of time as n doubles, and the numbers. Brute force takes the first pointer
+   colour of the animation, optimized the second. */
+
+.md-typeset .nb-race {
+  --nb-brute: #e8590c;
+  --nb-opt: #1c7ed6;
+  margin: 1rem 0 1.4rem;
+  padding: 0.6rem 0.8rem 0.4rem;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  font-size: 0.68rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .nb-race { --nb-brute: #ff922b; --nb-opt: #4dabf7; }
+
+.md-typeset .nb-race p { margin: 0 0 0.45rem; }
+.md-typeset .nb-race__title { font-weight: 700; }
+.md-typeset .nb-race__note { color: var(--md-default-fg-color--light); }
+
+/* Bars grow to their share of the larger count. */
+.md-typeset .nb-race__bar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0 0 0.3rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.2rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.62rem;
+  overflow: hidden;
+}
+
+.md-typeset .nb-race__bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--nb-w);
+  border-radius: 0.2rem;
+  opacity: 0.22;
+  animation: nb-race-grow 900ms ease-out;
+}
+
+.md-typeset .nb-race__bar--brute::before { background-color: var(--nb-brute); }
+.md-typeset .nb-race__bar--opt::before { background-color: var(--nb-opt); }
+.md-typeset .nb-race__bar span,
+.md-typeset .nb-race__bar b { position: relative; }
+
+@keyframes nb-race-grow { from { width: 0; } }
+
+.md-typeset .nb-race__chart { margin: 0.6rem 0 0.4rem; }
+.md-typeset .nb-race__svg { width: 100%; max-width: 36rem; height: auto; overflow: visible; }
+.md-typeset .nb-race__chart figcaption { max-width: none; margin: 0.3rem 0 0; font-size: 0.62rem; text-align: left; }
+
+.md-typeset .nb-race__grid { stroke: var(--md-default-fg-color--lightest); stroke-width: 1; }
+.md-typeset .nb-race__tick,
+.md-typeset .nb-race__axis { font-size: 10px; fill: var(--md-default-fg-color--light); }
+.md-typeset .nb-race__line { fill: none; stroke-width: 2; }
+.md-typeset .nb-race__line--brute { stroke: var(--nb-brute); }
+.md-typeset .nb-race__line--opt { stroke: var(--nb-opt); }
+.md-typeset .nb-race__dot--brute { fill: var(--nb-brute); }
+.md-typeset .nb-race__dot--opt { fill: var(--nb-opt); }
+.md-typeset .nb-race__end { font-size: 10px; font-weight: 700; }
+.md-typeset .nb-race__end--brute { fill: var(--nb-brute); }
+.md-typeset .nb-race__end--opt { fill: var(--nb-opt); }
+
+.md-typeset .nb-race details { margin: 0.2rem 0 0.4rem; }
+.md-typeset .nb-race summary { cursor: pointer; color: var(--md-default-fg-color--light); }
+.md-typeset .nb-race table { font-size: 0.6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .nb-race__bar::before { animation: none; }
+}

@@ -96,7 +96,8 @@ class SameTest(unittest.TestCase):
 
     def test_a_bug_that_differs_only_in_the_answer_splits_at_the_end(self):
         examples = json.loads(bug_replay.EXAMPLES.read_text(encoding="utf-8"))
-        data = bug_run.replay(next(REPO.glob("Binary_Search/2300.*.md")), examples["2300"], bug_replay.load()["2300"][0])
+        path = next(REPO.glob("Binary_Search/2300.*.md"))
+        data = bug_run.replay(path, examples["2300"], bug_replay.load()["2300"][0])
         good, bad = data["runs"]
         self.assertEqual(data["split"], len(good["steps"]))
         self.assertNotEqual(good["end"], bad["end"])

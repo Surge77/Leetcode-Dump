@@ -111,11 +111,27 @@ class Recorder:
         return self.plain(value)
 
 
-def record(code, method, args, max_steps=MAX_STEPS):
-    """(steps, returned value, whether linked-list nodes appeared) for one call of Solution().method(**args)."""
+INNER_STEPS = 50  # with partial=True, lines run in helpers may be this many times max_steps before the run stops
+
+
+def record(code, method, args, max_steps=MAX_STEPS, partial=False):
+    """(steps, returned value, whether linked-list nodes appeared) for one call of Solution().method(**args).
+
+    With partial=True a run that raises or passes max_steps (a bug that loops forever) keeps its steps, and the
+    returned value says how it ended: {"r": "IndexError: ...", "stop": "error"} or {"r": ..., "stop": "loop"};
+    lines run inside helpers count towards the limit too, so a helper that loops forever is stopped as well.
+    """
     ns = harness.ns_from(code)
     target = getattr(ns["Solution"], method).__code__
     rec, steps, last, outer, result = Recorder(), [], {}, [], {}
+    inner = [0]
+
+    def helper(frame, event, arg):
+        if event == "line":
+            inner[0] += 1
+            if inner[0] > INNER_STEPS * max_steps:
+                raise TooLong
+        return helper
 
     def local(frame, event, arg):
         if frame is not outer[0]:
@@ -140,12 +156,21 @@ def record(code, method, args, max_steps=MAX_STEPS):
         if frame.f_code is target and not outer:
             outer.append(frame)
             return local
-        return None
+        return helper if partial and frame.f_code.co_filename == "<md>" else None
 
     random.seed(0)
     sys.settrace(tracer)
     try:
         getattr(ns["Solution"](), method)(**args)
+    except Exception as error:  # noqa: BLE001 - kept only when asked for
+        if not partial:
+            raise
+        if isinstance(error, (TooLong, RecursionError)):
+            result["value"] = {"r": "never finishes" if isinstance(error, TooLong) else "recurses forever",
+                               "stop": "loop"}
+        else:
+            text = f"{type(error).__name__}: {error}"
+            result["value"] = {"r": text if len(text) <= 80 else text[:77] + "...", "stop": "error"}
     finally:
         sys.settrace(None)
     return steps, result.get("value"), bool(rec.keep)

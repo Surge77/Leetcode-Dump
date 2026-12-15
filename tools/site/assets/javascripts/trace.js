@@ -14,7 +14,6 @@
   "use strict";
 
   var D = window.NBTraceDraw;
-  var KEYWORDS = /\b(def|class|for|while|if|elif|else|return|in|not|and|or|is|None|True|False|break|continue|lambda|yield|with|as|import|from|pass|nonlocal|global)\b/g;
   var SPEEDS = [0.5, 1, 2, 4];
   var WIDE_KEY = "nb-trace-wide";
 
@@ -35,31 +34,6 @@
     });
     out.push({ line: null, vars: vars, nodes: nodes, changed: [], changedNodes: [], done: true });
     return out;
-  }
-
-  function escapeHtml(text) {
-    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  function highlight(line) {
-    var hash = line.indexOf("#"), code = hash === -1 ? line : line.slice(0, hash);
-    var html = escapeHtml(code).replace(KEYWORDS, '<span class="nb-tc__kw">$1</span>')
-      .replace(/\b(\d+)\b/g, '<span class="nb-tc__num">$1</span>');
-    return html + (hash === -1 ? "" : '<span class="nb-tc__cm">' + escapeHtml(line.slice(hash)) + "</span>");
-  }
-
-  function codePanel(lines) {
-    var pre = D.el("pre", "nb-tc");
-    var rows = lines.map(function (line, i) {
-      var row = D.el("span", "nb-tc__line");
-      row.appendChild(D.el("i", "nb-tc__no", String(i + 1)));
-      var text = D.el("span");
-      text.innerHTML = highlight(line) || " ";
-      row.appendChild(text);
-      pre.appendChild(row);
-      return row;
-    });
-    return { root: pre, rows: rows };
   }
 
   /* "What just happened" text with `code` spans, built as nodes (no HTML parsing of recorded values). */
@@ -102,7 +76,7 @@
     head.appendChild(D.el("code", null, data.input));
     head.appendChild(D.el("span", "nb-trace__src", data.source === "dry run" ? "the Dry Run input"
       : "LeetCode's first example"));
-    var code = codePanel(data.code);
+    var code = D.codePanel(data.code);
     var stage = D.el("div", "nb-trace__stage");
     views.forEach(function (v) { stage.appendChild(v.root); });
     var vars = D.el("dl", "nb-trace__vars");
@@ -217,6 +191,7 @@
     });
     box.addEventListener("keydown", function (event) {
       if (quiz && quiz.key(event, at)) return event.preventDefault();
+      if (event.target.tagName === "BUTTON" && (event.key === " " || event.key === "Enter")) return;  /* press it */
       if (event.target.tagName === "INPUT" && event.key !== " ") return;
       var keys = { ArrowRight: fwd, ArrowLeft: back, Home: restart, " ": play };
       if (keys[event.key]) { keys[event.key].click(); event.preventDefault(); }

@@ -22,6 +22,9 @@ with the line about to run, the pointers moving over the array or list, and ever
 happens next (is this test True, what does this variable hold now, what is returned), then scores you.
 Recursive solutions (about 120 notes) also get a **call tree**: each call appears as it is made, return values
 flow back up, calls a memo answers show as pruned grey branches, and work plain recursion repeats is dashed.
+Binary Search notes also get a **bug replay** under Bugs to Watch: the correct code and a copy with one listed bug
+(`lo < hi` for `lo <= hi`, `hi = mid` for `mid - 1`, ...) run side by side and stop where they split, ending on the
+wrong answer, the crash or the loop that never ends (45 bugs, each checked to really fail).
 **Visuals: off** in a note's header folds all of these to one-line bars when you only want the text and code.
 Under each **Approach Ladder**, *Brute force vs optimized* counts the steps both solutions take on the
 note's input and charts their time as the input doubles (about 300 notes get the chart).

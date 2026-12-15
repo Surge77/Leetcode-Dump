@@ -5,6 +5,7 @@
  * list: linked-list nodes (one row per input list, nodes made during the run above them), their `next`
  *   arrows, and the variables that point at them.
  * range: a number line for a lo/hi pair of integers (binary search on the answer), with its midpoint.
+ * codePanel: numbered, highlighted code lines (the players' left panel).
  * Each view keeps its elements between steps, so pointers slide (CSS transitions) instead of jumping.
  */
 (function () {
@@ -30,6 +31,33 @@
       return node ? "node(" + fmt(node[0]) + ")" : "node";
     }
     return String(v);
+  }
+
+  var KEYWORDS = /\b(def|class|for|while|if|elif|else|return|in|not|and|or|is|None|True|False|break|continue|lambda|yield|with|as|import|from|pass|nonlocal|global)\b/g;
+
+  function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function highlight(line) {
+    var hash = line.indexOf("#"), code = hash === -1 ? line : line.slice(0, hash);
+    var html = escapeHtml(code).replace(KEYWORDS, '<span class="nb-tc__kw">$1</span>')
+      .replace(/\b(\d+)\b/g, '<span class="nb-tc__num">$1</span>');
+    return html + (hash === -1 ? "" : '<span class="nb-tc__cm">' + escapeHtml(line.slice(hash)) + "</span>");
+  }
+
+  function codePanel(lines) {
+    var pre = el("pre", "nb-tc");
+    var rows = lines.map(function (line, i) {
+      var row = el("span", "nb-tc__line");
+      row.appendChild(el("i", "nb-tc__no", String(i + 1)));
+      var text = el("span");
+      text.innerHTML = highlight(line) || " ";
+      row.appendChild(text);
+      pre.appendChild(row);
+      return row;
+    });
+    return { root: pre, rows: rows };
   }
 
   function cellText(v) {
@@ -141,5 +169,6 @@
     }, this);
   };
 
-  window.NBTraceDraw = { el: el, fmt: fmt, isInt: isInt, ArrayView: ArrayView, Pointers: Pointers };
+  window.NBTraceDraw = { el: el, fmt: fmt, isInt: isInt, ArrayView: ArrayView, Pointers: Pointers,
+                         codePanel: codePanel };
 })();

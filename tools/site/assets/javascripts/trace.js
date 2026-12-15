@@ -5,6 +5,7 @@
  * trace-nodes.js) and every other variable, the ones that just changed flashing. Below: restart, back,
  * play/pause, forward, a scrubber and the speed. Arrow keys step, space plays, Home restarts.
  * Each step holds only the variables that changed; the full state of every step is rebuilt once here.
+ * A run with questions (data.quiz) gets a "Quiz me" button: trace-quiz.js stops the player on each one.
  */
 (function () {
   "use strict";
@@ -71,6 +72,7 @@
       return new D.ArrayView(spec, k * 2);
     });
 
+    var Q = window.NBTraceQuiz, quiz = null;
     var head = D.el("div", "nb-trace__head");
     head.appendChild(D.el("strong", null, "Watch it run"));
     head.appendChild(D.el("code", null, data.input));
@@ -98,12 +100,18 @@
     var label = D.el("span", "nb-trace__label");
     var speed = button("Speed", "1×");
     [restart, back, play, fwd, scrub, label, speed].forEach(function (n) { bar.appendChild(n); });
+    if (Q && data.quiz && data.quiz.length) {
+      quiz = Q.create(data, { el: D.el, fmt: D.fmt, states: all, controls: [play, fwd],
+                              go: function (k) { go(k); }, stop: function () { stop(); } });
+      head.appendChild(quiz.toggle);
+      head.appendChild(quiz.tally);
+    }
 
     box.textContent = "";
     box.tabIndex = 0;
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", "Animated run of the optimized solution");
-    [head, body, bar].forEach(function (n) { box.appendChild(n); });
+    [head, body].concat(quiz ? [quiz.panel, bar, quiz.live] : [bar]).forEach(function (n) { box.appendChild(n); });
 
     var at = 0, timer = null, rate = 1;
 
@@ -129,9 +137,10 @@
       back.disabled = restart.disabled = at === 0;
       fwd.disabled = at === all.length - 1;
       if (at === all.length - 1) stop();
+      if (quiz && quiz.render(at)) stop();
     }
 
-    function go(k) { at = Math.max(0, Math.min(all.length - 1, k)); render(); }
+    function go(k) { at = Math.max(0, Math.min(all.length - 1, quiz ? quiz.clamp(at, k) : k)); render(); }
 
     function stop() {
       if (timer) clearInterval(timer);
@@ -161,6 +170,7 @@
       if (timer) { stop(); start(); }
     });
     box.addEventListener("keydown", function (event) {
+      if (quiz && quiz.key(event, at)) return event.preventDefault();
       if (event.target.tagName === "INPUT" && event.key !== " ") return;
       var keys = { ArrowRight: fwd, ArrowLeft: back, Home: restart, " ": play };
       if (keys[event.key]) { keys[event.key].click(); event.preventDefault(); }

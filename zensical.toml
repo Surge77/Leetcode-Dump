@@ -12,13 +12,14 @@ repo_name = "Surge77/Leetcode-Dump"
 docs_dir = "site_src"
 site_dir = "site"
 # Chips, SQL example tables and the wider column (tools/site/assets/, copied in by build_site.py); the
-# pointer animation's styles; the metro map's.
+# pointer animation's styles and its quiz mode's; the metro map's.
 extra_css = ["stylesheets/extra.css", "stylesheets/trace.css", "stylesheets/trace-nodes.css",
-  "stylesheets/metro.css"]
+  "stylesheets/trace-quiz.css", "stylesheets/metro.css"]
 # Practice mode, the dry-run stepper and sortable problem lists (tools/site/assets/javascripts/study.js); the
-# pointer animation (trace-draw.js and trace-nodes.js draw, trace.js plays; in that order); the metro map.
+# pointer animation (trace-draw.js and trace-nodes.js draw, trace-quiz.js asks, trace.js plays; in that
+# order); the metro map.
 extra_javascript = ["javascripts/study.js", "javascripts/trace-draw.js", "javascripts/trace-nodes.js",
-  "javascripts/trace.js", "javascripts/metro.js"]
+  "javascripts/trace-quiz.js", "javascripts/trace.js", "javascripts/metro.js"]
 
 [project.theme]
 language = "en"

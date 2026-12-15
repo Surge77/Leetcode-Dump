@@ -25,6 +25,9 @@ class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val, self.left, self.right = val, left, right
 
+    def __repr__(self):  # a readable value in failure messages and the site's animation, not an address
+        return f"TreeNode({self.val!r})"
+
 
 class ListNode:
     def __init__(self, val=0, next=None):

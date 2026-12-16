@@ -28,9 +28,10 @@ wrong answer, the crash or the loop that never ends (45 bugs, each checked to re
 **Visuals: off** in a note's header folds all of these to one-line bars when you only want the text and code.
 Under each **Approach Ladder**, *Brute force vs optimized* counts the steps both solutions take on the
 note's input and charts their time as the input doubles (about 300 notes get the chart).
-The [Metro map](https://surge77.github.io/Leetcode-Dump/metro/) draws every pattern as a line and every
-problem as a station, easiest first, with an interchange where two patterns share a problem; solved
-stations are lit.
+The [Practice](https://surge77.github.io/Leetcode-Dump/practice/) page trains the step before coding:
+**Which pattern?** shows a problem with its title hidden and asks for its pattern, and **Which
+algorithm?** is a flowchart from the problem's shape to the pattern, with a constraints calculator that
+turns the input size into the running time to aim for.
 
 <!-- generated:stats -->
 | | |

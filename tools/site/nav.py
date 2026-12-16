@@ -1,7 +1,7 @@
 """The site's navigation, written into the generated config zensical.site.toml (tools/site/build_site.py).
 
 Left alone, the theme lists pages by file name as text (176, 177, 178, 1789, 180, ...). This orders them:
-* the home page first, then the Today page and the Metro map, then the generated reference pages (INDEX,
+* the home page first, then the Today page and the Practice page, then the generated reference pages (INDEX,
   SHEETS, TAGS, COMPANIES);
 * the pattern folders in tools/taxonomy.json's learning order, then the other folders (EXTRA_FOLDERS first);
 * inside a folder its README (the section page) first, then pages in natural order (2 < 10 < 176 < 1789),
@@ -64,7 +64,7 @@ def build_nav(out, repo):
     named = [folders.pop(name) for name in order if name in folders]
     rest = sorted(folders.values(), key=lambda d: natural_key(d.name))
     root = {p.name: p for p in out.glob("*.md")}
-    nav: list = [name for name in ("index.md", "today.md", "metro.md") + REFERENCE_PAGES if root.pop(name, None)]
+    nav: list = [name for name in ("index.md", "today.md", "practice.md") + REFERENCE_PAGES if root.pop(name, None)]
     nav += [{title(d.name): folder_nav(d, out, repo)} for d in named + rest]
     return nav + sorted(root, key=natural_key)
 

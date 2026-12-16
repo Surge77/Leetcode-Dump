@@ -34,8 +34,7 @@
       return "^" + s.split("").map(function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).join("");
     });
     var m = /^(?:(\d+(?:\.\d+)?)[*×x])?10\^(\d+)$/.exec(t);
-    if (m) return (m[1] ? Number(m[1]) : 1) * Math.pow(10, Number(m[2]));
-    var n = Number(t);
+    var n = m ? (m[1] ? Number(m[1]) : 1) * Math.pow(10, Number(m[2])) : Number(t);
     return n > 0 && isFinite(n) ? n : NaN;
   }
 

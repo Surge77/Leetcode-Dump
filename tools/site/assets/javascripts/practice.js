@@ -14,7 +14,12 @@
 
   /* The page's data, fetched once per URL and shared with flowchart.js. */
   function load(src) {
-    if (!loads[src]) loads[src] = fetch(src).then(function (r) { return r.json(); });
+    if (!loads[src]) {
+      loads[src] = fetch(src).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).catch(function (error) { delete loads[src]; throw error; });  /* the next box tries again */
+    }
     return loads[src];
   }
 
@@ -134,6 +139,7 @@
     }
 
     function ask() {
+      var keep = box.contains(document.activeElement) && document.activeElement !== mode;
       current = pick(data.items, mode.value, state, recent, Math.random);
       answered = false;
       reveal.textContent = "";
@@ -155,6 +161,7 @@
         b.addEventListener("click", function () { answer(p); });
         choices.appendChild(b);
       });
+      if (keep) box.focus();  /* Next is hidden now: keep the keys 1-4 working */
     }
 
     function answer(p) {

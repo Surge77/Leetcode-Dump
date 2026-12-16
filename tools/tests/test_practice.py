@@ -95,6 +95,16 @@ class FlowchartTest(unittest.TestCase):
         self.assertEqual(flow["patterns"]["Sliding_Window"]["examples"][0]["n"], 3)  # on every sheet
 
 
+class FlowContentTest(unittest.TestCase):
+    def test_static_range_minimums_do_not_go_to_prefix_sums(self):
+        tree = json.loads(pd.FLOWCHART.read_text(encoding="utf-8"))
+        answers = tree["nodes"]["ranges"]["answers"]
+        minimum = next(a for a in answers if "minimums" in a["label"] and "never changes" in a["label"])
+        self.assertNotIn("Prefix_Sum", minimum["patterns"])
+        shortest = next(a for a in tree["nodes"]["contiguous"]["answers"] if a["label"].startswith("The shortest"))
+        self.assertIn("while it still does", shortest["say"])
+
+
 class PageTest(unittest.TestCase):
     def test_the_page_and_its_data_are_written_and_listed_after_today(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -126,11 +136,13 @@ class ScriptTest(unittest.TestCase):
     def test_constraints_calculator(self):
         out = self.node(f"""const F = require({json.dumps(str(JS / "flowchart.js"))});
 console.log(JSON.stringify([F.parseSize("10^5"), F.parseSize("10⁵"), F.parseSize("2×10^5"), F.parseSize("1e9"),
-  F.parseSize("100,000"), F.parseSize("abc"), F.aim(1e5).fast.name, F.aim(20).fast.name, F.aim(1e4).fast.name,
+  F.parseSize("100,000"), F.parseSize("abc"), F.parseSize("0×10^5") || "NaN", F.parseSize("10^309") || "NaN",
+  F.aim(1e5).fast.name, F.aim(20).fast.name, F.aim(1e4).fast.name,
   F.aim(1e4).python.name, F.aim(1e12).fast.name]));""")
         self.assertEqual(out[:5], [1e5, 1e5, 2e5, 1e9, 1e5])
         self.assertIsNone(out[5])  # NaN
-        self.assertEqual(out[6:], ["O(n log n)", "O(2ⁿ)", "O(n²)", "O(n log n)", "O(√n)"])
+        self.assertEqual(out[6:8], ["NaN", "NaN"])  # zero and overflow are not sizes either
+        self.assertEqual(out[8:], ["O(n log n)", "O(2ⁿ)", "O(n²)", "O(n log n)", "O(√n)"])
 
     def test_trainer_options_and_picks(self):
         out = self.node(f"""const P = require({json.dumps(str(JS / "practice.js"))});

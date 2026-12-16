@@ -1,0 +1,76 @@
+/* The Practice page (tools/site/practice_page.py): the "Which pattern?" trainer (practice.js), the flowchart and
+   the constraints calculator (flowchart.js). Buttons reuse the players' .nb-tb styles (trace.css). */
+
+.md-typeset .nb-quizp,
+.md-typeset .nb-flow,
+.md-typeset .nb-budget {
+  margin: 0.8rem 0 1.4rem;
+  padding: 0.7rem 0.9rem;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  font-size: 0.72rem;
+}
+
+.md-typeset .nb-quizp:focus-visible { outline: 0.1rem solid var(--md-accent-fg-color); outline-offset: 0.1rem; }
+.md-typeset .nb-quizp [hidden], .md-typeset .nb-flow [hidden] { display: none !important; }
+
+/* Trainer */
+.md-typeset .nb-qp__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.6rem; }
+.md-typeset .nb-qp__mode { padding: 0.15rem 0.3rem; border: 0.05rem solid var(--md-default-fg-color--lighter); border-radius: 0.25rem; font: inherit; background: var(--md-default-bg-color); color: inherit; }
+.md-typeset .nb-qp__score { color: var(--md-default-fg-color--light); }
+.md-typeset .nb-qp__meta { margin: 0 0 0.3rem; font-size: 0.64rem; color: var(--md-default-fg-color--light); }
+.md-typeset .nb-qp__statement { padding: 0.4rem 0.7rem; border-left: 0.2rem solid var(--md-accent-fg-color); background: var(--md-code-bg-color); border-radius: 0.2rem; }
+.md-typeset .nb-qp__statement p, .md-typeset .nb-qp__statement ul { margin: 0.3rem 0; }
+.md-typeset .nb-qp__statement mark { padding: 0 0.1rem; border-radius: 0.15rem; background: rgb(255 212 59 / 55%); color: inherit; }
+.md-typeset .nb-qp__choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.4rem; margin: 0.7rem 0; }
+
+.md-typeset .nb-qp__choice,
+.md-typeset .nb-flow__answer {
+  padding: 0.45rem 0.7rem;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.3rem;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: var(--md-default-bg-color);
+  cursor: pointer;
+}
+
+.md-typeset .nb-qp__choice:hover:enabled,
+.md-typeset .nb-flow__answer:hover,
+.md-typeset .nb-qp__choice:focus-visible,
+.md-typeset .nb-flow__answer:focus-visible { border-color: var(--md-accent-fg-color); }
+.md-typeset .nb-qp__choice:disabled { cursor: default; }
+.md-typeset .nb-qp__choice--right { border: 0.1rem solid #2f9e44; font-weight: 700; }
+.md-typeset .nb-qp__choice--right::after { content: " \2713"; color: #2f9e44; }
+.md-typeset .nb-qp__choice--wrong { border: 0.1rem solid #c92a2a; text-decoration: line-through; }
+.md-typeset .nb-qp__reveal p { margin: 0.3rem 0; }
+.md-typeset .nb-qp__signal { margin: 0.4rem 0; padding: 0.3rem 0.7rem; border-radius: 0.3rem; background: var(--md-accent-fg-color--transparent); }
+.md-typeset .nb-qp__label { font-weight: 700; }
+.md-typeset .nb-qp__next { margin-top: 0.3rem; }
+.md-typeset .nb-qp__stats { margin-top: 0.8rem; }
+.md-typeset .nb-qp__stats summary { cursor: pointer; color: var(--md-default-fg-color--light); }
+.md-typeset .nb-qp__stats table { font-size: 0.64rem; }
+
+/* Flowchart */
+.md-typeset .nb-flow__trail { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.6rem; padding: 0; list-style: none; }
+.md-typeset .nb-flow__trail li { margin: 0; }
+.md-typeset .nb-flow__trail li + li::before { content: "\203A"; margin-right: 0.3rem; color: var(--md-default-fg-color--lighter); }
+.md-typeset .nb-flow__crumb { padding: 0.05rem 0.5rem; border: 0.05rem solid var(--md-default-fg-color--lightest); border-radius: 1rem; font: inherit; font-size: 0.62rem; color: var(--md-default-fg-color--light); cursor: pointer; }
+.md-typeset .nb-flow__q { margin: 0 0 0.5rem; font-weight: 700; font-size: 0.8rem; }
+.md-typeset .nb-flow__answers { display: grid; gap: 0.35rem; }
+.md-typeset .nb-flow__say { color: var(--md-default-fg-color--light); }
+.md-typeset .nb-flow__card { margin: 0.5rem 0; padding: 0.4rem 0.8rem; border: 0.05rem solid var(--md-default-fg-color--lightest); border-radius: 0.3rem; }
+.md-typeset .nb-flow__title { margin: 0.2rem 0; font-weight: 700; }
+.md-typeset .nb-flow__cue { margin: 0.2rem 0; }
+.md-typeset .nb-flow__card ul { margin: 0.2rem 0 0.3rem; }
+
+/* Constraints calculator */
+.md-typeset .nb-budget__form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.5rem; }
+.md-typeset .nb-budget__n { width: 7rem; padding: 0.15rem 0.4rem; border: 0.05rem solid var(--md-default-fg-color--lighter); border-radius: 0.25rem; font-family: var(--md-code-font-family); background: var(--md-default-bg-color); color: inherit; }
+.md-typeset .nb-budget__presets { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+.md-typeset .nb-budget table { font-size: 0.64rem; }
+.md-typeset .nb-budget tr.nb-budget--ok td:nth-child(-n + 4) { color: #2f9e44; }
+.md-typeset .nb-budget tr.nb-budget--tight td:nth-child(4) { color: #e8590c; }
+.md-typeset .nb-budget tr.nb-budget--slow td { color: var(--md-default-fg-color--lighter); }
+[data-md-color-scheme="slate"] .md-typeset .nb-budget tr.nb-budget--ok td:nth-child(-n + 4) { color: #51cf66; }

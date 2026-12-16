@@ -1,0 +1,397 @@
+{
+ "start": "input",
+ "nodes": {
+  "input": {
+   "q": "What does the input look like?",
+   "answers": [
+    {
+     "label": "An array or a string",
+     "next": "array"
+    },
+    {
+     "label": "A binary tree (a root with left and right children)",
+     "next": "tree"
+    },
+    {
+     "label": "A graph: nodes and edges, a grid of cells, or items linked by relations",
+     "next": "graph"
+    },
+    {
+     "label": "A linked list",
+     "patterns": [
+      "Linked_List",
+      "Two_Pointers"
+     ],
+     "say": "Pointer surgery with a dummy head; fast and slow pointers find the middle or a cycle."
+    },
+    {
+     "label": "Intervals or (start, end) pairs",
+     "patterns": [
+      "Intervals",
+      "Greedy"
+     ],
+     "say": "Sort by start (or by end), then merge, count overlaps, or sweep through events."
+    },
+    {
+     "label": "A list of words to match prefixes against",
+     "patterns": [
+      "Trie",
+      "Strings"
+     ],
+     "say": "A trie answers every prefix question in the length of the word."
+    },
+    {
+     "label": "Just a number n",
+     "next": "number"
+    },
+    {
+     "label": "You must build a class with several operations",
+     "patterns": [
+      "Design"
+     ],
+     "say": "Combine structures so each operation meets its target, such as a hash map with a linked list for an LRU cache."
+    }
+   ]
+  },
+  "array": {
+   "q": "What does the question ask for?",
+   "answers": [
+    {
+     "label": "Every subset, permutation or combination (all of them)",
+     "patterns": [
+      "Backtracking"
+     ],
+     "say": "Build one choice at a time and undo it on the way back; the output itself is exponential, so check n is small."
+    },
+    {
+     "label": "The best value or the number of ways over many choices, where a greedy choice can fail",
+     "next": "dp"
+    },
+    {
+     "label": "Something about a contiguous subarray or substring",
+     "next": "contiguous"
+    },
+    {
+     "label": "A pair or triplet with a target sum, or rearranging in place",
+     "next": "pairs"
+    },
+    {
+     "label": "A position in a sorted array, or the smallest or largest value that still works",
+     "patterns": [
+      "Binary_Search"
+     ],
+     "say": "Halve the sorted array, or binary search the answer when \"does x work?\" is monotonic in x."
+    },
+    {
+     "label": "The k-th largest, the top k, the k closest, or a running median",
+     "patterns": [
+      "Top_K_Elements"
+     ],
+     "say": "A heap of size k keeps the best k in O(n log k); quickselect averages O(n)."
+    },
+    {
+     "label": "The next greater or smaller element, matching brackets, or evaluating an expression",
+     "patterns": [
+      "Stack"
+     ],
+     "say": "A stack handles nesting; a monotonic stack gives every index its next greater or smaller element in O(n)."
+    },
+    {
+     "label": "Counting, finding duplicates, or grouping by a key",
+     "patterns": [
+      "Arrays_and_Hashing"
+     ],
+     "say": "A hash map or set answers \"seen before, how many times?\" in O(1)."
+    },
+    {
+     "label": "Many range queries: sums, minimums or maximums",
+     "next": "ranges"
+    },
+    {
+     "label": "A schedule or a sequence of moves where the locally best choice never hurts",
+     "patterns": [
+      "Greedy"
+     ],
+     "say": "Sort, then take the best choice each step; make sure an exchange argument backs it."
+    },
+    {
+     "label": "Finding a pattern in a string, or palindromes",
+     "patterns": [
+      "Strings"
+     ],
+     "say": "KMP, Z-function or a rolling hash match in linear time; expand around centres for palindromes."
+    },
+    {
+     "label": "Following a process exactly: spiral, rotate, simulate",
+     "patterns": [
+      "Matrix_and_Simulation"
+     ],
+     "say": "No clever trick: implement the rules carefully and test the edges."
+    },
+    {
+     "label": "Single numbers, XOR, powers of two",
+     "patterns": [
+      "Bit_Manipulation"
+     ],
+     "say": "XOR cancels pairs; x & (x - 1) drops the lowest set bit."
+    }
+   ]
+  },
+  "contiguous": {
+   "q": "What about the subarray or substring?",
+   "answers": [
+    {
+     "label": "The longest one that stays valid (at most k of something, no repeated characters)",
+     "patterns": [
+      "Sliding_Window"
+     ],
+     "say": "Grow the right edge; while the window breaks the rule, shrink the left. The window is valid after each step: O(n)."
+    },
+    {
+     "label": "The shortest one that reaches a target (sum at least a target with positive numbers, contains every character of t)",
+     "patterns": [
+      "Sliding_Window"
+     ],
+     "say": "Grow the right edge until the window meets the target; then shrink the left while it still does, recording the length each time."
+    },
+    {
+     "label": "All windows of a fixed size k",
+     "patterns": [
+      "Sliding_Window"
+     ],
+     "say": "Add the element entering and remove the one leaving; a deque keeps a window maximum."
+    },
+    {
+     "label": "How many have a sum equal to k, or divisible by k (negative numbers allowed)",
+     "patterns": [
+      "Prefix_Sum",
+      "Arrays_and_Hashing"
+     ],
+     "say": "Count earlier prefix sums in a hash map: sum(i..j) = prefix[j] - prefix[i - 1]."
+    },
+    {
+     "label": "The largest sum or product",
+     "patterns": [
+      "DP"
+     ],
+     "say": "Kadane: the best subarray ending here either extends the previous one or starts fresh."
+    }
+   ]
+  },
+  "pairs": {
+   "q": "Is the input sorted, or can you sort it without losing what the answer needs?",
+   "answers": [
+    {
+     "label": "Yes",
+     "patterns": [
+      "Two_Pointers"
+     ],
+     "say": "Move the two ends inward by comparing the sum with the target: O(n) after sorting."
+    },
+    {
+     "label": "No, the answer needs the original indices",
+     "patterns": [
+      "Arrays_and_Hashing"
+     ],
+     "say": "One pass with a hash map from value to index: check the complement before storing."
+    }
+   ]
+  },
+  "ranges": {
+   "q": "What kind of range query, and does the array change?",
+   "answers": [
+    {
+     "label": "Range sums, and the array never changes",
+     "patterns": [
+      "Prefix_Sum"
+     ],
+     "say": "Precompute prefix sums once; each range sum is one subtraction."
+    },
+    {
+     "label": "Range minimums or maximums, and the array never changes",
+     "patterns": [
+      "Range_Queries"
+     ],
+     "say": "A sparse table answers each query in O(1) after O(n log n) setup; subtraction does not work for minimums."
+    },
+    {
+     "label": "Values are updated between queries (sums, minimums or maximums)",
+     "patterns": [
+      "Range_Queries"
+     ],
+     "say": "A segment tree (or a Fenwick tree for sums) does each update and query in O(log n)."
+    }
+   ]
+  },
+  "dp": {
+   "q": "What do the choices look like?",
+   "answers": [
+    {
+     "label": "Pick items under a capacity, or reach a target sum",
+     "patterns": [
+      "DP_Knapsack"
+     ],
+     "say": "dp[c] over capacity: iterate capacity down for 0/1 items, up when items can repeat."
+    },
+    {
+     "label": "Two strings, or moving through a grid",
+     "patterns": [
+      "DP_Grid_and_Strings"
+     ],
+     "say": "dp[i][j] over prefixes of both strings, or over grid cells."
+    },
+    {
+     "label": "Each step depends on a few earlier ones (climb stairs, rob houses, increasing subsequence)",
+     "patterns": [
+      "DP"
+     ],
+     "say": "Define dp[i], write it from smaller states, fill left to right or memoize."
+    },
+    {
+     "label": "Merging or splitting ranges, choosing subsets of a few items, or counting numbers up to N",
+     "patterns": [
+      "DP_Advanced"
+     ],
+     "say": "Interval DP over [l, r], bitmask DP over subsets (n up to about 20), digit DP over the digits of N."
+    }
+   ]
+  },
+  "tree": {
+   "q": "What do you need from the tree?",
+   "answers": [
+    {
+     "label": "Something level by level, or the shallowest node",
+     "patterns": [
+      "Trees"
+     ],
+     "say": "BFS with a queue, one level per round."
+    },
+    {
+     "label": "A value built from the subtrees: depth, a path sum, balance, the diameter",
+     "patterns": [
+      "Trees"
+     ],
+     "say": "DFS that returns what the parent needs from each child."
+    },
+    {
+     "label": "Sorted order, the k-th smallest, or a search in a BST",
+     "patterns": [
+      "Trees"
+     ],
+     "say": "An in-order walk of a BST visits values in sorted order."
+    },
+    {
+     "label": "Many ancestor or lowest common ancestor queries",
+     "patterns": [
+      "Trees"
+     ],
+     "say": "Binary lifting answers each ancestor query in O(log n)."
+    }
+   ]
+  },
+  "graph": {
+   "q": "What does the question ask about the graph?",
+   "answers": [
+    {
+     "label": "The shortest path or the fewest steps",
+     "next": "weights"
+    },
+    {
+     "label": "Count or mark connected regions (islands, provinces)",
+     "patterns": [
+      "Graphs",
+      "Graph_Advanced"
+     ],
+     "say": "DFS or BFS from every unvisited cell, or union-find when edges arrive over time."
+    },
+    {
+     "label": "An order that respects dependencies, or a cycle in prerequisites",
+     "patterns": [
+      "Graphs"
+     ],
+     "say": "Topological sort: repeatedly take nodes with no incoming edges (Kahn's algorithm)."
+    },
+    {
+     "label": "Connect everything at the lowest total cost",
+     "patterns": [
+      "Graph_Advanced"
+     ],
+     "say": "A minimum spanning tree: Kruskal with union-find, or Prim with a heap."
+    },
+    {
+     "label": "Whether two nodes are connected as edges are added",
+     "patterns": [
+      "Graph_Advanced"
+     ],
+     "say": "Union-find with path compression answers each query in nearly O(1)."
+    },
+    {
+     "label": "Visit every node once in a small graph (about 12 to 20 nodes)",
+     "patterns": [
+      "DP_Advanced"
+     ],
+     "say": "Bitmask DP over (visited set, current node)."
+    }
+   ]
+  },
+  "weights": {
+   "q": "Do the edges have weights?",
+   "answers": [
+    {
+     "label": "No, or every edge costs the same",
+     "patterns": [
+      "Graphs"
+     ],
+     "say": "Plain BFS: the first time a node is reached is the shortest way there."
+    },
+    {
+     "label": "Yes, all weights are 0 or positive",
+     "patterns": [
+      "Graph_Shortest_Path"
+     ],
+     "say": "Dijkstra with a heap; 0-1 BFS when weights are only 0 or 1."
+    },
+    {
+     "label": "Some weights are negative, or the path may use at most k edges",
+     "patterns": [
+      "Graph_Shortest_Path"
+     ],
+     "say": "Bellman-Ford relaxes every edge k (or n - 1) times."
+    }
+   ]
+  },
+  "number": {
+   "q": "What is asked about n?",
+   "answers": [
+    {
+     "label": "The number of ways to reach n, or f(n) built from smaller values",
+     "patterns": [
+      "DP"
+     ],
+     "say": "dp[i] from dp[i - 1], dp[i - 2], ...; keep only the last few values."
+    },
+    {
+     "label": "Primes, divisors, gcd, digits, or an answer modulo 10^9 + 7",
+     "patterns": [
+      "Math"
+     ],
+     "say": "Number theory: a sieve, gcd, fast power, modular inverse."
+    },
+    {
+     "label": "Its bits: powers of two, set bits",
+     "patterns": [
+      "Bit_Manipulation"
+     ],
+     "say": "Shift and mask; n & (n - 1) clears the lowest set bit."
+    },
+    {
+     "label": "Every valid arrangement of size n (parentheses, queens)",
+     "patterns": [
+      "Backtracking"
+     ],
+     "say": "Place one piece at a time and prune as soon as a rule breaks."
+    }
+   ]
+  }
+ }
+}

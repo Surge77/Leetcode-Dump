@@ -56,6 +56,8 @@ def schedule(entry, grade, today, solved_before=False, mins=None, why=None, sour
         wait = INTERVALS[min(step + (1 if grade == "easy" else 0), last)]
         new_step = min(step + {"hard": 0, "ok": 1, "easy": 2}[grade], last)
     record = {"date": today.isoformat(), "grade": grade}
+    if entry["history"]:
+        record["due"] = entry["due"]  # when this review was due, so the day's list can be rebuilt after logging it
     if mins is not None:
         record["mins"] = int(mins)
     if why:
@@ -68,6 +70,11 @@ def schedule(entry, grade, today, solved_before=False, mins=None, why=None, sour
 
 def logged_on(entry, day):
     return bool(entry) and any(h["date"] == day.isoformat() for h in entry["history"])
+
+
+def mastered(entry):
+    """Whether the logged reviews leave the note Solved. A fail resets the streak, so an old pass does not count."""
+    return bool(entry) and entry["streak"] >= MASTERED_STREAK
 
 
 def new_status_after(grade, streak):

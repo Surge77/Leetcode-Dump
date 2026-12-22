@@ -1,4 +1,6 @@
 """Drill scheduling, picking, state file and status flips.  python -m unittest discover -s tools/tests"""
+import contextlib
+import io
 import random
 import sys
 import tempfile
@@ -53,7 +55,8 @@ class ScheduleTest(unittest.TestCase):
         passed = sched.schedule(None, "ok", TODAY)
         failed = sched.schedule(passed, "fail", TODAY, mins=31, why="edge")
         self.assertEqual((failed["streak"], failed["step"], failed["due"]), (0, 0, "2026-11-27"))
-        self.assertEqual(failed["history"][-1], {"date": "2026-11-26", "grade": "fail", "mins": 31, "why": "edge"})
+        self.assertEqual(failed["history"][-1], {"date": "2026-11-26", "grade": "fail", "due": "2026-11-27",
+                                                  "mins": 31, "why": "edge"})
         self.assertEqual(passed["streak"], 1, "schedule must not mutate its input")
 
     def test_a_note_solved_before_the_drill_starts_further_up(self):
@@ -108,6 +111,51 @@ class PickTest(unittest.TestCase):
         notes = [note(1, folder="DP_Knapsack"), note(2, folder="Arrays")]
         firsts = [picks.pick(notes, {}, TODAY, 1, random.Random(s))[0].number for s in range(400)]
         self.assertGreater(firsts.count(1), 2 * firsts.count(2))
+
+    def test_the_core_list_comes_first_in_order_and_keeps_a_slot(self):
+        notes = [note(i) for i in range(1, 9)]
+        core = [notes[6], notes[4]]
+        first = picks.pick(notes, {}, TODAY, 3, random.Random(0), core)
+        self.assertEqual([n.number for n in first[:2]], [7, 5])
+        self.assertEqual(len({n.number for n in first}), 3, "the rest of the repo fills the last slot, no repeats")
+        due = {str(i): {"step": 1, "streak": 1, "due": "2026-11-26", "history": [{"date": "2026-11-25", "grade": "ok"}]}
+               for i in (1, 2, 3, 4)}
+        numbers = [n.number for n in picks.pick(notes, due, TODAY, 3, random.Random(0), core)]
+        self.assertEqual(numbers, [1, 2, 7], "two reviews and one new problem, not three reviews")
+        self.assertEqual([n.number for n in picks.pick(notes, due, TODAY, 3, random.Random(0))], [1, 2, 3])
+
+    def test_logging_core_picks_and_reviews_keeps_the_list(self):
+        notes = [note(i) for i in range(1, 12)]
+        core = notes[7:]
+        entries = {str(i): sched.schedule(sched.schedule(None, "ok", date(2026, 11, 1)), grade, date(2026, 11, 10 + i))
+                   for i, grade in enumerate(("ok", "fail", "hard", "easy", "ok"), 1)}
+        before = [n.number for n in picks.pick(notes, entries, TODAY, 4, random.Random(3), core)]
+        self.assertEqual(len(set(before) & {n.number for n in core}), 1)
+        for number, grade in zip(before, ("fail", "ok", "easy", "hard")):
+            entries = {**entries, str(number): sched.schedule(entries.get(str(number)), grade, TODAY)}
+            after = [n.number for n in picks.pick(notes, entries, TODAY, 4, random.Random(3), core)]
+            self.assertEqual(after, before)
+
+    def test_the_review_most_overdue_for_its_gap_comes_first(self):
+        def entry(last, due):
+            return {"step": 1, "streak": 1, "due": due, "history": [{"date": last, "grade": "ok"}]}
+        entries = {"1": entry("2026-10-20", "2026-11-24"), "2": entry("2026-11-24", "2026-11-25")}
+        self.assertEqual(picks.pick([note(1), note(2)], entries, TODAY, 1, random.Random(0))[0].number, 2,
+                         "a day late on a one-day gap beats two days late on five weeks")
+
+    def test_learning_order_is_by_topic_then_difficulty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sheets = Path(tmp) / "sheets.json"
+            sheets.write_text('{"NeetCode 150": {"source": "x", "topics": [{"topic": "b", "problems": [5, 4, 9, 3]},'
+                              ' {"topic": "a", "problems": [2, 4]}]}}', encoding="utf-8")
+            notes = [note(2), note(3, difficulty="Easy"), note(4), note(5, difficulty="Hard")]
+            self.assertEqual([n.number for n in picks.learning_order(notes, sheets_file=sheets)], [3, 4, 5, 2])
+
+    def test_the_bare_command_prints_todays_core_problems(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(review.main([]), 0)
+        self.assertEqual(out.getvalue().count("https://leetcode.com/problems/"), picks.DEFAULT_PICKS)
 
     def test_scope_by_sheet_and_topic(self):
         with tempfile.TemporaryDirectory() as tmp:

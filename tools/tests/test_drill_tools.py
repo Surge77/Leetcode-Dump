@@ -16,6 +16,7 @@ import paper  # noqa: E402
 from build_index import Note  # noqa: E402
 from drill import attempt, mutate, plan, quiz, sections, stats  # noqa: E402
 from drill import schedule as sched, state as st  # noqa: E402
+from notebook import render  # noqa: E402
 
 TODAY = date(2026, 11, 26)
 NOTE_139 = next(p for p in build_index.note_paths() if p.name.startswith("139."))
@@ -83,8 +84,9 @@ class PlanTest(unittest.TestCase):
         notes = [note(i) for i in range(1, 22)] + [note(99, status="solved")]
         entries = {"1": sched.schedule(None, "ok", date(2026, 11, 24))}
         p = plan.plan(notes, entries, TODAY, date(2026, 12, 6))
-        self.assertEqual((p["not_started"], p["in_progress"], p["solved"]), (20, 1, 1))
-        self.assertEqual(p["need_per_day"], 3, "20 starts over the 9 days before the 2-day lead")
+        self.assertEqual((p["not_started"], p["in_progress"], p["solved"]), (20, 1, 0))
+        self.assertEqual(p["recheck"], 1, "marked solved, but no review shows it")
+        self.assertEqual(p["need_per_day"], 3, "21 first reviews over the 9 days before the 2-day lead")
         self.assertIn("behind", plan.render(p, date(2026, 12, 6)))
 
     def test_pace_counts_only_notes_in_scope(self):
@@ -223,6 +225,17 @@ class GeneratedReadmeTest(unittest.TestCase):
         self.assertIn(f"| LeetCode notes | {len(notes)} (", block)
         readme = f"intro\n{build_index.STATS_START}\nstale\n{build_index.STATS_END}\noutro"
         self.assertEqual(build_index.with_stats(readme, notes), f"intro\n{block}\noutro")
+
+    def test_a_solved_mark_without_a_logged_review_is_a_recheck(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "state.json"
+            old_mark, todo = note(1, status="solved"), note(2)
+            self.assertEqual(render.progress(old_mark, path), "recheck", "no state file yet")
+            state = st.empty()
+            state["notes"]["1"] = sched.schedule(None, "ok", TODAY, solved_before=True)
+            st.save_state(state, path)
+            self.assertEqual(render.progress(old_mark, path), "solved", "the changed state file is read again")
+            self.assertEqual(render.progress(todo, path), "review")
 
 
 class PaperTest(unittest.TestCase):

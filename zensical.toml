@@ -28,8 +28,12 @@ extra_javascript = ["javascripts/study.js", "javascripts/trace-draw.js", "javasc
 
 [project.theme]
 language = "en"
+# Titles, link previews, non-blocking fonts and an on-demand search index.
+custom_dir = "tools/site/theme"
 features = [
-  "navigation.sections",
+  # Only the open folder's pages are in the sidebar; the other folders are one link each. With every note listed
+  # on every page, the sidebar was most of each page's HTML.
+  "navigation.prune",
   # Previous / next links under each page, and pages that load without a full reload.
   "navigation.footer",
   "navigation.instant",
@@ -74,7 +78,6 @@ pymdownx.details = {}
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]
-pymdownx.highlight.anchor_linenums = true
 # SQL notes show one tab per engine (tools/site/sql_page.py).
 pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.combine_header_slug = true

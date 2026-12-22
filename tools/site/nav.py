@@ -1,4 +1,4 @@
-"""The site's navigation, written into the generated config zensical.site.toml (tools/site/build_site.py).
+"""The site's navigation and bundled assets, written into the generated config zensical.site.toml by build_site.py.
 
 Left alone, the theme lists pages by file name as text (176, 177, 178, 1789, 180, ...). This orders them:
 * the home page first, then the Today page and the Practice page, then the generated reference pages (INDEX,
@@ -7,13 +7,18 @@ Left alone, the theme lists pages by file name as text (176, 177, 178, 1789, 180
 * inside a folder its README (the section page) first, then pages in natural order (2 < 10 < 176 < 1789),
   then subfolders; SQL_Problems is grouped by the sections of tools/sql_plan.json, in the study plan's order;
 * the repository's own pages (CONTRIBUTING, SECURITY, ...) last.
+
+The scripts and stylesheets zensical.toml lists are joined, in its order, into one file each (bundle): a page then
+makes 2 requests for them instead of 20.
 """
 import json
 import re
+import tomllib
 
 REFERENCE_PAGES = ("INDEX.md", "SHEETS.md", "TAGS.md", "COMPANIES.md")
 EXTRA_FOLDERS = ("DP_Classics", "GFG_Classics", "SQL_Problems", "Interview_Prep", "Infosys_SP_DSE")
 CONFIG_NAME = "zensical.site.toml"
+BUNDLES = {"extra_css": "stylesheets/site.css", "extra_javascript": "javascripts/site.js"}
 
 
 def natural_key(name):
@@ -78,9 +83,25 @@ def toml_value(value):
     return "{ " + ", ".join(f"{json.dumps(k, ensure_ascii=False)} = {toml_value(v)}" for k, v in value.items()) + " }"
 
 
+def bundle(base, out):
+    """`base` (zensical.toml's text) with each list in BUNDLES replaced by one joined file, written into `out`."""
+    project = tomllib.loads(base)["project"]
+    for key, target in BUNDLES.items():
+        names = project.get(key, [])
+        parts = [out / name for name in names]
+        if not names or not all(p.is_file() for p in parts):
+            continue
+        text = "\n".join(p.read_text(encoding="utf-8").rstrip("\n") for p in parts) + "\n"
+        (out / target).write_text(text, encoding="utf-8", newline="\n")
+        for part in parts:
+            part.unlink()
+        base = re.sub(rf"^{key} = \[[^\]]*\]", f'{key} = ["{target}"]', base, count=1, flags=re.M)
+    return base
+
+
 def write_config(out, repo):
-    """zensical.toml plus the generated nav, as zensical.site.toml next to it (gitignored)."""
-    base = (repo / "zensical.toml").read_text(encoding="utf-8")
+    """zensical.toml plus the generated nav and bundled assets, as zensical.site.toml next to it (gitignored)."""
+    base = bundle((repo / "zensical.toml").read_text(encoding="utf-8"), out)
     if "\n[project]\n" not in base:
         raise ValueError("zensical.toml has no [project] table")
     nav = "nav = [\n" + "".join(f"  {toml_value(entry)},\n" for entry in build_nav(out, repo)) + "]\n"

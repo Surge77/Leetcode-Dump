@@ -152,6 +152,21 @@ class MeasureTest(unittest.TestCase):
         self.assertGreater(b, o)  # O(n^2) grows faster than O(n)
         self.assertTrue(all(n2 == 2 * n1 for (n1, *_), (n2, *_) in zip(points, points[1:])))
 
+    def test_a_lucky_input_is_replaced_and_a_dip_is_never_charted(self):
+        linear = ("class Solution:\n    def longestOnes(self, nums, k):\n        for i, v in enumerate(nums):\n"
+                  "            if v == k:\n                return True\n        return False\n")
+        note_text = NOTE.replace("`nums = [0,1,1,0,0,1,1,1,0,1]`, `k = 2`", "`nums = [-1,0,3,5,9,12]`, `k = 9`")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "704.Binary_Search.md"
+            path.write_text(note_text.format(brute=linear, best=linear), encoding="utf-8")
+            note = rr.Note(path, None)
+            for seed in range(5):
+                points: Any = list(rr.growth(note, "shaped", seed))[-1]
+                drops = [a[1] / b[1] for b, a in zip(points, points[1:])]
+                self.assertGreater(min(drops), 0.5, "an early hit on a bigger input is drawn again")
+        self.assertFalse(rr.smooth([[4, 9, 9, 4e-6, 1e-6], [8, 9, 9, 1e-6, 1e-6]]))
+        self.assertTrue(rr.smooth([[4, 9, 9, 4e-6, 1e-6], [8, None, 9, None, 1e-6]]))
+
     def test_a_chart_that_would_teach_the_opposite_is_not_kept(self):
         flat = [[n, 10, 10, 1e-6 * n, 1e-6 * n * n] for n in (4, 8, 16, 32)]
         self.assertFalse(rr.consistent(flat))
@@ -216,6 +231,17 @@ class PageTest(unittest.TestCase):
             text = write_note(tmp).read_text(encoding="utf-8")
         self.assertEqual(rp.stated(text), ("O(n²)", "O(n)"))
         self.assertIsNone(rp.stated("| Step | Idea | Time |\n| Optimal | x | O(n) |"))
+
+    def test_a_slower_optimized_solution_is_explained(self):
+        def why(brute_time, best_time, brute_space, names=()):
+            ladder = (f"| Brute force | x | {brute_time} | {brute_space} |\n| Optimal | y | {best_time} | O(1) |")
+            return rp.slower_why([[4, 1, 1, 1e-6, 1e-6], [8, 1, 1, 1e-6, 3e-6]], ladder, list(names))
+        self.assertIn("saves is memory (O(1) instead of O(n))", why("O(n)", "O(n)", "O(n)"))
+        self.assertIn("its sorted() runs in C", why("O(n log n)", "O(n)", "O(n)", ["slice", "sorted"]))
+        self.assertIn("need not reach it", why("O(n²)", "O(n)", "O(n)"))
+        self.assertEqual(rp.slower_why([[4, 1, 1, 3e-6, 1e-6]], "", []), "", "the usual case needs no excuse")
+        squares = "def f(a):\n    a.sort()\n    return sorted(x * x for x in a)\n"
+        self.assertEqual(rp.hidden_loops(squares), ["sort", "sorted"])
 
     def test_the_box_goes_at_the_end_of_the_approach_ladder(self):
         race = {"same": {"input": "nums = [1]", "source": "dry run", "brute": 30, "optimized": 10, "agree": True},

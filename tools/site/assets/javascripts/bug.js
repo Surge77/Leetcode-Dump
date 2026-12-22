@@ -57,8 +57,8 @@
     var table = D.el("table", "nb-bug__vars");
     var bar = D.el("div", "nb-trace__bar");
     var restart = button("Restart (Home)", "⏮ Restart"), back = button("Back (Left arrow)", "◀ Back");
-    var play = button("Play (Space)", "▶ Play"), fwd = button("Forward (Right arrow)", "Next ▶");
-    var jump = button("Jump to the first step where the runs differ", "Jump to the split");
+    var play = button("Play (Space)", "▶ Play"), fwd = button("Next (Right arrow)", "Next ▶");
+    var jump = button("Jump to the split: the first step where the runs differ", "Jump to the split");
     play.classList.add("nb-tb--main");
     var last = Math.max(runs[0].all.length, runs[1].all.length) - 1;
     var scrub = D.el("input", "nb-trace__scrub"), label = D.el("span", "nb-trace__label");

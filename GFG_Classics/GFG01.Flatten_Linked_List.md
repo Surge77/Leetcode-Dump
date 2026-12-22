@@ -143,6 +143,31 @@ class Solution:
         return head
 ```
 
+## Code, line by line
+
+No pattern template fits this solution, so every key line is explained.
+
+**Optimized solution**
+
+| Line | Why it is written this way |
+|---|---|
+| `head.next = None` | Cut the `next` link so every head becomes a standalone sorted chain. The next head was saved in `nxt` first, because after the cut it can no longer be reached. The result then carries no stale `next` pointers. |
+| `while len(chains) > 1:` | Each round merges neighbouring chains, halving their number. It stops at one chain. `> 1` and not `> 0`, because the last chain has nothing left to merge with. |
+| `for i in range(0, len(chains) - 1, 2)` | Pairs `(0, 1)`, `(2, 3)` and so on. The stop value `len(chains) - 1` guarantees `chains[i + 1]` exists, so with an odd count the last chain is not paired. |
+| `if len(chains) % 2:` | With an odd count the last chain had no partner. It is carried into the next round unchanged, otherwise it would be dropped and its nodes lost. |
+| `if a.data > b.data:` | Swap so that `a` is the chain with the smaller first node. That node is the head of the result, so no dummy node is needed. |
+| `head = tail = a` | `head` stays fixed to be returned, `tail` moves along the merged result. Both start at the smaller first node. |
+| `a = a.bottom` | That first node is already placed. Without stepping past it, the loop would compare it again and could link it to itself. |
+| `tail.bottom = a or b` | When one chain runs out, hang the rest of the other. It is already sorted, so no loop is needed. One of the two is `None`, so `or` picks the one that is left. |
+
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `head.next = None` | Detach each head from the row so only `bottom` links matter. `nxt` was saved before, so the walk can continue to the next head. |
+| `nodes.sort(key=lambda node: node.data)` | Sort the node objects, not just the values, so the same nodes are relinked and nothing is copied. |
+| `nodes[-1].bottom = None` | The largest node still points at whatever followed it in the old chain. Without this the result would not end where it should. |
+
 ## My Attempts
 
 *One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

@@ -138,6 +138,29 @@ class Solution:
         return [bottom[c] for c in range(min(bottom), max(bottom) + 1)]
 ```
 
+## Code, line by line
+
+Builds on the [Trees & BST template](../Trees/README.md#template) (block C); only the lines that differ from it are explained.
+
+**Optimized solution**
+
+| Line | Why it is written this way |
+|---|---|
+| `if root is None:` | An empty tree has no view. Return early, because `min(bottom)` on an empty dict would raise an error. |
+| `bottom = {}` | Maps a column to the value of its bottom node. A dict, because columns can be negative. |
+| `queue = deque([(root, 0)])` | The queue holds pairs of node and column, root at column 0. Unlike the template there is no per-level inner loop: BFS order alone decides which node is last. |
+| `bottom[col] = node.data` | Always overwrite. A node seen later in BFS is deeper, or equally deep and further right, so the last write in a column is the bottom node. The top view only writes when the column is empty. |
+| `queue.append((node.right, col + 1))` | A right child is one column to the right (and left is `col - 1`). Left goes in first, so on equal depth the right node is written last. |
+| `return [bottom[c] for c in range(min(bottom), max(bottom) + 1)]` | Each child is one column from its parent, so the columns have no gaps. Walking from smallest to largest lists them left to right with no sort. `+ 1` because `range` excludes its end. |
+
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `seen.append((col, depth, node.data))` | Depth is recorded with the column, because DFS order is not depth order: a shallower node can be reached after a deeper one in the same column. |
+| `for col in sorted({c for c, _, _ in seen}):` | The distinct columns, sorted so the view comes out from left to right. |
+| `depth >= best[0]` | At least as deep replaces the current best, so on equal depth the later one wins. Preorder visits the right one later, which matches BFS. With `>` the leftmost of equals would stay. |
+
 ## My Attempts
 
 *One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

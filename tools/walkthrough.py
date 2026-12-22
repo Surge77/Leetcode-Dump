@@ -2,7 +2,7 @@
 
 Sections are written as JSON, one entry per note, and applied by this script, so bulk writing stays mechanical:
 
-    {"3": {"base": {"page": "Sliding_Window", "block": null},
+    {"3": {"base": {"page": "Sliding_Window", "block": null},  # or "DP03" / "GFG05" for a classics note
            "optimized": [["if last.get(c, -1) >= left:", "a copy before left is outside the window ..."], ...],
            "brute": [["for start in range(len(s)):", "every substring starts somewhere ..."]]}}
 
@@ -30,6 +30,8 @@ from notebook.model import REPO, note_paths, taxonomy  # noqa: E402
 TITLE = "Code, line by line"
 # Every pattern folder: each note must have the section.
 REQUIRED_FOLDERS = tuple(taxonomy()["folders"])
+# Non-LeetCode notes (DPnn / GFGnn): keyed by that prefix and number, and required to have the section too.
+CLASSIC_FOLDERS = {"DP_Classics": "DP", "GFG_Classics": "GFG"}
 # Pattern pages whose template is explained line by line, so a note may build on them.
 TEMPLATE_PAGES = ("Arrays_and_Hashing", "Backtracking", "Binary_Search", "Bit_Manipulation", "DP", "DP_Advanced",
                   "DP_Grid_and_Strings", "DP_Knapsack", "Design", "Divide_and_Conquer", "Graph_Advanced",
@@ -142,8 +144,22 @@ def with_section(text, section):
     return text[:i] + section + "\n" + text[i:]
 
 
-def by_number():
-    return {int(p.name.split(".")[0]): p for p in note_paths()}
+def classic_paths():
+    return sorted(p for folder, prefix in CLASSIC_FOLDERS.items()
+                  for p in (REPO / folder).glob(f"{prefix}[0-9]*.md"))
+
+
+def all_paths():
+    return list(note_paths()) + classic_paths()
+
+
+def key_of(path):
+    """'322' for a LeetCode note, 'DP03' or 'GFG05' for a classics note."""
+    return path.name.split(".")[0]
+
+
+def by_key():
+    return {key_of(p): p for p in all_paths()}
 
 
 def section_text(text, title):
@@ -153,23 +169,23 @@ def section_text(text, title):
 
 def manifest(folders):
     out = []
-    for path in note_paths():
+    for path in all_paths():
         folder = path.parent.name
         if folder not in folders:
             continue
         text = path.read_text(encoding="utf-8")
         blocks = python_blocks(text)
-        out.append({"number": int(path.name.split(".")[0]), "title": text.split("\n# ", 1)[1].split("\n")[0],
+        out.append({"number": key_of(path), "title": text.split("\n# ", 1)[1].split("\n")[0],
                     "folder": folder, "approach_ladder": section_text(text, "Approach Ladder"),
                     "why_it_works": section_text(text, "Why It Works"), "brute": blocks[0], "optimized": blocks[-1]})
     return out
 
 
 def apply(entries, write=True):
-    """Write every valid entry (unless `write` is False); return {number: [problems]} for the invalid ones."""
-    paths, skipped = by_number(), {}
+    """Write every valid entry (unless `write` is False); return {key: [problems]} for the invalid ones."""
+    paths, skipped = by_key(), {}
     for key, entry in entries.items():
-        path = paths.get(int(key))
+        path = paths.get(str(int(key)) if str(key).isdigit() else str(key))
         if path is None:
             skipped[key] = ["no such note"]
             continue
@@ -186,11 +202,12 @@ def apply(entries, write=True):
 def check():
     """{relative path: [problems]} over every note that has, or must have, a section."""
     out = {}
-    for path in note_paths():
+    for path in all_paths():
         text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
         entry = parse(text, path.parent.name)
         if entry is None:
-            issues = [f"missing ## {TITLE}"] if path.parent.name in REQUIRED_FOLDERS else []
+            required = path.parent.name in REQUIRED_FOLDERS or path.parent.name in CLASSIC_FOLDERS
+            issues = [f"missing ## {TITLE}"] if required else []
         else:
             issues = problems(text, entry)
         if issues:

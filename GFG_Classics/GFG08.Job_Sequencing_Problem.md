@@ -142,6 +142,30 @@ class Solution:
         return [count, total]
 ```
 
+## Code, line by line
+
+No pattern template fits this solution, so every key line is explained.
+
+**Optimized solution**
+
+| Line | Why it is written this way |
+|---|---|
+| `free = list(range(n + 1))` | `free[t]` points to the latest free slot at or before `t`. Every slot starts pointing at itself, meaning free. Slot 0 means no slot. `n` jobs can never use more than `n` slots, so indexes 0 to `n` are enough. |
+| `while free[root] != root:` | Follow the pointers until a slot that points at itself: that slot is still free. A taken slot points down to `slot - 1`, so this skips taken ones. |
+| `free[t] = root` | Path compression. Every slot passed on the way now points straight at the answer, so later lookups are almost instant. |
+| `for i in sorted(range(n), key=lambda i: -profit[i]):` | The greedy order: highest profit first. It sorts job indexes, so the deadline can be looked up by the same index. The minus sign makes the sort descending. |
+| `slot = latest(min(deadline[i], n))` | A deadline can be larger than `n`, but only `n` slots matter, so clamp it to keep the index valid. |
+| `if slot > 0:` | 0 is the sentinel for no free slot at or before the deadline, so the job is skipped. Otherwise it is taken. |
+| `free[slot] = slot - 1` | Mark the slot taken by pointing it at `slot - 1`. A later lookup that lands here falls through to the next free slot below. This is the union step. |
+
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `for mask in range(1 << n):` | Every subset of jobs is a mask. The feasible ones are checked below, and the best profit is kept. |
+| `slots = sorted(deadline[i] for i in picked)` | Deadlines in increasing order, which is the order a feasible schedule must serve them in: tightest deadline first. |
+| `if all(d >= k for k, d in enumerate(slots, 1)):` | `enumerate(slots, 1)` starts at 1: the k-th job in deadline order finishes at time k, so it needs a deadline of at least k. If every job passes, a schedule exists. |
+
 ## My Attempts
 
 *One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

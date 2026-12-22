@@ -141,6 +141,31 @@ class Solution:
         return place(0, 0)
 ```
 
+## Code, line by line
+
+Builds on the [Backtracking template](../Backtracking/README.md#template) (block C); only the lines that differ from it are explained.
+
+**Optimized solution**
+
+| Line | Why it is written this way |
+|---|---|
+| `nbrs[w].add(u)` | Edges may be listed one way only, but two adjacent vertices must differ either way round. Adding the reverse edge makes the sets symmetric, so a clash is found whichever of the two is coloured second. |
+| `if any(u in nbrs[u] for u in range(v)):` | A vertex joined to itself can never differ from itself, so no colouring exists. Return False before any search. |
+| `color = [0] * v` | `color[u]` is the colour of vertex `u`. 0 means not coloured yet, which is why real colours are 1 to `m`. It plays the role of the template's `queen_col`. |
+| `banned = {color[w] for w in nbrs[u]}` | The template's attack check as one set: the colours already on neighbours of `u`. An uncoloured neighbour contributes 0, which no candidate colour equals, so it is ignored. |
+| `for c in range(1, min(m, used + 1) + 1):` | Only colours 1 up to `used + 1`, and never above `m`. A brand-new colour is interchangeable with any other unused colour, so trying one of them is enough. The final `+ 1` is because `range` excludes its end. |
+| `if place(u + 1, max(used, c)):` | The question is yes or no, so return True up the stack at the first full colouring. The template collects all solutions instead. `max(used, c)` raises the count of colours in use only when `c` was the new one. |
+| `color[u] = 0` | Undo when the deeper call failed. A stale colour would make later vertices see a neighbour colour that is no longer there. This is the template's un-choose line. |
+| `return place(0, 0)` | Start at vertex 0 with no colours used yet. |
+
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `for colors in product(range(m), repeat=len(adj)):` | Every assignment of `m` colours to the vertices, `m^V` of them. `repeat=len(adj)` gives one colour slot per vertex. |
+| `if all(colors[u] != colors[w] for u, w in edges):` | An assignment is valid when the two ends of every edge differ. Even one equal pair rejects it. |
+| `return False` | Only reached after every assignment has failed, so no colouring with `m` colours exists. |
+
 ## My Attempts
 
 *One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

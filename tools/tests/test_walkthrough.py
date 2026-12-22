@@ -121,5 +121,23 @@ class RepoTest(unittest.TestCase):
         self.assertEqual(wt.check(), {})
 
 
+class ClassicsTest(unittest.TestCase):
+    """DP_Classics and GFG_Classics notes have no LeetCode number: they are keyed DPnn / GFGnn."""
+
+    def test_classics_are_keyed_by_prefix_and_number(self):
+        keys = wt.by_key()
+        self.assertEqual(keys["DP03"].parent.name, "DP_Classics")
+        self.assertEqual(keys["GFG05"].parent.name, "GFG_Classics")
+        self.assertEqual(keys["322"].name.split(".")[0], "322")
+        self.assertEqual({e["number"][:2] for e in wt.manifest({"DP_Classics"})}, {"DP"})
+
+    def test_apply_finds_numbers_and_classic_keys(self):
+        entry = {"base": None, "optimized": [], "brute": []}
+        report = wt.apply({"DP99": entry, "0322": entry, "DP03": entry}, write=False)
+        self.assertEqual(report["DP99"], ["no such note"])
+        self.assertNotIn("no such note", report["0322"], "a zero-padded number still finds note 322")
+        self.assertNotIn("no such note", report["DP03"])
+
+
 if __name__ == "__main__":
     unittest.main()

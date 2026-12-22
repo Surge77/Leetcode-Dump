@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools"))
@@ -31,8 +32,10 @@ class TodayPageTest(unittest.TestCase):
         state = st.empty()
         state["notes"]["3"] = sched.schedule(None, "ok", date(2026, 12, 14))
         state["leetcode"] = {"user": "me"}
-        page = today_page.render(self.notes, state, D1)
-        expected = picks.pick(self.notes, state["notes"], D1, picks.DEFAULT_PICKS, random.Random(D1.toordinal()))
+        with mock.patch.object(today_page, "learning_order", return_value=self.notes[4:6]):
+            page = today_page.render(self.notes, state, D1)
+        expected = picks.pick(self.notes, state["notes"], D1, picks.DEFAULT_PICKS, random.Random(D1.toordinal()),
+                              self.notes[4:6])
         self.assertEqual(len(expected), 3)
         for note in expected:
             self.assertIn(f"| {note.number} | [P{note.number}](https://leetcode.com/problems/p-{note.number}/) |",
@@ -41,6 +44,7 @@ class TodayPageTest(unittest.TestCase):
         self.assertIn("Tuesday 15 December 2026", page)
         self.assertIn("https://leetcode.com/u/me/", page)
         self.assertNotIn("DP", page, "the folder names the pattern")
+        self.assertIn("**NeetCode 150:** 0 of 2 solved with a logged review.", page)
 
     def test_premium_problems_say_how_to_log_them(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -124,9 +124,11 @@ def dashboard(text, folders):
              '<div class="grid cards nb-patterns" markdown>', '']
     for title, link, total, solved in folders:
         share = round(100 * solved / total) if total else 0
-        cards += [f"-   [**{title}**]({link})", "",
-                  f"    {total} notes · {solved} solved",
-                  f'    <span class="nb-bar" title="{share}% solved"><span style="width: {share}%"></span></span>', ""]
+        cards += [f"-   [**{title}**]({link})", "", f"    {total} notes" + (f" · {solved} solved" if solved else "")]
+        if solved:
+            cards.append(f'    <span class="nb-bar" title="{share}% solved"><span style="width: {share}%"></span>'
+                         "</span>")
+        cards.append("")
     cards += ["</div>", ""]
     return text.replace(anchor, anchor + "\n" + "\n".join(cards), 1)
 

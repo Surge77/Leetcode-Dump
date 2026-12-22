@@ -6,59 +6,59 @@ Practise one company: `python tools/review.py today --company google`.
 
 | Company | Top problems | In this repo | Solved | Asked in the last 6 months | In this repo |
 |---|---|---|---|---|---|
-| [Google](#google) | 120 | 107 | 45 | 60 | 55 |
-| [Amazon](#amazon) | 120 | 114 | 47 | 60 | 58 |
-| [Microsoft](#microsoft) | 120 | 114 | 48 | 60 | 58 |
-| [Meta](#meta) | 120 | 86 | 33 | 60 | 59 |
-| [Apple](#apple) | 120 | 93 | 38 | 60 | 41 |
-| [Adobe](#adobe) | 120 | 81 | 31 | 15 | 9 |
-| [Uber](#uber) | 120 | 72 | 23 | 33 | 16 |
-| [Atlassian](#atlassian) | 57 | 25 | 7 | 7 | 3 |
-| [Bloomberg](#bloomberg) | 120 | 103 | 45 | 60 | 58 |
-| [Salesforce](#salesforce) | 120 | 63 | 21 | 33 | 17 |
-| [LinkedIn](#linkedin) | 120 | 65 | 23 | 19 | 11 |
-| [Oracle](#oracle) | 120 | 86 | 34 | 14 | 13 |
-| [Nvidia](#nvidia) | 120 | 85 | 33 | 20 | 18 |
-| [Netflix](#netflix) | 28 | 21 | 4 | 3 | 2 |
-| [Intuit](#intuit) | 56 | 34 | 9 | 7 | 4 |
-| [PayPal](#paypal) | 93 | 63 | 23 | 2 | 2 |
-| [Visa](#visa) | 120 | 67 | 22 | 24 | 13 |
-| [American Express](#american-express) | 28 | 17 | 8 | 4 | 2 |
-| [Goldman Sachs](#goldman-sachs) | 120 | 72 | 25 | 35 | 25 |
-| [Morgan Stanley](#morgan-stanley) | 60 | 38 | 19 | 4 | 2 |
-| [DE Shaw](#de-shaw) | 107 | 56 | 16 | 15 | 10 |
-| [Walmart Labs](#walmart-labs) | 120 | 89 | 32 | 14 | 10 |
-| [Cisco](#cisco) | 77 | 56 | 23 | 4 | 3 |
-| [IBM](#ibm) | 120 | 63 | 29 | 24 | 13 |
-| [Samsung](#samsung) | 55 | 35 | 13 | 1 | 1 |
-| [Qualcomm](#qualcomm) | 52 | 44 | 27 | 4 | 3 |
-| [ServiceNow](#servicenow) | 65 | 54 | 21 | 2 | 1 |
-| [Nutanix](#nutanix) | 70 | 46 | 11 | 5 | 3 |
-| [Databricks](#databricks) | 25 | 13 | 3 | 3 | 2 |
-| [Snowflake](#snowflake) | 100 | 55 | 13 | 17 | 8 |
-| [Airbnb](#airbnb) | 62 | 32 | 7 | 8 | 4 |
-| [DoorDash](#doordash) | 69 | 43 | 10 | 1 | 0 |
-| [eBay](#ebay) | 67 | 48 | 17 | 8 | 5 |
-| [Expedia](#expedia) | 68 | 37 | 13 | 6 | 3 |
-| [Tesla](#tesla) | 40 | 28 | 13 | 7 | 5 |
-| [Yahoo](#yahoo) | 30 | 22 | 10 | 0 | 0 |
-| [Rubrik](#rubrik) | 32 | 8 | 1 | 0 | 0 |
-| [Flipkart](#flipkart) | 93 | 69 | 20 | 9 | 7 |
-| [PhonePe](#phonepe) | 92 | 56 | 11 | 8 | 6 |
-| [Paytm](#paytm) | 25 | 14 | 7 | 2 | 0 |
-| [Swiggy](#swiggy) | 35 | 27 | 9 | 1 | 1 |
-| [Zomato](#zomato) | 30 | 18 | 6 | 4 | 1 |
-| [Meesho](#meesho) | 36 | 15 | 4 | 3 | 2 |
-| [Zoho](#zoho) | 120 | 93 | 36 | 9 | 6 |
-| [Zeta](#zeta) | 27 | 19 | 3 | 0 | 0 |
-| [Media.net](#medianet) | 39 | 14 | 4 | 5 | 4 |
-| [Sprinklr](#sprinklr) | 45 | 26 | 3 | 2 | 1 |
-| [Infosys](#infosys) | 120 | 77 | 31 | 60 | 50 |
-| [TCS](#tcs) | 120 | 96 | 44 | 60 | 48 |
-| [Accenture](#accenture) | 101 | 74 | 26 | 15 | 12 |
-| [Cognizant](#cognizant) | 51 | 31 | 14 | 8 | 5 |
-| [Capgemini](#capgemini) | 33 | 27 | 11 | 1 | 1 |
-| [Deloitte](#deloitte) | 40 | 28 | 16 | 4 | 3 |
+| [Google](#google) | 120 | 107 | 0 | 60 | 55 |
+| [Amazon](#amazon) | 120 | 114 | 0 | 60 | 58 |
+| [Microsoft](#microsoft) | 120 | 114 | 0 | 60 | 58 |
+| [Meta](#meta) | 120 | 86 | 0 | 60 | 59 |
+| [Apple](#apple) | 120 | 93 | 0 | 60 | 41 |
+| [Adobe](#adobe) | 120 | 81 | 0 | 15 | 9 |
+| [Uber](#uber) | 120 | 72 | 0 | 33 | 16 |
+| [Atlassian](#atlassian) | 57 | 25 | 0 | 7 | 3 |
+| [Bloomberg](#bloomberg) | 120 | 103 | 0 | 60 | 58 |
+| [Salesforce](#salesforce) | 120 | 63 | 0 | 33 | 17 |
+| [LinkedIn](#linkedin) | 120 | 65 | 0 | 19 | 11 |
+| [Oracle](#oracle) | 120 | 86 | 0 | 14 | 13 |
+| [Nvidia](#nvidia) | 120 | 85 | 0 | 20 | 18 |
+| [Netflix](#netflix) | 28 | 21 | 0 | 3 | 2 |
+| [Intuit](#intuit) | 56 | 34 | 0 | 7 | 4 |
+| [PayPal](#paypal) | 93 | 63 | 0 | 2 | 2 |
+| [Visa](#visa) | 120 | 67 | 0 | 24 | 13 |
+| [American Express](#american-express) | 28 | 17 | 0 | 4 | 2 |
+| [Goldman Sachs](#goldman-sachs) | 120 | 72 | 0 | 35 | 25 |
+| [Morgan Stanley](#morgan-stanley) | 60 | 38 | 0 | 4 | 2 |
+| [DE Shaw](#de-shaw) | 107 | 56 | 0 | 15 | 10 |
+| [Walmart Labs](#walmart-labs) | 120 | 89 | 0 | 14 | 10 |
+| [Cisco](#cisco) | 77 | 56 | 0 | 4 | 3 |
+| [IBM](#ibm) | 120 | 63 | 0 | 24 | 13 |
+| [Samsung](#samsung) | 55 | 35 | 0 | 1 | 1 |
+| [Qualcomm](#qualcomm) | 52 | 44 | 0 | 4 | 3 |
+| [ServiceNow](#servicenow) | 65 | 54 | 0 | 2 | 1 |
+| [Nutanix](#nutanix) | 70 | 46 | 0 | 5 | 3 |
+| [Databricks](#databricks) | 25 | 13 | 0 | 3 | 2 |
+| [Snowflake](#snowflake) | 100 | 55 | 0 | 17 | 8 |
+| [Airbnb](#airbnb) | 62 | 32 | 0 | 8 | 4 |
+| [DoorDash](#doordash) | 69 | 43 | 0 | 1 | 0 |
+| [eBay](#ebay) | 67 | 48 | 0 | 8 | 5 |
+| [Expedia](#expedia) | 68 | 37 | 0 | 6 | 3 |
+| [Tesla](#tesla) | 40 | 28 | 0 | 7 | 5 |
+| [Yahoo](#yahoo) | 30 | 22 | 0 | 0 | 0 |
+| [Rubrik](#rubrik) | 32 | 8 | 0 | 0 | 0 |
+| [Flipkart](#flipkart) | 93 | 69 | 0 | 9 | 7 |
+| [PhonePe](#phonepe) | 92 | 56 | 0 | 8 | 6 |
+| [Paytm](#paytm) | 25 | 14 | 0 | 2 | 0 |
+| [Swiggy](#swiggy) | 35 | 27 | 0 | 1 | 1 |
+| [Zomato](#zomato) | 30 | 18 | 0 | 4 | 1 |
+| [Meesho](#meesho) | 36 | 15 | 0 | 3 | 2 |
+| [Zoho](#zoho) | 120 | 93 | 0 | 9 | 6 |
+| [Zeta](#zeta) | 27 | 19 | 0 | 0 | 0 |
+| [Media.net](#medianet) | 39 | 14 | 0 | 5 | 4 |
+| [Sprinklr](#sprinklr) | 45 | 26 | 0 | 2 | 1 |
+| [Infosys](#infosys) | 120 | 77 | 0 | 60 | 50 |
+| [TCS](#tcs) | 120 | 96 | 0 | 60 | 48 |
+| [Accenture](#accenture) | 101 | 74 | 0 | 15 | 12 |
+| [Cognizant](#cognizant) | 51 | 31 | 0 | 8 | 5 |
+| [Capgemini](#capgemini) | 33 | 27 | 0 | 1 | 1 |
+| [Deloitte](#deloitte) | 40 | 28 | 0 | 4 | 3 |
 
 ## Google
 
@@ -66,34 +66,34 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
+| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
 | 2 | [2. Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium | yes | Review |
 | 3 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard | yes | Review |
 | 4 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy | yes | Review |
-| 5 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Solved |
+| 5 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Re-check |
 | 6 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard | yes | Review |
 | 7 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium | yes | Review |
 | 8 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 9 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
+| 9 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
 | 10 | [128. Longest Consecutive Sequence](Arrays_and_Hashing/128.Longest_Consecutive_Sequence.md) | Medium | yes | Review |
-| 11 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Solved |
+| 11 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Re-check |
 | 12 | [88. Merge Sorted Array](Two_Pointers/88.Merge_Sorted_Array.md) | Easy | yes | Review |
-| 13 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Solved |
-| 14 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Solved |
+| 13 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Re-check |
+| 14 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Re-check |
 | 15 | [1768. Merge Strings Alternately](Two_Pointers/1768.Merge_Strings_Alternately.md) | Easy | yes | Review |
-| 16 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | yes | Solved |
+| 16 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | yes | Re-check |
 | 17 | Create Hello World Function ([LeetCode](https://leetcode.com/problems/create-hello-world-function/)) | Easy |  | Not in this repo |
 | 18 | [7. Reverse Integer](Bit_Manipulation/7.Reverse_Integer.md) | Medium | yes | Review |
 | 19 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium | yes | Review |
-| 20 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy | yes | Solved |
+| 20 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy | yes | Re-check |
 | 21 | [13. Roman to Integer](Matrix_and_Simulation/13.Roman_to_Integer.md) | Easy | yes | Review |
-| 22 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Solved |
-| 23 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
-| 24 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
+| 22 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Re-check |
+| 23 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
+| 24 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
 | 25 | Recyclable and Low Fat Products ([LeetCode](https://leetcode.com/problems/recyclable-and-low-fat-products/)) | Easy | yes | Not in this repo |
-| 26 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | yes | Solved |
-| 27 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | yes | Solved |
-| 28 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium | yes | Solved |
+| 26 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | yes | Re-check |
+| 27 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | yes | Re-check |
+| 28 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium | yes | Re-check |
 | 29 | Concatenation of Array ([LeetCode](https://leetcode.com/problems/concatenation-of-array/)) | Easy | yes | Not in this repo |
 | 30 | [31. Next Permutation](Arrays_and_Hashing/31.Next_Permutation.md) | Medium |  | Review |
 
@@ -103,35 +103,35 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
+| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
 | 2 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard | yes | Review |
-| 3 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
-| 4 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
+| 3 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
+| 4 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
 | 5 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 6 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
+| 6 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
 | 7 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | yes | Review |
 | 8 | [2. Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium | yes | Review |
-| 9 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Solved |
+| 9 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Re-check |
 | 10 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium | yes | Review |
 | 11 | [767. Reorganize String](Top_K_Elements/767.Reorganize_String.md) | Medium | yes | Review |
 | 12 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard | yes | Review |
-| 13 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
-| 14 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Solved |
+| 13 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
+| 14 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Re-check |
 | 15 | [875. Koko Eating Bananas](Binary_Search/875.Koko_Eating_Bananas.md) | Medium | yes | Review |
 | 16 | [207. Course Schedule](Graphs/207.Course_Schedule.md) | Medium | yes | Review |
-| 17 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Solved |
+| 17 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Re-check |
 | 18 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium | yes | Review |
 | 19 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy | yes | Review |
-| 20 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | yes | Solved |
+| 20 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | yes | Re-check |
 | 21 | [994. Rotting Oranges](Graphs/994.Rotting_Oranges.md) | Medium | yes | Review |
-| 22 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium | yes | Solved |
-| 23 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Solved |
-| 24 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Solved |
+| 22 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium | yes | Re-check |
+| 23 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Re-check |
+| 24 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Re-check |
 | 25 | [128. Longest Consecutive Sequence](Arrays_and_Hashing/128.Longest_Consecutive_Sequence.md) | Medium | yes | Review |
 | 26 | [236. Lowest Common Ancestor of a Binary Tree](Trees/236.Lowest_Common_Ancestor_of_a_Binary_Tree.md) | Medium | yes | Review |
-| 27 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Solved |
-| 28 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium | yes | Solved |
-| 29 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | yes | Solved |
+| 27 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Re-check |
+| 28 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium | yes | Re-check |
+| 29 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | yes | Re-check |
 | 30 | [138. Copy List with Random Pointer](Linked_List/138.Copy_List_with_Random_Pointer.md) | Medium | yes | Review |
 
 ## Microsoft
@@ -140,36 +140,36 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
+| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
 | 2 | [2. Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium | yes | Review |
 | 3 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 4 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Solved |
-| 5 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
+| 4 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Re-check |
+| 5 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
 | 6 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard | yes | Review |
-| 7 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
+| 7 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
 | 8 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard | yes | Review |
 | 9 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium | yes | Review |
 | 10 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium | yes | Review |
-| 11 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Solved |
-| 12 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Solved |
+| 11 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Re-check |
+| 12 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Re-check |
 | 13 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy | yes | Review |
-| 14 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
-| 15 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
-| 16 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Solved |
-| 17 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy | yes | Solved |
+| 14 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
+| 15 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
+| 16 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Re-check |
+| 17 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy | yes | Re-check |
 | 18 | [88. Merge Sorted Array](Two_Pointers/88.Merge_Sorted_Array.md) | Easy | yes | Review |
-| 19 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Solved |
+| 19 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Re-check |
 | 20 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | yes | Review |
-| 21 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | yes | Solved |
+| 21 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | yes | Re-check |
 | 22 | [13. Roman to Integer](Matrix_and_Simulation/13.Roman_to_Integer.md) | Easy | yes | Review |
-| 23 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium | yes | Solved |
+| 23 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium | yes | Re-check |
 | 24 | [31. Next Permutation](Arrays_and_Hashing/31.Next_Permutation.md) | Medium | yes | Review |
-| 25 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | yes | Solved |
-| 26 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | yes | Solved |
-| 27 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy | yes | Solved |
-| 28 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Solved |
-| 29 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | yes | Solved |
-| 30 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | yes | Solved |
+| 25 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | yes | Re-check |
+| 26 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | yes | Re-check |
+| 27 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy | yes | Re-check |
+| 28 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Re-check |
+| 29 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | yes | Re-check |
+| 30 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | yes | Re-check |
 
 ## Meta
 
@@ -180,10 +180,10 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 1 | Minimum Remove to Make Valid Parentheses ([LeetCode](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/)) | Medium |  | Not in this repo |
 | 2 | Valid Word Abbreviation ([LeetCode](https://leetcode.com/problems/valid-word-abbreviation/)) | Easy |  | Not in this repo |
 | 3 | Valid Palindrome II ([LeetCode](https://leetcode.com/problems/valid-palindrome-ii/)) | Easy |  | Not in this repo |
-| 4 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium | yes | Solved |
+| 4 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium | yes | Re-check |
 | 5 | Binary Tree Vertical Order Traversal ([LeetCode](https://leetcode.com/problems/binary-tree-vertical-order-traversal/)) | Medium |  | Not in this repo |
-| 6 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
-| 7 | [227. Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium |  | Solved |
+| 6 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
+| 7 | [227. Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium |  | Re-check |
 | 8 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium | yes | Review |
 | 9 | Lowest Common Ancestor of a Binary Tree III ([LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-iii/)) | Medium |  | Not in this repo |
 | 10 | [543. Diameter of Binary Tree](Trees/543.Diameter_of_Binary_Tree.md) | Easy |  | Review |
@@ -191,19 +191,19 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 12 | [88. Merge Sorted Array](Two_Pointers/88.Merge_Sorted_Array.md) | Easy | yes | Review |
 | 13 | Nested List Weight Sum ([LeetCode](https://leetcode.com/problems/nested-list-weight-sum/)) | Medium |  | Not in this repo |
 | 14 | [236. Lowest Common Ancestor of a Binary Tree](Trees/236.Lowest_Common_Ancestor_of_a_Binary_Tree.md) | Medium |  | Review |
-| 15 | [199. Binary Tree Right Side View](Trees/199.Binary_Tree_Right_Side_View.md) | Medium |  | Solved |
+| 15 | [199. Binary Tree Right Side View](Trees/199.Binary_Tree_Right_Side_View.md) | Medium |  | Re-check |
 | 16 | [162. Find Peak Element](Binary_Search/162.Find_Peak_Element.md) | Medium | yes | Review |
-| 17 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
-| 18 | [50. Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium |  | Solved |
-| 19 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
-| 20 | [125. Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | yes | Solved |
+| 17 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
+| 18 | [50. Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium |  | Re-check |
+| 19 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
+| 20 | [125. Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | yes | Re-check |
 | 21 | [71. Simplify Path](Stack/71.Simplify_Path.md) | Medium |  | Review |
 | 22 | Buildings With an Ocean View ([LeetCode](https://leetcode.com/problems/buildings-with-an-ocean-view/)) | Medium |  | Not in this repo |
-| 23 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Solved |
+| 23 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Re-check |
 | 24 | Shortest Path in Binary Matrix ([LeetCode](https://leetcode.com/problems/shortest-path-in-binary-matrix/)) | Medium |  | Not in this repo |
 | 25 | [31. Next Permutation](Arrays_and_Hashing/31.Next_Permutation.md) | Medium | yes | Review |
 | 26 | [129. Sum Root to Leaf Numbers](Trees/129.Sum_Root_to_Leaf_Numbers.md) | Medium |  | Review |
-| 27 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 27 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 28 | Dot Product of Two Sparse Vectors ([LeetCode](https://leetcode.com/problems/dot-product-of-two-sparse-vectors/)) | Medium |  | Not in this repo |
 | 29 | Range Sum of BST ([LeetCode](https://leetcode.com/problems/range-sum-of-bst/)) | Easy |  | Not in this repo |
 | 30 | [138. Copy List with Random Pointer](Linked_List/138.Copy_List_with_Random_Pointer.md) | Medium |  | Review |
@@ -214,34 +214,34 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
-| 2 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
-| 3 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
+| 1 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
+| 2 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
+| 3 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
 | 4 | [362. Design Hit Counter](Design/362.Design_Hit_Counter.md) | Medium | yes | Review |
-| 5 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
-| 6 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
-| 7 | [189. Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium | yes | Solved |
-| 8 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy | yes | Solved |
-| 9 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Solved |
+| 5 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
+| 6 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
+| 7 | [189. Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium | yes | Re-check |
+| 8 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy | yes | Re-check |
+| 9 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Re-check |
 | 10 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy | yes | Review |
-| 11 | [36. Valid Sudoku](Arrays_and_Hashing/36.Valid_Sudoku.md) | Medium | yes | Solved |
+| 11 | [36. Valid Sudoku](Arrays_and_Hashing/36.Valid_Sudoku.md) | Medium | yes | Re-check |
 | 12 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | yes | Review |
 | 13 | [210. Course Schedule II](Graphs/210.Course_Schedule_II.md) | Medium | yes | Review |
 | 14 | [207. Course Schedule](Graphs/207.Course_Schedule.md) | Medium | yes | Review |
-| 15 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
-| 16 | [125. Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | yes | Solved |
+| 15 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
+| 16 | [125. Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | yes | Re-check |
 | 17 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 18 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | yes | Solved |
-| 19 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium |  | Solved |
+| 18 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | yes | Re-check |
+| 19 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium |  | Re-check |
 | 20 | Subarray Product Less Than K ([LeetCode](https://leetcode.com/problems/subarray-product-less-than-k/)) | Medium | yes | Not in this repo |
 | 21 | [981. Time Based Key-Value Store](Binary_Search/981.Time_Based_Key-Value_Store.md) | Medium | yes | Review |
 | 22 | [122. Best Time to Buy and Sell Stock II](Greedy/122.Best_Time_to_Buy_and_Sell_Stock_II.md) | Medium | yes | Review |
-| 23 | [238. Product of Array Except Self](Prefix_Sum/238.Product_of_Array_Except_Self.md) | Medium |  | Solved |
+| 23 | [238. Product of Array Except Self](Prefix_Sum/238.Product_of_Array_Except_Self.md) | Medium |  | Re-check |
 | 24 | Minimum Cost to Hire K Workers ([LeetCode](https://leetcode.com/problems/minimum-cost-to-hire-k-workers/)) | Hard | yes | Not in this repo |
-| 25 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard |  | Solved |
+| 25 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard |  | Re-check |
 | 26 | [34. Find First and Last Position of Element in Sorted Array](Binary_Search/34.Find_First_and_Last_Position_of_Element_in_Sorted_Array.md) | Medium | yes | Review |
-| 27 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Solved |
-| 28 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Solved |
+| 27 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Re-check |
+| 28 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Re-check |
 | 29 | [127. Word Ladder](Graphs/127.Word_Ladder.md) | Hard | yes | Review |
 | 30 | [151. Reverse Words in a String](Strings/151.Reverse_Words_in_a_String.md) | Medium |  | Review |
 
@@ -251,21 +251,21 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 2 | Special Binary String ([LeetCode](https://leetcode.com/problems/special-binary-string/)) | Hard |  | Not in this repo |
 | 3 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
 | 4 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
 | 5 | [2. Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium |  | Review |
-| 6 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
-| 7 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
-| 8 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy |  | Solved |
-| 9 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Solved |
+| 6 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
+| 7 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
+| 8 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy |  | Re-check |
+| 9 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Re-check |
 | 10 | Smallest Range II ([LeetCode](https://leetcode.com/problems/smallest-range-ii/)) | Medium |  | Not in this repo |
 | 11 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard |  | Review |
 | 12 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium |  | Review |
-| 13 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Solved |
+| 13 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Re-check |
 | 14 | [2328. Number of Increasing Paths in a Grid](DP_Grid_and_Strings/2328.Number_of_Increasing_Paths_in_a_Grid.md) | Hard |  | Review |
-| 15 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Solved |
+| 15 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Re-check |
 | 16 | Tenth Line ([LeetCode](https://leetcode.com/problems/tenth-line/)) | Easy |  | Not in this repo |
 | 17 | Delete Node in a Linked List ([LeetCode](https://leetcode.com/problems/delete-node-in-a-linked-list/)) | Medium |  | Not in this repo |
 | 18 | Add Digits ([LeetCode](https://leetcode.com/problems/add-digits/)) | Easy |  | Not in this repo |
@@ -293,20 +293,20 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 3 | [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](Sliding_Window/1438.Longest_Continuous_Subarray_With_Absolute_Diff_Less_Than_or_Equal_to_Limit.md) | Medium | yes | Review |
 | 4 | Number of Islands II ([LeetCode](https://leetcode.com/problems/number-of-islands-ii/)) | Hard | yes | Not in this repo |
 | 5 | [427. Construct Quad Tree](Divide_and_Conquer/427.Construct_Quad_Tree.md) | Medium | yes | Review |
-| 6 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
+| 6 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
 | 7 | [977. Squares of a Sorted Array](Two_Pointers/977.Squares_of_a_Sorted_Array.md) | Easy | yes | Review |
 | 8 | First Unique Number ([LeetCode](https://leetcode.com/problems/first-unique-number/)) | Medium | yes | Not in this repo |
-| 9 | [230. Kth Smallest Element in a BST](Trees/230.Kth_Smallest_Element_in_a_BST.md) | Medium | yes | Solved |
+| 9 | [230. Kth Smallest Element in a BST](Trees/230.Kth_Smallest_Element_in_a_BST.md) | Medium | yes | Re-check |
 | 10 | Find the Closest Palindrome ([LeetCode](https://leetcode.com/problems/find-the-closest-palindrome/)) | Hard | yes | Not in this repo |
 | 11 | Minimum Edge Reversals So Every Node Is Reachable ([LeetCode](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/)) | Hard | yes | Not in this repo |
 | 12 | [79. Word Search](Backtracking/79.Word_Search.md) | Medium | yes | Review |
 | 13 | [362. Design Hit Counter](Design/362.Design_Hit_Counter.md) | Medium |  | Review |
-| 14 | [380. Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium |  | Solved |
-| 15 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 14 | [380. Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium |  | Re-check |
+| 15 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 16 | My Calendar I ([LeetCode](https://leetcode.com/problems/my-calendar-i/)) | Medium |  | Not in this repo |
 | 17 | Count Paths That Can Form a Palindrome in a Tree ([LeetCode](https://leetcode.com/problems/count-paths-that-can-form-a-palindrome-in-a-tree/)) | Hard |  | Not in this repo |
-| 18 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
-| 19 | [238. Product of Array Except Self](Prefix_Sum/238.Product_of_Array_Except_Self.md) | Medium |  | Solved |
+| 18 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
+| 19 | [238. Product of Array Except Self](Prefix_Sum/238.Product_of_Array_Except_Self.md) | Medium |  | Re-check |
 | 20 | Block Placement Queries ([LeetCode](https://leetcode.com/problems/block-placement-queries/)) | Hard |  | Not in this repo |
 | 21 | [212. Word Search II](Trie/212.Word_Search_II.md) | Hard | yes | Review |
 | 22 | [399. Evaluate Division](Graph_Advanced/399.Evaluate_Division.md) | Medium |  | Review |
@@ -314,7 +314,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 24 | [528. Random Pick with Weight](Prefix_Sum/528.Random_Pick_with_Weight.md) | Medium |  | Review |
 | 25 | Leftmost Column with at Least a One ([LeetCode](https://leetcode.com/problems/leftmost-column-with-at-least-a-one/)) | Medium | yes | Not in this repo |
 | 26 | Find Minimum Time to Reach Last Room I ([LeetCode](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-i/)) | Medium |  | Not in this repo |
-| 27 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Solved |
+| 27 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Re-check |
 | 28 | [210. Course Schedule II](Graphs/210.Course_Schedule_II.md) | Medium |  | Review |
 | 29 | Final Prices With a Special Discount in a Shop ([LeetCode](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/)) | Easy | yes | Not in this repo |
 | 30 | The Earliest Moment When Everyone Become Friends ([LeetCode](https://leetcode.com/problems/the-earliest-moment-when-everyone-become-friends/)) | Medium | yes | Not in this repo |
@@ -329,7 +329,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 2 | Stock Price Fluctuation ([LeetCode](https://leetcode.com/problems/stock-price-fluctuation/)) | Medium |  | Not in this repo |
 | 3 | All O`one Data Structure ([LeetCode](https://leetcode.com/problems/all-oone-data-structure/)) | Hard |  | Not in this repo |
 | 4 | Design Snake Game ([LeetCode](https://leetcode.com/problems/design-snake-game/)) | Medium |  | Not in this repo |
-| 5 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
+| 5 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
 | 6 | [236. Lowest Common Ancestor of a Binary Tree](Trees/236.Lowest_Common_Ancestor_of_a_Binary_Tree.md) | Medium |  | Review |
 | 7 | High-Access Employees ([LeetCode](https://leetcode.com/problems/high-access-employees/)) | Medium |  | Not in this repo |
 | 8 | [253. Meeting Rooms II](Intervals/253.Meeting_Rooms_II.md) | Medium |  | Review |
@@ -346,9 +346,9 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 19 | Smallest Missing Non-negative Integer After Operations ([LeetCode](https://leetcode.com/problems/smallest-missing-non-negative-integer-after-operations/)) | Medium |  | Not in this repo |
 | 20 | Minimum Time to Visit a Cell In a Grid ([LeetCode](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/)) | Hard |  | Not in this repo |
 | 21 | The Time When the Network Becomes Idle ([LeetCode](https://leetcode.com/problems/the-time-when-the-network-becomes-idle/)) | Medium |  | Not in this repo |
-| 22 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
+| 22 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
 | 23 | Logger Rate Limiter ([LeetCode](https://leetcode.com/problems/logger-rate-limiter/)) | Easy |  | Not in this repo |
-| 24 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Solved |
+| 24 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Re-check |
 | 25 | [605. Can Place Flowers](Greedy/605.Can_Place_Flowers.md) | Easy |  | Review |
 | 26 | [354. Russian Doll Envelopes](DP/354.Russian_Doll_Envelopes.md) | Hard |  | Review |
 | 27 | Design Authentication Manager ([LeetCode](https://leetcode.com/problems/design-authentication-manager/)) | Medium |  | Not in this repo |
@@ -362,36 +362,36 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
-| 2 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
+| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
+| 2 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
 | 3 | [2. Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium | yes | Review |
 | 4 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 5 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
-| 6 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
-| 7 | [380. Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium | yes | Solved |
-| 8 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Solved |
+| 5 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
+| 6 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
+| 7 | [380. Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium | yes | Re-check |
+| 8 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Re-check |
 | 9 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard | yes | Review |
 | 10 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium | yes | Review |
-| 11 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Solved |
+| 11 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Re-check |
 | 12 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard | yes | Review |
 | 13 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy | yes | Review |
 | 14 | Invalid Transactions ([LeetCode](https://leetcode.com/problems/invalid-transactions/)) | Medium |  | Not in this repo |
 | 15 | [79. Word Search](Backtracking/79.Word_Search.md) | Medium |  | Review |
 | 16 | Flatten a Multilevel Doubly Linked List ([LeetCode](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/)) | Medium |  | Not in this repo |
-| 17 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Solved |
+| 17 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Re-check |
 | 18 | [394. Decode String](Stack/394.Decode_String.md) | Medium | yes | Review |
-| 19 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | yes | Solved |
+| 19 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | yes | Re-check |
 | 20 | [7. Reverse Integer](Bit_Manipulation/7.Reverse_Integer.md) | Medium | yes | Review |
-| 21 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | yes | Solved |
-| 22 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy | yes | Solved |
+| 21 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | yes | Re-check |
+| 22 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy | yes | Re-check |
 | 23 | [88. Merge Sorted Array](Two_Pointers/88.Merge_Sorted_Array.md) | Easy | yes | Review |
-| 24 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | yes | Solved |
-| 25 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Solved |
-| 26 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
+| 24 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | yes | Re-check |
+| 25 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Re-check |
+| 26 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
 | 27 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium | yes | Review |
 | 28 | Design Underground System ([LeetCode](https://leetcode.com/problems/design-underground-system/)) | Medium | yes | Not in this repo |
 | 29 | [128. Longest Consecutive Sequence](Arrays_and_Hashing/128.Longest_Consecutive_Sequence.md) | Medium | yes | Review |
-| 30 | [155. Min Stack](Design/155.Min_Stack.md) | Medium |  | Solved |
+| 30 | [155. Min Stack](Design/155.Min_Stack.md) | Medium |  | Re-check |
 
 ## Salesforce
 
@@ -409,20 +409,20 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 8 | Maximum Product of Three Numbers ([LeetCode](https://leetcode.com/problems/maximum-product-of-three-numbers/)) | Easy | yes | Not in this repo |
 | 9 | Subarray Product Less Than K ([LeetCode](https://leetcode.com/problems/subarray-product-less-than-k/)) | Medium |  | Not in this repo |
 | 10 | Maximum Palindromes After Operations ([LeetCode](https://leetcode.com/problems/maximum-palindromes-after-operations/)) | Medium |  | Not in this repo |
-| 11 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 11 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 12 | Remove Adjacent Almost-Equal Characters ([LeetCode](https://leetcode.com/problems/remove-adjacent-almost-equal-characters/)) | Medium |  | Not in this repo |
 | 13 | Maximum Number of Occurrences of a Substring ([LeetCode](https://leetcode.com/problems/maximum-number-of-occurrences-of-a-substring/)) | Medium |  | Not in this repo |
 | 14 | Power Grid Maintenance ([LeetCode](https://leetcode.com/problems/power-grid-maintenance/)) | Medium |  | Not in this repo |
 | 15 | [210. Course Schedule II](Graphs/210.Course_Schedule_II.md) | Medium | yes | Review |
 | 16 | [115. Distinct Subsequences](DP_Grid_and_Strings/115.Distinct_Subsequences.md) | Hard |  | Review |
 | 17 | Minimize Maximum Component Cost ([LeetCode](https://leetcode.com/problems/minimize-maximum-component-cost/)) | Medium |  | Not in this repo |
-| 18 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
+| 18 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
 | 19 | Split a String in Balanced Strings ([LeetCode](https://leetcode.com/problems/split-a-string-in-balanced-strings/)) | Easy |  | Not in this repo |
 | 20 | Minimum Time to Visit All Houses ([LeetCode](https://leetcode.com/problems/minimum-time-to-visit-all-houses/)) | Medium |  | Not in this repo |
 | 21 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
 | 22 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
-| 23 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
-| 24 | [2563. Count the Number of Fair Pairs](Binary_Search/2563.Count_the_Number_of_Fair_Pairs.md) | Medium |  | Solved |
+| 23 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
+| 24 | [2563. Count the Number of Fair Pairs](Binary_Search/2563.Count_the_Number_of_Fair_Pairs.md) | Medium |  | Re-check |
 | 25 | [895. Maximum Frequency Stack](Design/895.Maximum_Frequency_Stack.md) | Hard |  | Review |
 | 26 | Count the Number of Inversions ([LeetCode](https://leetcode.com/problems/count-the-number-of-inversions/)) | Hard |  | Not in this repo |
 | 27 | Delete and Earn ([LeetCode](https://leetcode.com/problems/delete-and-earn/)) | Medium |  | Not in this repo |
@@ -441,29 +441,29 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 3 | All O`one Data Structure ([LeetCode](https://leetcode.com/problems/all-oone-data-structure/)) | Hard |  | Not in this repo |
 | 4 | [1004. Max Consecutive Ones III](Sliding_Window/1004.Max_Consecutive_Ones_III.md) | Medium |  | Review |
 | 5 | Shortest Word Distance II ([LeetCode](https://leetcode.com/problems/shortest-word-distance-ii/)) | Medium | yes | Not in this repo |
-| 6 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Solved |
+| 6 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Re-check |
 | 7 | Nested List Weight Sum ([LeetCode](https://leetcode.com/problems/nested-list-weight-sum/)) | Medium |  | Not in this repo |
 | 8 | Find the Celebrity ([LeetCode](https://leetcode.com/problems/find-the-celebrity/)) | Medium |  | Not in this repo |
-| 9 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Solved |
+| 9 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Re-check |
 | 10 | [127. Word Ladder](Graphs/127.Word_Ladder.md) | Hard |  | Review |
 | 11 | [605. Can Place Flowers](Greedy/605.Can_Place_Flowers.md) | Easy | yes | Review |
 | 12 | Find Leaves of Binary Tree ([LeetCode](https://leetcode.com/problems/find-leaves-of-binary-tree/)) | Medium |  | Not in this repo |
-| 13 | [380. Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium |  | Solved |
-| 14 | [17. Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium | yes | Solved |
-| 15 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
-| 16 | [152. Maximum Product Subarray](DP/152.Maximum_Product_Subarray.md) | Medium | yes | Solved |
+| 13 | [380. Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium |  | Re-check |
+| 14 | [17. Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium | yes | Re-check |
+| 15 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
+| 16 | [152. Maximum Product Subarray](DP/152.Maximum_Product_Subarray.md) | Medium | yes | Re-check |
 | 17 | [34. Find First and Last Position of Element in Sorted Array](Binary_Search/34.Find_First_and_Last_Position_of_Element_in_Sorted_Array.md) | Medium |  | Review |
 | 18 | Binary Tree Upside Down ([LeetCode](https://leetcode.com/problems/binary-tree-upside-down/)) | Medium |  | Not in this repo |
-| 19 | [50. Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium |  | Solved |
+| 19 | [50. Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium |  | Re-check |
 | 20 | Bulb Switcher ([LeetCode](https://leetcode.com/problems/bulb-switcher/)) | Medium | yes | Not in this repo |
-| 21 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Solved |
+| 21 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Re-check |
 | 22 | [76. Minimum Window Substring](Sliding_Window/76.Minimum_Window_Substring.md) | Hard |  | Review |
 | 23 | Sort Transformed Array ([LeetCode](https://leetcode.com/problems/sort-transformed-array/)) | Medium |  | Not in this repo |
 | 24 | [698. Partition to K Equal Sum Subsets](DP_Advanced/698.Partition_to_K_Equal_Sum_Subsets.md) | Medium |  | Review |
-| 25 | [104. Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy | yes | Solved |
+| 25 | [104. Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy | yes | Re-check |
 | 26 | Paint House ([LeetCode](https://leetcode.com/problems/paint-house/)) | Medium |  | Not in this repo |
-| 27 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
-| 28 | [235. Lowest Common Ancestor of a Binary Search Tree](Trees/235.Lowest_Common_Ancestor_of_a_Binary_Search_Tree.md) | Medium |  | Solved |
+| 27 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
+| 28 | [235. Lowest Common Ancestor of a Binary Search Tree](Trees/235.Lowest_Common_Ancestor_of_a_Binary_Search_Tree.md) | Medium |  | Re-check |
 | 29 | [297. Serialize and Deserialize Binary Tree](Trees/297.Serialize_and_Deserialize_Binary_Tree.md) | Hard |  | Review |
 | 30 | Exclusive Time of Functions ([LeetCode](https://leetcode.com/problems/exclusive-time-of-functions/)) | Medium |  | Not in this repo |
 
@@ -473,33 +473,33 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
-| 2 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
+| 1 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
+| 2 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
 | 3 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 4 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
+| 4 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
 | 5 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | yes | Review |
-| 6 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Solved |
+| 6 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Re-check |
 | 7 | [239. Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard |  | Review |
-| 8 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | yes | Solved |
-| 9 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
+| 8 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | yes | Re-check |
+| 9 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
 | 10 | [253. Meeting Rooms II](Intervals/253.Meeting_Rooms_II.md) | Medium | yes | Review |
-| 11 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium | yes | Solved |
+| 11 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium | yes | Re-check |
 | 12 | [460. LFU Cache](Stack/460.LFU_Cache.md) | Hard |  | Review |
-| 13 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
-| 14 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Solved |
+| 13 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
+| 14 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Re-check |
 | 15 | Remove All Adjacent Duplicates in String II ([LeetCode](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/)) | Medium | yes | Not in this repo |
-| 16 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Solved |
-| 17 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Solved |
+| 16 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Re-check |
+| 17 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Re-check |
 | 18 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium |  | Review |
-| 19 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Solved |
+| 19 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Re-check |
 | 20 | [394. Decode String](Stack/394.Decode_String.md) | Medium | yes | Review |
-| 21 | [735. Asteroid Collision](Stack/735.Asteroid_Collision.md) | Medium |  | Solved |
-| 22 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Solved |
+| 21 | [735. Asteroid Collision](Stack/735.Asteroid_Collision.md) | Medium |  | Re-check |
+| 22 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Re-check |
 | 23 | Find Valid Pair of Adjacent Digits in String ([LeetCode](https://leetcode.com/problems/find-valid-pair-of-adjacent-digits-in-string/)) | Easy |  | Not in this repo |
 | 24 | [875. Koko Eating Bananas](Binary_Search/875.Koko_Eating_Bananas.md) | Medium |  | Review |
-| 25 | [155. Min Stack](Design/155.Min_Stack.md) | Medium |  | Solved |
-| 26 | [199. Binary Tree Right Side View](Trees/199.Binary_Tree_Right_Side_View.md) | Medium |  | Solved |
-| 27 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy |  | Solved |
+| 25 | [155. Min Stack](Design/155.Min_Stack.md) | Medium |  | Re-check |
+| 26 | [199. Binary Tree Right Side View](Trees/199.Binary_Tree_Right_Side_View.md) | Medium |  | Re-check |
+| 27 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy |  | Re-check |
 | 28 | [295. Find Median from Data Stream](Top_K_Elements/295.Find_Median_from_Data_Stream.md) | Hard |  | Review |
 | 29 | [981. Time Based Key-Value Store](Binary_Search/981.Time_Based_Key-Value_Store.md) | Medium |  | Review |
 | 30 | Design Authentication Manager ([LeetCode](https://leetcode.com/problems/design-authentication-manager/)) | Medium |  | Not in this repo |
@@ -511,32 +511,32 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
 | 1 | Special Binary String ([LeetCode](https://leetcode.com/problems/special-binary-string/)) | Hard |  | Not in this repo |
-| 2 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
-| 3 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
-| 4 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
+| 2 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
+| 3 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
+| 4 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
 | 5 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 6 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | yes | Solved |
+| 6 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | yes | Re-check |
 | 7 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | yes | Review |
-| 8 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
+| 8 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
 | 9 | Restore IP Addresses ([LeetCode](https://leetcode.com/problems/restore-ip-addresses/)) | Medium | yes | Not in this repo |
 | 10 | [1046. Last Stone Weight](Top_K_Elements/1046.Last_Stone_Weight.md) | Easy |  | Review |
 | 11 | Maximize Greatness of an Array ([LeetCode](https://leetcode.com/problems/maximize-greatness-of-an-array/)) | Medium |  | Not in this repo |
-| 12 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Solved |
-| 13 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Solved |
-| 14 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
+| 12 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Re-check |
+| 13 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Re-check |
+| 14 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
 | 15 | Minimum Operations to Reduce an Integer to 0 ([LeetCode](https://leetcode.com/problems/minimum-operations-to-reduce-an-integer-to-0/)) | Medium |  | Not in this repo |
 | 16 | Fizz Buzz ([LeetCode](https://leetcode.com/problems/fizz-buzz/)) | Easy |  | Not in this repo |
 | 17 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard | yes | Review |
 | 18 | Maximum Number of Visible Points ([LeetCode](https://leetcode.com/problems/maximum-number-of-visible-points/)) | Hard |  | Not in this repo |
-| 19 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Solved |
-| 20 | [190. Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy |  | Solved |
-| 21 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Solved |
+| 19 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Re-check |
+| 20 | [190. Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy |  | Re-check |
+| 21 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Re-check |
 | 22 | [138. Copy List with Random Pointer](Linked_List/138.Copy_List_with_Random_Pointer.md) | Medium | yes | Review |
 | 23 | [18. 4Sum](Two_Pointers/18.4Sum.md) | Medium |  | Review |
 | 24 | [239. Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard | yes | Review |
 | 25 | Find The Original Array of Prefix Xor ([LeetCode](https://leetcode.com/problems/find-the-original-array-of-prefix-xor/)) | Medium |  | Not in this repo |
-| 26 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium | yes | Solved |
-| 27 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
+| 26 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium | yes | Re-check |
+| 27 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
 | 28 | Break a Palindrome ([LeetCode](https://leetcode.com/problems/break-a-palindrome/)) | Medium |  | Not in this repo |
 | 29 | [287. Find the Duplicate Number](Linked_List/287.Find_the_Duplicate_Number.md) | Medium |  | Review |
 | 30 | Dot Product of Two Sparse Vectors ([LeetCode](https://leetcode.com/problems/dot-product-of-two-sparse-vectors/)) | Medium |  | Not in this repo |
@@ -552,7 +552,7 @@ Top 28 by frequency. Recent: also asked in the last 6 months.
 | 3 | [210. Course Schedule II](Graphs/210.Course_Schedule_II.md) | Medium |  | Review |
 | 4 | [981. Time Based Key-Value Store](Binary_Search/981.Time_Based_Key-Value_Store.md) | Medium | yes | Review |
 | 5 | Contains Duplicate III ([LeetCode](https://leetcode.com/problems/contains-duplicate-iii/)) | Hard |  | Not in this repo |
-| 6 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
+| 6 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
 | 7 | [332. Reconstruct Itinerary](Graph_Advanced/332.Reconstruct_Itinerary.md) | Hard |  | Review |
 | 8 | Logger Rate Limiter ([LeetCode](https://leetcode.com/problems/logger-rate-limiter/)) | Easy |  | Not in this repo |
 | 9 | Parallel Courses ([LeetCode](https://leetcode.com/problems/parallel-courses/)) | Medium |  | Not in this repo |
@@ -560,14 +560,14 @@ Top 28 by frequency. Recent: also asked in the last 6 months.
 | 11 | [79. Word Search](Backtracking/79.Word_Search.md) | Medium |  | Review |
 | 12 | [219. Contains Duplicate II](Arrays_and_Hashing/219.Contains_Duplicate_II.md) | Easy |  | Review |
 | 13 | [743. Network Delay Time](Graph_Shortest_Path/743.Network_Delay_Time.md) | Medium |  | Review |
-| 14 | [217. Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy |  | Solved |
+| 14 | [217. Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy |  | Re-check |
 | 15 | [8. String to Integer (atoi)](Strings/8.String_to_Integer_atoi.md) | Medium |  | Review |
-| 16 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 16 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 17 | [139. Word Break](DP/139.Word_Break.md) | Medium |  | Review |
 | 18 | [875. Koko Eating Bananas](Binary_Search/875.Koko_Eating_Bananas.md) | Medium |  | Review |
 | 19 | [41. First Missing Positive](Arrays_and_Hashing/41.First_Missing_Positive.md) | Hard |  | Review |
 | 20 | [228. Summary Ranges](Intervals/228.Summary_Ranges.md) | Easy |  | Review |
-| 21 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Solved |
+| 21 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Re-check |
 | 22 | [904. Fruit Into Baskets](Sliding_Window/904.Fruit_Into_Baskets.md) | Medium |  | Review |
 | 23 | All Paths From Source to Target ([LeetCode](https://leetcode.com/problems/all-paths-from-source-to-target/)) | Medium |  | Not in this repo |
 | 24 | [718. Maximum Length of Repeated Subarray](Strings/718.Maximum_Length_of_Repeated_Subarray.md) | Medium |  | Review |
@@ -582,14 +582,14 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Solved |
+| 1 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Re-check |
 | 2 | [66. Plus One](Math/66.Plus_One.md) | Easy |  | Review |
 | 3 | Dungeon Game ([LeetCode](https://leetcode.com/problems/dungeon-game/)) | Hard | yes | Not in this repo |
 | 4 | Maximum Product of Three Numbers ([LeetCode](https://leetcode.com/problems/maximum-product-of-three-numbers/)) | Easy |  | Not in this repo |
 | 5 | Count Islands With Total Value Divisible by K ([LeetCode](https://leetcode.com/problems/count-islands-with-total-value-divisible-by-k/)) | Medium |  | Not in this repo |
 | 6 | Maximum Difference Score in a Grid ([LeetCode](https://leetcode.com/problems/maximum-difference-score-in-a-grid/)) | Medium |  | Not in this repo |
 | 7 | Most Profitable Path in a Tree ([LeetCode](https://leetcode.com/problems/most-profitable-path-in-a-tree/)) | Medium |  | Not in this repo |
-| 8 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 8 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 9 | Number of Distinct Substrings in a String ([LeetCode](https://leetcode.com/problems/number-of-distinct-substrings-in-a-string/)) | Medium |  | Not in this repo |
 | 10 | Length of the Longest Subsequence That Sums to Target ([LeetCode](https://leetcode.com/problems/length-of-the-longest-subsequence-that-sums-to-target/)) | Medium |  | Not in this repo |
 | 11 | Maximum Total Beauty of the Gardens ([LeetCode](https://leetcode.com/problems/maximum-total-beauty-of-the-gardens/)) | Hard |  | Not in this repo |
@@ -601,15 +601,15 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 17 | [139. Word Break](DP/139.Word_Break.md) | Medium |  | Review |
 | 18 | [322. Coin Change](DP_Knapsack/322.Coin_Change.md) | Medium |  | Review |
 | 19 | [295. Find Median from Data Stream](Top_K_Elements/295.Find_Median_from_Data_Stream.md) | Hard | yes | Review |
-| 20 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 20 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 21 | [1411. Number of Ways to Paint N × 3 Grid](DP_Advanced/1411.Number_of_Ways_to_Paint_N_3_Grid.md) | Hard |  | Review |
 | 22 | [493. Reverse Pairs](Range_Queries/493.Reverse_Pairs.md) | Hard |  | Review |
 | 23 | [664. Strange Printer](DP_Advanced/664.Strange_Printer.md) | Hard |  | Review |
 | 24 | Basic Calculator III ([LeetCode](https://leetcode.com/problems/basic-calculator-iii/)) | Hard | yes | Not in this repo |
-| 25 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | yes | Solved |
+| 25 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | yes | Re-check |
 | 26 | [300. Longest Increasing Subsequence](DP/300.Longest_Increasing_Subsequence.md) | Medium |  | Review |
-| 27 | [739. Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium |  | Solved |
-| 28 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
+| 27 | [739. Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium |  | Re-check |
+| 28 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
 | 29 | [1931. Painting a Grid With Three Different Colors](DP_Advanced/1931.Painting_a_Grid_With_Three_Different_Colors.md) | Hard |  | Review |
 | 30 | [647. Palindromic Substrings](Strings/647.Palindromic_Substrings.md) | Medium |  | Review |
 
@@ -624,7 +624,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 3 | [300. Longest Increasing Subsequence](DP/300.Longest_Increasing_Subsequence.md) | Medium | yes | Review |
 | 4 | Find Words That Can Be Formed by Characters ([LeetCode](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/)) | Easy |  | Not in this repo |
 | 5 | Count Vowel Strings in Ranges ([LeetCode](https://leetcode.com/problems/count-vowel-strings-in-ranges/)) | Medium |  | Not in this repo |
-| 6 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 6 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 7 | Pythagorean Distance Nodes in a Tree ([LeetCode](https://leetcode.com/problems/pythagorean-distance-nodes-in-a-tree/)) | Medium |  | Not in this repo |
 | 8 | Maximum Number of Integers to Choose From a Range I ([LeetCode](https://leetcode.com/problems/maximum-number-of-integers-to-choose-from-a-range-i/)) | Medium |  | Not in this repo |
 | 9 | Meeting Scheduler ([LeetCode](https://leetcode.com/problems/meeting-scheduler/)) | Medium |  | Not in this repo |
@@ -633,7 +633,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 12 | [79. Word Search](Backtracking/79.Word_Search.md) | Medium |  | Review |
 | 13 | Smallest Greater Multiple Made of Two Digits ([LeetCode](https://leetcode.com/problems/smallest-greater-multiple-made-of-two-digits/)) | Medium |  | Not in this repo |
 | 14 | Number of Valid Move Combinations On Chessboard ([LeetCode](https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/)) | Hard |  | Not in this repo |
-| 15 | [238. Product of Array Except Self](Prefix_Sum/238.Product_of_Array_Except_Self.md) | Medium |  | Solved |
+| 15 | [238. Product of Array Except Self](Prefix_Sum/238.Product_of_Array_Except_Self.md) | Medium |  | Re-check |
 | 16 | Count Array Pairs Divisible by K ([LeetCode](https://leetcode.com/problems/count-array-pairs-divisible-by-k/)) | Hard |  | Not in this repo |
 | 17 | Time Needed to Rearrange a Binary String ([LeetCode](https://leetcode.com/problems/time-needed-to-rearrange-a-binary-string/)) | Medium |  | Not in this repo |
 | 18 | Count the Number of Vowel Strings in Range ([LeetCode](https://leetcode.com/problems/count-the-number-of-vowel-strings-in-range/)) | Easy |  | Not in this repo |
@@ -643,12 +643,12 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 22 | Maximum Sum Obtained of Any Permutation ([LeetCode](https://leetcode.com/problems/maximum-sum-obtained-of-any-permutation/)) | Medium |  | Not in this repo |
 | 23 | [322. Coin Change](DP_Knapsack/322.Coin_Change.md) | Medium |  | Review |
 | 24 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
-| 25 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
-| 26 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
+| 25 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
+| 26 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
 | 27 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
 | 28 | [295. Find Median from Data Stream](Top_K_Elements/295.Find_Median_from_Data_Stream.md) | Hard |  | Review |
-| 29 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Solved |
-| 30 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
+| 29 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Re-check |
+| 30 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
 
 ## Visa
 
@@ -659,15 +659,15 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 1 | [68. Text Justification](Matrix_and_Simulation/68.Text_Justification.md) | Hard |  | Review |
 | 2 | Length of Longest V-Shaped Diagonal Segment ([LeetCode](https://leetcode.com/problems/length-of-longest-v-shaped-diagonal-segment/)) | Hard |  | Not in this repo |
 | 3 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 4 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 4 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 5 | Rotating the Box ([LeetCode](https://leetcode.com/problems/rotating-the-box/)) | Medium |  | Not in this repo |
 | 6 | Minimum Operations to Write the Letter Y on a Grid ([LeetCode](https://leetcode.com/problems/minimum-operations-to-write-the-letter-y-on-a-grid/)) | Medium |  | Not in this repo |
 | 7 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium |  | Review |
-| 8 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
+| 8 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
 | 9 | Find the Length of the Longest Common Prefix ([LeetCode](https://leetcode.com/problems/find-the-length-of-the-longest-common-prefix/)) | Medium |  | Not in this repo |
 | 10 | Split the Array ([LeetCode](https://leetcode.com/problems/split-the-array/)) | Easy |  | Not in this repo |
-| 11 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
-| 12 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
+| 11 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
+| 12 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
 | 13 | Block Placement Queries ([LeetCode](https://leetcode.com/problems/block-placement-queries/)) | Hard |  | Not in this repo |
 | 14 | Number of Black Blocks ([LeetCode](https://leetcode.com/problems/number-of-black-blocks/)) | Medium |  | Not in this repo |
 | 15 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | yes | Review |
@@ -675,8 +675,8 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 17 | Number of Adjacent Elements With the Same Color ([LeetCode](https://leetcode.com/problems/number-of-adjacent-elements-with-the-same-color/)) | Medium |  | Not in this repo |
 | 18 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
 | 19 | [71. Simplify Path](Stack/71.Simplify_Path.md) | Medium |  | Review |
-| 20 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Solved |
-| 21 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
+| 20 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Re-check |
+| 21 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
 | 22 | Divisor Game ([LeetCode](https://leetcode.com/problems/divisor-game/)) | Easy |  | Not in this repo |
 | 23 | Count Nodes With the Highest Score ([LeetCode](https://leetcode.com/problems/count-nodes-with-the-highest-score/)) | Medium |  | Not in this repo |
 | 24 | Two Furthest Houses With Different Colors ([LeetCode](https://leetcode.com/problems/two-furthest-houses-with-different-colors/)) | Easy |  | Not in this repo |
@@ -684,7 +684,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 26 | Match Alphanumerical Pattern in Matrix I ([LeetCode](https://leetcode.com/problems/match-alphanumerical-pattern-in-matrix-i/)) | Medium |  | Not in this repo |
 | 27 | Maximum Number of Events That Can Be Attended ([LeetCode](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/)) | Medium |  | Not in this repo |
 | 28 | Odd String Difference ([LeetCode](https://leetcode.com/problems/odd-string-difference/)) | Easy |  | Not in this repo |
-| 29 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
+| 29 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
 | 30 | [84. Largest Rectangle in Histogram](Stack/84.Largest_Rectangle_in_Histogram.md) | Hard |  | Review |
 
 ## American Express
@@ -698,28 +698,28 @@ Top 28 by frequency. Recent: also asked in the last 6 months.
 | 3 | Divide an Array Into Subarrays With Minimum Cost II ([LeetCode](https://leetcode.com/problems/divide-an-array-into-subarrays-with-minimum-cost-ii/)) | Hard |  | Not in this repo |
 | 4 | [1201. Ugly Number III](Binary_Search/1201.Ugly_Number_III.md) | Medium |  | Review |
 | 5 | Maximum Equal Frequency ([LeetCode](https://leetcode.com/problems/maximum-equal-frequency/)) | Hard |  | Not in this repo |
-| 6 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 6 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 7 | [1521. Find a Value of a Mysterious Function Closest to Target](Range_Queries/1521.Find_a_Value_of_a_Mysterious_Function_Closest_to_Target.md) | Hard |  | Review |
 | 8 | Divide an Array Into Subarrays With Minimum Cost I ([LeetCode](https://leetcode.com/problems/divide-an-array-into-subarrays-with-minimum-cost-i/)) | Easy |  | Not in this repo |
 | 9 | Percentage of Letter in String ([LeetCode](https://leetcode.com/problems/percentage-of-letter-in-string/)) | Easy |  | Not in this repo |
 | 10 | Maximize the Topmost Element After K Moves ([LeetCode](https://leetcode.com/problems/maximize-the-topmost-element-after-k-moves/)) | Medium |  | Not in this repo |
 | 11 | Maximum XOR After Operations ([LeetCode](https://leetcode.com/problems/maximum-xor-after-operations/)) | Medium |  | Not in this repo |
 | 12 | Equal Sum Arrays With Minimum Number of Operations ([LeetCode](https://leetcode.com/problems/equal-sum-arrays-with-minimum-number-of-operations/)) | Medium |  | Not in this repo |
-| 13 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy |  | Solved |
-| 14 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
+| 13 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy |  | Re-check |
+| 14 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
 | 15 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
 | 16 | Minimum Moves to Spread Stones Over Grid ([LeetCode](https://leetcode.com/problems/minimum-moves-to-spread-stones-over-grid/)) | Medium | yes | Not in this repo |
 | 17 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy |  | Review |
 | 18 | Find N Unique Integers Sum up to Zero ([LeetCode](https://leetcode.com/problems/find-n-unique-integers-sum-up-to-zero/)) | Easy |  | Not in this repo |
-| 19 | [189. Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium |  | Solved |
-| 20 | [46. Permutations](Backtracking/46.Permutations.md) | Medium |  | Solved |
+| 19 | [189. Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium |  | Re-check |
+| 20 | [46. Permutations](Backtracking/46.Permutations.md) | Medium |  | Re-check |
 | 21 | [205. Isomorphic Strings](Arrays_and_Hashing/205.Isomorphic_Strings.md) | Easy |  | Review |
 | 22 | [142. Linked List Cycle II](Linked_List/142.Linked_List_Cycle_II.md) | Medium |  | Review |
 | 23 | [1250. Check If It Is a Good Array](Math/1250.Check_If_It_Is_a_Good_Array.md) | Hard |  | Review |
 | 24 | [239. Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard |  | Review |
-| 25 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
-| 26 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard |  | Solved |
-| 27 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Solved |
+| 25 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
+| 26 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard |  | Re-check |
+| 27 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Re-check |
 | 28 | [1277. Count Square Submatrices with All Ones](DP/1277.Count_Square_Submatrices_with_All_Ones.md) | Medium |  | Review |
 
 ## Goldman Sachs
@@ -734,30 +734,30 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 4 | High Five ([LeetCode](https://leetcode.com/problems/high-five/)) | Easy | yes | Not in this repo |
 | 5 | Fraction to Recurring Decimal ([LeetCode](https://leetcode.com/problems/fraction-to-recurring-decimal/)) | Medium | yes | Not in this repo |
 | 6 | [64. Minimum Path Sum](DP_Grid_and_Strings/64.Minimum_Path_Sum.md) | Medium | yes | Review |
-| 7 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Solved |
-| 8 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
+| 7 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Re-check |
+| 8 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
 | 9 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
 | 10 | [443. String Compression](Two_Pointers/443.String_Compression.md) | Medium | yes | Review |
-| 11 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
-| 12 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
-| 13 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Solved |
+| 11 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
+| 12 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
+| 13 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Re-check |
 | 14 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
 | 15 | Find the Winner of the Circular Game ([LeetCode](https://leetcode.com/problems/find-the-winner-of-the-circular-game/)) | Medium | yes | Not in this repo |
-| 16 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
+| 16 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
 | 17 | Sell Diminishing-Valued Colored Balls ([LeetCode](https://leetcode.com/problems/sell-diminishing-valued-colored-balls/)) | Medium | yes | Not in this repo |
-| 18 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
-| 19 | [153. Find Minimum in Rotated Sorted Array](Binary_Search/153.Find_Minimum_in_Rotated_Sorted_Array.md) | Medium |  | Solved |
+| 18 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
+| 19 | [153. Find Minimum in Rotated Sorted Array](Binary_Search/153.Find_Minimum_in_Rotated_Sorted_Array.md) | Medium |  | Re-check |
 | 20 | [516. Longest Palindromic Subsequence](DP_Advanced/516.Longest_Palindromic_Subsequence.md) | Medium | yes | Review |
 | 21 | Knight Probability in Chessboard ([LeetCode](https://leetcode.com/problems/knight-probability-in-chessboard/)) | Medium |  | Not in this repo |
-| 22 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Solved |
+| 22 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Re-check |
 | 23 | [91. Decode Ways](DP/91.Decode_Ways.md) | Medium |  | Review |
 | 24 | Valid Arrangement of Pairs ([LeetCode](https://leetcode.com/problems/valid-arrangement-of-pairs/)) | Hard |  | Not in this repo |
 | 25 | Robot Return to Origin ([LeetCode](https://leetcode.com/problems/robot-return-to-origin/)) | Easy |  | Not in this repo |
 | 26 | Find the Minimum Amount of Time to Brew Potions ([LeetCode](https://leetcode.com/problems/find-the-minimum-amount-of-time-to-brew-potions/)) | Medium |  | Not in this repo |
 | 27 | [1094. Car Pooling](Prefix_Sum/1094.Car_Pooling.md) | Medium |  | Review |
-| 28 | [118. Pascal's Triangle](DP/118.Pascals_Triangle.md) | Easy |  | Solved |
+| 28 | [118. Pascal's Triangle](DP/118.Pascals_Triangle.md) | Easy |  | Re-check |
 | 29 | [122. Best Time to Buy and Sell Stock II](Greedy/122.Best_Time_to_Buy_and_Sell_Stock_II.md) | Medium |  | Review |
-| 30 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Solved |
+| 30 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Re-check |
 
 ## Morgan Stanley
 
@@ -765,9 +765,9 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
+| 1 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
 | 2 | Best Team With No Conflicts ([LeetCode](https://leetcode.com/problems/best-team-with-no-conflicts/)) | Medium |  | Not in this repo |
-| 3 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 3 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 4 | Minimum Cost to Move Chips to The Same Position ([LeetCode](https://leetcode.com/problems/minimum-cost-to-move-chips-to-the-same-position/)) | Easy |  | Not in this repo |
 | 5 | Find the Longest Valid Obstacle Course at Each Position ([LeetCode](https://leetcode.com/problems/find-the-longest-valid-obstacle-course-at-each-position/)) | Hard |  | Not in this repo |
 | 6 | Minimum Number of Lines to Cover Points ([LeetCode](https://leetcode.com/problems/minimum-number-of-lines-to-cover-points/)) | Medium |  | Not in this repo |
@@ -776,25 +776,25 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 9 | Find The Original Array of Prefix Xor ([LeetCode](https://leetcode.com/problems/find-the-original-array-of-prefix-xor/)) | Medium |  | Not in this repo |
 | 10 | Delete and Earn ([LeetCode](https://leetcode.com/problems/delete-and-earn/)) | Medium |  | Not in this repo |
 | 11 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 12 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
+| 12 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
 | 13 | [138. Copy List with Random Pointer](Linked_List/138.Copy_List_with_Random_Pointer.md) | Medium |  | Review |
-| 14 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
-| 15 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Solved |
+| 14 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
+| 15 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Re-check |
 | 16 | First Unique Character in a String ([LeetCode](https://leetcode.com/problems/first-unique-character-in-a-string/)) | Easy |  | Not in this repo |
-| 17 | [75. Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium |  | Solved |
-| 18 | [2444. Count Subarrays With Fixed Bounds](Sliding_Window/2444.Count_Subarrays_With_Fixed_Bounds.md) | Hard |  | Solved |
-| 19 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium |  | Solved |
+| 17 | [75. Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium |  | Re-check |
+| 18 | [2444. Count Subarrays With Fixed Bounds](Sliding_Window/2444.Count_Subarrays_With_Fixed_Bounds.md) | Hard |  | Re-check |
+| 19 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium |  | Re-check |
 | 20 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium |  | Review |
 | 21 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
 | 22 | Stamping The Sequence ([LeetCode](https://leetcode.com/problems/stamping-the-sequence/)) | Hard |  | Not in this repo |
-| 23 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Solved |
-| 24 | [152. Maximum Product Subarray](DP/152.Maximum_Product_Subarray.md) | Medium |  | Solved |
-| 25 | [739. Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium |  | Solved |
-| 26 | [19. Remove Nth Node From End of List](Two_Pointers/19.Remove_Nth_Node_From_End_of_List.md) | Medium |  | Solved |
+| 23 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Re-check |
+| 24 | [152. Maximum Product Subarray](DP/152.Maximum_Product_Subarray.md) | Medium |  | Re-check |
+| 25 | [739. Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium |  | Re-check |
+| 26 | [19. Remove Nth Node From End of List](Two_Pointers/19.Remove_Nth_Node_From_End_of_List.md) | Medium |  | Re-check |
 | 27 | [55. Jump Game](Greedy/55.Jump_Game.md) | Medium |  | Review |
 | 28 | [525. Contiguous Array](Prefix_Sum/525.Contiguous_Array.md) | Medium |  | Review |
-| 29 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy |  | Solved |
-| 30 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium |  | Solved |
+| 29 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy |  | Re-check |
+| 30 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium |  | Re-check |
 
 ## DE Shaw
 
@@ -812,7 +812,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 8 | [2542. Maximum Subsequence Score](Top_K_Elements/2542.Maximum_Subsequence_Score.md) | Medium |  | Review |
 | 9 | Maximum Points Tourist Can Earn ([LeetCode](https://leetcode.com/problems/maximum-points-tourist-can-earn/)) | Medium |  | Not in this repo |
 | 10 | Minimum Runes to Add to Cast Spell ([LeetCode](https://leetcode.com/problems/minimum-runes-to-add-to-cast-spell/)) | Hard |  | Not in this repo |
-| 11 | [17. Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium |  | Solved |
+| 11 | [17. Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium |  | Re-check |
 | 12 | Relative Sort Array ([LeetCode](https://leetcode.com/problems/relative-sort-array/)) | Easy |  | Not in this repo |
 | 13 | [239. Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard | yes | Review |
 | 14 | Minimum Cost Walk in Weighted Graph ([LeetCode](https://leetcode.com/problems/minimum-cost-walk-in-weighted-graph/)) | Hard |  | Not in this repo |
@@ -840,20 +840,20 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
 | 1 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
-| 2 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
-| 3 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Solved |
-| 4 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium |  | Solved |
+| 2 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
+| 3 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Re-check |
+| 4 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium |  | Re-check |
 | 5 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
-| 6 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
-| 7 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
-| 8 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 6 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
+| 7 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
+| 8 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 9 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | yes | Review |
-| 10 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Solved |
+| 10 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Re-check |
 | 11 | [139. Word Break](DP/139.Word_Break.md) | Medium | yes | Review |
 | 12 | Divide Intervals Into Minimum Number of Groups ([LeetCode](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/)) | Medium |  | Not in this repo |
 | 13 | [876. Middle of the Linked List](Linked_List/876.Middle_of_the_Linked_List.md) | Easy |  | Review |
 | 14 | Delete and Earn ([LeetCode](https://leetcode.com/problems/delete-and-earn/)) | Medium | yes | Not in this repo |
-| 15 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Solved |
+| 15 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Re-check |
 | 16 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium | yes | Review |
 | 17 | Number of Ways to Separate Numbers ([LeetCode](https://leetcode.com/problems/number-of-ways-to-separate-numbers/)) | Hard |  | Not in this repo |
 | 18 | The Winner University ([LeetCode](https://leetcode.com/problems/the-winner-university/)) | Easy |  | Not in this repo |
@@ -867,7 +867,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 26 | Find the N-th Value After K Seconds ([LeetCode](https://leetcode.com/problems/find-the-n-th-value-after-k-seconds/)) | Medium |  | Not in this repo |
 | 27 | XOR Operation in an Array ([LeetCode](https://leetcode.com/problems/xor-operation-in-an-array/)) | Easy |  | Not in this repo |
 | 28 | Maximum Distance Between Unequal Words in Array I ([LeetCode](https://leetcode.com/problems/maximum-distance-between-unequal-words-in-array-i/)) | Easy |  | Not in this repo |
-| 29 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Solved |
+| 29 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Re-check |
 | 30 | Max Stack ([LeetCode](https://leetcode.com/problems/max-stack/)) | Hard | yes | Not in this repo |
 
 ## Cisco
@@ -877,16 +877,16 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
 | 1 | Collect Coins in a Tree ([LeetCode](https://leetcode.com/problems/collect-coins-in-a-tree/)) | Hard |  | Not in this repo |
-| 2 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Solved |
+| 2 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Re-check |
 | 3 | [198. House Robber](DP/198.House_Robber.md) | Medium |  | Review |
 | 4 | [212. Word Search II](Trie/212.Word_Search_II.md) | Hard |  | Review |
 | 5 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
 | 6 | Implement Router ([LeetCode](https://leetcode.com/problems/implement-router/)) | Medium |  | Not in this repo |
 | 7 | Power Grid Maintenance ([LeetCode](https://leetcode.com/problems/power-grid-maintenance/)) | Medium |  | Not in this repo |
-| 8 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Solved |
+| 8 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Re-check |
 | 9 | Lucky Numbers in a Matrix ([LeetCode](https://leetcode.com/problems/lucky-numbers-in-a-matrix/)) | Easy |  | Not in this repo |
-| 10 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Solved |
-| 11 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
+| 10 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Re-check |
+| 11 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
 | 12 | Sum of k-Mirror Numbers ([LeetCode](https://leetcode.com/problems/sum-of-k-mirror-numbers/)) | Hard |  | Not in this repo |
 | 13 | Minimum Cost to Make Array Equal ([LeetCode](https://leetcode.com/problems/minimum-cost-to-make-array-equal/)) | Hard |  | Not in this repo |
 | 14 | Number of Valid Words in a Sentence ([LeetCode](https://leetcode.com/problems/number-of-valid-words-in-a-sentence/)) | Easy |  | Not in this repo |
@@ -894,14 +894,14 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 16 | Find the Largest Area of Square Inside Two Rectangles ([LeetCode](https://leetcode.com/problems/find-the-largest-area-of-square-inside-two-rectangles/)) | Medium |  | Not in this repo |
 | 17 | Check if Binary String Has at Most One Segment of Ones ([LeetCode](https://leetcode.com/problems/check-if-binary-string-has-at-most-one-segment-of-ones/)) | Easy |  | Not in this repo |
 | 18 | Minimum Sensors to Cover Grid ([LeetCode](https://leetcode.com/problems/minimum-sensors-to-cover-grid/)) | Medium |  | Not in this repo |
-| 19 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Solved |
+| 19 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Re-check |
 | 20 | Fizz Buzz ([LeetCode](https://leetcode.com/problems/fizz-buzz/)) | Easy |  | Not in this repo |
 | 21 | Diagonal Traverse ([LeetCode](https://leetcode.com/problems/diagonal-traverse/)) | Medium |  | Not in this repo |
 | 22 | [72. Edit Distance](DP_Grid_and_Strings/72.Edit_Distance.md) | Medium |  | Review |
 | 23 | Minimum Time to Collect All Apples in a Tree ([LeetCode](https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/)) | Medium |  | Not in this repo |
-| 24 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
-| 25 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
-| 26 | [141. Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy |  | Solved |
+| 24 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
+| 25 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
+| 26 | [141. Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy |  | Re-check |
 | 27 | [2. Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium |  | Review |
 | 28 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium |  | Review |
 | 29 | [149. Max Points on a Line](Math/149.Max_Points_on_a_Line.md) | Hard |  | Review |
@@ -914,15 +914,15 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
 | 1 | Fizz Buzz ([LeetCode](https://leetcode.com/problems/fizz-buzz/)) | Easy | yes | Not in this repo |
-| 2 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
+| 2 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
 | 3 | [12. Integer to Roman](Matrix_and_Simulation/12.Integer_to_Roman.md) | Medium | yes | Review |
 | 4 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 5 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
-| 6 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 5 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
+| 6 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 7 | [13. Roman to Integer](Matrix_and_Simulation/13.Roman_to_Integer.md) | Easy | yes | Review |
-| 8 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Solved |
+| 8 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Re-check |
 | 9 | Count Ways to Group Overlapping Ranges ([LeetCode](https://leetcode.com/problems/count-ways-to-group-overlapping-ranges/)) | Medium |  | Not in this repo |
-| 10 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Solved |
+| 10 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Re-check |
 | 11 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium |  | Review |
 | 12 | Find Occurrences of an Element in an Array ([LeetCode](https://leetcode.com/problems/find-occurrences-of-an-element-in-an-array/)) | Medium |  | Not in this repo |
 | 13 | Minimum Operations to Make Columns Strictly Increasing ([LeetCode](https://leetcode.com/problems/minimum-operations-to-make-columns-strictly-increasing/)) | Easy |  | Not in this repo |
@@ -930,7 +930,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 15 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
 | 16 | Find The First Player to win K Games in a Row ([LeetCode](https://leetcode.com/problems/find-the-first-player-to-win-k-games-in-a-row/)) | Medium |  | Not in this repo |
 | 17 | Sort the Students by Their Kth Score ([LeetCode](https://leetcode.com/problems/sort-the-students-by-their-kth-score/)) | Medium |  | Not in this repo |
-| 18 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | yes | Solved |
+| 18 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | yes | Re-check |
 | 19 | Maximum Profitable Triplets With Increasing Prices I ([LeetCode](https://leetcode.com/problems/maximum-profitable-triplets-with-increasing-prices-i/)) | Medium |  | Not in this repo |
 | 20 | Maximum Profitable Triplets With Increasing Prices II ([LeetCode](https://leetcode.com/problems/maximum-profitable-triplets-with-increasing-prices-ii/)) | Hard |  | Not in this repo |
 | 21 | Number of Divisible Triplet Sums ([LeetCode](https://leetcode.com/problems/number-of-divisible-triplet-sums/)) | Medium |  | Not in this repo |
@@ -956,7 +956,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 4 | [374. Guess Number Higher or Lower](Binary_Search/374.Guess_Number_Higher_or_Lower.md) | Easy |  | Review |
 | 5 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
 | 6 | [987. Vertical Order Traversal of a Binary Tree](Trees/987.Vertical_Order_Traversal_of_a_Binary_Tree.md) | Hard |  | Review |
-| 7 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 7 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 8 | Number of Paths with Max Score ([LeetCode](https://leetcode.com/problems/number-of-paths-with-max-score/)) | Hard |  | Not in this repo |
 | 9 | Minimum Cost of a Path With Special Roads ([LeetCode](https://leetcode.com/problems/minimum-cost-of-a-path-with-special-roads/)) | Medium |  | Not in this repo |
 | 10 | Minimize Deviation in Array ([LeetCode](https://leetcode.com/problems/minimize-deviation-in-array/)) | Hard |  | Not in this repo |
@@ -972,8 +972,8 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 20 | Design Graph With Shortest Path Calculator ([LeetCode](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/)) | Hard |  | Not in this repo |
 | 21 | [653. Two Sum IV - Input is a BST](Trees/653.Two_Sum_IV_-_Input_is_a_BST.md) | Easy |  | Review |
 | 22 | Faulty Keyboard ([LeetCode](https://leetcode.com/problems/faulty-keyboard/)) | Easy |  | Not in this repo |
-| 23 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
-| 24 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
+| 23 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
+| 24 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
 | 25 | [886. Possible Bipartition](Graphs/886.Possible_Bipartition.md) | Medium |  | Review |
 | 26 | [502. IPO](Greedy/502.IPO.md) | Hard |  | Review |
 | 27 | [785. Is Graph Bipartite?](Graphs/785.Is_Graph_Bipartite.md) | Medium |  | Review |
@@ -990,33 +990,33 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 1 | [25. Reverse Nodes in k-Group](Linked_List/25.Reverse_Nodes_in_k-Group.md) | Hard | yes | Review |
 | 2 | String Compression III ([LeetCode](https://leetcode.com/problems/string-compression-iii/)) | Medium |  | Not in this repo |
 | 3 | Maximum Number of Ones ([LeetCode](https://leetcode.com/problems/maximum-number-of-ones/)) | Hard |  | Not in this repo |
-| 4 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Solved |
-| 5 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Solved |
-| 6 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
+| 4 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Re-check |
+| 5 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | yes | Re-check |
+| 6 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
 | 7 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
-| 8 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 8 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 9 | Reverse String ([LeetCode](https://leetcode.com/problems/reverse-string/)) | Easy | yes | Not in this repo |
-| 10 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Solved |
-| 11 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
-| 12 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Solved |
+| 10 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Re-check |
+| 11 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
+| 12 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Re-check |
 | 13 | [232. Implement Queue using Stacks](Design/232.Implement_Queue_using_Stacks.md) | Easy |  | Review |
 | 14 | [836. Rectangle Overlap](Math/836.Rectangle_Overlap.md) | Easy |  | Review |
-| 15 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy |  | Solved |
+| 15 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy |  | Re-check |
 | 16 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
 | 17 | Count Array Pairs Divisible by K ([LeetCode](https://leetcode.com/problems/count-array-pairs-divisible-by-k/)) | Hard |  | Not in this repo |
-| 18 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy |  | Solved |
+| 18 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy |  | Re-check |
 | 19 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium |  | Review |
-| 20 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Solved |
+| 20 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Re-check |
 | 21 | [231. Power of Two](Bit_Manipulation/231.Power_of_Two.md) | Easy |  | Review |
-| 22 | [190. Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy |  | Solved |
-| 23 | [19. Remove Nth Node From End of List](Two_Pointers/19.Remove_Nth_Node_From_End_of_List.md) | Medium |  | Solved |
+| 22 | [190. Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy |  | Re-check |
+| 23 | [19. Remove Nth Node From End of List](Two_Pointers/19.Remove_Nth_Node_From_End_of_List.md) | Medium |  | Re-check |
 | 24 | [622. Design Circular Queue](Design/622.Design_Circular_Queue.md) | Medium |  | Review |
-| 25 | [141. Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy |  | Solved |
-| 26 | [2563. Count the Number of Fair Pairs](Binary_Search/2563.Count_the_Number_of_Fair_Pairs.md) | Medium |  | Solved |
+| 25 | [141. Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy |  | Re-check |
+| 26 | [2563. Count the Number of Fair Pairs](Binary_Search/2563.Count_the_Number_of_Fair_Pairs.md) | Medium |  | Re-check |
 | 27 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard |  | Review |
-| 28 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy |  | Solved |
-| 29 | [50. Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium |  | Solved |
-| 30 | [104. Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy |  | Solved |
+| 28 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy |  | Re-check |
+| 29 | [50. Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium |  | Re-check |
+| 30 | [104. Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy |  | Re-check |
 
 ## ServiceNow
 
@@ -1024,36 +1024,36 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 1 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 2 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
 | 3 | Lexicographically Smallest String After Operations With Constraint ([LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-operations-with-constraint/)) | Medium |  | Not in this repo |
 | 4 | Number of Distinct Roll Sequences ([LeetCode](https://leetcode.com/problems/number-of-distinct-roll-sequences/)) | Hard |  | Not in this repo |
 | 5 | Find Minimum Diameter After Merging Two Trees ([LeetCode](https://leetcode.com/problems/find-minimum-diameter-after-merging-two-trees/)) | Hard |  | Not in this repo |
 | 6 | Maximum Score with Co-Prime Element ([LeetCode](https://leetcode.com/problems/maximum-score-with-co-prime-element/)) | Hard |  | Not in this repo |
 | 7 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
-| 8 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
-| 9 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Solved |
-| 10 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium |  | Solved |
+| 8 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
+| 9 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Re-check |
+| 10 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium |  | Re-check |
 | 11 | [41. First Missing Positive](Arrays_and_Hashing/41.First_Missing_Positive.md) | Hard |  | Review |
 | 12 | [443. String Compression](Two_Pointers/443.String_Compression.md) | Medium |  | Review |
-| 13 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
+| 13 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
 | 14 | [239. Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard |  | Review |
-| 15 | [424. Longest Repeating Character Replacement](Sliding_Window/424.Longest_Repeating_Character_Replacement.md) | Medium |  | Solved |
+| 15 | [424. Longest Repeating Character Replacement](Sliding_Window/424.Longest_Repeating_Character_Replacement.md) | Medium |  | Re-check |
 | 16 | [122. Best Time to Buy and Sell Stock II](Greedy/122.Best_Time_to_Buy_and_Sell_Stock_II.md) | Medium |  | Review |
-| 17 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Solved |
+| 17 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Re-check |
 | 18 | Number of Visible People in a Queue ([LeetCode](https://leetcode.com/problems/number-of-visible-people-in-a-queue/)) | Hard |  | Not in this repo |
 | 19 | [322. Coin Change](DP_Knapsack/322.Coin_Change.md) | Medium |  | Review |
 | 20 | Check if a Parentheses String Can Be Valid ([LeetCode](https://leetcode.com/problems/check-if-a-parentheses-string-can-be-valid/)) | Medium |  | Not in this repo |
 | 21 | Minimum Number of Swaps to Make the String Balanced ([LeetCode](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/)) | Medium |  | Not in this repo |
 | 22 | [45. Jump Game II](Greedy/45.Jump_Game_II.md) | Medium |  | Review |
-| 23 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy |  | Solved |
+| 23 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy |  | Re-check |
 | 24 | Number of Music Playlists ([LeetCode](https://leetcode.com/problems/number-of-music-playlists/)) | Hard | yes | Not in this repo |
-| 25 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
-| 26 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Solved |
-| 27 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
+| 25 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
+| 26 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Re-check |
+| 27 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
 | 28 | [179. Largest Number](Greedy/179.Largest_Number.md) | Medium |  | Review |
-| 29 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Solved |
-| 30 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium |  | Solved |
+| 29 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Re-check |
+| 30 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium |  | Re-check |
 
 ## Nutanix
 
@@ -1065,7 +1065,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 2 | Check If Word Is Valid After Substitutions ([LeetCode](https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/)) | Medium |  | Not in this repo |
 | 3 | Minimum Processing Time ([LeetCode](https://leetcode.com/problems/minimum-processing-time/)) | Medium |  | Not in this repo |
 | 4 | Grumpy Bookstore Owner ([LeetCode](https://leetcode.com/problems/grumpy-bookstore-owner/)) | Medium |  | Not in this repo |
-| 5 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
+| 5 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
 | 6 | Swap For Longest Repeated Character Substring ([LeetCode](https://leetcode.com/problems/swap-for-longest-repeated-character-substring/)) | Medium |  | Not in this repo |
 | 7 | Online Majority Element In Subarray ([LeetCode](https://leetcode.com/problems/online-majority-element-in-subarray/)) | Hard |  | Not in this repo |
 | 8 | Maximum Sum of an Hourglass ([LeetCode](https://leetcode.com/problems/maximum-sum-of-an-hourglass/)) | Medium |  | Not in this repo |
@@ -1076,7 +1076,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 13 | Convert Binary Number in a Linked List to Integer ([LeetCode](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/)) | Easy |  | Not in this repo |
 | 14 | Weighted Sum of a Tree ([LeetCode](https://leetcode.com/problems/weighted-sum-of-a-tree/)) | Medium |  | Not in this repo |
 | 15 | [239. Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard | yes | Review |
-| 16 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
+| 16 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
 | 17 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
 | 18 | Valid Number ([LeetCode](https://leetcode.com/problems/valid-number/)) | Hard |  | Not in this repo |
 | 19 | [334. Increasing Triplet Subsequence](Greedy/334.Increasing_Triplet_Subsequence.md) | Medium |  | Review |
@@ -1084,7 +1084,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 21 | [124. Binary Tree Maximum Path Sum](Trees/124.Binary_Tree_Maximum_Path_Sum.md) | Hard |  | Review |
 | 22 | [895. Maximum Frequency Stack](Design/895.Maximum_Frequency_Stack.md) | Hard |  | Review |
 | 23 | [394. Decode String](Stack/394.Decode_String.md) | Medium |  | Review |
-| 24 | [74. Search a 2D Matrix](Binary_Search/74.Search_a_2D_Matrix.md) | Medium |  | Solved |
+| 24 | [74. Search a 2D Matrix](Binary_Search/74.Search_a_2D_Matrix.md) | Medium |  | Re-check |
 | 25 | [92. Reverse Linked List II](Linked_List/92.Reverse_Linked_List_II.md) | Medium |  | Review |
 | 26 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
 | 27 | [297. Serialize and Deserialize Binary Tree](Trees/297.Serialize_and_Deserialize_Binary_Tree.md) | Hard |  | Review |
@@ -1101,7 +1101,7 @@ Top 25 by frequency. Recent: also asked in the last 6 months.
 | 1 | [362. Design Hit Counter](Design/362.Design_Hit_Counter.md) | Medium | yes | Review |
 | 2 | IP to CIDR ([LeetCode](https://leetcode.com/problems/ip-to-cidr/)) | Medium | yes | Not in this repo |
 | 3 | Design Tic-Tac-Toe ([LeetCode](https://leetcode.com/problems/design-tic-tac-toe/)) | Medium |  | Not in this repo |
-| 4 | [438. Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium | yes | Solved |
+| 4 | [438. Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium | yes | Re-check |
 | 5 | Step-By-Step Directions From a Binary Tree Node to Another ([LeetCode](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/)) | Medium |  | Not in this repo |
 | 6 | [198. House Robber](DP/198.House_Robber.md) | Medium |  | Review |
 | 7 | [981. Time Based Key-Value Store](Binary_Search/981.Time_Based_Key-Value_Store.md) | Medium |  | Review |
@@ -1121,8 +1121,8 @@ Top 25 by frequency. Recent: also asked in the last 6 months.
 | 21 | [994. Rotting Oranges](Graphs/994.Rotting_Oranges.md) | Medium |  | Review |
 | 22 | [68. Text Justification](Matrix_and_Simulation/68.Text_Justification.md) | Hard |  | Review |
 | 23 | [8. String to Integer (atoi)](Strings/8.String_to_Integer_atoi.md) | Medium |  | Review |
-| 24 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
-| 25 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 24 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
+| 25 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 
 ## Snowflake
 
@@ -1141,7 +1141,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 9 | Throne Inheritance ([LeetCode](https://leetcode.com/problems/throne-inheritance/)) | Medium | yes | Not in this repo |
 | 10 | Step-By-Step Directions From a Binary Tree Node to Another ([LeetCode](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/)) | Medium | yes | Not in this repo |
 | 11 | Painting the Walls ([LeetCode](https://leetcode.com/problems/painting-the-walls/)) | Hard |  | Not in this repo |
-| 12 | [438. Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium |  | Solved |
+| 12 | [438. Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium |  | Re-check |
 | 13 | [1235. Maximum Profit in Job Scheduling](DP/1235.Maximum_Profit_in_Job_Scheduling.md) | Hard |  | Review |
 | 14 | Count Vowel Substrings of a String ([LeetCode](https://leetcode.com/problems/count-vowel-substrings-of-a-string/)) | Easy | yes | Not in this repo |
 | 15 | Maximum Number of Upgradable Servers ([LeetCode](https://leetcode.com/problems/maximum-number-of-upgradable-servers/)) | Medium |  | Not in this repo |
@@ -1149,13 +1149,13 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 17 | Find the Maximum Length of a Good Subsequence I ([LeetCode](https://leetcode.com/problems/find-the-maximum-length-of-a-good-subsequence-i/)) | Medium |  | Not in this repo |
 | 18 | [207. Course Schedule](Graphs/207.Course_Schedule.md) | Medium | yes | Review |
 | 19 | Find the Maximum Length of a Good Subsequence II ([LeetCode](https://leetcode.com/problems/find-the-maximum-length-of-a-good-subsequence-ii/)) | Hard |  | Not in this repo |
-| 20 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard |  | Solved |
+| 20 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard |  | Re-check |
 | 21 | Parallel Courses ([LeetCode](https://leetcode.com/problems/parallel-courses/)) | Medium |  | Not in this repo |
 | 22 | Minimum Absolute Difference Between Two Values ([LeetCode](https://leetcode.com/problems/minimum-absolute-difference-between-two-values/)) | Easy |  | Not in this repo |
 | 23 | [695. Max Area of Island](Graphs/695.Max_Area_of_Island.md) | Medium |  | Review |
-| 24 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 24 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 25 | [71. Simplify Path](Stack/71.Simplify_Path.md) | Medium | yes | Review |
-| 26 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Solved |
+| 26 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | yes | Re-check |
 | 27 | [981. Time Based Key-Value Store](Binary_Search/981.Time_Based_Key-Value_Store.md) | Medium |  | Review |
 | 28 | Boundary of Binary Tree ([LeetCode](https://leetcode.com/problems/boundary-of-binary-tree/)) | Medium | yes | Not in this repo |
 | 29 | String Transformation ([LeetCode](https://leetcode.com/problems/string-transformation/)) | Hard |  | Not in this repo |
@@ -1185,17 +1185,17 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 16 | Minimum Number of Vertices to Reach All Nodes ([LeetCode](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/)) | Medium |  | Not in this repo |
 | 17 | IP to CIDR ([LeetCode](https://leetcode.com/problems/ip-to-cidr/)) | Medium |  | Not in this repo |
 | 18 | [759. Employee Free Time](Intervals/759.Employee_Free_Time.md) | Hard |  | Review |
-| 19 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 19 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 20 | [2. Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium |  | Review |
 | 21 | [10. Regular Expression Matching](DP_Grid_and_Strings/10.Regular_Expression_Matching.md) | Hard |  | Review |
-| 22 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
-| 23 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard |  | Solved |
+| 22 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
+| 23 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard |  | Re-check |
 | 24 | Minimize Rounding Error to Meet Target ([LeetCode](https://leetcode.com/problems/minimize-rounding-error-to-meet-target/)) | Medium |  | Not in this repo |
 | 25 | Convert to Base -2 ([LeetCode](https://leetcode.com/problems/convert-to-base-2/)) | Medium |  | Not in this repo |
 | 26 | Design File System ([LeetCode](https://leetcode.com/problems/design-file-system/)) | Medium |  | Not in this repo |
 | 27 | [108. Convert Sorted Array to Binary Search Tree](Divide_and_Conquer/108.Convert_Sorted_Array_to_Binary_Search_Tree.md) | Easy |  | Review |
-| 28 | [136. Single Number](Bit_Manipulation/136.Single_Number.md) | Easy |  | Solved |
-| 29 | [190. Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy |  | Solved |
+| 28 | [136. Single Number](Bit_Manipulation/136.Single_Number.md) | Easy |  | Re-check |
+| 29 | [190. Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy |  | Re-check |
 | 30 | [198. House Robber](DP/198.House_Robber.md) | Medium |  | Review |
 
 ## DoorDash
@@ -1232,7 +1232,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 26 | [987. Vertical Order Traversal of a Binary Tree](Trees/987.Vertical_Order_Traversal_of_a_Binary_Tree.md) | Hard |  | Review |
 | 27 | [84. Largest Rectangle in Histogram](Stack/84.Largest_Rectangle_in_Histogram.md) | Hard |  | Review |
 | 28 | [542. 01 Matrix](Graphs/542.01_Matrix.md) | Medium |  | Review |
-| 29 | [209. Minimum Size Subarray Sum](Sliding_Window/209.Minimum_Size_Subarray_Sum.md) | Medium |  | Solved |
+| 29 | [209. Minimum Size Subarray Sum](Sliding_Window/209.Minimum_Size_Subarray_Sum.md) | Medium |  | Re-check |
 | 30 | [210. Course Schedule II](Graphs/210.Course_Schedule_II.md) | Medium |  | Review |
 
 ## eBay
@@ -1241,24 +1241,24 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 1 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 2 | Remove One Element to Make the Array Strictly Increasing ([LeetCode](https://leetcode.com/problems/remove-one-element-to-make-the-array-strictly-increasing/)) | Easy |  | Not in this repo |
 | 3 | Alternating Digit Sum ([LeetCode](https://leetcode.com/problems/alternating-digit-sum/)) | Easy |  | Not in this repo |
 | 4 | [416. Partition Equal Subset Sum](DP_Knapsack/416.Partition_Equal_Subset_Sum.md) | Medium |  | Review |
-| 5 | [572. Subtree of Another Tree](Trees/572.Subtree_of_Another_Tree.md) | Easy |  | Solved |
+| 5 | [572. Subtree of Another Tree](Trees/572.Subtree_of_Another_Tree.md) | Easy |  | Re-check |
 | 6 | [727. Minimum Window Subsequence](Sliding_Window/727.Minimum_Window_Subsequence.md) | Hard |  | Review |
 | 7 | Binary Gap ([LeetCode](https://leetcode.com/problems/binary-gap/)) | Easy |  | Not in this repo |
 | 8 | Design Skiplist ([LeetCode](https://leetcode.com/problems/design-skiplist/)) | Hard |  | Not in this repo |
 | 9 | Minimize Maximum Pair Sum in Array ([LeetCode](https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/)) | Medium |  | Not in this repo |
-| 10 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
-| 11 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Solved |
-| 12 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
-| 13 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
-| 14 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Solved |
-| 15 | [50. Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium |  | Solved |
-| 16 | [73. Set Matrix Zeroes](Matrix_and_Simulation/73.Set_Matrix_Zeroes.md) | Medium |  | Solved |
+| 10 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
+| 11 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Re-check |
+| 12 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
+| 13 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
+| 14 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Re-check |
+| 15 | [50. Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium |  | Re-check |
+| 16 | [73. Set Matrix Zeroes](Matrix_and_Simulation/73.Set_Matrix_Zeroes.md) | Medium |  | Re-check |
 | 17 | [493. Reverse Pairs](Range_Queries/493.Reverse_Pairs.md) | Hard | yes | Review |
-| 18 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Solved |
+| 18 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Re-check |
 | 19 | [968. Binary Tree Cameras](DP_Advanced/968.Binary_Tree_Cameras.md) | Hard |  | Review |
 | 20 | Matchsticks to Square ([LeetCode](https://leetcode.com/problems/matchsticks-to-square/)) | Medium |  | Not in this repo |
 | 21 | [981. Time Based Key-Value Store](Binary_Search/981.Time_Based_Key-Value_Store.md) | Medium |  | Review |
@@ -1266,7 +1266,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 23 | [221. Maximal Square](DP_Grid_and_Strings/221.Maximal_Square.md) | Medium | yes | Review |
 | 24 | Minimize Result by Adding Parentheses to Expression ([LeetCode](https://leetcode.com/problems/minimize-result-by-adding-parentheses-to-expression/)) | Medium | yes | Not in this repo |
 | 25 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
-| 26 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
+| 26 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
 | 27 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
 | 28 | [127. Word Ladder](Graphs/127.Word_Ladder.md) | Hard |  | Review |
 | 29 | [332. Reconstruct Itinerary](Graph_Advanced/332.Reconstruct_Itinerary.md) | Hard |  | Review |
@@ -1295,19 +1295,19 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 15 | Minimum One Bit Operations to Make Integers Zero ([LeetCode](https://leetcode.com/problems/minimum-one-bit-operations-to-make-integers-zero/)) | Hard |  | Not in this repo |
 | 16 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
 | 17 | Remove Duplicate Letters ([LeetCode](https://leetcode.com/problems/remove-duplicate-letters/)) | Medium |  | Not in this repo |
-| 18 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
+| 18 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
 | 19 | Count Vowel Substrings of a String ([LeetCode](https://leetcode.com/problems/count-vowel-substrings-of-a-string/)) | Easy | yes | Not in this repo |
 | 20 | Remove Stones to Minimize the Total ([LeetCode](https://leetcode.com/problems/remove-stones-to-minimize-the-total/)) | Medium |  | Not in this repo |
 | 21 | [239. Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard | yes | Review |
 | 22 | Number of Visible People in a Queue ([LeetCode](https://leetcode.com/problems/number-of-visible-people-in-a-queue/)) | Hard |  | Not in this repo |
-| 23 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
+| 23 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
 | 24 | Maximum Palindromes After Operations ([LeetCode](https://leetcode.com/problems/maximum-palindromes-after-operations/)) | Medium |  | Not in this repo |
 | 25 | [724. Find Pivot Index](Prefix_Sum/724.Find_Pivot_Index.md) | Easy |  | Review |
-| 26 | [38. Count and Say](Matrix_and_Simulation/38.Count_and_Say.md) | Medium |  | Solved |
-| 27 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
-| 28 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
+| 26 | [38. Count and Say](Matrix_and_Simulation/38.Count_and_Say.md) | Medium |  | Re-check |
+| 27 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
+| 28 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
 | 29 | [198. House Robber](DP/198.House_Robber.md) | Medium |  | Review |
-| 30 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
+| 30 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
 
 ## Tesla
 
@@ -1315,26 +1315,26 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Solved |
-| 2 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
+| 1 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | yes | Re-check |
+| 2 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
 | 3 | [767. Reorganize String](Top_K_Elements/767.Reorganize_String.md) | Medium | yes | Review |
-| 4 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
-| 5 | [227. Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium |  | Solved |
+| 4 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
+| 5 | [227. Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium |  | Re-check |
 | 6 | Find Followers Count ([LeetCode](https://leetcode.com/problems/find-followers-count/)) | Easy |  | Not in this repo |
 | 7 | Minimum Changes To Make Alternating Binary String ([LeetCode](https://leetcode.com/problems/minimum-changes-to-make-alternating-binary-string/)) | Easy |  | Not in this repo |
 | 8 | [622. Design Circular Queue](Design/622.Design_Circular_Queue.md) | Medium |  | Review |
 | 9 | Building H2O ([LeetCode](https://leetcode.com/problems/building-h2o/)) | Medium |  | Not in this repo |
 | 10 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
 | 11 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 12 | [17. Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium |  | Solved |
+| 12 | [17. Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium |  | Re-check |
 | 13 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium |  | Review |
-| 14 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
-| 15 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 14 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
+| 15 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 16 | Rectangle Area ([LeetCode](https://leetcode.com/problems/rectangle-area/)) | Medium |  | Not in this repo |
-| 17 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Solved |
-| 18 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Solved |
-| 19 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Solved |
-| 20 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 17 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Re-check |
+| 18 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Re-check |
+| 19 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Re-check |
+| 20 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 21 | Shortest Bridge ([LeetCode](https://leetcode.com/problems/shortest-bridge/)) | Medium |  | Not in this repo |
 | 22 | UTF-8 Validation ([LeetCode](https://leetcode.com/problems/utf-8-validation/)) | Medium |  | Not in this repo |
 | 23 | [127. Word Ladder](Graphs/127.Word_Ladder.md) | Hard |  | Review |
@@ -1343,8 +1343,8 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 26 | [41. First Missing Positive](Arrays_and_Hashing/41.First_Missing_Positive.md) | Hard |  | Review |
 | 27 | [128. Longest Consecutive Sequence](Arrays_and_Hashing/128.Longest_Consecutive_Sequence.md) | Medium |  | Review |
 | 28 | [207. Course Schedule](Graphs/207.Course_Schedule.md) | Medium |  | Review |
-| 29 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Solved |
-| 30 | [150. Evaluate Reverse Polish Notation](Stack/150.Evaluate_Reverse_Polish_Notation.md) | Medium |  | Solved |
+| 29 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Re-check |
+| 30 | [150. Evaluate Reverse Polish Notation](Stack/150.Evaluate_Reverse_Polish_Notation.md) | Medium |  | Re-check |
 
 ## Yahoo
 
@@ -1352,28 +1352,28 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
-| 2 | [104. Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy |  | Solved |
-| 3 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
-| 4 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Solved |
+| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
+| 2 | [104. Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy |  | Re-check |
+| 3 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
+| 4 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Re-check |
 | 5 | [297. Serialize and Deserialize Binary Tree](Trees/297.Serialize_and_Deserialize_Binary_Tree.md) | Hard |  | Review |
 | 6 | Largest Palindrome Product ([LeetCode](https://leetcode.com/problems/largest-palindrome-product/)) | Hard |  | Not in this repo |
 | 7 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard |  | Review |
 | 8 | [13. Roman to Integer](Matrix_and_Simulation/13.Roman_to_Integer.md) | Easy |  | Review |
 | 9 | [139. Word Break](DP/139.Word_Break.md) | Medium |  | Review |
-| 10 | [141. Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy |  | Solved |
-| 11 | [217. Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy |  | Solved |
+| 10 | [141. Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy |  | Re-check |
+| 11 | [217. Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy |  | Re-check |
 | 12 | Peeking Iterator ([LeetCode](https://leetcode.com/problems/peeking-iterator/)) | Medium |  | Not in this repo |
 | 13 | Non-decreasing Subsequences ([LeetCode](https://leetcode.com/problems/non-decreasing-subsequences/)) | Medium |  | Not in this repo |
 | 14 | Maximum Distance in Arrays ([LeetCode](https://leetcode.com/problems/maximum-distance-in-arrays/)) | Medium |  | Not in this repo |
 | 15 | Binary Number with Alternating Bits ([LeetCode](https://leetcode.com/problems/binary-number-with-alternating-bits/)) | Easy |  | Not in this repo |
 | 16 | Matrix Cells in Distance Order ([LeetCode](https://leetcode.com/problems/matrix-cells-in-distance-order/)) | Easy |  | Not in this repo |
-| 17 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Solved |
+| 17 | [347. Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium |  | Re-check |
 | 18 | [39. Combination Sum](Backtracking/39.Combination_Sum.md) | Medium |  | Review |
 | 19 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy |  | Review |
-| 20 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
-| 21 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Solved |
-| 22 | [98. Validate Binary Search Tree](Trees/98.Validate_Binary_Search_Tree.md) | Medium |  | Solved |
+| 20 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
+| 21 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Re-check |
+| 22 | [98. Validate Binary Search Tree](Trees/98.Validate_Binary_Search_Tree.md) | Medium |  | Re-check |
 | 23 | [394. Decode String](Stack/394.Decode_String.md) | Medium |  | Review |
 | 24 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium |  | Review |
 | 25 | Restore IP Addresses ([LeetCode](https://leetcode.com/problems/restore-ip-addresses/)) | Medium |  | Not in this repo |
@@ -1403,7 +1403,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 12 | Find the Sum of Subsequence Powers ([LeetCode](https://leetcode.com/problems/find-the-sum-of-subsequence-powers/)) | Hard |  | Not in this repo |
 | 13 | Existence of a Substring in a String and Its Reverse ([LeetCode](https://leetcode.com/problems/existence-of-a-substring-in-a-string-and-its-reverse/)) | Easy |  | Not in this repo |
 | 14 | [528. Random Pick with Weight](Prefix_Sum/528.Random_Pick_with_Weight.md) | Medium |  | Review |
-| 15 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 15 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 16 | Snapshot Array ([LeetCode](https://leetcode.com/problems/snapshot-array/)) | Medium |  | Not in this repo |
 | 17 | Minimum Number of Moves to Make Palindrome ([LeetCode](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/)) | Hard |  | Not in this repo |
 | 18 | [31. Next Permutation](Arrays_and_Hashing/31.Next_Permutation.md) | Medium |  | Review |
@@ -1428,12 +1428,12 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 |---|---|---|---|---|
 | 1 | Contain Virus ([LeetCode](https://leetcode.com/problems/contain-virus/)) | Hard | yes | Not in this repo |
 | 2 | [1423. Maximum Points You Can Obtain from Cards](Sliding_Window/1423.Maximum_Points_You_Can_Obtain_from_Cards.md) | Medium |  | Review |
-| 3 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Solved |
+| 3 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Re-check |
 | 4 | Transform Array to All Equal Elements ([LeetCode](https://leetcode.com/problems/transform-array-to-all-equal-elements/)) | Medium |  | Not in this repo |
 | 5 | [994. Rotting Oranges](Graphs/994.Rotting_Oranges.md) | Medium | yes | Review |
 | 6 | Minimum Number of Coins to be Added ([LeetCode](https://leetcode.com/problems/minimum-number-of-coins-to-be-added/)) | Medium |  | Not in this repo |
 | 7 | Design Movie Rental System ([LeetCode](https://leetcode.com/problems/design-movie-rental-system/)) | Hard |  | Not in this repo |
-| 8 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 8 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 9 | The Score of Students Solving Math Expression ([LeetCode](https://leetcode.com/problems/the-score-of-students-solving-math-expression/)) | Hard |  | Not in this repo |
 | 10 | Minimum Cost to Reach City With Discounts ([LeetCode](https://leetcode.com/problems/minimum-cost-to-reach-city-with-discounts/)) | Medium |  | Not in this repo |
 | 11 | Numbers With Same Consecutive Differences ([LeetCode](https://leetcode.com/problems/numbers-with-same-consecutive-differences/)) | Medium |  | Not in this repo |
@@ -1446,10 +1446,10 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 18 | [84. Largest Rectangle in Histogram](Stack/84.Largest_Rectangle_in_Histogram.md) | Hard |  | Review |
 | 19 | [496. Next Greater Element I](Stack/496.Next_Greater_Element_I.md) | Easy | yes | Review |
 | 20 | [787. Cheapest Flights Within K Stops](Graph_Shortest_Path/787.Cheapest_Flights_Within_K_Stops.md) | Medium | yes | Review |
-| 21 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium |  | Solved |
+| 21 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium |  | Re-check |
 | 22 | Create Maximum Number ([LeetCode](https://leetcode.com/problems/create-maximum-number/)) | Hard |  | Not in this repo |
 | 23 | [875. Koko Eating Bananas](Binary_Search/875.Koko_Eating_Bananas.md) | Medium |  | Review |
-| 24 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Solved |
+| 24 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Re-check |
 | 25 | Cut Off Trees for Golf Event ([LeetCode](https://leetcode.com/problems/cut-off-trees-for-golf-event/)) | Hard |  | Not in this repo |
 | 26 | [295. Find Median from Data Stream](Top_K_Elements/295.Find_Median_from_Data_Stream.md) | Hard |  | Review |
 | 27 | [907. Sum of Subarray Minimums](Stack/907.Sum_of_Subarray_Minimums.md) | Medium |  | Review |
@@ -1474,14 +1474,14 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 9 | [1482. Minimum Number of Days to Make m Bouquets](Binary_Search/1482.Minimum_Number_of_Days_to_Make_m_Bouquets.md) | Medium |  | Review |
 | 10 | [815. Bus Routes](Graphs/815.Bus_Routes.md) | Hard |  | Review |
 | 11 | [402. Remove K Digits](Stack/402.Remove_K_Digits.md) | Medium |  | Review |
-| 12 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Solved |
+| 12 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Re-check |
 | 13 | [1235. Maximum Profit in Job Scheduling](DP/1235.Maximum_Profit_in_Job_Scheduling.md) | Hard |  | Review |
 | 14 | [834. Sum of Distances in Tree](DP_Advanced/834.Sum_of_Distances_in_Tree.md) | Hard |  | Review |
 | 15 | [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](Sliding_Window/1438.Longest_Continuous_Subarray_With_Absolute_Diff_Less_Than_or_Equal_to_Limit.md) | Medium | yes | Review |
 | 16 | Make Lexicographically Smallest Array by Swapping Elements ([LeetCode](https://leetcode.com/problems/make-lexicographically-smallest-array-by-swapping-elements/)) | Medium | yes | Not in this repo |
 | 17 | Matchsticks to Square ([LeetCode](https://leetcode.com/problems/matchsticks-to-square/)) | Medium |  | Not in this repo |
 | 18 | Maximum Performance of a Team ([LeetCode](https://leetcode.com/problems/maximum-performance-of-a-team/)) | Hard |  | Not in this repo |
-| 19 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 19 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 | 20 | Zuma Game ([LeetCode](https://leetcode.com/problems/zuma-game/)) | Hard |  | Not in this repo |
 | 21 | Distribute Candies Among Children II ([LeetCode](https://leetcode.com/problems/distribute-candies-among-children-ii/)) | Medium |  | Not in this repo |
 | 22 | Collect Coins in a Tree ([LeetCode](https://leetcode.com/problems/collect-coins-in-a-tree/)) | Hard |  | Not in this repo |
@@ -1500,7 +1500,7 @@ Top 25 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [155. Min Stack](Design/155.Min_Stack.md) | Medium |  | Solved |
+| 1 | [155. Min Stack](Design/155.Min_Stack.md) | Medium |  | Re-check |
 | 2 | Lexicographically Smallest String After Deleting Duplicate Characters ([LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-deleting-duplicate-characters/)) | Hard |  | Not in this repo |
 | 3 | Find Indices With Index and Value Difference I ([LeetCode](https://leetcode.com/problems/find-indices-with-index-and-value-difference-i/)) | Easy |  | Not in this repo |
 | 4 | Find Indices With Index and Value Difference II ([LeetCode](https://leetcode.com/problems/find-indices-with-index-and-value-difference-ii/)) | Medium |  | Not in this repo |
@@ -1514,17 +1514,17 @@ Top 25 by frequency. Recent: also asked in the last 6 months.
 | 12 | Remove Duplicate Letters ([LeetCode](https://leetcode.com/problems/remove-duplicate-letters/)) | Medium | yes | Not in this repo |
 | 13 | Smallest Subsequence of Distinct Characters ([LeetCode](https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/)) | Medium | yes | Not in this repo |
 | 14 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
-| 15 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Solved |
-| 16 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Solved |
+| 15 | [206. Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy |  | Re-check |
+| 16 | [33. Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium |  | Re-check |
 | 17 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
 | 18 | [443. String Compression](Two_Pointers/443.String_Compression.md) | Medium |  | Review |
-| 19 | [74. Search a 2D Matrix](Binary_Search/74.Search_a_2D_Matrix.md) | Medium |  | Solved |
+| 19 | [74. Search a 2D Matrix](Binary_Search/74.Search_a_2D_Matrix.md) | Medium |  | Re-check |
 | 20 | [312. Burst Balloons](DP_Advanced/312.Burst_Balloons.md) | Hard |  | Review |
 | 21 | [1094. Car Pooling](Prefix_Sum/1094.Car_Pooling.md) | Medium |  | Review |
 | 22 | Ugly Number II ([LeetCode](https://leetcode.com/problems/ugly-number-ii/)) | Medium |  | Not in this repo |
-| 23 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
-| 24 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
-| 25 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Solved |
+| 23 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
+| 24 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
+| 25 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Re-check |
 
 ## Swiggy
 
@@ -1540,17 +1540,17 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 6 | [202. Happy Number](Math/202.Happy_Number.md) | Easy |  | Review |
 | 7 | [207. Course Schedule](Graphs/207.Course_Schedule.md) | Medium |  | Review |
 | 8 | [72. Edit Distance](DP_Grid_and_Strings/72.Edit_Distance.md) | Medium |  | Review |
-| 9 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
+| 9 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
 | 10 | [88. Merge Sorted Array](Two_Pointers/88.Merge_Sorted_Array.md) | Easy |  | Review |
 | 11 | [12. Integer to Roman](Matrix_and_Simulation/12.Integer_to_Roman.md) | Medium |  | Review |
-| 12 | [739. Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium |  | Solved |
+| 12 | [739. Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium |  | Re-check |
 | 13 | Fair Candy Swap ([LeetCode](https://leetcode.com/problems/fair-candy-swap/)) | Easy |  | Not in this repo |
 | 14 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
 | 15 | [875. Koko Eating Bananas](Binary_Search/875.Koko_Eating_Bananas.md) | Medium |  | Review |
 | 16 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
 | 17 | [96. Unique Binary Search Trees](Math/96.Unique_Binary_Search_Trees.md) | Medium |  | Review |
 | 18 | Count Days Without Meetings ([LeetCode](https://leetcode.com/problems/count-days-without-meetings/)) | Medium |  | Not in this repo |
-| 19 | [75. Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium |  | Solved |
+| 19 | [75. Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium |  | Re-check |
 | 20 | [1235. Maximum Profit in Job Scheduling](DP/1235.Maximum_Profit_in_Job_Scheduling.md) | Hard |  | Review |
 | 21 | [41. First Missing Positive](Arrays_and_Hashing/41.First_Missing_Positive.md) | Hard |  | Review |
 | 22 | Immediate Food Delivery II ([LeetCode](https://leetcode.com/problems/immediate-food-delivery-ii/)) | Medium |  | Not in this repo |
@@ -1559,9 +1559,9 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 25 | [1986. Minimum Number of Work Sessions to Finish the Tasks](DP_Advanced/1986.Minimum_Number_of_Work_Sessions_to_Finish_the_Tasks.md) | Medium |  | Review |
 | 26 | Two City Scheduling ([LeetCode](https://leetcode.com/problems/two-city-scheduling/)) | Medium |  | Not in this repo |
 | 27 | [76. Minimum Window Substring](Sliding_Window/76.Minimum_Window_Substring.md) | Hard |  | Review |
-| 28 | [152. Maximum Product Subarray](DP/152.Maximum_Product_Subarray.md) | Medium |  | Solved |
-| 29 | [371. Sum of Two Integers](Bit_Manipulation/371.Sum_of_Two_Integers.md) | Medium |  | Solved |
-| 30 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Solved |
+| 28 | [152. Maximum Product Subarray](DP/152.Maximum_Product_Subarray.md) | Medium |  | Re-check |
+| 29 | [371. Sum of Two Integers](Bit_Manipulation/371.Sum_of_Two_Integers.md) | Medium |  | Re-check |
+| 30 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium |  | Re-check |
 
 ## Zomato
 
@@ -1577,28 +1577,28 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 6 | Count the Hidden Sequences ([LeetCode](https://leetcode.com/problems/count-the-hidden-sequences/)) | Medium |  | Not in this repo |
 | 7 | Exchange Seats ([LeetCode](https://leetcode.com/problems/exchange-seats/)) | Medium | yes | Not in this repo |
 | 8 | The Skyline Problem ([LeetCode](https://leetcode.com/problems/the-skyline-problem/)) | Hard |  | Not in this repo |
-| 9 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Solved |
+| 9 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Re-check |
 | 10 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
 | 11 | [540. Single Element in a Sorted Array](Binary_Search/540.Single_Element_in_a_Sorted_Array.md) | Medium |  | Review |
 | 12 | Minimize Malware Spread ([LeetCode](https://leetcode.com/problems/minimize-malware-spread/)) | Hard | yes | Not in this repo |
 | 13 | [41. First Missing Positive](Arrays_and_Hashing/41.First_Missing_Positive.md) | Hard |  | Review |
-| 14 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
+| 14 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
 | 15 | [909. Snakes and Ladders](Graphs/909.Snakes_and_Ladders.md) | Medium |  | Review |
 | 16 | [260. Single Number III](Bit_Manipulation/260.Single_Number_III.md) | Medium |  | Review |
 | 17 | [221. Maximal Square](DP_Grid_and_Strings/221.Maximal_Square.md) | Medium |  | Review |
 | 18 | [205. Isomorphic Strings](Arrays_and_Hashing/205.Isomorphic_Strings.md) | Easy |  | Review |
 | 19 | [207. Course Schedule](Graphs/207.Course_Schedule.md) | Medium |  | Review |
 | 20 | Rearrange String k Distance Apart ([LeetCode](https://leetcode.com/problems/rearrange-string-k-distance-apart/)) | Hard |  | Not in this repo |
-| 21 | [46. Permutations](Backtracking/46.Permutations.md) | Medium |  | Solved |
-| 22 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy |  | Solved |
+| 21 | [46. Permutations](Backtracking/46.Permutations.md) | Medium |  | Re-check |
+| 22 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy |  | Re-check |
 | 23 | [39. Combination Sum](Backtracking/39.Combination_Sum.md) | Medium |  | Review |
 | 24 | [240. Search a 2D Matrix II](Binary_Search/240.Search_a_2D_Matrix_II.md) | Medium |  | Review |
-| 25 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
+| 25 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
 | 26 | [354. Russian Doll Envelopes](DP/354.Russian_Doll_Envelopes.md) | Hard |  | Review |
 | 27 | Find the Safest Path in a Grid ([LeetCode](https://leetcode.com/problems/find-the-safest-path-in-a-grid/)) | Medium |  | Not in this repo |
 | 28 | Maximum Xor Product ([LeetCode](https://leetcode.com/problems/maximum-xor-product/)) | Medium | yes | Not in this repo |
 | 29 | Get the Maximum Score ([LeetCode](https://leetcode.com/problems/get-the-maximum-score/)) | Hard |  | Not in this repo |
-| 30 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Solved |
+| 30 | [146. LRU Cache](Design/146.LRU_Cache.md) | Medium | yes | Re-check |
 
 ## Meesho
 
@@ -1614,7 +1614,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 6 | Design Exam Scores Tracker ([LeetCode](https://leetcode.com/problems/design-exam-scores-tracker/)) | Medium |  | Not in this repo |
 | 7 | Sum of Perfect Square Ancestors ([LeetCode](https://leetcode.com/problems/sum-of-perfect-square-ancestors/)) | Hard |  | Not in this repo |
 | 8 | Rising Temperature ([LeetCode](https://leetcode.com/problems/rising-temperature/)) | Easy |  | Not in this repo |
-| 9 | [2444. Count Subarrays With Fixed Bounds](Sliding_Window/2444.Count_Subarrays_With_Fixed_Bounds.md) | Hard |  | Solved |
+| 9 | [2444. Count Subarrays With Fixed Bounds](Sliding_Window/2444.Count_Subarrays_With_Fixed_Bounds.md) | Hard |  | Re-check |
 | 10 | Reach a Number ([LeetCode](https://leetcode.com/problems/reach-a-number/)) | Medium |  | Not in this repo |
 | 11 | Number of Ways to Form a Target String Given a Dictionary ([LeetCode](https://leetcode.com/problems/number-of-ways-to-form-a-target-string-given-a-dictionary/)) | Hard |  | Not in this repo |
 | 12 | Exchange Seats ([LeetCode](https://leetcode.com/problems/exchange-seats/)) | Medium |  | Not in this repo |
@@ -1629,9 +1629,9 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 21 | Minimum Number of Taps to Open to Water a Garden ([LeetCode](https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/)) | Hard |  | Not in this repo |
 | 22 | Consecutive Numbers ([LeetCode](https://leetcode.com/problems/consecutive-numbers/)) | Medium |  | Not in this repo |
 | 23 | Minimum Time to Complete Trips ([LeetCode](https://leetcode.com/problems/minimum-time-to-complete-trips/)) | Medium |  | Not in this repo |
-| 24 | [735. Asteroid Collision](Stack/735.Asteroid_Collision.md) | Medium |  | Solved |
+| 24 | [735. Asteroid Collision](Stack/735.Asteroid_Collision.md) | Medium |  | Re-check |
 | 25 | Number of Visible People in a Queue ([LeetCode](https://leetcode.com/problems/number-of-visible-people-in-a-queue/)) | Hard |  | Not in this repo |
-| 26 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
+| 26 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
 | 27 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium |  | Review |
 | 28 | Collect Coins in a Tree ([LeetCode](https://leetcode.com/problems/collect-coins-in-a-tree/)) | Hard |  | Not in this repo |
 | 29 | Robot Collisions ([LeetCode](https://leetcode.com/problems/robot-collisions/)) | Hard |  | Not in this repo |
@@ -1644,33 +1644,33 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
 | 1 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 2 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Solved |
-| 3 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
-| 4 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
+| 2 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium |  | Re-check |
+| 3 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
+| 4 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
 | 5 | [394. Decode String](Stack/394.Decode_String.md) | Medium |  | Review |
 | 6 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
-| 7 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
+| 7 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
 | 8 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
-| 9 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
+| 9 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
 | 10 | Compare Version Numbers ([LeetCode](https://leetcode.com/problems/compare-version-numbers/)) | Medium |  | Not in this repo |
-| 11 | [739. Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium |  | Solved |
+| 11 | [739. Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium |  | Re-check |
 | 12 | [44. Wildcard Matching](DP/44.Wildcard_Matching.md) | Hard |  | Review |
-| 13 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Solved |
+| 13 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Re-check |
 | 14 | Sort Even and Odd Indices Independently ([LeetCode](https://leetcode.com/problems/sort-even-and-odd-indices-independently/)) | Easy |  | Not in this repo |
 | 15 | [179. Largest Number](Greedy/179.Largest_Number.md) | Medium |  | Review |
 | 16 | [6. Zigzag Conversion](Matrix_and_Simulation/6.Zigzag_Conversion.md) | Medium |  | Review |
-| 17 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Solved |
+| 17 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Re-check |
 | 18 | [10. Regular Expression Matching](DP_Grid_and_Strings/10.Regular_Expression_Matching.md) | Hard |  | Review |
-| 19 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium |  | Solved |
-| 20 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
+| 19 | [22. Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium |  | Re-check |
+| 20 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
 | 21 | Find Winner on a Tic Tac Toe Game ([LeetCode](https://leetcode.com/problems/find-winner-on-a-tic-tac-toe-game/)) | Easy |  | Not in this repo |
-| 22 | [69. Sqrt(x)](Binary_Search/69.Sqrtx.md) | Easy |  | Solved |
+| 22 | [69. Sqrt(x)](Binary_Search/69.Sqrtx.md) | Easy |  | Re-check |
 | 23 | Count Monobit Integers ([LeetCode](https://leetcode.com/problems/count-monobit-integers/)) | Easy |  | Not in this repo |
 | 24 | Remove All Occurrences of a Substring ([LeetCode](https://leetcode.com/problems/remove-all-occurrences-of-a-substring/)) | Medium |  | Not in this repo |
 | 25 | [32. Longest Valid Parentheses](Stack/32.Longest_Valid_Parentheses.md) | Hard |  | Review |
 | 26 | Merge Close Characters ([LeetCode](https://leetcode.com/problems/merge-close-characters/)) | Medium |  | Not in this repo |
-| 27 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Solved |
-| 28 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy |  | Solved |
+| 27 | [48. Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium |  | Re-check |
+| 28 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy |  | Re-check |
 | 29 | Angle Between Hands of a Clock ([LeetCode](https://leetcode.com/problems/angle-between-hands-of-a-clock/)) | Medium | yes | Not in this repo |
 | 30 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium |  | Review |
 
@@ -1690,11 +1690,11 @@ Top 27 by frequency. Recent: also asked in the last 6 months.
 | 8 | Remove Boxes ([LeetCode](https://leetcode.com/problems/remove-boxes/)) | Hard |  | Not in this repo |
 | 9 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
 | 10 | Count Univalue Subtrees ([LeetCode](https://leetcode.com/problems/count-univalue-subtrees/)) | Medium |  | Not in this repo |
-| 11 | [380. Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium |  | Solved |
+| 11 | [380. Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium |  | Re-check |
 | 12 | [402. Remove K Digits](Stack/402.Remove_K_Digits.md) | Medium |  | Review |
 | 13 | [85. Maximal Rectangle](Stack/85.Maximal_Rectangle.md) | Hard |  | Review |
 | 14 | Heaters ([LeetCode](https://leetcode.com/problems/heaters/)) | Medium |  | Not in this repo |
-| 15 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Solved |
+| 15 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Re-check |
 | 16 | Find All Possible Recipes from Given Supplies ([LeetCode](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/)) | Medium |  | Not in this repo |
 | 17 | [239. Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard |  | Review |
 | 18 | Minimize the Maximum Difference of Pairs ([LeetCode](https://leetcode.com/problems/minimize-the-maximum-difference-of-pairs/)) | Medium |  | Not in this repo |
@@ -1702,7 +1702,7 @@ Top 27 by frequency. Recent: also asked in the last 6 months.
 | 20 | [698. Partition to K Equal Sum Subsets](DP_Advanced/698.Partition_to_K_Equal_Sum_Subsets.md) | Medium |  | Review |
 | 21 | [375. Guess Number Higher or Lower II](DP_Advanced/375.Guess_Number_Higher_or_Lower_II.md) | Medium |  | Review |
 | 22 | [2381. Shifting Letters II](Prefix_Sum/2381.Shifting_Letters_II.md) | Medium |  | Review |
-| 23 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
+| 23 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
 | 24 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard |  | Review |
 | 25 | Distribute Coins in Binary Tree ([LeetCode](https://leetcode.com/problems/distribute-coins-in-binary-tree/)) | Medium |  | Not in this repo |
 | 26 | [139. Word Break](DP/139.Word_Break.md) | Medium |  | Review |
@@ -1740,7 +1740,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 24 | Kth Smallest Number in Multiplication Table ([LeetCode](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/)) | Hard |  | Not in this repo |
 | 25 | Find Maximum Non-decreasing Array Length ([LeetCode](https://leetcode.com/problems/find-maximum-non-decreasing-array-length/)) | Hard |  | Not in this repo |
 | 26 | Minimum Number of Valid Strings to Form Target I ([LeetCode](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-i/)) | Medium |  | Not in this repo |
-| 27 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Solved |
+| 27 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Re-check |
 | 28 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
 | 29 | Time Needed to Inform All Employees ([LeetCode](https://leetcode.com/problems/time-needed-to-inform-all-employees/)) | Medium |  | Not in this repo |
 | 30 | Queue Reconstruction by Height ([LeetCode](https://leetcode.com/problems/queue-reconstruction-by-height/)) | Medium |  | Not in this repo |
@@ -1768,7 +1768,7 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 | 15 | Choose Edges to Maximize Score in a Tree ([LeetCode](https://leetcode.com/problems/choose-edges-to-maximize-score-in-a-tree/)) | Medium |  | Not in this repo |
 | 16 | Maximum Sum of Two Non-Overlapping Subarrays ([LeetCode](https://leetcode.com/problems/maximum-sum-of-two-non-overlapping-subarrays/)) | Medium | yes | Not in this repo |
 | 17 | [134. Gas Station](Greedy/134.Gas_Station.md) | Medium | yes | Review |
-| 18 | [735. Asteroid Collision](Stack/735.Asteroid_Collision.md) | Medium |  | Solved |
+| 18 | [735. Asteroid Collision](Stack/735.Asteroid_Collision.md) | Medium |  | Re-check |
 | 19 | [907. Sum of Subarray Minimums](Stack/907.Sum_of_Subarray_Minimums.md) | Medium |  | Review |
 | 20 | [205. Isomorphic Strings](Arrays_and_Hashing/205.Isomorphic_Strings.md) | Easy |  | Review |
 | 21 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium |  | Review |
@@ -1788,25 +1788,25 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
+| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
 | 2 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
 | 3 | Second Highest Salary ([LeetCode](https://leetcode.com/problems/second-highest-salary/)) | Medium | yes | Not in this repo |
-| 4 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
+| 4 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
 | 5 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium | yes | Review |
-| 6 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Solved |
+| 6 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Re-check |
 | 7 | [134. Gas Station](Greedy/134.Gas_Station.md) | Medium | yes | Review |
 | 8 | [860. Lemonade Change](Greedy/860.Lemonade_Change.md) | Easy | yes | Review |
 | 9 | Find the Number of Subsequences With Equal GCD ([LeetCode](https://leetcode.com/problems/find-the-number-of-subsequences-with-equal-gcd/)) | Hard | yes | Not in this repo |
-| 10 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Solved |
-| 11 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Solved |
+| 10 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Re-check |
+| 11 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Re-check |
 | 12 | [198. House Robber](DP/198.House_Robber.md) | Medium | yes | Review |
-| 13 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Solved |
-| 14 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
-| 15 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | yes | Solved |
+| 13 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Re-check |
+| 14 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
+| 15 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | yes | Re-check |
 | 16 | Find Building Where Alice and Bob Can Meet ([LeetCode](https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/)) | Hard |  | Not in this repo |
 | 17 | Stone Game VIII ([LeetCode](https://leetcode.com/problems/stone-game-viii/)) | Hard | yes | Not in this repo |
-| 18 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | yes | Solved |
-| 19 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | yes | Solved |
+| 18 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | yes | Re-check |
+| 19 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | yes | Re-check |
 | 20 | Transform Array by Parity ([LeetCode](https://leetcode.com/problems/transform-array-by-parity/)) | Easy |  | Not in this repo |
 | 21 | Maximum Good Subtree Score ([LeetCode](https://leetcode.com/problems/maximum-good-subtree-score/)) | Hard |  | Not in this repo |
 | 22 | Good Subsequence Queries ([LeetCode](https://leetcode.com/problems/good-subsequence-queries/)) | Hard |  | Not in this repo |
@@ -1825,35 +1825,35 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
-| 2 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Solved |
-| 3 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Solved |
-| 4 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Solved |
-| 5 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Solved |
-| 6 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | yes | Solved |
-| 7 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
-| 8 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | yes | Solved |
+| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
+| 2 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Re-check |
+| 3 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Re-check |
+| 4 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | yes | Re-check |
+| 5 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Re-check |
+| 6 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | yes | Re-check |
+| 7 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
+| 8 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | yes | Re-check |
 | 9 | [509. Fibonacci Number](Math/509.Fibonacci_Number.md) | Easy | yes | Review |
-| 10 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Solved |
+| 10 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | yes | Re-check |
 | 11 | Rank Transform of an Array ([LeetCode](https://leetcode.com/problems/rank-transform-of-an-array/)) | Easy | yes | Not in this repo |
 | 12 | Second Highest Salary ([LeetCode](https://leetcode.com/problems/second-highest-salary/)) | Medium | yes | Not in this repo |
 | 13 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
 | 14 | [13. Roman to Integer](Matrix_and_Simulation/13.Roman_to_Integer.md) | Easy | yes | Review |
 | 15 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy | yes | Review |
 | 16 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium | yes | Review |
-| 17 | [75. Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium | yes | Solved |
+| 17 | [75. Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium | yes | Re-check |
 | 18 | [88. Merge Sorted Array](Two_Pointers/88.Merge_Sorted_Array.md) | Easy | yes | Review |
 | 19 | [41. First Missing Positive](Arrays_and_Hashing/41.First_Missing_Positive.md) | Hard | yes | Review |
-| 20 | [136. Single Number](Bit_Manipulation/136.Single_Number.md) | Easy |  | Solved |
-| 21 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy |  | Solved |
-| 22 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy | yes | Solved |
+| 20 | [136. Single Number](Bit_Manipulation/136.Single_Number.md) | Easy |  | Re-check |
+| 21 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy |  | Re-check |
+| 22 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy | yes | Re-check |
 | 23 | Reverse String ([LeetCode](https://leetcode.com/problems/reverse-string/)) | Easy | yes | Not in this repo |
 | 24 | [12. Integer to Roman](Matrix_and_Simulation/12.Integer_to_Roman.md) | Medium | yes | Review |
-| 25 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | yes | Solved |
-| 26 | [125. Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | yes | Solved |
+| 25 | [54. Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | yes | Re-check |
+| 26 | [125. Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | yes | Re-check |
 | 27 | [7. Reverse Integer](Bit_Manipulation/7.Reverse_Integer.md) | Medium | yes | Review |
 | 28 | [28. Find the Index of the First Occurrence in a String](Strings/28.Find_the_Index_of_the_First_Occurrence_in_a_String.md) | Easy |  | Review |
-| 29 | [189. Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium | yes | Solved |
+| 29 | [189. Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium | yes | Re-check |
 | 30 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium |  | Review |
 
 ## Accenture
@@ -1862,34 +1862,34 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
-| 2 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Solved |
+| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
+| 2 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | yes | Re-check |
 | 3 | Smallest Divisible Digit Product II ([LeetCode](https://leetcode.com/problems/smallest-divisible-digit-product-ii/)) | Hard |  | Not in this repo |
 | 4 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium | yes | Review |
-| 5 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Solved |
+| 5 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | yes | Re-check |
 | 6 | Smallest Divisible Digit Product I ([LeetCode](https://leetcode.com/problems/smallest-divisible-digit-product-i/)) | Easy |  | Not in this repo |
 | 7 | Minimum Number of Operations to Have Distinct Elements ([LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-have-distinct-elements/)) | Medium |  | Not in this repo |
 | 8 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
 | 9 | Sum of Values at Indices With K Set Bits ([LeetCode](https://leetcode.com/problems/sum-of-values-at-indices-with-k-set-bits/)) | Easy |  | Not in this repo |
 | 10 | Maximum Area of Longest Diagonal Rectangle ([LeetCode](https://leetcode.com/problems/maximum-area-of-longest-diagonal-rectangle/)) | Easy |  | Not in this repo |
 | 11 | Permutation Difference between Two Strings ([LeetCode](https://leetcode.com/problems/permutation-difference-between-two-strings/)) | Easy |  | Not in this repo |
-| 12 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | yes | Solved |
+| 12 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | yes | Re-check |
 | 13 | [7. Reverse Integer](Bit_Manipulation/7.Reverse_Integer.md) | Medium |  | Review |
 | 14 | Count Tested Devices After Test Operations ([LeetCode](https://leetcode.com/problems/count-tested-devices-after-test-operations/)) | Easy |  | Not in this repo |
 | 15 | Find Subsequence of Length K With the Largest Sum ([LeetCode](https://leetcode.com/problems/find-subsequence-of-length-k-with-the-largest-sum/)) | Easy |  | Not in this repo |
 | 16 | Ant on the Boundary ([LeetCode](https://leetcode.com/problems/ant-on-the-boundary/)) | Easy |  | Not in this repo |
 | 17 | Minimum Right Shifts to Sort the Array ([LeetCode](https://leetcode.com/problems/minimum-right-shifts-to-sort-the-array/)) | Easy |  | Not in this repo |
-| 18 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Solved |
-| 19 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Solved |
-| 20 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy |  | Solved |
-| 21 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Solved |
+| 18 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Re-check |
+| 19 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Re-check |
+| 20 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy |  | Re-check |
+| 21 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | yes | Re-check |
 | 22 | Second Highest Salary ([LeetCode](https://leetcode.com/problems/second-highest-salary/)) | Medium | yes | Not in this repo |
-| 23 | [189. Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium |  | Solved |
+| 23 | [189. Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium |  | Re-check |
 | 24 | [875. Koko Eating Bananas](Binary_Search/875.Koko_Eating_Bananas.md) | Medium |  | Review |
 | 25 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium | yes | Review |
-| 26 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy |  | Solved |
-| 27 | [17. Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium |  | Solved |
-| 28 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Solved |
+| 26 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy |  | Re-check |
+| 27 | [17. Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium |  | Re-check |
+| 28 | [200. Number of Islands](Graphs/200.Number_of_Islands.md) | Medium |  | Re-check |
 | 29 | Intersection of Two Arrays ([LeetCode](https://leetcode.com/problems/intersection-of-two-arrays/)) | Easy |  | Not in this repo |
 | 30 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard |  | Review |
 
@@ -1899,33 +1899,33 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [3392. Count Subarrays of Length Three With a Condition](Sliding_Window/3392.Count_Subarrays_of_Length_Three_With_a_Condition.md) | Easy |  | Solved |
-| 2 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
-| 3 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Solved |
+| 1 | [3392. Count Subarrays of Length Three With a Condition](Sliding_Window/3392.Count_Subarrays_of_Length_Three_With_a_Condition.md) | Easy |  | Re-check |
+| 2 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
+| 3 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Re-check |
 | 4 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
-| 5 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Solved |
+| 5 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | yes | Re-check |
 | 6 | Smallest Value of the Rearranged Number ([LeetCode](https://leetcode.com/problems/smallest-value-of-the-rearranged-number/)) | Medium |  | Not in this repo |
 | 7 | Sort Array By Absolute Value ([LeetCode](https://leetcode.com/problems/sort-array-by-absolute-value/)) | Easy |  | Not in this repo |
 | 8 | Second Highest Salary ([LeetCode](https://leetcode.com/problems/second-highest-salary/)) | Medium |  | Not in this repo |
-| 9 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | yes | Solved |
-| 10 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
-| 11 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
+| 9 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | yes | Re-check |
+| 10 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
+| 11 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
 | 12 | [509. Fibonacci Number](Math/509.Fibonacci_Number.md) | Easy |  | Review |
-| 13 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy |  | Solved |
+| 13 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy |  | Re-check |
 | 14 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard |  | Review |
-| 15 | [125. Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy |  | Solved |
+| 15 | [125. Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy |  | Re-check |
 | 16 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium |  | Review |
 | 17 | [7. Reverse Integer](Bit_Manipulation/7.Reverse_Integer.md) | Medium |  | Review |
-| 18 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy |  | Solved |
+| 18 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy |  | Re-check |
 | 19 | [88. Merge Sorted Array](Two_Pointers/88.Merge_Sorted_Array.md) | Easy |  | Review |
 | 20 | [41. First Missing Positive](Arrays_and_Hashing/41.First_Missing_Positive.md) | Hard |  | Review |
 | 21 | Replace Employee ID With The Unique Identifier ([LeetCode](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/)) | Easy |  | Not in this repo |
 | 22 | Article Views I ([LeetCode](https://leetcode.com/problems/article-views-i/)) | Easy |  | Not in this repo |
-| 23 | [136. Single Number](Bit_Manipulation/136.Single_Number.md) | Easy |  | Solved |
+| 23 | [136. Single Number](Bit_Manipulation/136.Single_Number.md) | Easy |  | Re-check |
 | 24 | Combine Two Tables ([LeetCode](https://leetcode.com/problems/combine-two-tables/)) | Easy |  | Not in this repo |
-| 25 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Solved |
+| 25 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Re-check |
 | 26 | [485. Max Consecutive Ones](Arrays_and_Hashing/485.Max_Consecutive_Ones.md) | Easy |  | Review |
-| 27 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy |  | Solved |
+| 27 | [169. Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy |  | Re-check |
 | 28 | [28. Find the Index of the First Occurrence in a String](Strings/28.Find_the_Index_of_the_First_Occurrence_in_a_String.md) | Easy | yes | Review |
 | 29 | Consecutive Numbers Sum ([LeetCode](https://leetcode.com/problems/consecutive-numbers-sum/)) | Hard | yes | Not in this repo |
 | 30 | Rising Temperature ([LeetCode](https://leetcode.com/problems/rising-temperature/)) | Easy |  | Not in this repo |
@@ -1936,29 +1936,29 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Solved |
+| 1 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | yes | Re-check |
 | 2 | Reverse Degree of a String ([LeetCode](https://leetcode.com/problems/reverse-degree-of-a-string/)) | Easy |  | Not in this repo |
 | 3 | Number of Unique Subjects Taught by Each Teacher ([LeetCode](https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/)) | Easy |  | Not in this repo |
-| 4 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy |  | Solved |
-| 5 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy |  | Solved |
+| 4 | [283. Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy |  | Re-check |
+| 5 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy |  | Re-check |
 | 6 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy |  | Review |
-| 7 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy |  | Solved |
+| 7 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy |  | Re-check |
 | 8 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium |  | Review |
-| 9 | [217. Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy |  | Solved |
-| 10 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
-| 11 | [189. Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium |  | Solved |
+| 9 | [217. Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy |  | Re-check |
+| 10 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
+| 11 | [189. Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium |  | Re-check |
 | 12 | [4. Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard |  | Review |
 | 13 | [560. Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium |  | Review |
 | 14 | [34. Find First and Last Position of Element in Sorted Array](Binary_Search/34.Find_First_and_Last_Position_of_Element_in_Sorted_Array.md) | Medium |  | Review |
-| 15 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy |  | Solved |
+| 15 | [21. Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy |  | Re-check |
 | 16 | [28. Find the Index of the First Occurrence in a String](Strings/28.Find_the_Index_of_the_First_Occurrence_in_a_String.md) | Easy |  | Review |
 | 17 | [18. 4Sum](Two_Pointers/18.4Sum.md) | Medium |  | Review |
 | 18 | [2. Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium |  | Review |
-| 19 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Solved |
+| 19 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Re-check |
 | 20 | [42. Trapping Rain Water](Stack/42.Trapping_Rain_Water.md) | Hard |  | Review |
-| 21 | [75. Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium |  | Solved |
+| 21 | [75. Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium |  | Re-check |
 | 22 | [7. Reverse Integer](Bit_Manipulation/7.Reverse_Integer.md) | Medium |  | Review |
-| 23 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Solved |
+| 23 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Re-check |
 | 24 | [13. Roman to Integer](Matrix_and_Simulation/13.Roman_to_Integer.md) | Easy |  | Review |
 | 25 | Second Highest Salary ([LeetCode](https://leetcode.com/problems/second-highest-salary/)) | Medium |  | Not in this repo |
 | 26 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium |  | Review |
@@ -1973,32 +1973,32 @@ Top 30 by frequency. Recent: also asked in the last 6 months.
 
 | Rank | Problem | Difficulty | Recent | Status |
 |---|---|---|---|---|
-| 1 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | yes | Solved |
-| 2 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Solved |
+| 1 | [23. Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | yes | Re-check |
+| 2 | [1. Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy |  | Re-check |
 | 3 | [3. Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | yes | Review |
 | 4 | Change Null Values in a Table to the Previous Value ([LeetCode](https://leetcode.com/problems/change-null-values-in-a-table-to-the-previous-value/)) | Medium |  | Not in this repo |
-| 5 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Solved |
+| 5 | [20. Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy |  | Re-check |
 | 6 | Second Highest Salary ([LeetCode](https://leetcode.com/problems/second-highest-salary/)) | Medium |  | Not in this repo |
-| 7 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Solved |
-| 8 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Solved |
-| 9 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Solved |
+| 7 | [5. Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium |  | Re-check |
+| 8 | [9. Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy |  | Re-check |
+| 9 | [121. Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy |  | Re-check |
 | 10 | [49. Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | yes | Review |
 | 11 | [14. Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy |  | Review |
-| 12 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Solved |
-| 13 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Solved |
+| 12 | [11. Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium |  | Re-check |
+| 13 | [56. Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium |  | Re-check |
 | 14 | Managers with at Least 5 Direct Reports ([LeetCode](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/)) | Medium |  | Not in this repo |
 | 15 | Minimum Time to Repair Cars ([LeetCode](https://leetcode.com/problems/minimum-time-to-repair-cars/)) | Medium |  | Not in this repo |
-| 16 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Solved |
+| 16 | [53. Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium |  | Re-check |
 | 17 | First Unique Character in a String ([LeetCode](https://leetcode.com/problems/first-unique-character-in-a-string/)) | Easy |  | Not in this repo |
 | 18 | Nth Highest Salary ([LeetCode](https://leetcode.com/problems/nth-highest-salary/)) | Medium | yes | Not in this repo |
 | 19 | [15. 3Sum](Two_Pointers/15.3Sum.md) | Medium |  | Review |
-| 20 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy |  | Solved |
+| 20 | [26. Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy |  | Re-check |
 | 21 | [67. Add Binary](Bit_Manipulation/67.Add_Binary.md) | Easy |  | Review |
-| 22 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy |  | Solved |
-| 23 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Solved |
-| 24 | [125. Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy |  | Solved |
+| 22 | [242. Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy |  | Re-check |
+| 23 | [70. Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy |  | Re-check |
+| 24 | [125. Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy |  | Re-check |
 | 25 | Rising Temperature ([LeetCode](https://leetcode.com/problems/rising-temperature/)) | Easy |  | Not in this repo |
-| 26 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium |  | Solved |
+| 26 | [215. Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium |  | Re-check |
 | 27 | Customers Who Never Order ([LeetCode](https://leetcode.com/problems/customers-who-never-order/)) | Easy |  | Not in this repo |
 | 28 | [13. Roman to Integer](Matrix_and_Simulation/13.Roman_to_Integer.md) | Easy |  | Review |
 | 29 | [128. Longest Consecutive Sequence](Arrays_and_Hashing/128.Longest_Consecutive_Sequence.md) | Medium |  | Review |

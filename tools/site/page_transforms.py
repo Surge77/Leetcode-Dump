@@ -17,7 +17,7 @@ DIFFICULTY_RE = re.compile(r"^difficulty: (Easy|Medium|Hard)$", re.M)
 BULLET_NUMBER_RE = re.compile(r"^(\s*[*+-]\s+)(\d+)\.(?=\s)")
 ALERT_RE = re.compile(r"^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$")
 ADMONITIONS = {"NOTE": "note", "TIP": "tip", "IMPORTANT": "info", "WARNING": "warning", "CAUTION": "danger"}
-STATUS_CHIPS = {"Solved": "solved", "Needs review": "review"}
+STATUS_CHIPS = {"Solved": "solved", "Re-check": "review", "Needs review": "review"}
 
 
 def code_lines(lines):

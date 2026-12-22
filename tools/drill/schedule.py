@@ -56,6 +56,8 @@ def schedule(entry, grade, today, solved_before=False, mins=None, why=None, sour
         wait = INTERVALS[min(step + (1 if grade == "easy" else 0), last)]
         new_step = min(step + {"hard": 0, "ok": 1, "easy": 2}[grade], last)
     record = {"date": today.isoformat(), "grade": grade}
+    if entry["history"]:
+        record["due"] = entry["due"]  # when this review was due, so the day's list can be rebuilt after logging it
     if mins is not None:
         record["mins"] = int(mins)
     if why:

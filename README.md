@@ -37,7 +37,7 @@ turns the input size into the running time to aim for.
 | | |
 |---|---|
 | LeetCode notes | 527 (110 easy, 292 medium, 125 hard) in 27 pattern folders |
-| Solved / to review | 89 / 438 |
+| Progress | 0 solved with a logged review, 89 marked solved earlier and being re-checked, 438 to do |
 | Practice log | no reviews logged yet; accepted submissions on [LeetCode](https://leetcode.com/u/Surge77/) are logged nightly |
 | Sheet coverage | NeetCode 150 150/150; LeetCode Top Interview 150 150/150; Striver A2Z DSA Sheet (LeetCode problems) 232/232; Grind 169 169/169; LeetCode 75 75/75 |
 | Infosys mock problems | 30 across 10 timed tests |
@@ -59,9 +59,9 @@ turns the input size into the running time to aim for.
 ## Who wrote what
 
 Most notes, the SQL solutions and the `Interview_Prep/` pages were drafted with an AI assistant (Claude) and are
-held to the checks above. A note's **Status** line says whether I have solved the problem myself: `Solved` means I
-have (the notes I wrote before the drill existed, plus any note with two passing reviews in a row), and
-`Needs review` means not yet. My accepted LeetCode submissions are logged as reviews every night, and each one
+held to the checks above. A note's **Status** line says whether I have solved the problem myself: `Needs review`
+means not yet, and `Solved` means I have. I marked 89 notes `Solved` before the practice log existed, so nothing here
+proves those; the numbers above and the lists count them as `Re-check` until a logged review confirms each one. My accepted LeetCode submissions are logged as reviews every night, and each one
 adds a dated line to the note's **My Attempts** section.
 
 ## Contents
@@ -95,8 +95,9 @@ python tools/review.py                # today's problems
 
 ## Practice workflow
 
-`tools/review.py` picks three problems a day: due reviews first, then new problems. It shows only the title,
-difficulty and link, because recognising the pattern is part of the exercise. The site's
+`tools/review.py` picks three problems a day: due reviews first, then new problems, with one slot always kept for a
+new one. New problems come from the NeetCode 150, topic by topic and easiest first, then from the rest of the
+repository. It shows only the title, difficulty and link, because recognising the pattern is part of the exercise. The site's
 [Today page](https://surge77.github.io/Leetcode-Dump/today/) shows the same list.
 
 1. Solve each problem on LeetCode without opening the note. Every night at midnight (India time) the
@@ -129,10 +130,11 @@ Other commands:
 
 | Command | Purpose |
 |---|---|
-| `review.py today --sheet neetcode` | Limit picks to one sheet (`neetcode`, `grind`, `"top interview"`, `striver`, `"leetcode 75"`). |
+| `review.py today --sheet grind` | Work through another sheet (`neetcode`, `grind`, `"top interview"`, `striver`, `"leetcode 75"`). |
+| `review.py today --all` | Draw new problems from every note, with exam-heavy topics three times as often. |
 | `review.py today --company google` | Limit picks to problems reported for one company. |
 | `review.py today --topic monotonic-stack` | Limit picks to one folder or tag. |
-| `review.py plan --by 2027-01-15` | Daily load needed to cover the remaining notes by a date. |
+| `review.py plan --by 2027-06-01` | Daily load needed to finish the NeetCode 150 by a date (`--all`: every note). |
 | `review.py stats` | Weakest topics, reasons for failed reviews, solve time against targets. |
 | `export_anki.py` | Export every note as an Anki deck (`exports/leetcode-dump-anki.tsv`). |
 

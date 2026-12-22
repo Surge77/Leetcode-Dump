@@ -1,7 +1,8 @@
 """Practice drill over the notes: spaced repetition, an attempt judge, a pattern quiz, debug and blanks drills.
 
     python tools/review.py                        # today's problems (same picks all day)
-    python tools/review.py today -n 5 --sheet neetcode   # more picks, only from one sheet
+    python tools/review.py today -n 5 --sheet grind      # more picks, only from one sheet
+    python tools/review.py today --all           # new problems from the whole repo, not the core list
     python tools/review.py log 322 ok --mins 24   # graded fail | hard | ok | easy ("pass" = ok)
     python tools/review.py log 322 fail --why edge --mins 31 --note "forgot the empty-amount base case"
     python tools/review.py today --company google      # only problems asked at a company (COMPANIES.md)
@@ -11,10 +12,11 @@
     python tools/review.py debug 322              # find the planted bug in a verified solution
     python tools/review.py blanks 322             # fill in the key lines of a verified solution
     python tools/review.py cold two-sum pass --mins 12 --difficulty Easy --source contest
-    python tools/review.py plan --by 2027-01-15 --sheet neetcode
+    python tools/review.py plan --by 2027-06-01  # daily load for the core list (or --sheet, --all, ...)
     python tools/review.py stats
     python tools/review.py sync --user NAME     # accepted LeetCode submissions become reviews
 
+New problems come from NeetCode 150 first, topic by topic and easiest first (drill/picks.py), then from the rest.
 Today's list shows only the title, difficulty and link, never the folder: naming the pattern is half
 the problem. Reviews are spaced 1 → 3 → 7 → 16 → 35 → 75 → 150 → 300 days (see drill/schedule.py).
 Two non-fail reviews in a row mark a note Solved, a fail marks it Needs review again, and INDEX.md is
@@ -33,7 +35,7 @@ sys.path.insert(0, str(HERE))
 
 from build_index import REPO, checked_notes, write_index  # noqa: E402
 from drill import attempt, blanks, leetcode, mutate, plan, quiz, stats  # noqa: E402
-from drill.picks import DEFAULT_PICKS, pick, scope  # noqa: E402
+from drill.picks import CORE_SHEET, DEFAULT_PICKS, learning_order, pick, scope  # noqa: E402
 from drill.record import add_attempt, attempt_line, set_status  # noqa: E402
 from drill.schedule import GRADES, REASON_HELP, REASONS, logged_on, new_status_after, schedule  # noqa: E402
 from drill.sections import link  # noqa: E402
@@ -53,9 +55,9 @@ def link_of(note):
     return link(note.path.read_text(encoding="utf-8")) or "(no link)"
 
 
-def cmd_today(notes, state, today, count):
+def cmd_today(notes, state, today, count, order=()):
     rng = random.Random(today.toordinal())  # the same picks all day
-    picks = pick(notes, state["notes"], today, count, rng)
+    picks = pick(notes, state["notes"], today, count, rng, order)
     if not picks:
         print("Nothing due and nothing new in this scope.")
         return
@@ -177,7 +179,9 @@ def parser():
         s.add_argument("--company", help="only problems asked at this company (see COMPANIES.md)")
         return s
 
-    scoped("today", "today's problems").add_argument("-n", type=int, default=DEFAULT_PICKS)
+    td = scoped("today", "today's problems")
+    td.add_argument("-n", type=int, default=DEFAULT_PICKS)
+    td.add_argument("--all", action="store_true", help=f"draw new problems from every note, not {CORE_SHEET} first")
     log = sub.add_parser("log", help="record a review")
     log.add_argument("number", type=int)
     log.add_argument("grade", choices=GRADES + ("pass",))
@@ -192,6 +196,7 @@ def parser():
     sy.add_argument("--report", help="also write the Markdown summary to this file")
     pl = scoped("plan", "daily load needed to finish by a date")
     pl.add_argument("--by", required=True, type=date.fromisoformat, help="deadline, YYYY-MM-DD")
+    pl.add_argument("--all", action="store_true", help=f"plan every note, not only {CORE_SHEET}")
     qz = scoped("quiz", "name the pattern from the statement alone")
     qz.add_argument("-n", type=int, default=5)
     qz.add_argument("--seed", type=int)
@@ -237,10 +242,13 @@ def main(argv=None):
     args = parser().parse_args(argv)
     notes, state, today = checked_notes(), load_state(), leetcode.practice_today()  # the sync's day boundary
     cmd = args.cmd or "today"
+    sheet, topic, company = (getattr(args, k, None) for k in ("sheet", "topic", "company"))
+    core = cmd in ("today", "plan") and not (sheet or topic or company or getattr(args, "all", False))
     if cmd in ("today", "plan", "quiz"):
-        notes = scope(notes, args.sheet, args.topic, company=args.company)
+        notes = scope(notes, sheet, topic, company=company)
     if cmd == "today":
-        cmd_today(notes, state, today, getattr(args, "n", DEFAULT_PICKS))
+        order = learning_order(notes, sheet or CORE_SHEET) if core or sheet else ()
+        cmd_today(notes, state, today, getattr(args, "n", DEFAULT_PICKS), order)
     elif cmd == "log":
         log_review(notes, state, today, args.number, args.grade, args.mins, args.why, args.note)
     elif cmd == "show":
@@ -248,7 +256,7 @@ def main(argv=None):
     elif cmd == "stats":
         print(stats.summary(notes, state, today))
     elif cmd == "plan":
-        print(plan.render(plan.plan(notes, state["notes"], today, args.by), args.by))
+        print(plan.render(plan.plan(learning_order(notes) if core else notes, state["notes"], today, args.by), args.by))
     elif cmd == "quiz":
         cmd_quiz(notes, state, today, args)
     elif cmd == "check":

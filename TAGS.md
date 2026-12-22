@@ -10,47 +10,47 @@ Arrays. 41 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 1 | [Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | Arrays and Hashing | Solved |
+| 1 | [Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | Arrays and Hashing | Re-check |
 | 14 | [Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy | Strings | Review |
 | 66 | [Plus One](Math/66.Plus_One.md) | Easy | Math | Review |
 | 88 | [Merge Sorted Array](Two_Pointers/88.Merge_Sorted_Array.md) | Easy | Two Pointers | Review |
-| 121 | [Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | Greedy | Solved |
-| 169 | [Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | Arrays and Hashing | Solved |
-| 217 | [Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy | Arrays and Hashing | Solved |
+| 121 | [Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | Greedy | Re-check |
+| 169 | [Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | Arrays and Hashing | Re-check |
+| 217 | [Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy | Arrays and Hashing | Re-check |
 | 228 | [Summary Ranges](Intervals/228.Summary_Ranges.md) | Easy | Intervals | Review |
-| 283 | [Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | Two Pointers | Solved |
+| 283 | [Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | Two Pointers | Re-check |
 | 485 | [Max Consecutive Ones](Arrays_and_Hashing/485.Max_Consecutive_Ones.md) | Easy | Arrays and Hashing | Review |
 | 605 | [Can Place Flowers](Greedy/605.Can_Place_Flowers.md) | Easy | Greedy | Review |
 | 643 | [Maximum Average Subarray I](Sliding_Window/643.Maximum_Average_Subarray_I.md) | Easy | Sliding Window | Review |
 | 977 | [Squares of a Sorted Array](Two_Pointers/977.Squares_of_a_Sorted_Array.md) | Easy | Two Pointers | Review |
 | 997 | [Find the Town Judge](Arrays_and_Hashing/997.Find_the_Town_Judge.md) | Easy | Arrays and Hashing | Review |
-| 1394 | [Find Lucky Integer in an Array](Arrays_and_Hashing/1394.Find_Lucky_Integer_in_an_Array.md) | Easy | Arrays and Hashing | Solved |
+| 1394 | [Find Lucky Integer in an Array](Arrays_and_Hashing/1394.Find_Lucky_Integer_in_an_Array.md) | Easy | Arrays and Hashing | Re-check |
 | 1431 | [Kids With the Greatest Number of Candies](Arrays_and_Hashing/1431.Kids_With_the_Greatest_Number_of_Candies.md) | Easy | Arrays and Hashing | Review |
-| 1550 | [Three Consecutive Odds](Two_Pointers/1550.Three_Consecutive_Odds.md) | Easy | Two Pointers | Solved |
+| 1550 | [Three Consecutive Odds](Two_Pointers/1550.Three_Consecutive_Odds.md) | Easy | Two Pointers | Re-check |
 | 1752 | [Check if Array Is Sorted and Rotated](Arrays_and_Hashing/1752.Check_if_Array_Is_Sorted_and_Rotated.md) | Easy | Arrays and Hashing | Review |
-| 1920 | [Build Array from Permutation](Greedy/1920.Build_Array_from_Permutation.md) | Easy | Greedy | Solved |
-| 2900 | [Longest Unequal Adjacent Groups Subsequence I](Two_Pointers/2900.Longest_Unequal_Adjacent_Groups_Subsequence_I.md) | Easy | Two Pointers | Solved |
-| 3392 | [Count Subarrays of Length Three With a Condition](Sliding_Window/3392.Count_Subarrays_of_Length_Three_With_a_Condition.md) | Easy | Sliding Window | Solved |
-| 3423 | [Maximum Difference Between Adjacent Elements in a Circular Array](Sliding_Window/3423.Maximum_Difference_Between_Adjacent_Elements_in_a_Circular_Array.md) | Easy | Sliding Window | Solved |
+| 1920 | [Build Array from Permutation](Greedy/1920.Build_Array_from_Permutation.md) | Easy | Greedy | Re-check |
+| 2900 | [Longest Unequal Adjacent Groups Subsequence I](Two_Pointers/2900.Longest_Unequal_Adjacent_Groups_Subsequence_I.md) | Easy | Two Pointers | Re-check |
+| 3392 | [Count Subarrays of Length Three With a Condition](Sliding_Window/3392.Count_Subarrays_of_Length_Three_With_a_Condition.md) | Easy | Sliding Window | Re-check |
+| 3423 | [Maximum Difference Between Adjacent Elements in a Circular Array](Sliding_Window/3423.Maximum_Difference_Between_Adjacent_Elements_in_a_Circular_Array.md) | Easy | Sliding Window | Re-check |
 | 31 | [Next Permutation](Arrays_and_Hashing/31.Next_Permutation.md) | Medium | Arrays and Hashing | Review |
-| 73 | [Set Matrix Zeroes](Matrix_and_Simulation/73.Set_Matrix_Zeroes.md) | Medium | Matrix and Simulation | Solved |
-| 75 | [Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium | Two Pointers | Solved |
+| 73 | [Set Matrix Zeroes](Matrix_and_Simulation/73.Set_Matrix_Zeroes.md) | Medium | Matrix and Simulation | Re-check |
+| 75 | [Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium | Two Pointers | Re-check |
 | 80 | [Remove Duplicates from Sorted Array II](Two_Pointers/80.Remove_Duplicates_from_Sorted_Array_II.md) | Medium | Two Pointers | Review |
 | 167 | [Two Sum II - Input Array Is Sorted](Two_Pointers/167.Two_Sum_II_-_Input_Array_Is_Sorted.md) | Medium | Two Pointers | Review |
-| 189 | [Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium | Two Pointers | Solved |
+| 189 | [Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium | Two Pointers | Re-check |
 | 229 | [Majority Element II](Arrays_and_Hashing/229.Majority_Element_II.md) | Medium | Arrays and Hashing | Review |
-| 238 | [Product of Array Except Self](Prefix_Sum/238.Product_of_Array_Except_Self.md) | Medium | Prefix Sum | Solved |
-| 380 | [Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium | Arrays and Hashing | Solved |
+| 238 | [Product of Array Except Self](Prefix_Sum/238.Product_of_Array_Except_Self.md) | Medium | Prefix Sum | Re-check |
+| 380 | [Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium | Arrays and Hashing | Re-check |
 | 442 | [Find All Duplicates in an Array](Arrays_and_Hashing/442.Find_All_Duplicates_in_an_Array.md) | Medium | Arrays and Hashing | Review |
 | 503 | [Next Greater Element II](Stack/503.Next_Greater_Element_II.md) | Medium | Stack | Review |
-| 739 | [Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium | Stack | Solved |
+| 739 | [Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium | Stack | Re-check |
 | 1899 | [Merge Triplets to Form Target Triplet](Greedy/1899.Merge_Triplets_to_Form_Target_Triplet.md) | Medium | Greedy | Review |
 | 2104 | [Sum of Subarray Ranges](Stack/2104.Sum_of_Subarray_Ranges.md) | Medium | Stack | Review |
 | 2149 | [Rearrange Array Elements by Sign](Arrays_and_Hashing/2149.Rearrange_Array_Elements_by_Sign.md) | Medium | Arrays and Hashing | Review |
 | 41 | [First Missing Positive](Arrays_and_Hashing/41.First_Missing_Positive.md) | Hard | Arrays and Hashing | Review |
 | 84 | [Largest Rectangle in Histogram](Stack/84.Largest_Rectangle_in_Histogram.md) | Hard | Stack | Review |
 | 135 | [Candy](Greedy/135.Candy.md) | Hard | Greedy | Review |
-| 2444 | [Count Subarrays With Fixed Bounds](Sliding_Window/2444.Count_Subarrays_With_Fixed_Bounds.md) | Hard | Sliding Window | Solved |
+| 2444 | [Count Subarrays With Fixed Bounds](Sliding_Window/2444.Count_Subarrays_With_Fixed_Bounds.md) | Hard | Sliding Window | Re-check |
 
 ## hashing
 
@@ -58,39 +58,39 @@ Hashing. 70 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 1 | [Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | Arrays and Hashing | Solved |
+| 1 | [Two Sum](Arrays_and_Hashing/1.Two_Sum.md) | Easy | Arrays and Hashing | Re-check |
 | 205 | [Isomorphic Strings](Arrays_and_Hashing/205.Isomorphic_Strings.md) | Easy | Arrays and Hashing | Review |
-| 217 | [Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy | Arrays and Hashing | Solved |
+| 217 | [Contains Duplicate](Arrays_and_Hashing/217.Contains_Duplicate.md) | Easy | Arrays and Hashing | Re-check |
 | 219 | [Contains Duplicate II](Arrays_and_Hashing/219.Contains_Duplicate_II.md) | Easy | Arrays and Hashing | Review |
-| 242 | [Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | Arrays and Hashing | Solved |
+| 242 | [Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | Arrays and Hashing | Re-check |
 | 290 | [Word Pattern](Arrays_and_Hashing/290.Word_Pattern.md) | Easy | Arrays and Hashing | Review |
-| 383 | [Ransom Note](Arrays_and_Hashing/383.Ransom_Note.md) | Easy | Arrays and Hashing | Solved |
+| 383 | [Ransom Note](Arrays_and_Hashing/383.Ransom_Note.md) | Easy | Arrays and Hashing | Re-check |
 | 409 | [Longest Palindrome](Arrays_and_Hashing/409.Longest_Palindrome.md) | Easy | Arrays and Hashing | Review |
 | 496 | [Next Greater Element I](Stack/496.Next_Greater_Element_I.md) | Easy | Stack | Review |
 | 645 | [Set Mismatch](Arrays_and_Hashing/645.Set_Mismatch.md) | Easy | Arrays and Hashing | Review |
 | 653 | [Two Sum IV - Input is a BST](Trees/653.Two_Sum_IV_-_Input_is_a_BST.md) | Easy | Trees | Review |
 | 1207 | [Unique Number of Occurrences](Arrays_and_Hashing/1207.Unique_Number_of_Occurrences.md) | Easy | Arrays and Hashing | Review |
-| 1394 | [Find Lucky Integer in an Array](Arrays_and_Hashing/1394.Find_Lucky_Integer_in_an_Array.md) | Easy | Arrays and Hashing | Solved |
-| 1399 | [Count Largest Group](Arrays_and_Hashing/1399.Count_Largest_Group.md) | Easy | Arrays and Hashing | Solved |
-| 2176 | [Count Equal and Divisible Pairs in an Array](Arrays_and_Hashing/2176.Count_Equal_and_Divisible_Pairs_in_an_Array.md) | Easy | Arrays and Hashing | Solved |
+| 1394 | [Find Lucky Integer in an Array](Arrays_and_Hashing/1394.Find_Lucky_Integer_in_an_Array.md) | Easy | Arrays and Hashing | Re-check |
+| 1399 | [Count Largest Group](Arrays_and_Hashing/1399.Count_Largest_Group.md) | Easy | Arrays and Hashing | Re-check |
+| 2176 | [Count Equal and Divisible Pairs in an Array](Arrays_and_Hashing/2176.Count_Equal_and_Divisible_Pairs_in_an_Array.md) | Easy | Arrays and Hashing | Re-check |
 | 2215 | [Find the Difference of Two Arrays](Arrays_and_Hashing/2215.Find_the_Difference_of_Two_Arrays.md) | Easy | Arrays and Hashing | Review |
 | 3 | [Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | Sliding Window | Review |
-| 36 | [Valid Sudoku](Arrays_and_Hashing/36.Valid_Sudoku.md) | Medium | Arrays and Hashing | Solved |
+| 36 | [Valid Sudoku](Arrays_and_Hashing/36.Valid_Sudoku.md) | Medium | Arrays and Hashing | Re-check |
 | 49 | [Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | Arrays and Hashing | Review |
-| 105 | [Construct Binary Tree from Preorder and Inorder Traversal](Divide_and_Conquer/105.Construct_Binary_Tree_from_Preorder_and_Inorder_Traversal.md) | Medium | Divide and Conquer | Solved |
+| 105 | [Construct Binary Tree from Preorder and Inorder Traversal](Divide_and_Conquer/105.Construct_Binary_Tree_from_Preorder_and_Inorder_Traversal.md) | Medium | Divide and Conquer | Re-check |
 | 128 | [Longest Consecutive Sequence](Arrays_and_Hashing/128.Longest_Consecutive_Sequence.md) | Medium | Arrays and Hashing | Review |
 | 133 | [Clone Graph](Graphs/133.Clone_Graph.md) | Medium | Graphs | Review |
 | 138 | [Copy List with Random Pointer](Linked_List/138.Copy_List_with_Random_Pointer.md) | Medium | Linked List | Review |
-| 146 | [LRU Cache](Design/146.LRU_Cache.md) | Medium | Design | Solved |
+| 146 | [LRU Cache](Design/146.LRU_Cache.md) | Medium | Design | Re-check |
 | 187 | [Repeated DNA Sequences](Strings/187.Repeated_DNA_Sequences.md) | Medium | Strings | Review |
 | 236 | [Lowest Common Ancestor of a Binary Tree](Trees/236.Lowest_Common_Ancestor_of_a_Binary_Tree.md) | Medium | Trees | Review |
 | 271 | [Encode and Decode Strings](Arrays_and_Hashing/271.Encode_and_Decode_Strings.md) | Medium | Arrays and Hashing | Review |
 | 340 | [Longest Substring with At Most K Distinct Characters](Sliding_Window/340.Longest_Substring_with_At_Most_K_Distinct_Characters.md) | Medium | Sliding Window | Review |
-| 347 | [Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | Top K Elements | Solved |
+| 347 | [Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | Top K Elements | Re-check |
 | 355 | [Design Twitter](Top_K_Elements/355.Design_Twitter.md) | Medium | Top K Elements | Review |
-| 380 | [Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium | Arrays and Hashing | Solved |
+| 380 | [Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium | Arrays and Hashing | Re-check |
 | 437 | [Path Sum III](Trees/437.Path_Sum_III.md) | Medium | Trees | Review |
-| 438 | [Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium | Sliding Window | Solved |
+| 438 | [Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium | Sliding Window | Re-check |
 | 523 | [Continuous Subarray Sum](Prefix_Sum/523.Continuous_Subarray_Sum.md) | Medium | Prefix Sum | Review |
 | 525 | [Contiguous Array](Prefix_Sum/525.Contiguous_Array.md) | Medium | Prefix Sum | Review |
 | 560 | [Subarray Sum Equals K](Prefix_Sum/560.Subarray_Sum_Equals_K.md) | Medium | Prefix Sum | Review |
@@ -110,7 +110,7 @@ Hashing. 70 problems.
 | 2013 | [Detect Squares](Math/2013.Detect_Squares.md) | Medium | Math | Review |
 | 2352 | [Equal Row and Column Pairs](Arrays_and_Hashing/2352.Equal_Row_and_Column_Pairs.md) | Medium | Arrays and Hashing | Review |
 | 2521 | [Distinct Prime Factors of Product of Array](Math/2521.Distinct_Prime_Factors_of_Product_of_Array.md) | Medium | Math | Review |
-| 2799 | [Count Complete Subarrays in an Array](Sliding_Window/2799.Count_Complete_Subarrays_in_an_Array.md) | Medium | Sliding Window | Solved |
+| 2799 | [Count Complete Subarrays in an Array](Sliding_Window/2799.Count_Complete_Subarrays_in_an_Array.md) | Medium | Sliding Window | Re-check |
 | 30 | [Substring with Concatenation of All Words](Sliding_Window/30.Substring_with_Concatenation_of_All_Words.md) | Hard | Sliding Window | Review |
 | 76 | [Minimum Window Substring](Sliding_Window/76.Minimum_Window_Substring.md) | Hard | Sliding Window | Review |
 | 126 | [Word Ladder II](Graphs/126.Word_Ladder_II.md) | Hard | Graphs | Review |
@@ -135,17 +135,17 @@ Counting / frequency map. 20 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 169 | [Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | Arrays and Hashing | Solved |
-| 242 | [Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | Arrays and Hashing | Solved |
-| 383 | [Ransom Note](Arrays_and_Hashing/383.Ransom_Note.md) | Easy | Arrays and Hashing | Solved |
+| 169 | [Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | Arrays and Hashing | Re-check |
+| 242 | [Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | Arrays and Hashing | Re-check |
+| 383 | [Ransom Note](Arrays_and_Hashing/383.Ransom_Note.md) | Easy | Arrays and Hashing | Re-check |
 | 409 | [Longest Palindrome](Arrays_and_Hashing/409.Longest_Palindrome.md) | Easy | Arrays and Hashing | Review |
 | 997 | [Find the Town Judge](Arrays_and_Hashing/997.Find_the_Town_Judge.md) | Easy | Arrays and Hashing | Review |
 | 1021 | [Remove Outermost Parentheses](Strings/1021.Remove_Outermost_Parentheses.md) | Easy | Strings | Review |
 | 1207 | [Unique Number of Occurrences](Arrays_and_Hashing/1207.Unique_Number_of_Occurrences.md) | Easy | Arrays and Hashing | Review |
-| 1394 | [Find Lucky Integer in an Array](Arrays_and_Hashing/1394.Find_Lucky_Integer_in_an_Array.md) | Easy | Arrays and Hashing | Solved |
-| 1399 | [Count Largest Group](Arrays_and_Hashing/1399.Count_Largest_Group.md) | Easy | Arrays and Hashing | Solved |
+| 1394 | [Find Lucky Integer in an Array](Arrays_and_Hashing/1394.Find_Lucky_Integer_in_an_Array.md) | Easy | Arrays and Hashing | Re-check |
+| 1399 | [Count Largest Group](Arrays_and_Hashing/1399.Count_Largest_Group.md) | Easy | Arrays and Hashing | Re-check |
 | 1614 | [Maximum Nesting Depth of the Parentheses](Strings/1614.Maximum_Nesting_Depth_of_the_Parentheses.md) | Easy | Strings | Review |
-| 2094 | [Finding 3-Digit Even Numbers](Greedy/2094.Finding_3-Digit_Even_Numbers.md) | Easy | Greedy | Solved |
+| 2094 | [Finding 3-Digit Even Numbers](Greedy/2094.Finding_3-Digit_Even_Numbers.md) | Easy | Greedy | Re-check |
 | 229 | [Majority Element II](Arrays_and_Hashing/229.Majority_Element_II.md) | Medium | Arrays and Hashing | Review |
 | 274 | [H-Index](Arrays_and_Hashing/274.H-Index.md) | Medium | Arrays and Hashing | Review |
 | 451 | [Sort Characters By Frequency](Strings/451.Sort_Characters_By_Frequency.md) | Medium | Strings | Review |
@@ -168,12 +168,12 @@ Sorting. 31 problems.
 | 16 | [3Sum Closest](Two_Pointers/16.3Sum_Closest.md) | Medium | Two Pointers | Review |
 | 18 | [4Sum](Two_Pointers/18.4Sum.md) | Medium | Two Pointers | Review |
 | 49 | [Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | Arrays and Hashing | Review |
-| 56 | [Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | Intervals | Solved |
-| 75 | [Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium | Two Pointers | Solved |
+| 56 | [Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | Intervals | Re-check |
+| 75 | [Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium | Two Pointers | Re-check |
 | 179 | [Largest Number](Greedy/179.Largest_Number.md) | Medium | Greedy | Review |
 | 274 | [H-Index](Arrays_and_Hashing/274.H-Index.md) | Medium | Arrays and Hashing | Review |
 | 368 | [Largest Divisible Subset](DP/368.Largest_Divisible_Subset.md) | Medium | DP | Review |
-| 435 | [Non-overlapping Intervals](Intervals/435.Non-overlapping_Intervals.md) | Medium | Intervals | Solved |
+| 435 | [Non-overlapping Intervals](Intervals/435.Non-overlapping_Intervals.md) | Medium | Intervals | Re-check |
 | 452 | [Minimum Number of Arrows to Burst Balloons](Intervals/452.Minimum_Number_of_Arrows_to_Burst_Balloons.md) | Medium | Intervals | Review |
 | 692 | [Top K Frequent Words](Top_K_Elements/692.Top_K_Frequent_Words.md) | Medium | Top K Elements | Review |
 | 846 | [Hand of Straights](Greedy/846.Hand_of_Straights.md) | Medium | Greedy | Review |
@@ -184,7 +184,7 @@ Sorting. 31 problems.
 | 2300 | [Successful Pairs of Spells and Potions](Binary_Search/2300.Successful_Pairs_of_Spells_and_Potions.md) | Medium | Binary Search | Review |
 | 2471 | [Minimum Number of Operations to Sort a Binary Tree by Level](Trees/2471.Minimum_Number_of_Operations_to_Sort_a_Binary_Tree_by_Level.md) | Medium | Trees | Review |
 | 2542 | [Maximum Subsequence Score](Top_K_Elements/2542.Maximum_Subsequence_Score.md) | Medium | Top K Elements | Review |
-| 2563 | [Count the Number of Fair Pairs](Binary_Search/2563.Count_the_Number_of_Fair_Pairs.md) | Medium | Binary Search | Solved |
+| 2563 | [Count the Number of Fair Pairs](Binary_Search/2563.Count_the_Number_of_Fair_Pairs.md) | Medium | Binary Search | Re-check |
 | 354 | [Russian Doll Envelopes](DP/354.Russian_Doll_Envelopes.md) | Hard | DP | Review |
 | 502 | [IPO](Greedy/502.IPO.md) | Hard | Greedy | Review |
 | 630 | [Course Schedule III](Greedy/630.Course_Schedule_III.md) | Hard | Greedy | Review |
@@ -210,7 +210,7 @@ Boyer-Moore voting. 2 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 169 | [Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | Arrays and Hashing | Solved |
+| 169 | [Majority Element](Arrays_and_Hashing/169.Majority_Element.md) | Easy | Arrays and Hashing | Re-check |
 | 229 | [Majority Element II](Arrays_and_Hashing/229.Majority_Element_II.md) | Medium | Arrays and Hashing | Review |
 
 ## two-pointers
@@ -219,38 +219,38 @@ Two pointers. 39 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 9 | [Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | Two Pointers | Solved |
-| 21 | [Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | Two Pointers | Solved |
-| 26 | [Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy | Two Pointers | Solved |
+| 9 | [Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | Two Pointers | Re-check |
+| 21 | [Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | Two Pointers | Re-check |
+| 26 | [Remove Duplicates from Sorted Array](Two_Pointers/26.Remove_Duplicates_from_Sorted_Array.md) | Easy | Two Pointers | Re-check |
 | 27 | [Remove Element](Two_Pointers/27.Remove_Element.md) | Easy | Two Pointers | Review |
 | 88 | [Merge Sorted Array](Two_Pointers/88.Merge_Sorted_Array.md) | Easy | Two Pointers | Review |
-| 125 | [Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | Two Pointers | Solved |
+| 125 | [Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | Two Pointers | Re-check |
 | 160 | [Intersection of Two Linked Lists](Linked_List/160.Intersection_of_Two_Linked_Lists.md) | Easy | Linked List | Review |
-| 206 | [Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy | Two Pointers | Solved |
-| 283 | [Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | Two Pointers | Solved |
+| 206 | [Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy | Two Pointers | Re-check |
+| 283 | [Move Zeroes](Two_Pointers/283.Move_Zeroes.md) | Easy | Two Pointers | Re-check |
 | 345 | [Reverse Vowels of a String](Two_Pointers/345.Reverse_Vowels_of_a_String.md) | Easy | Two Pointers | Review |
 | 392 | [Is Subsequence](Two_Pointers/392.Is_Subsequence.md) | Easy | Two Pointers | Review |
 | 455 | [Assign Cookies](Greedy/455.Assign_Cookies.md) | Easy | Greedy | Review |
 | 844 | [Backspace String Compare](Two_Pointers/844.Backspace_String_Compare.md) | Easy | Two Pointers | Review |
 | 977 | [Squares of a Sorted Array](Two_Pointers/977.Squares_of_a_Sorted_Array.md) | Easy | Two Pointers | Review |
-| 1550 | [Three Consecutive Odds](Two_Pointers/1550.Three_Consecutive_Odds.md) | Easy | Two Pointers | Solved |
+| 1550 | [Three Consecutive Odds](Two_Pointers/1550.Three_Consecutive_Odds.md) | Easy | Two Pointers | Re-check |
 | 1768 | [Merge Strings Alternately](Two_Pointers/1768.Merge_Strings_Alternately.md) | Easy | Two Pointers | Review |
-| 2900 | [Longest Unequal Adjacent Groups Subsequence I](Two_Pointers/2900.Longest_Unequal_Adjacent_Groups_Subsequence_I.md) | Easy | Two Pointers | Solved |
-| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | Two Pointers | Solved |
-| 11 | [Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | Two Pointers | Solved |
+| 2900 | [Longest Unequal Adjacent Groups Subsequence I](Two_Pointers/2900.Longest_Unequal_Adjacent_Groups_Subsequence_I.md) | Easy | Two Pointers | Re-check |
+| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | Two Pointers | Re-check |
+| 11 | [Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | Two Pointers | Re-check |
 | 15 | [3Sum](Two_Pointers/15.3Sum.md) | Medium | Two Pointers | Review |
 | 16 | [3Sum Closest](Two_Pointers/16.3Sum_Closest.md) | Medium | Two Pointers | Review |
 | 18 | [4Sum](Two_Pointers/18.4Sum.md) | Medium | Two Pointers | Review |
-| 19 | [Remove Nth Node From End of List](Two_Pointers/19.Remove_Nth_Node_From_End_of_List.md) | Medium | Two Pointers | Solved |
+| 19 | [Remove Nth Node From End of List](Two_Pointers/19.Remove_Nth_Node_From_End_of_List.md) | Medium | Two Pointers | Re-check |
 | 31 | [Next Permutation](Arrays_and_Hashing/31.Next_Permutation.md) | Medium | Arrays and Hashing | Review |
 | 61 | [Rotate List](Linked_List/61.Rotate_List.md) | Medium | Linked List | Review |
-| 75 | [Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium | Two Pointers | Solved |
+| 75 | [Sort Colors](Two_Pointers/75.Sort_Colors.md) | Medium | Two Pointers | Re-check |
 | 80 | [Remove Duplicates from Sorted Array II](Two_Pointers/80.Remove_Duplicates_from_Sorted_Array_II.md) | Medium | Two Pointers | Review |
 | 82 | [Remove Duplicates from Sorted List II](Linked_List/82.Remove_Duplicates_from_Sorted_List_II.md) | Medium | Linked List | Review |
 | 86 | [Partition List](Linked_List/86.Partition_List.md) | Medium | Linked List | Review |
 | 151 | [Reverse Words in a String](Strings/151.Reverse_Words_in_a_String.md) | Medium | Strings | Review |
 | 167 | [Two Sum II - Input Array Is Sorted](Two_Pointers/167.Two_Sum_II_-_Input_Array_Is_Sorted.md) | Medium | Two Pointers | Review |
-| 189 | [Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium | Two Pointers | Solved |
+| 189 | [Rotate Array](Two_Pointers/189.Rotate_Array.md) | Medium | Two Pointers | Re-check |
 | 240 | [Search a 2D Matrix II](Binary_Search/240.Search_a_2D_Matrix_II.md) | Medium | Binary Search | Review |
 | 443 | [String Compression](Two_Pointers/443.String_Compression.md) | Medium | Two Pointers | Review |
 | 1679 | [Max Number of K-Sum Pairs](Two_Pointers/1679.Max_Number_of_K-Sum_Pairs.md) | Medium | Two Pointers | Review |
@@ -265,12 +265,12 @@ Fast & slow pointers. 9 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 141 | [Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy | Two Pointers | Solved |
+| 141 | [Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy | Two Pointers | Re-check |
 | 202 | [Happy Number](Math/202.Happy_Number.md) | Easy | Math | Review |
 | 234 | [Palindrome Linked List](Linked_List/234.Palindrome_Linked_List.md) | Easy | Linked List | Review |
 | 876 | [Middle of the Linked List](Linked_List/876.Middle_of_the_Linked_List.md) | Easy | Linked List | Review |
 | 142 | [Linked List Cycle II](Linked_List/142.Linked_List_Cycle_II.md) | Medium | Linked List | Review |
-| 143 | [Reorder List](Two_Pointers/143.Reorder_List.md) | Medium | Two Pointers | Solved |
+| 143 | [Reorder List](Two_Pointers/143.Reorder_List.md) | Medium | Two Pointers | Re-check |
 | 287 | [Find the Duplicate Number](Linked_List/287.Find_the_Duplicate_Number.md) | Medium | Linked List | Review |
 | 2095 | [Delete the Middle Node of a Linked List](Linked_List/2095.Delete_the_Middle_Node_of_a_Linked_List.md) | Medium | Linked List | Review |
 | 2130 | [Maximum Twin Sum of a Linked List](Linked_List/2130.Maximum_Twin_Sum_of_a_Linked_List.md) | Medium | Linked List | Review |
@@ -283,13 +283,13 @@ Sliding window. 30 problems.
 |---|---|---|---|---|
 | 219 | [Contains Duplicate II](Arrays_and_Hashing/219.Contains_Duplicate_II.md) | Easy | Arrays and Hashing | Review |
 | 643 | [Maximum Average Subarray I](Sliding_Window/643.Maximum_Average_Subarray_I.md) | Easy | Sliding Window | Review |
-| 3392 | [Count Subarrays of Length Three With a Condition](Sliding_Window/3392.Count_Subarrays_of_Length_Three_With_a_Condition.md) | Easy | Sliding Window | Solved |
-| 3423 | [Maximum Difference Between Adjacent Elements in a Circular Array](Sliding_Window/3423.Maximum_Difference_Between_Adjacent_Elements_in_a_Circular_Array.md) | Easy | Sliding Window | Solved |
+| 3392 | [Count Subarrays of Length Three With a Condition](Sliding_Window/3392.Count_Subarrays_of_Length_Three_With_a_Condition.md) | Easy | Sliding Window | Re-check |
+| 3423 | [Maximum Difference Between Adjacent Elements in a Circular Array](Sliding_Window/3423.Maximum_Difference_Between_Adjacent_Elements_in_a_Circular_Array.md) | Easy | Sliding Window | Re-check |
 | 3 | [Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | Sliding Window | Review |
-| 209 | [Minimum Size Subarray Sum](Sliding_Window/209.Minimum_Size_Subarray_Sum.md) | Medium | Sliding Window | Solved |
+| 209 | [Minimum Size Subarray Sum](Sliding_Window/209.Minimum_Size_Subarray_Sum.md) | Medium | Sliding Window | Re-check |
 | 340 | [Longest Substring with At Most K Distinct Characters](Sliding_Window/340.Longest_Substring_with_At_Most_K_Distinct_Characters.md) | Medium | Sliding Window | Review |
-| 424 | [Longest Repeating Character Replacement](Sliding_Window/424.Longest_Repeating_Character_Replacement.md) | Medium | Sliding Window | Solved |
-| 438 | [Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium | Sliding Window | Solved |
+| 424 | [Longest Repeating Character Replacement](Sliding_Window/424.Longest_Repeating_Character_Replacement.md) | Medium | Sliding Window | Re-check |
+| 438 | [Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium | Sliding Window | Re-check |
 | 567 | [Permutation in String](Sliding_Window/567.Permutation_in_String.md) | Medium | Sliding Window | Review |
 | 658 | [Find K Closest Elements](Binary_Search/658.Find_K_Closest_Elements.md) | Medium | Binary Search | Review |
 | 904 | [Fruit Into Baskets](Sliding_Window/904.Fruit_Into_Baskets.md) | Medium | Sliding Window | Review |
@@ -301,7 +301,7 @@ Sliding window. 30 problems.
 | 1438 | [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](Sliding_Window/1438.Longest_Continuous_Subarray_With_Absolute_Diff_Less_Than_or_Equal_to_Limit.md) | Medium | Sliding Window | Review |
 | 1456 | [Maximum Number of Vowels in a Substring of Given Length](Sliding_Window/1456.Maximum_Number_of_Vowels_in_a_Substring_of_Given_Length.md) | Medium | Sliding Window | Review |
 | 1493 | [Longest Subarray of 1's After Deleting One Element](Sliding_Window/1493.Longest_Subarray_of_1s_After_Deleting_One_Element.md) | Medium | Sliding Window | Review |
-| 2799 | [Count Complete Subarrays in an Array](Sliding_Window/2799.Count_Complete_Subarrays_in_an_Array.md) | Medium | Sliding Window | Solved |
+| 2799 | [Count Complete Subarrays in an Array](Sliding_Window/2799.Count_Complete_Subarrays_in_an_Array.md) | Medium | Sliding Window | Re-check |
 | 30 | [Substring with Concatenation of All Words](Sliding_Window/30.Substring_with_Concatenation_of_All_Words.md) | Hard | Sliding Window | Review |
 | 76 | [Minimum Window Substring](Sliding_Window/76.Minimum_Window_Substring.md) | Hard | Sliding Window | Review |
 | 239 | [Sliding Window Maximum](Sliding_Window/239.Sliding_Window_Maximum.md) | Hard | Sliding Window | Review |
@@ -310,7 +310,7 @@ Sliding window. 30 problems.
 | 862 | [Shortest Subarray with Sum at Least K](Sliding_Window/862.Shortest_Subarray_with_Sum_at_Least_K.md) | Hard | Sliding Window | Review |
 | 992 | [Subarrays with K Different Integers](Sliding_Window/992.Subarrays_with_K_Different_Integers.md) | Hard | Sliding Window | Review |
 | 1499 | [Max Value of Equation](Sliding_Window/1499.Max_Value_of_Equation.md) | Hard | Sliding Window | Review |
-| 2444 | [Count Subarrays With Fixed Bounds](Sliding_Window/2444.Count_Subarrays_With_Fixed_Bounds.md) | Hard | Sliding Window | Solved |
+| 2444 | [Count Subarrays With Fixed Bounds](Sliding_Window/2444.Count_Subarrays_With_Fixed_Bounds.md) | Hard | Sliding Window | Re-check |
 
 ## monotonic-queue
 
@@ -331,18 +331,18 @@ Binary search. 38 problems.
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
 | 35 | [Search Insert Position](Binary_Search/35.Search_Insert_Position.md) | Easy | Binary Search | Review |
-| 69 | [Sqrt(x)](Binary_Search/69.Sqrtx.md) | Easy | Binary Search | Solved |
+| 69 | [Sqrt(x)](Binary_Search/69.Sqrtx.md) | Easy | Binary Search | Re-check |
 | 278 | [First Bad Version](Binary_Search/278.First_Bad_Version.md) | Easy | Binary Search | Review |
 | 374 | [Guess Number Higher or Lower](Binary_Search/374.Guess_Number_Higher_or_Lower.md) | Easy | Binary Search | Review |
-| 704 | [Binary Search](Binary_Search/704.Binary_Search.md) | Easy | Binary Search | Solved |
+| 704 | [Binary Search](Binary_Search/704.Binary_Search.md) | Easy | Binary Search | Re-check |
 | 1539 | [Kth Missing Positive Number](Binary_Search/1539.Kth_Missing_Positive_Number.md) | Easy | Binary Search | Review |
-| 33 | [Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium | Binary Search | Solved |
+| 33 | [Search in Rotated Sorted Array](Binary_Search/33.Search_in_Rotated_Sorted_Array.md) | Medium | Binary Search | Re-check |
 | 34 | [Find First and Last Position of Element in Sorted Array](Binary_Search/34.Find_First_and_Last_Position_of_Element_in_Sorted_Array.md) | Medium | Binary Search | Review |
-| 74 | [Search a 2D Matrix](Binary_Search/74.Search_a_2D_Matrix.md) | Medium | Binary Search | Solved |
+| 74 | [Search a 2D Matrix](Binary_Search/74.Search_a_2D_Matrix.md) | Medium | Binary Search | Re-check |
 | 81 | [Search in Rotated Sorted Array II](Binary_Search/81.Search_in_Rotated_Sorted_Array_II.md) | Medium | Binary Search | Review |
-| 153 | [Find Minimum in Rotated Sorted Array](Binary_Search/153.Find_Minimum_in_Rotated_Sorted_Array.md) | Medium | Binary Search | Solved |
+| 153 | [Find Minimum in Rotated Sorted Array](Binary_Search/153.Find_Minimum_in_Rotated_Sorted_Array.md) | Medium | Binary Search | Re-check |
 | 162 | [Find Peak Element](Binary_Search/162.Find_Peak_Element.md) | Medium | Binary Search | Review |
-| 209 | [Minimum Size Subarray Sum](Sliding_Window/209.Minimum_Size_Subarray_Sum.md) | Medium | Sliding Window | Solved |
+| 209 | [Minimum Size Subarray Sum](Sliding_Window/209.Minimum_Size_Subarray_Sum.md) | Medium | Sliding Window | Re-check |
 | 222 | [Count Complete Tree Nodes](Trees/222.Count_Complete_Tree_Nodes.md) | Medium | Trees | Review |
 | 240 | [Search a 2D Matrix II](Binary_Search/240.Search_a_2D_Matrix_II.md) | Medium | Binary Search | Review |
 | 287 | [Find the Duplicate Number](Linked_List/287.Find_the_Duplicate_Number.md) | Medium | Linked List | Review |
@@ -358,7 +358,7 @@ Binary search. 38 problems.
 | 1482 | [Minimum Number of Days to Make m Bouquets](Binary_Search/1482.Minimum_Number_of_Days_to_Make_m_Bouquets.md) | Medium | Binary Search | Review |
 | 1901 | [Find a Peak Element II](Binary_Search/1901.Find_a_Peak_Element_II.md) | Medium | Binary Search | Review |
 | 2300 | [Successful Pairs of Spells and Potions](Binary_Search/2300.Successful_Pairs_of_Spells_and_Potions.md) | Medium | Binary Search | Review |
-| 2563 | [Count the Number of Fair Pairs](Binary_Search/2563.Count_the_Number_of_Fair_Pairs.md) | Medium | Binary Search | Solved |
+| 2563 | [Count the Number of Fair Pairs](Binary_Search/2563.Count_the_Number_of_Fair_Pairs.md) | Medium | Binary Search | Re-check |
 | 4 | [Median of Two Sorted Arrays](Binary_Search/4.Median_of_Two_Sorted_Arrays.md) | Hard | Binary Search | Review |
 | 354 | [Russian Doll Envelopes](DP/354.Russian_Doll_Envelopes.md) | Hard | DP | Review |
 | 410 | [Split Array Largest Sum](Binary_Search/410.Split_Array_Largest_Sum.md) | Hard | Binary Search | Review |
@@ -396,10 +396,10 @@ Prefix sum. 24 problems.
 |---|---|---|---|---|
 | 724 | [Find Pivot Index](Prefix_Sum/724.Find_Pivot_Index.md) | Easy | Prefix Sum | Review |
 | 1732 | [Find the Highest Altitude](Prefix_Sum/1732.Find_the_Highest_Altitude.md) | Easy | Prefix Sum | Review |
-| 2894 | [Divisible and Non-divisible Sums Difference](Prefix_Sum/2894.Divisible_and_Non-divisible_Sums_Difference.md) | Easy | Prefix Sum | Solved |
+| 2894 | [Divisible and Non-divisible Sums Difference](Prefix_Sum/2894.Divisible_and_Non-divisible_Sums_Difference.md) | Easy | Prefix Sum | Re-check |
 | 134 | [Gas Station](Greedy/134.Gas_Station.md) | Medium | Greedy | Review |
-| 209 | [Minimum Size Subarray Sum](Sliding_Window/209.Minimum_Size_Subarray_Sum.md) | Medium | Sliding Window | Solved |
-| 238 | [Product of Array Except Self](Prefix_Sum/238.Product_of_Array_Except_Self.md) | Medium | Prefix Sum | Solved |
+| 209 | [Minimum Size Subarray Sum](Sliding_Window/209.Minimum_Size_Subarray_Sum.md) | Medium | Sliding Window | Re-check |
+| 238 | [Product of Array Except Self](Prefix_Sum/238.Product_of_Array_Except_Self.md) | Medium | Prefix Sum | Re-check |
 | 304 | [Range Sum Query 2D - Immutable](Prefix_Sum/304.Range_Sum_Query_2D_Immutable.md) | Medium | Prefix Sum | Review |
 | 437 | [Path Sum III](Trees/437.Path_Sum_III.md) | Medium | Trees | Review |
 | 523 | [Continuous Subarray Sum](Prefix_Sum/523.Continuous_Subarray_Sum.md) | Medium | Prefix Sum | Review |
@@ -434,26 +434,26 @@ Stack. 31 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 20 | [Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | Stack | Solved |
+| 20 | [Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | Stack | Re-check |
 | 94 | [Binary Tree Inorder Traversal](Trees/94.Binary_Tree_Inorder_Traversal.md) | Easy | Trees | Review |
 | 144 | [Binary Tree Preorder Traversal](Trees/144.Binary_Tree_Preorder_Traversal.md) | Easy | Trees | Review |
 | 145 | [Binary Tree Postorder Traversal](Trees/145.Binary_Tree_Postorder_Traversal.md) | Easy | Trees | Review |
-| 225 | [Implement Stack using Queues](Design/225.Implement_Stack_using_Queues.md) | Easy | Design | Solved |
+| 225 | [Implement Stack using Queues](Design/225.Implement_Stack_using_Queues.md) | Easy | Design | Re-check |
 | 232 | [Implement Queue using Stacks](Design/232.Implement_Queue_using_Stacks.md) | Easy | Design | Review |
 | 496 | [Next Greater Element I](Stack/496.Next_Greater_Element_I.md) | Easy | Stack | Review |
 | 844 | [Backspace String Compare](Two_Pointers/844.Backspace_String_Compare.md) | Easy | Two Pointers | Review |
 | 71 | [Simplify Path](Stack/71.Simplify_Path.md) | Medium | Stack | Review |
 | 106 | [Construct Binary Tree from Inorder and Postorder Traversal](Trees/106.Construct_Binary_Tree_from_Inorder_and_Postorder_Traversal.md) | Medium | Trees | Review |
-| 150 | [Evaluate Reverse Polish Notation](Stack/150.Evaluate_Reverse_Polish_Notation.md) | Medium | Stack | Solved |
-| 155 | [Min Stack](Design/155.Min_Stack.md) | Medium | Design | Solved |
+| 150 | [Evaluate Reverse Polish Notation](Stack/150.Evaluate_Reverse_Polish_Notation.md) | Medium | Stack | Re-check |
+| 155 | [Min Stack](Design/155.Min_Stack.md) | Medium | Design | Re-check |
 | 173 | [Binary Search Tree Iterator](Trees/173.Binary_Search_Tree_Iterator.md) | Medium | Trees | Review |
-| 227 | [Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium | Stack | Solved |
+| 227 | [Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium | Stack | Re-check |
 | 394 | [Decode String](Stack/394.Decode_String.md) | Medium | Stack | Review |
 | 402 | [Remove K Digits](Stack/402.Remove_K_Digits.md) | Medium | Stack | Review |
 | 445 | [Add Two Numbers II](Linked_List/445.Add_Two_Numbers_II.md) | Medium | Linked List | Review |
 | 503 | [Next Greater Element II](Stack/503.Next_Greater_Element_II.md) | Medium | Stack | Review |
-| 735 | [Asteroid Collision](Stack/735.Asteroid_Collision.md) | Medium | Stack | Solved |
-| 739 | [Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium | Stack | Solved |
+| 735 | [Asteroid Collision](Stack/735.Asteroid_Collision.md) | Medium | Stack | Re-check |
+| 739 | [Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium | Stack | Re-check |
 | 901 | [Online Stock Span](Stack/901.Online_Stock_Span.md) | Medium | Stack | Review |
 | 907 | [Sum of Subarray Minimums](Stack/907.Sum_of_Subarray_Minimums.md) | Medium | Stack | Review |
 | 946 | [Validate Stack Sequences](Stack/946.Validate_Stack_Sequences.md) | Medium | Stack | Review |
@@ -475,7 +475,7 @@ Monotonic stack. 11 problems.
 | 496 | [Next Greater Element I](Stack/496.Next_Greater_Element_I.md) | Easy | Stack | Review |
 | 402 | [Remove K Digits](Stack/402.Remove_K_Digits.md) | Medium | Stack | Review |
 | 503 | [Next Greater Element II](Stack/503.Next_Greater_Element_II.md) | Medium | Stack | Review |
-| 739 | [Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium | Stack | Solved |
+| 739 | [Daily Temperatures](Stack/739.Daily_Temperatures.md) | Medium | Stack | Re-check |
 | 853 | [Car Fleet](Stack/853.Car_Fleet.md) | Medium | Stack | Review |
 | 901 | [Online Stock Span](Stack/901.Online_Stock_Span.md) | Medium | Stack | Review |
 | 907 | [Sum of Subarray Minimums](Stack/907.Sum_of_Subarray_Minimums.md) | Medium | Stack | Review |
@@ -490,7 +490,7 @@ Queue. 6 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 225 | [Implement Stack using Queues](Design/225.Implement_Stack_using_Queues.md) | Easy | Design | Solved |
+| 225 | [Implement Stack using Queues](Design/225.Implement_Stack_using_Queues.md) | Easy | Design | Re-check |
 | 232 | [Implement Queue using Stacks](Design/232.Implement_Queue_using_Stacks.md) | Easy | Design | Review |
 | 933 | [Number of Recent Calls](Design/933.Number_of_Recent_Calls.md) | Easy | Design | Review |
 | 362 | [Design Hit Counter](Design/362.Design_Hit_Counter.md) | Medium | Design | Review |
@@ -503,14 +503,14 @@ Linked list. 29 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 21 | [Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | Two Pointers | Solved |
-| 141 | [Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy | Two Pointers | Solved |
+| 21 | [Merge Two Sorted Lists](Two_Pointers/21.Merge_Two_Sorted_Lists.md) | Easy | Two Pointers | Re-check |
+| 141 | [Linked List Cycle](Two_Pointers/141.Linked_List_Cycle.md) | Easy | Two Pointers | Re-check |
 | 160 | [Intersection of Two Linked Lists](Linked_List/160.Intersection_of_Two_Linked_Lists.md) | Easy | Linked List | Review |
-| 206 | [Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy | Two Pointers | Solved |
+| 206 | [Reverse Linked List](Two_Pointers/206.Reverse_Linked_List.md) | Easy | Two Pointers | Re-check |
 | 234 | [Palindrome Linked List](Linked_List/234.Palindrome_Linked_List.md) | Easy | Linked List | Review |
 | 876 | [Middle of the Linked List](Linked_List/876.Middle_of_the_Linked_List.md) | Easy | Linked List | Review |
 | 2 | [Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium | Linked List | Review |
-| 19 | [Remove Nth Node From End of List](Two_Pointers/19.Remove_Nth_Node_From_End_of_List.md) | Medium | Two Pointers | Solved |
+| 19 | [Remove Nth Node From End of List](Two_Pointers/19.Remove_Nth_Node_From_End_of_List.md) | Medium | Two Pointers | Re-check |
 | 24 | [Swap Nodes in Pairs](Linked_List/24.Swap_Nodes_in_Pairs.md) | Medium | Linked List | Review |
 | 61 | [Rotate List](Linked_List/61.Rotate_List.md) | Medium | Linked List | Review |
 | 82 | [Remove Duplicates from Sorted List II](Linked_List/82.Remove_Duplicates_from_Sorted_List_II.md) | Medium | Linked List | Review |
@@ -521,15 +521,15 @@ Linked list. 29 problems.
 | 117 | [Populating Next Right Pointers in Each Node II](Trees/117.Populating_Next_Right_Pointers_in_Each_Node_II.md) | Medium | Trees | Review |
 | 138 | [Copy List with Random Pointer](Linked_List/138.Copy_List_with_Random_Pointer.md) | Medium | Linked List | Review |
 | 142 | [Linked List Cycle II](Linked_List/142.Linked_List_Cycle_II.md) | Medium | Linked List | Review |
-| 143 | [Reorder List](Two_Pointers/143.Reorder_List.md) | Medium | Two Pointers | Solved |
-| 146 | [LRU Cache](Design/146.LRU_Cache.md) | Medium | Design | Solved |
+| 143 | [Reorder List](Two_Pointers/143.Reorder_List.md) | Medium | Two Pointers | Re-check |
+| 146 | [LRU Cache](Design/146.LRU_Cache.md) | Medium | Design | Re-check |
 | 148 | [Sort List](Divide_and_Conquer/148.Sort_List.md) | Medium | Divide and Conquer | Review |
 | 287 | [Find the Duplicate Number](Linked_List/287.Find_the_Duplicate_Number.md) | Medium | Linked List | Review |
 | 328 | [Odd Even Linked List](Linked_List/328.Odd_Even_Linked_List.md) | Medium | Linked List | Review |
 | 445 | [Add Two Numbers II](Linked_List/445.Add_Two_Numbers_II.md) | Medium | Linked List | Review |
 | 2095 | [Delete the Middle Node of a Linked List](Linked_List/2095.Delete_the_Middle_Node_of_a_Linked_List.md) | Medium | Linked List | Review |
 | 2130 | [Maximum Twin Sum of a Linked List](Linked_List/2130.Maximum_Twin_Sum_of_a_Linked_List.md) | Medium | Linked List | Review |
-| 23 | [Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | Divide and Conquer | Solved |
+| 23 | [Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | Divide and Conquer | Re-check |
 | 25 | [Reverse Nodes in k-Group](Linked_List/25.Reverse_Nodes_in_k-Group.md) | Hard | Linked List | Review |
 | 460 | [LFU Cache](Stack/460.LFU_Cache.md) | Hard | Stack | Review |
 
@@ -540,27 +540,27 @@ Tree DFS. 32 problems.
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
 | 94 | [Binary Tree Inorder Traversal](Trees/94.Binary_Tree_Inorder_Traversal.md) | Easy | Trees | Review |
-| 100 | [Same Tree](Trees/100.Same_Tree.md) | Easy | Trees | Solved |
+| 100 | [Same Tree](Trees/100.Same_Tree.md) | Easy | Trees | Re-check |
 | 101 | [Symmetric Tree](Trees/101.Symmetric_Tree.md) | Easy | Trees | Review |
-| 104 | [Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy | Trees | Solved |
+| 104 | [Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy | Trees | Re-check |
 | 110 | [Balanced Binary Tree](Trees/110.Balanced_Binary_Tree.md) | Easy | Trees | Review |
 | 112 | [Path Sum](Trees/112.Path_Sum.md) | Easy | Trees | Review |
 | 144 | [Binary Tree Preorder Traversal](Trees/144.Binary_Tree_Preorder_Traversal.md) | Easy | Trees | Review |
 | 145 | [Binary Tree Postorder Traversal](Trees/145.Binary_Tree_Postorder_Traversal.md) | Easy | Trees | Review |
-| 226 | [Invert Binary Tree](Trees/226.Invert_Binary_Tree.md) | Easy | Trees | Solved |
+| 226 | [Invert Binary Tree](Trees/226.Invert_Binary_Tree.md) | Easy | Trees | Re-check |
 | 257 | [Binary Tree Paths](Trees/257.Binary_Tree_Paths.md) | Easy | Trees | Review |
 | 530 | [Minimum Absolute Difference in BST](Trees/530.Minimum_Absolute_Difference_in_BST.md) | Easy | Trees | Review |
 | 543 | [Diameter of Binary Tree](Trees/543.Diameter_of_Binary_Tree.md) | Easy | Trees | Review |
-| 572 | [Subtree of Another Tree](Trees/572.Subtree_of_Another_Tree.md) | Easy | Trees | Solved |
+| 572 | [Subtree of Another Tree](Trees/572.Subtree_of_Another_Tree.md) | Easy | Trees | Re-check |
 | 872 | [Leaf-Similar Trees](Trees/872.Leaf-Similar_Trees.md) | Easy | Trees | Review |
 | 99 | [Recover Binary Search Tree](Trees/99.Recover_Binary_Search_Tree.md) | Medium | Trees | Review |
-| 105 | [Construct Binary Tree from Preorder and Inorder Traversal](Divide_and_Conquer/105.Construct_Binary_Tree_from_Preorder_and_Inorder_Traversal.md) | Medium | Divide and Conquer | Solved |
+| 105 | [Construct Binary Tree from Preorder and Inorder Traversal](Divide_and_Conquer/105.Construct_Binary_Tree_from_Preorder_and_Inorder_Traversal.md) | Medium | Divide and Conquer | Re-check |
 | 106 | [Construct Binary Tree from Inorder and Postorder Traversal](Trees/106.Construct_Binary_Tree_from_Inorder_and_Postorder_Traversal.md) | Medium | Trees | Review |
 | 113 | [Path Sum II](Trees/113.Path_Sum_II.md) | Medium | Trees | Review |
 | 114 | [Flatten Binary Tree to Linked List](Trees/114.Flatten_Binary_Tree_to_Linked_List.md) | Medium | Trees | Review |
 | 129 | [Sum Root to Leaf Numbers](Trees/129.Sum_Root_to_Leaf_Numbers.md) | Medium | Trees | Review |
 | 222 | [Count Complete Tree Nodes](Trees/222.Count_Complete_Tree_Nodes.md) | Medium | Trees | Review |
-| 230 | [Kth Smallest Element in a BST](Trees/230.Kth_Smallest_Element_in_a_BST.md) | Medium | Trees | Solved |
+| 230 | [Kth Smallest Element in a BST](Trees/230.Kth_Smallest_Element_in_a_BST.md) | Medium | Trees | Re-check |
 | 236 | [Lowest Common Ancestor of a Binary Tree](Trees/236.Lowest_Common_Ancestor_of_a_Binary_Tree.md) | Medium | Trees | Review |
 | 337 | [House Robber III](DP_Advanced/337.House_Robber_III.md) | Medium | DP Advanced | Review |
 | 437 | [Path Sum III](Trees/437.Path_Sum_III.md) | Medium | Trees | Review |
@@ -578,14 +578,14 @@ Tree BFS (level order). 14 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 104 | [Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy | Trees | Solved |
+| 104 | [Maximum Depth of Binary Tree](Trees/104.Maximum_Depth_of_Binary_Tree.md) | Easy | Trees | Re-check |
 | 637 | [Average of Levels in Binary Tree](Trees/637.Average_of_Levels_in_Binary_Tree.md) | Easy | Trees | Review |
-| 98 | [Validate Binary Search Tree](Trees/98.Validate_Binary_Search_Tree.md) | Medium | Trees | Solved |
+| 98 | [Validate Binary Search Tree](Trees/98.Validate_Binary_Search_Tree.md) | Medium | Trees | Re-check |
 | 102 | [Binary Tree Level Order Traversal](Trees/102.Binary_Tree_Level_Order_Traversal.md) | Medium | Trees | Review |
 | 103 | [Binary Tree Zigzag Level Order Traversal](Trees/103.Binary_Tree_Zigzag_Level_Order_Traversal.md) | Medium | Trees | Review |
 | 116 | [Populating Next Right Pointers in Each Node](Trees/116.Populating_Next_Right_Pointers_in_Each_Node.md) | Medium | Trees | Review |
 | 117 | [Populating Next Right Pointers in Each Node II](Trees/117.Populating_Next_Right_Pointers_in_Each_Node_II.md) | Medium | Trees | Review |
-| 199 | [Binary Tree Right Side View](Trees/199.Binary_Tree_Right_Side_View.md) | Medium | Trees | Solved |
+| 199 | [Binary Tree Right Side View](Trees/199.Binary_Tree_Right_Side_View.md) | Medium | Trees | Re-check |
 | 662 | [Maximum Width of Binary Tree](Trees/662.Maximum_Width_of_Binary_Tree.md) | Medium | Trees | Review |
 | 863 | [All Nodes Distance K in Binary Tree](Trees/863.All_Nodes_Distance_K_in_Binary_Tree.md) | Medium | Trees | Review |
 | 1161 | [Maximum Level Sum of a Binary Tree](Trees/1161.Maximum_Level_Sum_of_a_Binary_Tree.md) | Medium | Trees | Review |
@@ -603,11 +603,11 @@ Binary search tree. 15 problems.
 | 530 | [Minimum Absolute Difference in BST](Trees/530.Minimum_Absolute_Difference_in_BST.md) | Easy | Trees | Review |
 | 653 | [Two Sum IV - Input is a BST](Trees/653.Two_Sum_IV_-_Input_is_a_BST.md) | Easy | Trees | Review |
 | 700 | [Search in a Binary Search Tree](Trees/700.Search_in_a_Binary_Search_Tree.md) | Easy | Trees | Review |
-| 98 | [Validate Binary Search Tree](Trees/98.Validate_Binary_Search_Tree.md) | Medium | Trees | Solved |
+| 98 | [Validate Binary Search Tree](Trees/98.Validate_Binary_Search_Tree.md) | Medium | Trees | Re-check |
 | 99 | [Recover Binary Search Tree](Trees/99.Recover_Binary_Search_Tree.md) | Medium | Trees | Review |
 | 173 | [Binary Search Tree Iterator](Trees/173.Binary_Search_Tree_Iterator.md) | Medium | Trees | Review |
-| 230 | [Kth Smallest Element in a BST](Trees/230.Kth_Smallest_Element_in_a_BST.md) | Medium | Trees | Solved |
-| 235 | [Lowest Common Ancestor of a Binary Search Tree](Trees/235.Lowest_Common_Ancestor_of_a_Binary_Search_Tree.md) | Medium | Trees | Solved |
+| 230 | [Kth Smallest Element in a BST](Trees/230.Kth_Smallest_Element_in_a_BST.md) | Medium | Trees | Re-check |
+| 235 | [Lowest Common Ancestor of a Binary Search Tree](Trees/235.Lowest_Common_Ancestor_of_a_Binary_Search_Tree.md) | Medium | Trees | Re-check |
 | 285 | [Inorder Successor in BST](Trees/285.Inorder_Successor_in_BST.md) | Medium | Trees | Review |
 | 450 | [Delete Node in a BST](Trees/450.Delete_Node_in_a_BST.md) | Medium | Trees | Review |
 | 701 | [Insert into a Binary Search Tree](Trees/701.Insert_into_a_Binary_Search_Tree.md) | Medium | Trees | Review |
@@ -649,9 +649,9 @@ Heap / priority queue. 26 problems.
 |---|---|---|---|---|
 | 703 | [Kth Largest Element in a Stream](Top_K_Elements/703.Kth_Largest_Element_in_a_Stream.md) | Easy | Top K Elements | Review |
 | 1046 | [Last Stone Weight](Top_K_Elements/1046.Last_Stone_Weight.md) | Easy | Top K Elements | Review |
-| 215 | [Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium | Top K Elements | Solved |
+| 215 | [Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium | Top K Elements | Re-check |
 | 253 | [Meeting Rooms II](Intervals/253.Meeting_Rooms_II.md) | Medium | Intervals | Review |
-| 347 | [Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | Top K Elements | Solved |
+| 347 | [Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | Top K Elements | Re-check |
 | 355 | [Design Twitter](Top_K_Elements/355.Design_Twitter.md) | Medium | Top K Elements | Review |
 | 373 | [Find K Pairs with Smallest Sums](Top_K_Elements/373.Find_K_Pairs_with_Smallest_Sums.md) | Medium | Top K Elements | Review |
 | 378 | [Kth Smallest Element in a Sorted Matrix](Binary_Search/378.Kth_Smallest_Element_in_a_Sorted_Matrix.md) | Medium | Binary Search | Review |
@@ -665,7 +665,7 @@ Heap / priority queue. 26 problems.
 | 2336 | [Smallest Number in Infinite Set](Top_K_Elements/2336.Smallest_Number_in_Infinite_Set.md) | Medium | Top K Elements | Review |
 | 2462 | [Total Cost to Hire K Workers](Top_K_Elements/2462.Total_Cost_to_Hire_K_Workers.md) | Medium | Top K Elements | Review |
 | 2542 | [Maximum Subsequence Score](Top_K_Elements/2542.Maximum_Subsequence_Score.md) | Medium | Top K Elements | Review |
-| 23 | [Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | Divide and Conquer | Solved |
+| 23 | [Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | Divide and Conquer | Re-check |
 | 295 | [Find Median from Data Stream](Top_K_Elements/295.Find_Median_from_Data_Stream.md) | Hard | Top K Elements | Review |
 | 502 | [IPO](Greedy/502.IPO.md) | Hard | Greedy | Review |
 | 630 | [Course Schedule III](Greedy/630.Course_Schedule_III.md) | Hard | Greedy | Review |
@@ -680,7 +680,7 @@ Quickselect. 2 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 215 | [Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium | Top K Elements | Solved |
+| 215 | [Kth Largest Element in an Array](Top_K_Elements/215.Kth_Largest_Element_in_an_Array.md) | Medium | Top K Elements | Re-check |
 | 973 | [K Closest Points to Origin](Top_K_Elements/973.K_Closest_Points_to_Origin.md) | Medium | Top K Elements | Review |
 
 ## bucket-sort
@@ -690,7 +690,7 @@ Bucket sort. 3 problems.
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
 | 274 | [H-Index](Arrays_and_Hashing/274.H-Index.md) | Medium | Arrays and Hashing | Review |
-| 347 | [Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | Top K Elements | Solved |
+| 347 | [Top K Frequent Elements](Top_K_Elements/347.Top_K_Frequent_Elements.md) | Medium | Top K Elements | Re-check |
 | 451 | [Sort Characters By Frequency](Strings/451.Sort_Characters_By_Frequency.md) | Medium | Strings | Review |
 
 ## intervals
@@ -702,10 +702,10 @@ Intervals. 15 problems.
 | 228 | [Summary Ranges](Intervals/228.Summary_Ranges.md) | Easy | Intervals | Review |
 | 252 | [Meeting Rooms](Intervals/252.Meeting_Rooms.md) | Easy | Intervals | Review |
 | 836 | [Rectangle Overlap](Math/836.Rectangle_Overlap.md) | Easy | Math | Review |
-| 56 | [Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | Intervals | Solved |
-| 57 | [Insert Interval](Intervals/57.Insert_Interval.md) | Medium | Intervals | Solved |
+| 56 | [Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | Intervals | Re-check |
+| 57 | [Insert Interval](Intervals/57.Insert_Interval.md) | Medium | Intervals | Re-check |
 | 253 | [Meeting Rooms II](Intervals/253.Meeting_Rooms_II.md) | Medium | Intervals | Review |
-| 435 | [Non-overlapping Intervals](Intervals/435.Non-overlapping_Intervals.md) | Medium | Intervals | Solved |
+| 435 | [Non-overlapping Intervals](Intervals/435.Non-overlapping_Intervals.md) | Medium | Intervals | Re-check |
 | 452 | [Minimum Number of Arrows to Burst Balloons](Intervals/452.Minimum_Number_of_Arrows_to_Burst_Balloons.md) | Medium | Intervals | Review |
 | 763 | [Partition Labels](Greedy/763.Partition_Labels.md) | Medium | Greedy | Review |
 | 699 | [Falling Squares](Range_Queries/699.Falling_Squares.md) | Hard | Range Queries | Review |
@@ -734,28 +734,28 @@ Greedy. 46 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 121 | [Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | Greedy | Solved |
+| 121 | [Best Time to Buy and Sell Stock](Greedy/121.Best_Time_to_Buy_and_Sell_Stock.md) | Easy | Greedy | Re-check |
 | 392 | [Is Subsequence](Two_Pointers/392.Is_Subsequence.md) | Easy | Two Pointers | Review |
 | 455 | [Assign Cookies](Greedy/455.Assign_Cookies.md) | Easy | Greedy | Review |
 | 605 | [Can Place Flowers](Greedy/605.Can_Place_Flowers.md) | Easy | Greedy | Review |
 | 860 | [Lemonade Change](Greedy/860.Lemonade_Change.md) | Easy | Greedy | Review |
 | 1903 | [Largest Odd Number in String](Strings/1903.Largest_Odd_Number_in_String.md) | Easy | Strings | Review |
-| 1920 | [Build Array from Permutation](Greedy/1920.Build_Array_from_Permutation.md) | Easy | Greedy | Solved |
-| 2094 | [Finding 3-Digit Even Numbers](Greedy/2094.Finding_3-Digit_Even_Numbers.md) | Easy | Greedy | Solved |
-| 2900 | [Longest Unequal Adjacent Groups Subsequence I](Two_Pointers/2900.Longest_Unequal_Adjacent_Groups_Subsequence_I.md) | Easy | Two Pointers | Solved |
-| 11 | [Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | Two Pointers | Solved |
+| 1920 | [Build Array from Permutation](Greedy/1920.Build_Array_from_Permutation.md) | Easy | Greedy | Re-check |
+| 2094 | [Finding 3-Digit Even Numbers](Greedy/2094.Finding_3-Digit_Even_Numbers.md) | Easy | Greedy | Re-check |
+| 2900 | [Longest Unequal Adjacent Groups Subsequence I](Two_Pointers/2900.Longest_Unequal_Adjacent_Groups_Subsequence_I.md) | Easy | Two Pointers | Re-check |
+| 11 | [Container With Most Water](Two_Pointers/11.Container_With_Most_Water.md) | Medium | Two Pointers | Re-check |
 | 12 | [Integer to Roman](Matrix_and_Simulation/12.Integer_to_Roman.md) | Medium | Matrix and Simulation | Review |
 | 45 | [Jump Game II](Greedy/45.Jump_Game_II.md) | Medium | Greedy | Review |
-| 53 | [Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | DP | Solved |
+| 53 | [Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | DP | Re-check |
 | 55 | [Jump Game](Greedy/55.Jump_Game.md) | Medium | Greedy | Review |
-| 56 | [Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | Intervals | Solved |
-| 57 | [Insert Interval](Intervals/57.Insert_Interval.md) | Medium | Intervals | Solved |
+| 56 | [Merge Intervals](Intervals/56.Merge_Intervals.md) | Medium | Intervals | Re-check |
+| 57 | [Insert Interval](Intervals/57.Insert_Interval.md) | Medium | Intervals | Re-check |
 | 122 | [Best Time to Buy and Sell Stock II](Greedy/122.Best_Time_to_Buy_and_Sell_Stock_II.md) | Medium | Greedy | Review |
 | 134 | [Gas Station](Greedy/134.Gas_Station.md) | Medium | Greedy | Review |
 | 179 | [Largest Number](Greedy/179.Largest_Number.md) | Medium | Greedy | Review |
 | 334 | [Increasing Triplet Subsequence](Greedy/334.Increasing_Triplet_Subsequence.md) | Medium | Greedy | Review |
 | 402 | [Remove K Digits](Stack/402.Remove_K_Digits.md) | Medium | Stack | Review |
-| 435 | [Non-overlapping Intervals](Intervals/435.Non-overlapping_Intervals.md) | Medium | Intervals | Solved |
+| 435 | [Non-overlapping Intervals](Intervals/435.Non-overlapping_Intervals.md) | Medium | Intervals | Re-check |
 | 452 | [Minimum Number of Arrows to Burst Balloons](Intervals/452.Minimum_Number_of_Arrows_to_Burst_Balloons.md) | Medium | Intervals | Review |
 | 621 | [Task Scheduler](Greedy/621.Task_Scheduler.md) | Medium | Greedy | Review |
 | 649 | [Dota2 Senate](Greedy/649.Dota2_Senate.md) | Medium | Greedy | Review |
@@ -771,7 +771,7 @@ Greedy. 46 problems.
 | 1679 | [Max Number of K-Sum Pairs](Two_Pointers/1679.Max_Number_of_K-Sum_Pairs.md) | Medium | Two Pointers | Review |
 | 1899 | [Merge Triplets to Form Target Triplet](Greedy/1899.Merge_Triplets_to_Form_Target_Triplet.md) | Medium | Greedy | Review |
 | 2542 | [Maximum Subsequence Score](Top_K_Elements/2542.Maximum_Subsequence_Score.md) | Medium | Top K Elements | Review |
-| 2918 | [Minimum Equal Sum of Two Arrays After Replacing Zeros](Greedy/2918.Minimum_Equal_Sum_of_Two_Arrays_After_Replacing_Zeros.md) | Medium | Greedy | Solved |
+| 2918 | [Minimum Equal Sum of Two Arrays After Replacing Zeros](Greedy/2918.Minimum_Equal_Sum_of_Two_Arrays_After_Replacing_Zeros.md) | Medium | Greedy | Re-check |
 | 44 | [Wildcard Matching](DP/44.Wildcard_Matching.md) | Hard | DP | Review |
 | 68 | [Text Justification](Matrix_and_Simulation/68.Text_Justification.md) | Hard | Matrix and Simulation | Review |
 | 135 | [Candy](Greedy/135.Candy.md) | Hard | Greedy | Review |
@@ -788,15 +788,15 @@ Backtracking. 24 problems.
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
 | 257 | [Binary Tree Paths](Trees/257.Binary_Tree_Paths.md) | Easy | Trees | Review |
-| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium | Backtracking | Solved |
-| 22 | [Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium | Backtracking | Solved |
+| 17 | [Letter Combinations of a Phone Number](Backtracking/17.Letter_Combinations_of_a_Phone_Number.md) | Medium | Backtracking | Re-check |
+| 22 | [Generate Parentheses](Backtracking/22.Generate_Parentheses.md) | Medium | Backtracking | Re-check |
 | 39 | [Combination Sum](Backtracking/39.Combination_Sum.md) | Medium | Backtracking | Review |
 | 40 | [Combination Sum II](Backtracking/40.Combination_Sum_II.md) | Medium | Backtracking | Review |
-| 46 | [Permutations](Backtracking/46.Permutations.md) | Medium | Backtracking | Solved |
-| 77 | [Combinations](Backtracking/77.Combinations.md) | Medium | Backtracking | Solved |
-| 78 | [Subsets](Backtracking/78.Subsets.md) | Medium | Backtracking | Solved |
+| 46 | [Permutations](Backtracking/46.Permutations.md) | Medium | Backtracking | Re-check |
+| 77 | [Combinations](Backtracking/77.Combinations.md) | Medium | Backtracking | Re-check |
+| 78 | [Subsets](Backtracking/78.Subsets.md) | Medium | Backtracking | Re-check |
 | 79 | [Word Search](Backtracking/79.Word_Search.md) | Medium | Backtracking | Review |
-| 90 | [Subsets II](Backtracking/90.Subsets_II.md) | Medium | Backtracking | Solved |
+| 90 | [Subsets II](Backtracking/90.Subsets_II.md) | Medium | Backtracking | Re-check |
 | 113 | [Path Sum II](Trees/113.Path_Sum_II.md) | Medium | Trees | Review |
 | 131 | [Palindrome Partitioning](Backtracking/131.Palindrome_Partitioning.md) | Medium | Backtracking | Review |
 | 216 | [Combination Sum III](Backtracking/216.Combination_Sum_III.md) | Medium | Backtracking | Review |
@@ -830,7 +830,7 @@ Graph BFS. 27 problems.
 |---|---|---|---|---|
 | 45 | [Jump Game II](Greedy/45.Jump_Game_II.md) | Medium | Greedy | Review |
 | 133 | [Clone Graph](Graphs/133.Clone_Graph.md) | Medium | Graphs | Review |
-| 200 | [Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | Graphs | Solved |
+| 200 | [Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | Graphs | Re-check |
 | 207 | [Course Schedule](Graphs/207.Course_Schedule.md) | Medium | Graphs | Review |
 | 210 | [Course Schedule II](Graphs/210.Course_Schedule_II.md) | Medium | Graphs | Review |
 | 286 | [Walls and Gates](Graphs/286.Walls_and_Gates.md) | Medium | Graphs | Review |
@@ -881,7 +881,7 @@ Grid as a graph. 14 problems.
 | 733 | [Flood Fill](Graphs/733.Flood_Fill.md) | Easy | Graphs | Review |
 | 79 | [Word Search](Backtracking/79.Word_Search.md) | Medium | Backtracking | Review |
 | 130 | [Surrounded Regions](Graphs/130.Surrounded_Regions.md) | Medium | Graphs | Review |
-| 200 | [Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | Graphs | Solved |
+| 200 | [Number of Islands](Graphs/200.Number_of_Islands.md) | Medium | Graphs | Re-check |
 | 286 | [Walls and Gates](Graphs/286.Walls_and_Gates.md) | Medium | Graphs | Review |
 | 417 | [Pacific Atlantic Water Flow](Graphs/417.Pacific_Atlantic_Water_Flow.md) | Medium | Graphs | Review |
 | 542 | [01 Matrix](Graphs/542.01_Matrix.md) | Medium | Graphs | Review |
@@ -963,17 +963,17 @@ DP 1-D. 31 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 70 | [Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | DP | Solved |
-| 118 | [Pascal's Triangle](DP/118.Pascals_Triangle.md) | Easy | DP | Solved |
-| 338 | [Counting Bits](Bit_Manipulation/338.Counting_Bits.md) | Easy | Bit Manipulation | Solved |
+| 70 | [Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | DP | Re-check |
+| 118 | [Pascal's Triangle](DP/118.Pascals_Triangle.md) | Easy | DP | Re-check |
+| 338 | [Counting Bits](Bit_Manipulation/338.Counting_Bits.md) | Easy | Bit Manipulation | Re-check |
 | 509 | [Fibonacci Number](Math/509.Fibonacci_Number.md) | Easy | Math | Review |
 | 746 | [Min Cost Climbing Stairs](DP/746.Min_Cost_Climbing_Stairs.md) | Easy | DP | Review |
 | 1137 | [N-th Tribonacci Number](DP/1137.N-th_Tribonacci_Number.md) | Easy | DP | Review |
-| 53 | [Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | DP | Solved |
+| 53 | [Maximum Subarray](DP/53.Maximum_Subarray.md) | Medium | DP | Re-check |
 | 91 | [Decode Ways](DP/91.Decode_Ways.md) | Medium | DP | Review |
 | 96 | [Unique Binary Search Trees](Math/96.Unique_Binary_Search_Trees.md) | Medium | Math | Review |
 | 139 | [Word Break](DP/139.Word_Break.md) | Medium | DP | Review |
-| 152 | [Maximum Product Subarray](DP/152.Maximum_Product_Subarray.md) | Medium | DP | Solved |
+| 152 | [Maximum Product Subarray](DP/152.Maximum_Product_Subarray.md) | Medium | DP | Re-check |
 | 198 | [House Robber](DP/198.House_Robber.md) | Medium | DP | Review |
 | 213 | [House Robber II](DP/213.House_Robber_II.md) | Medium | DP | Review |
 | 790 | [Domino and Tromino Tiling](DP/790.Domino_and_Tromino_Tiling.md) | Medium | DP | Review |
@@ -1038,7 +1038,7 @@ Memoization. 7 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 70 | [Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | DP | Solved |
+| 70 | [Climbing Stairs](DP/70.Climbing_Stairs.md) | Easy | DP | Re-check |
 | 1140 | [Stone Game II](Math/1140.Stone_Game_II.md) | Medium | Math | Review |
 | 10 | [Regular Expression Matching](DP_Grid_and_Strings/10.Regular_Expression_Matching.md) | Hard | DP Grid and Strings | Review |
 | 140 | [Word Break II](Backtracking/140.Word_Break_II.md) | Hard | Backtracking | Review |
@@ -1177,23 +1177,23 @@ Bit manipulation. 26 problems.
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
 | 67 | [Add Binary](Bit_Manipulation/67.Add_Binary.md) | Easy | Bit Manipulation | Review |
-| 136 | [Single Number](Bit_Manipulation/136.Single_Number.md) | Easy | Bit Manipulation | Solved |
-| 190 | [Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy | Bit Manipulation | Solved |
-| 191 | [Number of 1 Bits](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | Bit Manipulation | Solved |
+| 136 | [Single Number](Bit_Manipulation/136.Single_Number.md) | Easy | Bit Manipulation | Re-check |
+| 190 | [Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy | Bit Manipulation | Re-check |
+| 191 | [Number of 1 Bits](Bit_Manipulation/191.Number_of_1_Bits.md) | Easy | Bit Manipulation | Re-check |
 | 231 | [Power of Two](Bit_Manipulation/231.Power_of_Two.md) | Easy | Bit Manipulation | Review |
-| 268 | [Missing Number](Bit_Manipulation/268.Missing_Number.md) | Easy | Bit Manipulation | Solved |
-| 338 | [Counting Bits](Bit_Manipulation/338.Counting_Bits.md) | Easy | Bit Manipulation | Solved |
+| 268 | [Missing Number](Bit_Manipulation/268.Missing_Number.md) | Easy | Bit Manipulation | Re-check |
+| 338 | [Counting Bits](Bit_Manipulation/338.Counting_Bits.md) | Easy | Bit Manipulation | Re-check |
 | 645 | [Set Mismatch](Arrays_and_Hashing/645.Set_Mismatch.md) | Easy | Arrays and Hashing | Review |
 | 2220 | [Minimum Bit Flips to Convert Number](Bit_Manipulation/2220.Minimum_Bit_Flips_to_Convert_Number.md) | Easy | Bit Manipulation | Review |
 | 7 | [Reverse Integer](Bit_Manipulation/7.Reverse_Integer.md) | Medium | Bit Manipulation | Review |
 | 29 | [Divide Two Integers](Bit_Manipulation/29.Divide_Two_Integers.md) | Medium | Bit Manipulation | Review |
-| 78 | [Subsets](Backtracking/78.Subsets.md) | Medium | Backtracking | Solved |
+| 78 | [Subsets](Backtracking/78.Subsets.md) | Medium | Backtracking | Re-check |
 | 137 | [Single Number II](Bit_Manipulation/137.Single_Number_II.md) | Medium | Bit Manipulation | Review |
 | 187 | [Repeated DNA Sequences](Strings/187.Repeated_DNA_Sequences.md) | Medium | Strings | Review |
 | 201 | [Bitwise AND of Numbers Range](Bit_Manipulation/201.Bitwise_AND_of_Numbers_Range.md) | Medium | Bit Manipulation | Review |
 | 260 | [Single Number III](Bit_Manipulation/260.Single_Number_III.md) | Medium | Bit Manipulation | Review |
 | 289 | [Game of Life](Matrix_and_Simulation/289.Game_of_Life.md) | Medium | Matrix and Simulation | Review |
-| 371 | [Sum of Two Integers](Bit_Manipulation/371.Sum_of_Two_Integers.md) | Medium | Bit Manipulation | Solved |
+| 371 | [Sum of Two Integers](Bit_Manipulation/371.Sum_of_Two_Integers.md) | Medium | Bit Manipulation | Re-check |
 | 416 | [Partition Equal Subset Sum](DP_Knapsack/416.Partition_Equal_Subset_Sum.md) | Medium | DP Knapsack | Review |
 | 421 | [Maximum XOR of Two Numbers in an Array](Trie/421.Maximum_XOR_of_Two_Numbers_in_an_Array.md) | Medium | Trie | Review |
 | 1318 | [Minimum Flips to Make a OR b Equal to c](Bit_Manipulation/1318.Minimum_Flips_to_Make_a_OR_b_Equal_to_c.md) | Medium | Bit Manipulation | Review |
@@ -1209,29 +1209,29 @@ Math. 40 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 9 | [Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | Two Pointers | Solved |
+| 9 | [Palindrome Number](Two_Pointers/9.Palindrome_Number.md) | Easy | Two Pointers | Re-check |
 | 66 | [Plus One](Math/66.Plus_One.md) | Easy | Math | Review |
 | 67 | [Add Binary](Bit_Manipulation/67.Add_Binary.md) | Easy | Bit Manipulation | Review |
-| 69 | [Sqrt(x)](Binary_Search/69.Sqrtx.md) | Easy | Binary Search | Solved |
+| 69 | [Sqrt(x)](Binary_Search/69.Sqrtx.md) | Easy | Binary Search | Re-check |
 | 202 | [Happy Number](Math/202.Happy_Number.md) | Easy | Math | Review |
 | 231 | [Power of Two](Bit_Manipulation/231.Power_of_Two.md) | Easy | Bit Manipulation | Review |
-| 268 | [Missing Number](Bit_Manipulation/268.Missing_Number.md) | Easy | Bit Manipulation | Solved |
+| 268 | [Missing Number](Bit_Manipulation/268.Missing_Number.md) | Easy | Bit Manipulation | Re-check |
 | 509 | [Fibonacci Number](Math/509.Fibonacci_Number.md) | Easy | Math | Review |
 | 1071 | [Greatest Common Divisor of Strings](Math/1071.Greatest_Common_Divisor_of_Strings.md) | Easy | Math | Review |
-| 1399 | [Count Largest Group](Arrays_and_Hashing/1399.Count_Largest_Group.md) | Easy | Arrays and Hashing | Solved |
-| 1920 | [Build Array from Permutation](Greedy/1920.Build_Array_from_Permutation.md) | Easy | Greedy | Solved |
-| 2894 | [Divisible and Non-divisible Sums Difference](Prefix_Sum/2894.Divisible_and_Non-divisible_Sums_Difference.md) | Easy | Prefix Sum | Solved |
-| 3392 | [Count Subarrays of Length Three With a Condition](Sliding_Window/3392.Count_Subarrays_of_Length_Three_With_a_Condition.md) | Easy | Sliding Window | Solved |
+| 1399 | [Count Largest Group](Arrays_and_Hashing/1399.Count_Largest_Group.md) | Easy | Arrays and Hashing | Re-check |
+| 1920 | [Build Array from Permutation](Greedy/1920.Build_Array_from_Permutation.md) | Easy | Greedy | Re-check |
+| 2894 | [Divisible and Non-divisible Sums Difference](Prefix_Sum/2894.Divisible_and_Non-divisible_Sums_Difference.md) | Easy | Prefix Sum | Re-check |
+| 3392 | [Count Subarrays of Length Three With a Condition](Sliding_Window/3392.Count_Subarrays_of_Length_Three_With_a_Condition.md) | Easy | Sliding Window | Re-check |
 | 2 | [Add Two Numbers](Linked_List/2.Add_Two_Numbers.md) | Medium | Linked List | Review |
 | 7 | [Reverse Integer](Bit_Manipulation/7.Reverse_Integer.md) | Medium | Bit Manipulation | Review |
 | 29 | [Divide Two Integers](Bit_Manipulation/29.Divide_Two_Integers.md) | Medium | Bit Manipulation | Review |
 | 43 | [Multiply Strings](Math/43.Multiply_Strings.md) | Medium | Math | Review |
-| 50 | [Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium | Divide and Conquer | Solved |
+| 50 | [Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium | Divide and Conquer | Re-check |
 | 96 | [Unique Binary Search Trees](Math/96.Unique_Binary_Search_Trees.md) | Medium | Math | Review |
-| 150 | [Evaluate Reverse Polish Notation](Stack/150.Evaluate_Reverse_Polish_Notation.md) | Medium | Stack | Solved |
+| 150 | [Evaluate Reverse Polish Notation](Stack/150.Evaluate_Reverse_Polish_Notation.md) | Medium | Stack | Re-check |
 | 172 | [Factorial Trailing Zeroes](Math/172.Factorial_Trailing_Zeroes.md) | Medium | Math | Review |
 | 204 | [Count Primes](Math/204.Count_Primes.md) | Medium | Math | Review |
-| 227 | [Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium | Stack | Solved |
+| 227 | [Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium | Stack | Re-check |
 | 368 | [Largest Divisible Subset](DP/368.Largest_Divisible_Subset.md) | Medium | DP | Review |
 | 372 | [Super Pow](Math/372.Super_Pow.md) | Medium | Math | Review |
 | 445 | [Add Two Numbers II](Linked_List/445.Add_Two_Numbers_II.md) | Medium | Linked List | Review |
@@ -1240,7 +1240,7 @@ Math. 40 problems.
 | 1922 | [Count Good Numbers](Math/1922.Count_Good_Numbers.md) | Medium | Math | Review |
 | 2400 | [Number of Ways to Reach a Position After Exactly k Steps](Math/2400.Number_of_Ways_to_Reach_a_Position_After_Exactly_k_Steps.md) | Medium | Math | Review |
 | 2521 | [Distinct Prime Factors of Product of Array](Math/2521.Distinct_Prime_Factors_of_Product_of_Array.md) | Medium | Math | Review |
-| 2918 | [Minimum Equal Sum of Two Arrays After Replacing Zeros](Greedy/2918.Minimum_Equal_Sum_of_Two_Arrays_After_Replacing_Zeros.md) | Medium | Greedy | Solved |
+| 2918 | [Minimum Equal Sum of Two Arrays After Replacing Zeros](Greedy/2918.Minimum_Equal_Sum_of_Two_Arrays_After_Replacing_Zeros.md) | Medium | Greedy | Re-check |
 | 60 | [Permutation Sequence](Math/60.Permutation_Sequence.md) | Hard | Math | Review |
 | 149 | [Max Points on a Line](Math/149.Max_Points_on_a_Line.md) | Hard | Math | Review |
 | 224 | [Basic Calculator](Stack/224.Basic_Calculator.md) | Hard | Stack | Review |
@@ -1257,7 +1257,7 @@ Number theory. 11 problems.
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
 | 1071 | [Greatest Common Divisor of Strings](Math/1071.Greatest_Common_Divisor_of_Strings.md) | Easy | Math | Review |
-| 2176 | [Count Equal and Divisible Pairs in an Array](Arrays_and_Hashing/2176.Count_Equal_and_Divisible_Pairs_in_an_Array.md) | Easy | Arrays and Hashing | Solved |
+| 2176 | [Count Equal and Divisible Pairs in an Array](Arrays_and_Hashing/2176.Count_Equal_and_Divisible_Pairs_in_an_Array.md) | Easy | Arrays and Hashing | Re-check |
 | 172 | [Factorial Trailing Zeroes](Math/172.Factorial_Trailing_Zeroes.md) | Medium | Math | Review |
 | 204 | [Count Primes](Math/204.Count_Primes.md) | Medium | Math | Review |
 | 1201 | [Ugly Number III](Binary_Search/1201.Ugly_Number_III.md) | Medium | Binary Search | Review |
@@ -1274,9 +1274,9 @@ Combinatorics. 14 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 118 | [Pascal's Triangle](DP/118.Pascals_Triangle.md) | Easy | DP | Solved |
+| 118 | [Pascal's Triangle](DP/118.Pascals_Triangle.md) | Easy | DP | Re-check |
 | 62 | [Unique Paths](DP_Grid_and_Strings/62.Unique_Paths.md) | Medium | DP Grid and Strings | Review |
-| 77 | [Combinations](Backtracking/77.Combinations.md) | Medium | Backtracking | Solved |
+| 77 | [Combinations](Backtracking/77.Combinations.md) | Medium | Backtracking | Re-check |
 | 96 | [Unique Binary Search Trees](Math/96.Unique_Binary_Search_Trees.md) | Medium | Math | Review |
 | 1922 | [Count Good Numbers](Math/1922.Count_Good_Numbers.md) | Medium | Math | Review |
 | 2400 | [Number of Ways to Reach a Position After Exactly k Steps](Math/2400.Number_of_Ways_to_Reach_a_Position_After_Exactly_k_Steps.md) | Medium | Math | Review |
@@ -1373,15 +1373,15 @@ Strings. 58 problems.
 |---|---|---|---|---|
 | 13 | [Roman to Integer](Matrix_and_Simulation/13.Roman_to_Integer.md) | Easy | Matrix and Simulation | Review |
 | 14 | [Longest Common Prefix](Strings/14.Longest_Common_Prefix.md) | Easy | Strings | Review |
-| 20 | [Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | Stack | Solved |
+| 20 | [Valid Parentheses](Stack/20.Valid_Parentheses.md) | Easy | Stack | Re-check |
 | 58 | [Length of Last Word](Strings/58.Length_of_Last_Word.md) | Easy | Strings | Review |
 | 67 | [Add Binary](Bit_Manipulation/67.Add_Binary.md) | Easy | Bit Manipulation | Review |
-| 125 | [Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | Two Pointers | Solved |
+| 125 | [Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | Two Pointers | Re-check |
 | 205 | [Isomorphic Strings](Arrays_and_Hashing/205.Isomorphic_Strings.md) | Easy | Arrays and Hashing | Review |
-| 242 | [Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | Arrays and Hashing | Solved |
+| 242 | [Valid Anagram](Arrays_and_Hashing/242.Valid_Anagram.md) | Easy | Arrays and Hashing | Re-check |
 | 290 | [Word Pattern](Arrays_and_Hashing/290.Word_Pattern.md) | Easy | Arrays and Hashing | Review |
 | 345 | [Reverse Vowels of a String](Two_Pointers/345.Reverse_Vowels_of_a_String.md) | Easy | Two Pointers | Review |
-| 383 | [Ransom Note](Arrays_and_Hashing/383.Ransom_Note.md) | Easy | Arrays and Hashing | Solved |
+| 383 | [Ransom Note](Arrays_and_Hashing/383.Ransom_Note.md) | Easy | Arrays and Hashing | Re-check |
 | 392 | [Is Subsequence](Two_Pointers/392.Is_Subsequence.md) | Easy | Two Pointers | Review |
 | 796 | [Rotate String](Strings/796.Rotate_String.md) | Easy | Strings | Review |
 | 844 | [Backspace String Compare](Two_Pointers/844.Backspace_String_Compare.md) | Easy | Two Pointers | Review |
@@ -1391,23 +1391,23 @@ Strings. 58 problems.
 | 1768 | [Merge Strings Alternately](Two_Pointers/1768.Merge_Strings_Alternately.md) | Easy | Two Pointers | Review |
 | 1903 | [Largest Odd Number in String](Strings/1903.Largest_Odd_Number_in_String.md) | Easy | Strings | Review |
 | 3 | [Longest Substring Without Repeating Characters](Sliding_Window/3.Longest_Substring_Without_Repeating_Characters.md) | Medium | Sliding Window | Review |
-| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | Two Pointers | Solved |
+| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | Two Pointers | Re-check |
 | 6 | [Zigzag Conversion](Matrix_and_Simulation/6.Zigzag_Conversion.md) | Medium | Matrix and Simulation | Review |
 | 8 | [String to Integer (atoi)](Strings/8.String_to_Integer_atoi.md) | Medium | Strings | Review |
-| 38 | [Count and Say](Matrix_and_Simulation/38.Count_and_Say.md) | Medium | Matrix and Simulation | Solved |
+| 38 | [Count and Say](Matrix_and_Simulation/38.Count_and_Say.md) | Medium | Matrix and Simulation | Re-check |
 | 43 | [Multiply Strings](Math/43.Multiply_Strings.md) | Medium | Math | Review |
 | 49 | [Group Anagrams](Arrays_and_Hashing/49.Group_Anagrams.md) | Medium | Arrays and Hashing | Review |
 | 71 | [Simplify Path](Stack/71.Simplify_Path.md) | Medium | Stack | Review |
 | 97 | [Interleaving String](DP_Grid_and_Strings/97.Interleaving_String.md) | Medium | DP Grid and Strings | Review |
 | 151 | [Reverse Words in a String](Strings/151.Reverse_Words_in_a_String.md) | Medium | Strings | Review |
 | 179 | [Largest Number](Greedy/179.Largest_Number.md) | Medium | Greedy | Review |
-| 227 | [Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium | Stack | Solved |
+| 227 | [Basic Calculator II](Stack/227.Basic_Calculator_II.md) | Medium | Stack | Re-check |
 | 271 | [Encode and Decode Strings](Arrays_and_Hashing/271.Encode_and_Decode_Strings.md) | Medium | Arrays and Hashing | Review |
 | 340 | [Longest Substring with At Most K Distinct Characters](Sliding_Window/340.Longest_Substring_with_At_Most_K_Distinct_Characters.md) | Medium | Sliding Window | Review |
 | 394 | [Decode String](Stack/394.Decode_String.md) | Medium | Stack | Review |
-| 424 | [Longest Repeating Character Replacement](Sliding_Window/424.Longest_Repeating_Character_Replacement.md) | Medium | Sliding Window | Solved |
+| 424 | [Longest Repeating Character Replacement](Sliding_Window/424.Longest_Repeating_Character_Replacement.md) | Medium | Sliding Window | Re-check |
 | 433 | [Minimum Genetic Mutation](Graphs/433.Minimum_Genetic_Mutation.md) | Medium | Graphs | Review |
-| 438 | [Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium | Sliding Window | Solved |
+| 438 | [Find All Anagrams in a String](Sliding_Window/438.Find_All_Anagrams_in_a_String.md) | Medium | Sliding Window | Re-check |
 | 443 | [String Compression](Two_Pointers/443.String_Compression.md) | Medium | Two Pointers | Review |
 | 451 | [Sort Characters By Frequency](Strings/451.Sort_Characters_By_Frequency.md) | Medium | Strings | Review |
 | 567 | [Permutation in String](Sliding_Window/567.Permutation_in_String.md) | Medium | Sliding Window | Review |
@@ -1461,9 +1461,9 @@ Palindromes. 11 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 125 | [Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | Two Pointers | Solved |
+| 125 | [Valid Palindrome](Two_Pointers/125.Valid_Palindrome.md) | Easy | Two Pointers | Re-check |
 | 409 | [Longest Palindrome](Arrays_and_Hashing/409.Longest_Palindrome.md) | Easy | Arrays and Hashing | Review |
-| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | Two Pointers | Solved |
+| 5 | [Longest Palindromic Substring](Two_Pointers/5.Longest_Palindromic_Substring.md) | Medium | Two Pointers | Re-check |
 | 131 | [Palindrome Partitioning](Backtracking/131.Palindrome_Partitioning.md) | Medium | Backtracking | Review |
 | 516 | [Longest Palindromic Subsequence](DP_Advanced/516.Longest_Palindromic_Subsequence.md) | Medium | DP Advanced | Review |
 | 647 | [Palindromic Substrings](Strings/647.Palindromic_Substrings.md) | Medium | Strings | Review |
@@ -1479,12 +1479,12 @@ Design. 26 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 225 | [Implement Stack using Queues](Design/225.Implement_Stack_using_Queues.md) | Easy | Design | Solved |
+| 225 | [Implement Stack using Queues](Design/225.Implement_Stack_using_Queues.md) | Easy | Design | Re-check |
 | 232 | [Implement Queue using Stacks](Design/232.Implement_Queue_using_Stacks.md) | Easy | Design | Review |
 | 703 | [Kth Largest Element in a Stream](Top_K_Elements/703.Kth_Largest_Element_in_a_Stream.md) | Easy | Top K Elements | Review |
 | 933 | [Number of Recent Calls](Design/933.Number_of_Recent_Calls.md) | Easy | Design | Review |
-| 146 | [LRU Cache](Design/146.LRU_Cache.md) | Medium | Design | Solved |
-| 155 | [Min Stack](Design/155.Min_Stack.md) | Medium | Design | Solved |
+| 146 | [LRU Cache](Design/146.LRU_Cache.md) | Medium | Design | Re-check |
+| 155 | [Min Stack](Design/155.Min_Stack.md) | Medium | Design | Re-check |
 | 173 | [Binary Search Tree Iterator](Trees/173.Binary_Search_Tree_Iterator.md) | Medium | Trees | Review |
 | 208 | [Implement Trie (Prefix Tree)](Trie/208.Implement_Trie_Prefix_Tree.md) | Medium | Trie | Review |
 | 211 | [Design Add and Search Words Data Structure](Trie/211.Design_Add_and_Search_Words_Data_Structure.md) | Medium | Trie | Review |
@@ -1492,7 +1492,7 @@ Design. 26 problems.
 | 307 | [Range Sum Query - Mutable](Range_Queries/307.Range_Sum_Query_Mutable.md) | Medium | Range Queries | Review |
 | 355 | [Design Twitter](Top_K_Elements/355.Design_Twitter.md) | Medium | Top K Elements | Review |
 | 362 | [Design Hit Counter](Design/362.Design_Hit_Counter.md) | Medium | Design | Review |
-| 380 | [Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium | Arrays and Hashing | Solved |
+| 380 | [Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium | Arrays and Hashing | Re-check |
 | 528 | [Random Pick with Weight](Prefix_Sum/528.Random_Pick_with_Weight.md) | Medium | Prefix Sum | Review |
 | 622 | [Design Circular Queue](Design/622.Design_Circular_Queue.md) | Medium | Design | Review |
 | 901 | [Online Stock Span](Stack/901.Online_Stock_Span.md) | Medium | Stack | Review |
@@ -1519,11 +1519,11 @@ Simulation. 15 problems.
 | 6 | [Zigzag Conversion](Matrix_and_Simulation/6.Zigzag_Conversion.md) | Medium | Matrix and Simulation | Review |
 | 8 | [String to Integer (atoi)](Strings/8.String_to_Integer_atoi.md) | Medium | Strings | Review |
 | 12 | [Integer to Roman](Matrix_and_Simulation/12.Integer_to_Roman.md) | Medium | Matrix and Simulation | Review |
-| 38 | [Count and Say](Matrix_and_Simulation/38.Count_and_Say.md) | Medium | Matrix and Simulation | Solved |
-| 54 | [Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | Matrix and Simulation | Solved |
+| 38 | [Count and Say](Matrix_and_Simulation/38.Count_and_Say.md) | Medium | Matrix and Simulation | Re-check |
+| 54 | [Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | Matrix and Simulation | Re-check |
 | 289 | [Game of Life](Matrix_and_Simulation/289.Game_of_Life.md) | Medium | Matrix and Simulation | Review |
 | 649 | [Dota2 Senate](Greedy/649.Dota2_Senate.md) | Medium | Greedy | Review |
-| 735 | [Asteroid Collision](Stack/735.Asteroid_Collision.md) | Medium | Stack | Solved |
+| 735 | [Asteroid Collision](Stack/735.Asteroid_Collision.md) | Medium | Stack | Re-check |
 | 946 | [Validate Stack Sequences](Stack/946.Validate_Stack_Sequences.md) | Medium | Stack | Review |
 | 3335 | [Total Characters in String After Transformations I](DP/3335.Total_Characters_in_String_After_Transformations_I.md) | Medium | DP | Review |
 | 68 | [Text Justification](Matrix_and_Simulation/68.Text_Justification.md) | Hard | Matrix and Simulation | Review |
@@ -1534,11 +1534,11 @@ Matrix. 20 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 36 | [Valid Sudoku](Arrays_and_Hashing/36.Valid_Sudoku.md) | Medium | Arrays and Hashing | Solved |
-| 48 | [Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium | Matrix and Simulation | Solved |
-| 54 | [Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | Matrix and Simulation | Solved |
-| 73 | [Set Matrix Zeroes](Matrix_and_Simulation/73.Set_Matrix_Zeroes.md) | Medium | Matrix and Simulation | Solved |
-| 74 | [Search a 2D Matrix](Binary_Search/74.Search_a_2D_Matrix.md) | Medium | Binary Search | Solved |
+| 36 | [Valid Sudoku](Arrays_and_Hashing/36.Valid_Sudoku.md) | Medium | Arrays and Hashing | Re-check |
+| 48 | [Rotate Image](Matrix_and_Simulation/48.Rotate_Image.md) | Medium | Matrix and Simulation | Re-check |
+| 54 | [Spiral Matrix](Matrix_and_Simulation/54.Spiral_Matrix.md) | Medium | Matrix and Simulation | Re-check |
+| 73 | [Set Matrix Zeroes](Matrix_and_Simulation/73.Set_Matrix_Zeroes.md) | Medium | Matrix and Simulation | Re-check |
+| 74 | [Search a 2D Matrix](Binary_Search/74.Search_a_2D_Matrix.md) | Medium | Binary Search | Re-check |
 | 79 | [Word Search](Backtracking/79.Word_Search.md) | Medium | Backtracking | Review |
 | 130 | [Surrounded Regions](Graphs/130.Surrounded_Regions.md) | Medium | Graphs | Review |
 | 221 | [Maximal Square](DP_Grid_and_Strings/221.Maximal_Square.md) | Medium | DP Grid and Strings | Review |
@@ -1562,14 +1562,14 @@ Divide and conquer. 9 problems.
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
 | 108 | [Convert Sorted Array to Binary Search Tree](Divide_and_Conquer/108.Convert_Sorted_Array_to_Binary_Search_Tree.md) | Easy | Divide and Conquer | Review |
-| 190 | [Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy | Bit Manipulation | Solved |
-| 50 | [Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium | Divide and Conquer | Solved |
-| 105 | [Construct Binary Tree from Preorder and Inorder Traversal](Divide_and_Conquer/105.Construct_Binary_Tree_from_Preorder_and_Inorder_Traversal.md) | Medium | Divide and Conquer | Solved |
+| 190 | [Reverse Bits](Bit_Manipulation/190.Reverse_Bits.md) | Easy | Bit Manipulation | Re-check |
+| 50 | [Pow(x, n)](Divide_and_Conquer/50.Powx_n.md) | Medium | Divide and Conquer | Re-check |
+| 105 | [Construct Binary Tree from Preorder and Inorder Traversal](Divide_and_Conquer/105.Construct_Binary_Tree_from_Preorder_and_Inorder_Traversal.md) | Medium | Divide and Conquer | Re-check |
 | 106 | [Construct Binary Tree from Inorder and Postorder Traversal](Trees/106.Construct_Binary_Tree_from_Inorder_and_Postorder_Traversal.md) | Medium | Trees | Review |
 | 148 | [Sort List](Divide_and_Conquer/148.Sort_List.md) | Medium | Divide and Conquer | Review |
 | 427 | [Construct Quad Tree](Divide_and_Conquer/427.Construct_Quad_Tree.md) | Medium | Divide and Conquer | Review |
 | 912 | [Sort an Array](Divide_and_Conquer/912.Sort_an_Array.md) | Medium | Divide and Conquer | Review |
-| 23 | [Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | Divide and Conquer | Solved |
+| 23 | [Merge k Sorted Lists](Divide_and_Conquer/23.Merge_k_Sorted_Lists.md) | Hard | Divide and Conquer | Re-check |
 
 ## merge-sort
 
@@ -1598,6 +1598,6 @@ Randomized. 3 problems.
 
 | # | Problem | Difficulty | Folder | Status |
 |---|---|---|---|---|
-| 380 | [Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium | Arrays and Hashing | Solved |
+| 380 | [Insert Delete GetRandom O(1)](Arrays_and_Hashing/380.Insert_Delete_GetRandom_O%281%29.md) | Medium | Arrays and Hashing | Re-check |
 | 528 | [Random Pick with Weight](Prefix_Sum/528.Random_Pick_with_Weight.md) | Medium | Prefix Sum | Review |
 | 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](Design/381.Insert_Delete_GetRandom_O%281%29_-_Duplicates_allowed.md) | Hard | Design | Review |

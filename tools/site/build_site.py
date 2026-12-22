@@ -105,24 +105,37 @@ def add_difficulty_tag(text, extra=()):
 GENERATED_PAGES = {"INDEX.md", "SHEETS.md", "TAGS.md", "COMPANIES.md"}
 
 
+def recheck_pages(repo=REPO):
+    """Pages of the notes marked Solved before the drill existed that no logged review has confirmed yet."""
+    from notebook import model
+    from notebook.render import progress
+    return {n.path.relative_to(repo) for n in model.load_notes()[0] if progress(n) == "recheck"}
+
+
 def pattern_cards():
     """[(title, link, notes, solved)] per pattern folder in learning order, then SQL_Problems, for the home page."""
     from notebook import model, sql_problems
+    from notebook.render import progress
     notes, _ = model.load_notes()
     out = []
     for folder, info in model.taxonomy()["folders"].items():
         mine = [n for n in notes if n.folder == folder]
         if mine:
-            out.append((info["title"], f"{folder}/README.md", len(mine), sum(n.status == "solved" for n in mine)))
+            out.append((info["title"], f"{folder}/README.md", len(mine),
+                        sum(progress(n) == "solved" for n in mine)))
     sql, _ = sql_problems.load()
     if sql:
         out.append(("SQL Problems", "SQL_Problems/README.md", len(sql), sum(n.status == "solved" for n in sql)))
     return out
 
 
-def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=None, bugs=None):
+def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=None, bugs=None,
+           recheck=False):
     """A page's Markdown as the site shows it; `trace` is the note's pointer animation, `race` its brute force
-    vs optimized measurements, `calls` its call tree and `bugs` its bug replays, if it has them."""
+    vs optimized measurements, `calls` its call tree and `bugs` its bug replays, if it has them. `recheck` shows a
+    note's "Solved" as "Re-check" (recheck_pages)."""
+    if recheck:
+        text = text.replace("**Status:** Solved\n", "**Status:** Re-check\n", 1)
     codes = race_page.solution_codes(text)  # before the solutions become tabs
     text = rewrite_links(text, rel, staged, repo)
     if sql_page.is_sql_note(rel):
@@ -145,6 +158,7 @@ def stage(repo=REPO, out=OUT):
     files = sources(repo)
     staged = {p.relative_to(repo) for p in files}
     cards = pattern_cards() if repo == REPO else []
+    recheck = recheck_pages(repo) if repo == REPO else set()
     traces = trace_page.all_traces(repo) if repo == REPO else {}
     trees = tree_page.all_trees(repo, json.loads(trace_page.EXAMPLES.read_text(encoding="utf-8"))) \
         if repo == REPO else {}
@@ -154,7 +168,7 @@ def stage(repo=REPO, out=OUT):
     for path in files:
         rel = path.relative_to(repo)
         text = render(path.read_text(encoding="utf-8").replace("\r\n", "\n"), rel, staged, repo, cards,
-                      traces.get(rel), races.get(rel), trees.get(rel), bugs.get(rel))
+                      traces.get(rel), races.get(rel), trees.get(rel), bugs.get(rel), rel in recheck)
         dest = out / staged_name(rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8", newline="\n")

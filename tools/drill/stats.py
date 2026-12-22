@@ -44,8 +44,9 @@ def summary(notes, state, today):
     todo = [n for n in notes if n.status == "review"]
     never_checked = [n for n in notes if n.status == "solved" and str(n.number) not in entries]
     due = [k for k, e in entries.items() if e["due"] <= today.isoformat()]
-    lines = [f"{len(notes)} notes: {len(notes) - len(todo)} solved, {len(todo)} to review, reviewed at least once "
-             f"{len(entries)}, due today {len(due)}, solved but never re-checked {len(never_checked)}"]
+    lines = [f"{len(notes)} notes: {len(notes) - len(todo) - len(never_checked)} solved, {len(never_checked)} marked "
+             f"solved before the drill existed and still to re-check, {len(todo)} to review; reviewed at least once "
+             f"{len(entries)}, due today {len(due)}"]
     by_folder = Counter(folder_of(n) for n in todo)
     if by_folder:
         lines.append("Still to review, by topic: " + ", ".join(f"{f} {c}" for f, c in by_folder.most_common()))

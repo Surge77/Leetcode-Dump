@@ -6,7 +6,7 @@ problems easiest first, then problems from other folders that carry one of this 
 import json
 
 from notebook.model import DIFFICULTIES, REPO, taxonomy
-from notebook.render import STATUS_LABEL, link_to, row, sheet_membership
+from notebook.render import STATUS_LABEL, link_to, progress, row, sheet_membership, tally
 
 LADDER_START, LADDER_END = "<!-- generated:ladder -->", "<!-- /generated:ladder -->"
 COMPANIES_FILE = REPO / "tools" / "companies.json"
@@ -97,7 +97,7 @@ def render_companies(notes):
         here = [by_slug[s] for s in top if s in by_slug]
         recent_here = sum(1 for s in entry["recent"] if s in by_slug)
         anchor = name.lower().replace(" ", "-").replace(".", "")
-        lines.append(f"| [{name}](#{anchor}) | {len(top)} | {len(here)} | {sum(1 for n in here if n.status == 'solved')} "
+        lines.append(f"| [{name}](#{anchor}) | {len(top)} | {len(here)} | {tally(here)['solved']} "
                      f"| {len(entry['recent'])} | {recent_here} |")
     for name, entry in data["companies"].items():
         recent = set(entry["recent"])
@@ -108,7 +108,7 @@ def render_companies(notes):
             note = by_slug.get(slug)
             if note:
                 lines.append(f"| {rank} | [{note.number}. {note.title}]({link_to(note)}) | {note.difficulty} "
-                             f"| {mark} | {STATUS_LABEL[note.status]} |")
+                             f"| {mark} | {STATUS_LABEL[progress(note)]} |")
             else:
                 title, difficulty = titles.get(slug, [slug, "?"])
                 lines.append(f"| {rank} | {title} ([LeetCode](https://leetcode.com/problems/{slug}/)) "

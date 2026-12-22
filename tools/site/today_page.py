@@ -17,7 +17,7 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from drill.leetcode import practice_today  # noqa: E402
-from drill.picks import DEFAULT_PICKS, pick  # noqa: E402
+from drill.picks import CORE_SHEET, DEFAULT_PICKS, learning_order, pick  # noqa: E402
 from drill.schedule import logged_on  # noqa: E402
 from drill.state import STATE_FILE, load_state  # noqa: E402
 from notebook.render import plural  # noqa: E402
@@ -55,7 +55,8 @@ def why(note, entry, day):
 
 def render(notes, state, day):
     entries = state["notes"]
-    picks = pick(notes, entries, day, DEFAULT_PICKS, random.Random(day.toordinal()))  # review.py today's seed
+    core = learning_order(notes)
+    picks = pick(notes, entries, day, DEFAULT_PICKS, random.Random(day.toordinal()), core)  # as review.py today
     user = state["leetcode"].get("user")
     lines = ["# Today", "",
              f"Practice for **{day:%A %d %B %Y}**: the problems `python tools/review.py today` gives for this day. "
@@ -73,6 +74,11 @@ def render(notes, state, day):
     end = (day + timedelta(days=WEEK)).isoformat()
     upcoming = sum(1 for e in entries.values() if day.isoformat() < e["due"] <= end)
     reviews = sum(len(e["history"]) for e in entries.values())
+    if core:
+        logs = [entries.get(str(n.number), {}).get("history", []) for n in core]
+        done = sum(any(review["grade"] != "fail" for review in log) for log in logs)
+        lines += ["", f"**{CORE_SHEET}:** {done} of {len(core)} solved with a logged review. New problems come from it "
+                  "first, topic by topic and easiest first."]
     lines += ["", f"**Next {WEEK} days:** {plural(upcoming, 'review')} due. **Logged so far:** "
               f"{plural(reviews, 'review')} of {plural(len(entries), 'note')}."]
     return "\n".join(lines) + "\n"

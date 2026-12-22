@@ -11,7 +11,11 @@
 
   var ANSWER_SECTIONS = ["Recognition Signal", "Approach Ladder", "Why It Works", "Dry Run", "Bugs to Watch",
     "Follow-ups & Variations", "Solutions", "Code, line by line", "Approach", "Solution",
-    "Dialect Differences", "Traps"];
+    "Dialect Differences", "Traps",
+    /* extra sections of the older notes */
+    "Common Misconceptions", "Key Takeaways", "Interview Tips", "Complexity", "Edge Cases", "Example Walkthrough",
+    "Alternative Data Structures", "Further Notes", "Notes on the First Draft", "More Related Problems"];
+  var ANSWER_STARTS = ["Code Snippet", "Test Trace Example", "Decision Guide", "5 Whys", "Alternative: "];
   var PRACTICE_KEY = "nb-practice";
 
   function headingText(h) {
@@ -50,7 +54,8 @@
     if (!meta || meta.querySelector(".nb-practice-toggle")) return;
     content.querySelectorAll("h2").forEach(function (h2) {
       var name = headingText(h2);
-      var hide = ANSWER_SECTIONS.indexOf(name) !== -1 || name.indexOf("Code Snippet") === 0;
+      var hide = ANSWER_SECTIONS.indexOf(name) !== -1 ||
+        ANSWER_STARTS.some(function (start) { return name.indexOf(start) === 0; });
       if (!hide) return;
       var parts = sectionOf(h2);
       parts.forEach(function (part) {

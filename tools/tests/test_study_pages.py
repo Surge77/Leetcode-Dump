@@ -10,6 +10,7 @@ sys.path[:0] = [str(REPO / "tools"), str(REPO / "tools" / "site")]
 
 import build_site  # noqa: E402
 import study_pages as sp  # noqa: E402
+from notebook import model  # noqa: E402
 
 NOTE = """# 1. X
 
@@ -109,6 +110,21 @@ class PageExtrasTest(unittest.TestCase):
         self.assertTrue((REPO / "tools" / "site" / "assets" / "javascripts" / "visuals.js").is_file())
         for feature in ("navigation.footer", "navigation.instant", "content.tooltips", "content.code.annotate"):
             self.assertIn(feature, config["theme"]["features"])
+
+    def test_practice_mode_hides_every_section_that_gives_the_answer(self):
+        """study.js hides sections by name, so each heading of a LeetCode note must be hidden or listed here as safe."""
+        safe = {"Problem Statement", "Clarifying Questions", "Say It Out Loud", "Test Cases", "Related", "My Attempts",
+                "Real-World Application Scenarios"}
+        script = (REPO / "tools/site/assets/javascripts/study.js").read_text(encoding="utf-8")
+        lists = re.findall(r"var ANSWER_(?:SECTIONS|STARTS) = \[(.*?)\];", script, re.S)
+        sections, starts = (re.findall(r'"([^"]+)"', names) for names in lists)
+        shown = {}
+        for note in model.load_notes()[0]:
+            text = re.sub(r"^```.*?^```$", "", note.path.read_text(encoding="utf-8"), flags=re.S | re.M)
+            for heading in re.findall(r"^## (.+)$", text, re.M):
+                if heading not in safe and heading not in sections and not heading.startswith(tuple(starts)):
+                    shown.setdefault(heading, note.path.name)
+        self.assertEqual(shown, {})
 
 
 if __name__ == "__main__":

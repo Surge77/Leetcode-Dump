@@ -50,6 +50,7 @@ import tree_page
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "site_src"
 ASSETS = Path(__file__).resolve().parent / "assets"
+IMAGES = Path("tools/site/assets/images")
 GITHUB = "https://github.com/Surge77/Leetcode-Dump"
 SKIP_TOP = {"tools", "LeetcodeTemplates", ".github", ".githooks", ".git", ".idea", ".claude", ".vscode", "practice", "exports", "site",
             "site_src"}
@@ -70,7 +71,7 @@ def staged_name(rel):
 
 
 def rewrite_links(text, rel, staged, repo=REPO):
-    """Keep links between staged pages relative; send everything else to GitHub."""
+    """Keep links between staged pages and to the site's own images relative; send everything else to GitHub."""
     def repl(m):
         target = m.group(2)
         if not target:
@@ -87,6 +88,9 @@ def rewrite_links(text, rel, staged, repo=REPO):
             if in_repo == Path("README.md"):
                 new = Path(*[".."] * len(rel.parent.parts), "index.md").as_posix() if rel.parent.parts else "index.md"
             return f"{m.group(1)}{new}{anchor}{m.group(4)}"
+        if in_repo.is_relative_to(IMAGES):  # stage() copies assets/ to the site's root
+            image = Path(*[".."] * len(rel.parent.parts), in_repo.relative_to(IMAGES.parent)).as_posix()
+            return f"{m.group(1)}{image}{m.group(4)}"
         kind = "tree" if resolved.is_dir() else "blob"
         return f"{m.group(1)}{GITHUB}/{kind}/master/{in_repo.as_posix()}{m.group(3) or ''}{m.group(4)}"
 

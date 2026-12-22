@@ -5,6 +5,7 @@
 .githooks/* text eol=lf
 
 *.png binary
+*.gif binary
 *.jpg binary
 *.ico binary
 

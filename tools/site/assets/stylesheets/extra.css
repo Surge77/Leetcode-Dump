@@ -15,6 +15,11 @@
   margin: 0.2rem 0 1.4rem;
 }
 
+/* On a phone the switches that study.js and visuals.js add take a second row: keep its place. */
+@media (max-width: 30em) {
+  .md-typeset .nb-meta > p { min-height: 2.7rem; }
+}
+
 .md-typeset .nb-chip {
   display: inline-block;
   padding: 0.05rem 0.6rem;

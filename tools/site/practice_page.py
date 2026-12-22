@@ -15,6 +15,7 @@ DATA = "practice.json"
 TOOLS = Path(__file__).resolve().parents[1]
 
 TEXT = """---
+description: "Train spotting which algorithm a problem needs: hidden titles, a flowchart, a constraints calculator."
 search:
   exclude: true
 ---

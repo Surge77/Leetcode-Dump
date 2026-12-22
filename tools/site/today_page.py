@@ -58,7 +58,8 @@ def render(notes, state, day):
     core = learning_order(notes)
     picks = pick(notes, entries, day, DEFAULT_PICKS, random.Random(day.toordinal()), core)  # as review.py today
     user = state["leetcode"].get("user")
-    lines = ["# Today", "",
+    lines = ["---", 'description: "The LeetCode problems to practise today, picked by a spaced-repetition drill."', "---", "",
+             "# Today", "",
              f"Practice for **{day:%A %d %B %Y}**: the problems `python tools/review.py today` gives for this day. "
              "Solve each one on LeetCode without opening its note."]
     if user:

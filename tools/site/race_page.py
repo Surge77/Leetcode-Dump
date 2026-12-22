@@ -15,13 +15,15 @@ from page_transforms import section_spans
 from race_run import per_doubling
 
 # Built-ins that loop over their argument in C: one step in the count, however long the argument. max() and
-# min() loop only when given one iterable (max(best, x) does not); a generator argument runs as counted steps.
+# min() loop only when given one iterable (max(best, x) does not); a generator argument runs as counted steps, but
+# sorted() still sorts what it yields in C.
 LOOPING_CALLS = {"max", "min", "sum", "sorted", "any", "all", "list", "set", "tuple", "dict", "Counter", "join",
                  "count", "index"}
 W, H = 560, 230
 LEFT, RIGHT, TOP, BOTTOM = 58, 118, 14, 34
 GROWTH_NAMES = ((0.8, 1.25, "like n"), (1.7, 2.3, "like n²"), (2.6, 3.4, "like n³"))
 SAME_SLOPE = 0.3  # exponents this close count as growing at the same rate
+SLOWER = 1.1  # the optimized solution counts as slower past this ratio, not within timing noise
 
 
 def hidden_loops(code):
@@ -31,21 +33,24 @@ def hidden_loops(code):
         if isinstance(node, ast.Call):
             name = node.func.id if isinstance(node.func, ast.Name) else (
                 node.func.attr if isinstance(node.func, ast.Attribute) else "")
-            if (name in LOOPING_CALLS and len(node.args) >= 1 and not isinstance(node.args[0], ast.GeneratorExp)
+            generator = bool(node.args) and isinstance(node.args[0], ast.GeneratorExp) and name != "sorted"
+            if (name in LOOPING_CALLS and len(node.args) >= 1 and not generator
                     and not (name in ("max", "min") and len(node.args) > 1)):
+                found.add(name)
+            elif name == "sort" and isinstance(node.func, ast.Attribute):
                 found.add(name)
         elif isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Slice):
             found.add("slice")
     return sorted(found)
 
 
-def stated(text):
-    """(brute time, optimal time) from the Approach Ladder table, or None when it has no such rows."""
+def stated(text, column=2):
+    """(brute, optimal) from the Approach Ladder table's time column (3: space), or None without such rows."""
     rows = {}
     for line in text.split("\n"):
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) >= 3 and cells[0] in ("Brute force", "Optimal"):
-            rows.setdefault(cells[0], cells[2].replace("`", ""))
+        if len(cells) > column and cells[0] in ("Brute force", "Optimal"):
+            rows.setdefault(cells[0], cells[column].replace("`", ""))
     return (rows["Brute force"], rows["Optimal"]) if len(rows) == 2 else None
 
 
@@ -82,6 +87,25 @@ def same_bars(same):
         out.append('<p class="nb-race__note">On an input this small, brute force takes no more steps; '
                    'the difference shows as n grows.</p>')
     return out
+
+
+def slower_why(points, text, brute_names):
+    """A sentence for a chart where the optimized solution is still the slower one at the largest size both ran;
+    "" when it is not."""
+    both = [p for p in points if p[3] and p[4]]
+    if not both or both[-1][4] <= SLOWER * both[-1][3]:
+        return ""
+    n, time, space = both[-1][0], stated(text), stated(text, 3)
+    start = f"At n = {n} the brute force is still the faster one here: "
+    if time and space and time[0] == time[1]:
+        return start + f"both take {time[0]} time, and what the optimized solution saves is memory " \
+                       f"({space[1]} instead of {space[0]})."
+    built_in = [name for name in brute_names if name != "slice"] or brute_names
+    if built_in:
+        runs = "runs" if len(built_in) == 1 and built_in[0] != "slice" else "run"
+        return start + f"its {listing(built_in)} {runs} in C, while the optimized solution loops in Python, so a " \
+                       "better complexity does not show as a faster time at this size."
+    return start + "the complexities describe the worst case as n grows, and these inputs need not reach it."
 
 
 def chart(points):
@@ -154,6 +178,8 @@ def widget(race, text="", codes=("", "")):
             if b and o and abs(math.log2(b) - math.log2(o)) <= SAME_SLOPE and said[0] != said[1]:
                 caption += (" Both grow at about the same rate here: these inputs do not reach the brute force's"
                             " worst case.")
+        why = slower_why(points, text, hidden_loops(codes[0]) if codes[0] else [])
+        caption += f" {why}" if why else ""
         caption += (" Inputs are random, shaped like the example" if race.get("mode") == "shaped"
                     else " Inputs repeat the example") + ", timed on the machine that built this site."
         out += ['<figure class="nb-race__chart">', *chart(points),

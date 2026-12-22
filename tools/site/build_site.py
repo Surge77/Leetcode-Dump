@@ -21,6 +21,8 @@ What staging changes, so the same Markdown reads well on GitHub and on the site:
   recorded by tree_run.py).
 * Notes listed in tools/bug_replay.json get a bug replay at the end of Bugs to Watch: the correct code next to a
   copy with one bug, stepped together to where they split (bug_page.py, bug_run.py).
+* Every page gets a description for search engines and link previews, and its solutions, tables and personal
+  sections stay out of the site's search index (page_meta.py); tools/site/theme/ holds the template overrides.
 * Notes whose brute force and optimized solutions both run on that input get "Brute force vs optimized" at the
   end of their Approach Ladder: steps on the input, and time as n doubles (race_page.py, race_run.py,
   race_pool.py).
@@ -34,6 +36,7 @@ from urllib.parse import unquote
 
 import bug_page
 import nav
+import page_meta
 import page_transforms
 import practice_page
 import race_page
@@ -137,6 +140,7 @@ def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=
     if recheck:
         text = text.replace("**Status:** Solved\n", "**Status:** Re-check\n", 1)
     codes = race_page.solution_codes(text)  # before the solutions become tabs
+    about = page_meta.describe(text)
     text = rewrite_links(text, rel, staged, repo)
     if sql_page.is_sql_note(rel):
         text = page_transforms.transform(sql_page.transform(add_difficulty_tag(text, ["sql"])))
@@ -149,7 +153,8 @@ def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=
         text = study_pages.dashboard(text, list(cards))
     if not (rel.parent == Path(".") and rel.name in GENERATED_PAGES):
         text = study_pages.edit_link(text, rel)
-    return study_pages.glossary(text)
+    text = page_meta.trim_search(text, tables=rel.name in GENERATED_PAGES | {"README.md"})
+    return page_meta.add_front_matter(study_pages.glossary(text), description=about)
 
 
 def stage(repo=REPO, out=OUT):

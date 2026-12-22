@@ -14,7 +14,9 @@
   times (a search that finds its answer at once on every input shows nothing); shaped inputs are tried first,
   then tiled ones. A chart where the optimized solution's time grows faster than the brute force's (by more
   than SLOPE_SLACK in the exponent) is dropped: random inputs let that brute force stop early, or blew up the
-  numbers, and the picture would teach the opposite of the truth.
+  numbers, and the picture would teach the opposite of the truth. A bigger input that takes a solution fewer
+  steps than the size before let it stop early (the target sat near the front): other random inputs of that size
+  are tried, and a chart where a line still drops by more than DIP is not shown.
 race_pool.py runs every note in worker processes.
 """
 import copy
@@ -45,6 +47,8 @@ BLOWUP = 12  # more than n^3 growth per doubling (8x) plus noise
 MIN_POINTS = 3
 MIN_GROWTH = 4
 SLOPE_SLACK = 0.3
+TRIES = 6  # random inputs tried per size before an early stop is accepted
+DIP = 0.5  # a size this much faster than the one before measured luck, not growth
 
 
 class TooLong(Exception):
@@ -156,6 +160,21 @@ class Note:
         return best
 
 
+def early_stop(got, last):
+    """Whether a solution took fewer steps than on the size before."""
+    return any(got[w][0] < last[w] for w in got if w in last)
+
+
+def measure(note, args, live):
+    """{which: (steps, answer, too slow to grow further)} of one traced run of each live solution on `args`."""
+    out = {}
+    for which in ("brute", "optimized"):
+        if live[which]:
+            lines, answer, seconds = note.run(which, args)
+            out[which] = (lines, answer, lines is None or seconds > MAX_SECONDS)
+    return out
+
+
 def growth(note, mode, seed):
     """Yield the points so far, [[n, brute steps, optimized steps, brute seconds, optimized seconds]], as each
     size is measured (None where a solution has stopped growing)."""
@@ -164,12 +183,20 @@ def growth(note, mode, seed):
         args = race_inputs.scaled(note.args, n, rng, mode)
         if args is None or not any(live.values()):
             return
+        runs = measure(note, args, live)
+        for _ in range(TRIES - 1 if mode == "shaped" else 0):  # a tiled input is the same every time
+            if any(r[2] for r in runs.values()) or not early_stop(runs, last):
+                break
+            other = race_inputs.scaled(note.args, n, rng, mode)
+            tried = measure(note, other, live)
+            if any(r[2] for r in tried.values()):
+                break
+            if min(tried[w][0] / max(1, last.get(w, 1)) for w in tried) > \
+                    min(runs[w][0] / max(1, last.get(w, 1)) for w in runs):
+                args, runs = other, tried
         got = {}
-        for which in ("brute", "optimized"):
-            if not live[which]:
-                continue
-            lines, out, seconds = note.run(which, args)
-            if lines is None or seconds > MAX_SECONDS or (which in last and lines > max(2000, BLOWUP * last[which])):
+        for which, (lines, out, slow) in runs.items():
+            if slow or (which in last and lines > max(2000, BLOWUP * last[which])):
                 live[which] = False
             if lines is not None:
                 got[which] = (lines, out, note.timed(which, args))
@@ -200,8 +227,17 @@ def per_doubling(points, k):
     return (run[-1][1] / run[0][1]) ** (1 / math.log2(run[-1][0] / run[0][0]))
 
 
+def smooth(points):
+    """Whether neither line drops by more than DIP from one size to the next."""
+    return all(after[k] >= DIP * before[k] for before, after in zip(points, points[1:]) for k in (3, 4)
+               if before[k] is not None and after[k] is not None)
+
+
 def consistent(points):
-    """Whether the brute force's time grows at least about as fast as the optimized solution's."""
+    """Whether the chart tells the truth: smooth, and the brute force's time grows at least about as fast as the
+    optimized solution's."""
+    if not smooth(points):
+        return False
     b, o = per_doubling(points, 3), per_doubling(points, 4)
     return not (b and o) or math.log2(o) <= math.log2(b) + SLOPE_SLACK
 

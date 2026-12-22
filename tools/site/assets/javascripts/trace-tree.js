@@ -93,7 +93,7 @@
     scroll.appendChild(pic.root);
     var bar = el("div", "nb-trace__bar");
     var restart = button("Restart (Home)", "⏮ Restart"), back = button("Back (Left arrow)", "◀ Back");
-    var play = button("Play (Space)", "▶ Play"), fwd = button("Forward (Right arrow)", "Next ▶");
+    var play = button("Play (Space)", "▶ Play"), fwd = button("Next (Right arrow)", "Next ▶");
     play.classList.add("nb-tb--main");
     var scrub = el("input", "nb-trace__scrub"), label = el("span", "nb-trace__label");
     scrub.type = "range";

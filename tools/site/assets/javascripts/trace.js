@@ -89,7 +89,7 @@
 
     var bar = D.el("div", "nb-trace__bar");
     var restart = button("Restart (Home)", "⏮ Restart"), back = button("Back (Left arrow)", "◀ Back");
-    var play = button("Play (Space)", "▶ Play"), fwd = button("Forward (Right arrow)", "Next ▶");
+    var play = button("Play (Space)", "▶ Play"), fwd = button("Next (Right arrow)", "Next ▶");
     play.classList.add("nb-tb--main");
     var say = D.el("p", "nb-trace__say");
     say.setAttribute("aria-live", "polite");
@@ -99,7 +99,7 @@
     scrub.max = String(all.length - 1);
     scrub.setAttribute("aria-label", "Step");
     var label = D.el("span", "nb-trace__label");
-    var speed = button("Speed", "1×");
+    var speed = button("Speed: 1×", "1×");
     [restart, back, play, fwd, scrub, label, speed].forEach(function (n) { bar.appendChild(n); });
     head.appendChild(wide);
     var help = H ? H.create(data, D.el) : null;
@@ -187,6 +187,8 @@
     speed.addEventListener("click", function () {
       rate = SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length];
       speed.textContent = rate + "×";
+      speed.title = "Speed: " + rate + "×";
+      speed.setAttribute("aria-label", speed.title);
       if (timer) { stop(); start(); }
     });
     box.addEventListener("keydown", function (event) {

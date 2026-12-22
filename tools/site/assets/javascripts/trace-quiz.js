@@ -94,7 +94,7 @@
     function intro() {
       panel.textContent = "";
       panel.appendChild(api.el("p", "nb-quiz__ask", "The player stops " + questions.length + " times to ask what happens next."));
-      panel.appendChild(api.el("p", "nb-quiz__why", "Press Play (Space) or Forward (Right arrow) to start; answer with a click or 1-4."));
+      panel.appendChild(api.el("p", "nb-quiz__why", "Press Play (Space) or Next (Right arrow) to start; answer with a click or 1-4."));
     }
 
     /* The score, under the last verdict when `keep` is true. */

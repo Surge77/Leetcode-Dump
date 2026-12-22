@@ -96,7 +96,7 @@ the database can leave a stale value forever, while a delete at worst causes one
 import threading
 import time
 
-loads, results = [], []
+cache, loads, results = {}, [], []
 in_flight, lock = {}, threading.Lock()
 
 
@@ -108,18 +108,23 @@ def slow_load(key):
 
 def get_coalesced(key):
     with lock:
+        if key in cache:                                 # hit: an earlier request already loaded it
+            results.append(cache[key])
+            return
         event = in_flight.get(key)
         leader = event is None
         if leader:
             event = in_flight[key] = threading.Event()
     if leader:                                           # one request loads; the rest wait for it
-        in_flight[key + ":value"] = slow_load(key)
-        event.set()
+        value = slow_load(key)
         with lock:
+            cache[key] = value                           # fill the cache before anyone is woken
             del in_flight[key]
+        event.set()
     else:
         event.wait()
-    results.append(in_flight.get(key + ":value"))
+    with lock:
+        results.append(cache[key])
 
 
 threads = [threading.Thread(target=get_coalesced, args=("home-feed",)) for _ in range(20)]

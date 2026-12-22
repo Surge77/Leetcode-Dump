@@ -95,9 +95,9 @@ python tools/review.py                # today's problems
 
 ## Practice workflow
 
-`tools/review.py` picks three problems a day: due reviews first, then new problems, with one slot always kept for a
-new one. New problems come from the NeetCode 150, topic by topic and easiest first, then from the rest of the
-repository. It shows only the title, difficulty and link, because recognising the pattern is part of the exercise. The site's
+`tools/review.py` picks three problems a day: due reviews first, then new problems. One slot is kept for a new
+problem until every NeetCode 150 problem has been started. New problems come from the NeetCode 150, topic by topic
+and easiest first, then from the rest of the repository. It shows only the title, difficulty and link, because recognising the pattern is part of the exercise. The site's
 [Today page](https://surge77.github.io/Leetcode-Dump/today/) shows the same list.
 
 1. Solve each problem on LeetCode without opening the note. Every night at midnight (India time) the

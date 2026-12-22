@@ -72,6 +72,11 @@ def logged_on(entry, day):
     return bool(entry) and any(h["date"] == day.isoformat() for h in entry["history"])
 
 
+def mastered(entry):
+    """Whether the logged reviews leave the note Solved. A fail resets the streak, so an old pass does not count."""
+    return bool(entry) and entry["streak"] >= MASTERED_STREAK
+
+
 def new_status_after(grade, streak):
     """Solved after MASTERED_STREAK non-fail reviews in a row, Needs review after any fail, else None."""
     if normalize_grade(grade) == "fail":

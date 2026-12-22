@@ -102,6 +102,7 @@ def add_difficulty_tag(text, extra=()):
                            text, count=1)
 
 
+SOLVED_RE = re.compile(r"^(\*\*Status:\*\* +)Solved(?=[ \t]*$)", re.M)  # model.parse() also allows spaces around it
 GENERATED_PAGES = {"INDEX.md", "SHEETS.md", "TAGS.md", "COMPANIES.md"}
 
 
@@ -135,7 +136,7 @@ def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=
     vs optimized measurements, `calls` its call tree and `bugs` its bug replays, if it has them. `recheck` shows a
     note's "Solved" as "Re-check" (recheck_pages)."""
     if recheck:
-        text = text.replace("**Status:** Solved\n", "**Status:** Re-check\n", 1)
+        text = SOLVED_RE.sub(r"\1Re-check", text, count=1)
     codes = race_page.solution_codes(text)  # before the solutions become tabs
     text = rewrite_links(text, rel, staged, repo)
     if sql_page.is_sql_note(rel):

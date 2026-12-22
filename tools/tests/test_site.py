@@ -44,6 +44,14 @@ class StageTest(unittest.TestCase):
         text = "---\ndifficulty: Hard\ntags: [dp-1d, trie]\n---\n\n# 1. X\n"
         self.assertTrue(build_site.add_difficulty_tag(text).startswith("---\ndifficulty: Hard\ntags: [dp-1d, trie, hard]\n"))
 
+    def test_an_unconfirmed_solved_note_shows_re_check(self):
+        for line in ("**Status:** Solved", "**Status:**  Solved ", "**Status:** Solved\t"):
+            text = f"---\ndifficulty: Easy\ntags: [dp-1d]\n---\n\n# 1. T\n\n{line}\n\n## Problem Statement\n\nx\n"
+            page = build_site.render(text, Path("DP/1.T.md"), set(), recheck=True)
+            self.assertIn("Re-check", page, repr(line))
+            self.assertNotIn("Solved", page, repr(line))
+            self.assertNotIn("Re-check", build_site.render(text, Path("DP/1.T.md"), set()))
+
     def test_stage_skips_tooling_and_renames_the_readme(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo, out = Path(tmp) / "repo", Path(tmp) / "out"

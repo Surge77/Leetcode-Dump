@@ -18,7 +18,7 @@ if str(TOOLS) not in sys.path:
 
 from drill.leetcode import practice_today  # noqa: E402
 from drill.picks import CORE_SHEET, DEFAULT_PICKS, learning_order, pick  # noqa: E402
-from drill.schedule import logged_on  # noqa: E402
+from drill.schedule import logged_on, mastered  # noqa: E402
 from drill.state import STATE_FILE, load_state  # noqa: E402
 from notebook.render import plural  # noqa: E402
 
@@ -75,8 +75,7 @@ def render(notes, state, day):
     upcoming = sum(1 for e in entries.values() if day.isoformat() < e["due"] <= end)
     reviews = sum(len(e["history"]) for e in entries.values())
     if core:
-        logs = [entries.get(str(n.number), {}).get("history", []) for n in core]
-        done = sum(any(review["grade"] != "fail" for review in log) for log in logs)
+        done = sum(mastered(entries.get(str(n.number))) for n in core)
         lines += ["", f"**{CORE_SHEET}:** {done} of {len(core)} solved with a logged review. New problems come from it "
                   "first, topic by topic and easiest first."]
     lines += ["", f"**Next {WEEK} days:** {plural(upcoming, 'review')} due. **Logged so far:** "

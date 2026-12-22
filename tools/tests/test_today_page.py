@@ -46,6 +46,19 @@ class TodayPageTest(unittest.TestCase):
         self.assertNotIn("DP", page, "the folder names the pattern")
         self.assertIn("**NeetCode 150:** 0 of 2 solved with a logged review.", page)
 
+    def test_core_progress_counts_what_the_reviews_leave_solved(self):
+        def after(*grades):
+            entry = None
+            for k, grade in enumerate(grades):
+                entry = sched.schedule(entry, grade, date(2026, 12, 1 + k))
+            return entry
+
+        state = st.empty()
+        state["notes"] = {"1": after("ok"), "2": after("ok", "ok"), "3": after("ok", "ok", "fail"),
+                          "4": sched.schedule(None, "ok", D1, solved_before=True)}
+        with mock.patch.object(today_page, "learning_order", return_value=self.notes[:5]):
+            self.assertIn("**NeetCode 150:** 2 of 5 solved", today_page.render(self.notes, state, D1))
+
     def test_premium_problems_say_how_to_log_them(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "253.Meeting_Rooms_II.md"

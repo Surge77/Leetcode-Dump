@@ -21,13 +21,6 @@ Item `i` weighs `wt[i]` and is worth `val[i]`; the bag holds at most `capacity` 
 > [!TIP]
 > "Knapsack, but items can be split" → value per unit of weight is all that matters: sort by it, take the best first, and split only the last item.
 
-## Clarifying Questions
-
-* Capacity larger than the total weight? → Take everything; the answer is `sum(val)`.
-* Can an item be taken more than once? → No, at most once (as a whole or a fraction).
-* Zero weights? → Not in the constraints (`wt ≥ 1`), so dividing by weight is safe.
-* How is the answer printed? → GFG formats it with six decimals; the code returns `round(total, 6)`.
-
 ## Approach Ladder
 
 | Step | Idea | Time | Space |
@@ -38,49 +31,6 @@ Item `i` weighs `wt[i]` and is worth `val[i]`; the bag holds at most `capacity` 
 ## Why It Works
 
 Per unit of weight, item `i` is worth `val[i] / wt[i]`. If the bag holds some weight of a lower-ratio item while a higher-ratio item is not fully in, swapping that weight over never loses value. So an optimal bag fills items in ratio order, whole except possibly the last one it reaches; and once the bag is full, nothing more can be added.
-
-## Dry Run
-
-`val = [60, 100, 120]`, `wt = [10, 20, 30]`, `capacity = 50`; ratios `6, 5, 4`:
-
-| item (w, v) | ratio | room before | take | value added | total |
-|---|---|---|---|---|---|
-| (10, 60) | 6 | 50 | 10 (whole) | 60 | 60 |
-| (20, 100) | 5 | 40 | 20 (whole) | 100 | 160 |
-| (30, 120) | 4 | 20 | 20 of 30 | 80 | 240 |
-
-## Test Cases
-
-* Example: `val = [60, 100, 120]`, `wt = [10, 20, 30]`, `capacity = 50` → `240.0`
-* One item, partly: `val = [500]`, `wt = [30]`, `capacity = 10` → `166.666667`
-* Capacity above the total weight: `val = [10, 20]`, `wt = [1, 2]`, `capacity = 100` → `30.0`
-* Ratio, not value, decides: `val = [15, 2]`, `wt = [10, 1]`, `capacity = 1` → `2.0`
-* Exact fit: `val = [5, 7]`, `wt = [2, 3]`, `capacity = 5` → `12.0`
-* One whole item, then half of another: `val = [4, 9]`, `wt = [4, 3]`, `capacity = 5` → `11.0`
-* Equal ratios: `val = [2, 4, 6]`, `wt = [1, 2, 3]`, `capacity = 4` → `8.0`
-
-## Bugs to Watch
-
-> [!WARNING]
-> * Sort by `val / wt`. Sorting by value (or weight) alone fails on the fourth test: the heavy item has the higher value but the lower ratio.
-> * Use true division: `val[i] * take // wt[i]` truncates the fraction.
-> * Stop when the room reaches `0`; and take `min(wt[i], room)` so a capacity above the total weight does not overshoot.
-> * GFG's second example prints `166.670000` for `500 · 10 / 30`, which is two-decimal rounding, although the statement says six places. The note follows the statement (`166.666667`). If the judge rejects that case, switch to `round(total, 2)`.
-> * Float ratios are safe here: two different ratios `a / b` and `c / d` with weights up to `10^4` differ by at least `10^-8`, far above float error.
-
-## Follow-ups & Variations
-
-* No splitting allowed? → That is 0/1 knapsack, and the greedy fails: [DP 19. 0/1 Knapsack](../DP_Classics/DP19.Zero_One_Knapsack.md).
-* Which fractions? → Record `take / wt[i]` for each item as you go.
-* Only the best item set, `n` huge? → A weighted-median selection (quickselect on the ratio) does it in `O(n)`.
-* Equal ratios? → Any order gives the same value.
-
-## Related
-
-* [DP 19. 0/1 Knapsack](../DP_Classics/DP19.Zero_One_Knapsack.md): the version without fractions, where greedy by ratio fails
-* [GFG 8. Job Sequencing Problem](GFG08.Job_Sequencing_Problem.md): greedy by a sorted key, with a slot structure
-* [1011. Capacity To Ship Packages Within D Days](../Binary_Search/1011.Capacity_To_Ship_Packages_Within_D_Days.md): another "fill capacity" problem, solved by binary search on the answer
-* [452. Minimum Number of Arrows to Burst Balloons](../Intervals/452.Minimum_Number_of_Arrows_to_Burst_Balloons.md): a greedy whose correctness is also an exchange argument
 
 ## Code Snippet (Brute Force)
 
@@ -146,3 +96,53 @@ No pattern template fits this solution, so every key line is explained.
 | `if weight > capacity:` | Whole items that do not fit cannot be the base of a bag. Only subsets that fit are tried. |
 | `for j in range(n):` | An optimal bag splits at most one item, so try each item outside the subset as the split one. |
 | `part = min(Fraction(1), Fraction(capacity - weight, wt[j]))` | The share of item `j` that fits in the leftover room, at most 1 (the whole item). `Fraction` keeps the comparison exact, with no float error. |
+
+## Dry Run
+
+`val = [60, 100, 120]`, `wt = [10, 20, 30]`, `capacity = 50`; ratios `6, 5, 4`:
+
+| item (w, v) | ratio | room before | take | value added | total |
+|---|---|---|---|---|---|
+| (10, 60) | 6 | 50 | 10 (whole) | 60 | 60 |
+| (20, 100) | 5 | 40 | 20 (whole) | 100 | 160 |
+| (30, 120) | 4 | 20 | 20 of 30 | 80 | 240 |
+
+## Bugs to Watch
+
+> [!WARNING]
+> * Sort by `val / wt`. Sorting by value (or weight) alone fails on the fourth test: the heavy item has the higher value but the lower ratio.
+> * Use true division: `val[i] * take // wt[i]` truncates the fraction.
+> * Stop when the room reaches `0`; and take `min(wt[i], room)` so a capacity above the total weight does not overshoot.
+> * GFG's second example prints `166.670000` for `500 · 10 / 30`, which is two-decimal rounding, although the statement says six places. The note follows the statement (`166.666667`). If the judge rejects that case, switch to `round(total, 2)`.
+> * Float ratios are safe here: two different ratios `a / b` and `c / d` with weights up to `10^4` differ by at least `10^-8`, far above float error.
+
+## Test Cases
+
+* Example: `val = [60, 100, 120]`, `wt = [10, 20, 30]`, `capacity = 50` → `240.0`
+* One item, partly: `val = [500]`, `wt = [30]`, `capacity = 10` → `166.666667`
+* Capacity above the total weight: `val = [10, 20]`, `wt = [1, 2]`, `capacity = 100` → `30.0`
+* Ratio, not value, decides: `val = [15, 2]`, `wt = [10, 1]`, `capacity = 1` → `2.0`
+* Exact fit: `val = [5, 7]`, `wt = [2, 3]`, `capacity = 5` → `12.0`
+* One whole item, then half of another: `val = [4, 9]`, `wt = [4, 3]`, `capacity = 5` → `11.0`
+* Equal ratios: `val = [2, 4, 6]`, `wt = [1, 2, 3]`, `capacity = 4` → `8.0`
+
+## Clarifying Questions
+
+* Capacity larger than the total weight? → Take everything; the answer is `sum(val)`.
+* Can an item be taken more than once? → No, at most once (as a whole or a fraction).
+* Zero weights? → Not in the constraints (`wt ≥ 1`), so dividing by weight is safe.
+* How is the answer printed? → GFG formats it with six decimals; the code returns `round(total, 6)`.
+
+## Follow-ups & Variations
+
+* No splitting allowed? → That is 0/1 knapsack, and the greedy fails: [DP 19. 0/1 Knapsack](../DP_Classics/DP19.Zero_One_Knapsack.md).
+* Which fractions? → Record `take / wt[i]` for each item as you go.
+* Only the best item set, `n` huge? → A weighted-median selection (quickselect on the ratio) does it in `O(n)`.
+* Equal ratios? → Any order gives the same value.
+
+## Related
+
+* [DP 19. 0/1 Knapsack](../DP_Classics/DP19.Zero_One_Knapsack.md): the version without fractions, where greedy by ratio fails
+* [GFG 8. Job Sequencing Problem](GFG08.Job_Sequencing_Problem.md): greedy by a sorted key, with a slot structure
+* [1011. Capacity To Ship Packages Within D Days](../Binary_Search/1011.Capacity_To_Ship_Packages_Within_D_Days.md): another "fill capacity" problem, solved by binary search on the answer
+* [452. Minimum Number of Arrows to Burst Balloons](../Intervals/452.Minimum_Number_of_Arrows_to_Burst_Balloons.md): a greedy whose correctness is also an exchange argument

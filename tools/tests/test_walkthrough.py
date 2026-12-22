@@ -74,6 +74,11 @@ class PlacementTest(unittest.TestCase):
         self.assertTrue(twice.endswith(" |\n"), "one newline at the end of the file")
         self.assertEqual(wt.parse(twice, "Sliding_Window"), changed)
 
+    def test_added_before_the_dry_run(self):
+        out = wt.with_section(NOTE + "\n## Dry Run\n\ntrace\n", wt.render(ENTRY, "Sliding_Window"))
+        self.assertLess(out.index("## Code, line by line"), out.index("## Dry Run"))
+        self.assertTrue(out.endswith(" |\n\n## Dry Run\n\ntrace\n"))
+
 
 class ProblemsTest(unittest.TestCase):
     def problems(self, **changes):

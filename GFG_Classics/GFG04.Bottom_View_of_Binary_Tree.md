@@ -21,12 +21,6 @@ Look at a binary tree from below. Give each node a column: the root is column `0
 > [!TIP]
 > The mirror of the top view: "visible from below" → column labels plus BFS, where a later node in a column replaces an earlier one.
 
-## Clarifying Questions
-
-* Same column, same depth? → The later one in level order wins. GFG's statement says so explicitly.
-* Why BFS? → Level order visits deeper nodes later, so a plain overwrite leaves the deepest, and the rightmost among equals, with no depth comparison.
-* Output order? → Smallest column first; the columns are an unbroken range.
-
 ## Approach Ladder
 
 | Step | Idea | Time | Space |
@@ -40,53 +34,6 @@ Look at a binary tree from below. Give each node a column: the root is column `0
 ## Why It Works
 
 BFS visits nodes in non-decreasing depth, left to right within a level. The last node written to a column is therefore the deepest one, and among equally deep ones the rightmost. Each child sits one column away from its parent, so the columns form an unbroken range and no sort is needed.
-
-## Dry Run
-
-`root = [1, 2, 3, 4, 5, null, 6]` (BFS order):
-
-| node | column | `bottom` after the write |
-|---|---|---|
-| 1 | 0 | `{0: 1}` |
-| 2 | -1 | `{0: 1, -1: 2}` |
-| 3 | 1 | `{0: 1, -1: 2, 1: 3}` |
-| 4 | -2 | adds `-2: 4` |
-| 5 | 0 | `0: 5` replaces `1` |
-| 6 | 2 | adds `2: 6` |
-
-Columns `-2..2` give `[4, 2, 5, 3, 6]`.
-
-## Test Cases
-
-* Example: `root = [1, 2, 3, 4, 5, null, 6]` → `[4, 2, 5, 3, 6]`
-* Larger: `root = [20, 8, 22, 5, 3, 4, 25, null, null, 10, 14, null, null, 28, null]` → `[5, 10, 4, 28, 25]`
-* Single node: `root = [5]` → `[5]`
-* Same depth, same column: `root = [1, 2, 3, null, 4, 5]` → `[2, 5, 3]` (`4` and `5` share column `0` and depth `2`, so the later one, `5`, shows)
-* Left chain: `root = [1, 2, null, 3, null, 4]` → `[4, 3, 2, 1]`
-* Right chain: `root = [1, null, 2, null, 3]` → `[1, 2, 3]`
-* A deeper node hides the root's column: `root = [1, 2, 3, null, 4]` → `[2, 4, 3]`
-
-## Bugs to Watch
-
-> [!WARNING]
-> * Always overwrite (`bottom[col] = node.data`). The top view's `if col not in top` guard here would keep the shallowest.
-> * Equal depth needs the later node: with a DFS, replace on `depth >= best` (not `>`), because preorder meets the left one first.
-> * Use `deque.popleft()`; `list.pop(0)` makes a `10^5` node tree quadratic.
-> * The answer is read by column, `min..max`, not in the order the dict was filled.
-
-## Follow-ups & Variations
-
-* Top view? → Keep the first node instead of the last ([GFG 3](GFG03.Top_View_of_Binary_Tree.md)).
-* Left or right side view? → One node per depth ([199](../Trees/199.Binary_Tree_Right_Side_View.md)).
-* Every node by column? → [987](../Trees/987.Vertical_Order_Traversal_of_a_Binary_Tree.md).
-* Print the nodes of each column from top to bottom? → Keep a list per column in BFS order.
-
-## Related
-
-* [987. Vertical Order Traversal of a Binary Tree](../Trees/987.Vertical_Order_Traversal_of_a_Binary_Tree.md): the same column labels, every node kept
-* [199. Binary Tree Right Side View](../Trees/199.Binary_Tree_Right_Side_View.md): one node per depth instead of per column
-* [102. Binary Tree Level Order Traversal](../Trees/102.Binary_Tree_Level_Order_Traversal.md): the BFS skeleton
-* [GFG 3. Top View of Binary Tree](GFG03.Top_View_of_Binary_Tree.md): the mirror problem
 
 ## Code Snippet (Brute Force)
 
@@ -156,3 +103,56 @@ Builds on the [Trees & BST template](../Trees/README.md#template) (block C); onl
 | `seen.append((col, depth, node.data))` | Depth is recorded with the column, because DFS order is not depth order: a shallower node can be reached after a deeper one in the same column. |
 | `for col in sorted({c for c, _, _ in seen}):` | The distinct columns, sorted so the view comes out from left to right. |
 | `depth >= best[0]` | At least as deep replaces the current best, so on equal depth the later one wins. Preorder visits the right one later, which matches BFS. With `>` the leftmost of equals would stay. |
+
+## Dry Run
+
+`root = [1, 2, 3, 4, 5, null, 6]` (BFS order):
+
+| node | column | `bottom` after the write |
+|---|---|---|
+| 1 | 0 | `{0: 1}` |
+| 2 | -1 | `{0: 1, -1: 2}` |
+| 3 | 1 | `{0: 1, -1: 2, 1: 3}` |
+| 4 | -2 | adds `-2: 4` |
+| 5 | 0 | `0: 5` replaces `1` |
+| 6 | 2 | adds `2: 6` |
+
+Columns `-2..2` give `[4, 2, 5, 3, 6]`.
+
+## Bugs to Watch
+
+> [!WARNING]
+> * Always overwrite (`bottom[col] = node.data`). The top view's `if col not in top` guard here would keep the shallowest.
+> * Equal depth needs the later node: with a DFS, replace on `depth >= best` (not `>`), because preorder meets the left one first.
+> * Use `deque.popleft()`; `list.pop(0)` makes a `10^5` node tree quadratic.
+> * The answer is read by column, `min..max`, not in the order the dict was filled.
+
+## Test Cases
+
+* Example: `root = [1, 2, 3, 4, 5, null, 6]` → `[4, 2, 5, 3, 6]`
+* Larger: `root = [20, 8, 22, 5, 3, 4, 25, null, null, 10, 14, null, null, 28, null]` → `[5, 10, 4, 28, 25]`
+* Single node: `root = [5]` → `[5]`
+* Same depth, same column: `root = [1, 2, 3, null, 4, 5]` → `[2, 5, 3]` (`4` and `5` share column `0` and depth `2`, so the later one, `5`, shows)
+* Left chain: `root = [1, 2, null, 3, null, 4]` → `[4, 3, 2, 1]`
+* Right chain: `root = [1, null, 2, null, 3]` → `[1, 2, 3]`
+* A deeper node hides the root's column: `root = [1, 2, 3, null, 4]` → `[2, 4, 3]`
+
+## Clarifying Questions
+
+* Same column, same depth? → The later one in level order wins. GFG's statement says so explicitly.
+* Why BFS? → Level order visits deeper nodes later, so a plain overwrite leaves the deepest, and the rightmost among equals, with no depth comparison.
+* Output order? → Smallest column first; the columns are an unbroken range.
+
+## Follow-ups & Variations
+
+* Top view? → Keep the first node instead of the last ([GFG 3](GFG03.Top_View_of_Binary_Tree.md)).
+* Left or right side view? → One node per depth ([199](../Trees/199.Binary_Tree_Right_Side_View.md)).
+* Every node by column? → [987](../Trees/987.Vertical_Order_Traversal_of_a_Binary_Tree.md).
+* Print the nodes of each column from top to bottom? → Keep a list per column in BFS order.
+
+## Related
+
+* [987. Vertical Order Traversal of a Binary Tree](../Trees/987.Vertical_Order_Traversal_of_a_Binary_Tree.md): the same column labels, every node kept
+* [199. Binary Tree Right Side View](../Trees/199.Binary_Tree_Right_Side_View.md): one node per depth instead of per column
+* [102. Binary Tree Level Order Traversal](../Trees/102.Binary_Tree_Level_Order_Traversal.md): the BFS skeleton
+* [GFG 3. Top View of Binary Tree](GFG03.Top_View_of_Binary_Tree.md): the mirror problem

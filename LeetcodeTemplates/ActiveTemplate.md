@@ -23,10 +23,6 @@ A 2-4 sentence paraphrase. Never copy LeetCode's wording.
 > [!TIP]
 > One line: the clue in the statement → the pattern, phrased for spotting it in a NEW problem.
 
-## Clarifying Questions
-
-* What you would ask before coding → the answer from the constraints (duplicates? negatives? empty input? sorted?).
-
 ## Approach Ladder
 
 | Step | Idea | Time | Space |
@@ -39,29 +35,6 @@ A 2-4 sentence paraphrase. Never copy LeetCode's wording.
 
 The invariant or exchange argument that makes the optimal approach correct, in 1-3 sentences.
 
-## Dry Run
-
-A short trace of the optimal approach on one small example (a table works well).
-
-## Test Cases
-
-* `input` → `expected`: empty, single element, duplicates, maximum size, and the case that breaks the naive idea.
-  Write one backticked literal per argument (`name = value` is fine) and the answer after the arrow:
-  verify.py then checks the bullet against your solution (tools/verify/note_cases.py).
-
-## Bugs to Watch
-
-> [!WARNING]
-> * A pitfall tied to a specific line or boundary of the optimized code.
-
-## Follow-ups & Variations
-
-* A likely interviewer follow-up → the short answer.
-
-## Related
-
-* [N. Title](../Folder/N.Title.md): how it relates (problems with a note here are links; `build_index.py` keeps the paths right)
-
 ## Code Snippet (Brute Force)
 
 ```python
@@ -73,3 +46,30 @@ A short trace of the optimal approach on one small example (a table works well).
 ```python
 # must be the LAST python block: tools/verify loads it as the reference solution
 ```
+
+## Dry Run
+
+A short trace of the optimal approach on one small example (a table works well).
+
+## Bugs to Watch
+
+> [!WARNING]
+> * A pitfall tied to a specific line or boundary of the optimized code.
+
+## Test Cases
+
+* `input` → `expected`: empty, single element, duplicates, maximum size, and the case that breaks the naive idea.
+  Write one backticked literal per argument (`name = value` is fine) and the answer after the arrow:
+  verify.py then checks the bullet against your solution (tools/verify/note_cases.py).
+
+## Clarifying Questions
+
+* What you would ask before coding → the answer from the constraints (duplicates? negatives? empty input? sorted?).
+
+## Follow-ups & Variations
+
+* A likely interviewer follow-up → the short answer.
+
+## Related
+
+* [N. Title](../Folder/N.Title.md): how it relates (problems with a note here are links; `build_index.py` keeps the paths right)

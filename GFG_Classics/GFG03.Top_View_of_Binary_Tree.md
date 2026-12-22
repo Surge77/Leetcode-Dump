@@ -21,12 +21,6 @@ Look at a binary tree from above. Give each node a column: the root is column `0
 > [!TIP]
 > "What is visible from above, below or the side of a tree" → give every node a column and run BFS, because BFS meets nodes from the top down.
 
-## Clarifying Questions
-
-* Same column, same depth? → The one earlier in level order, which BFS gives for free. (GFG's statement only says "topmost"; level order is the usual tie-break.)
-* Why not DFS? → A DFS can reach a deeper node of a column first, so it has to carry depths and compare them. BFS needs no comparison.
-* Output order? → Smallest column first, so no sorting if you read the columns `lo..hi` of a dict.
-
 ## Approach Ladder
 
 | Step | Idea | Time | Space |
@@ -40,54 +34,6 @@ Look at a binary tree from above. Give each node a column: the root is column `0
 ## Why It Works
 
 BFS visits nodes in non-decreasing depth, level by level and left to right, so the first node seen in a column is the shallowest one and, at equal depth, the leftmost. A child's column differs from its parent's by exactly one, so the columns of a tree form an unbroken range; reading `min..max` of the dict gives the view in order with no sort.
-
-## Dry Run
-
-`root = [10, 20, 30, 40, 60, 90, 100]` (BFS order):
-
-| node | column | action |
-|---|---|---|
-| 10 | 0 | first in column 0, keep |
-| 20 | -1 | keep |
-| 30 | 1 | keep |
-| 40 | -2 | keep |
-| 60 | 0 | column 0 already has 10, skip |
-| 90 | 0 | skip |
-| 100 | 2 | keep |
-
-Columns `-2..2` give `[40, 20, 10, 30, 100]`.
-
-## Test Cases
-
-* Example: `root = [10, 20, 30, 40, 60, 90, 100]` → `[40, 20, 10, 30, 100]`
-* Three nodes: `root = [1, 2, 3]` → `[2, 1, 3]`
-* Single node: `root = [5]` → `[5]`
-* Left chain: `root = [1, 2, null, 3, null, 4]` → `[4, 3, 2, 1]`
-* Right chain: `root = [1, null, 2, null, 3]` → `[1, 2, 3]`
-* Deeper nodes hidden: `root = [1, 2, 3, null, 4, 5]` → `[2, 1, 3]` (`4` and `5` fall in column `0`, under `1`)
-* A view node off the two root spines: `root = [1, 2, null, null, 4, null, 5]` → `[2, 1, 5]`
-
-## Bugs to Watch
-
-> [!WARNING]
-> * `if col not in top` keeps the first node; overwriting always (as the bottom view does) would show the deepest instead.
-> * Adding to the answer when a column is first seen gives discovery order, not left-to-right. Keep a dict and read the columns in order.
-> * Use `deque.popleft()`. `list.pop(0)` is `O(n)` and turns a `10^5` node tree into a quadratic loop.
-> * "Left spine, root, right spine" is not the top view: a node in a right-hanging branch of the left subtree can stick out past the root (the last test case).
-
-## Follow-ups & Variations
-
-* Bottom view? → Same walk, overwrite instead of keeping the first ([GFG 4](GFG04.Bottom_View_of_Binary_Tree.md)).
-* Left or right side view? → Keep the first node per depth instead of per column ([199](../Trees/199.Binary_Tree_Right_Side_View.md)).
-* Every node by column? → Keep all, and order ties by depth, then value ([987](../Trees/987.Vertical_Order_Traversal_of_a_Binary_Tree.md)).
-* Deep skewed tree? → BFS is iterative, so it has no recursion limit.
-
-## Related
-
-* [987. Vertical Order Traversal of a Binary Tree](../Trees/987.Vertical_Order_Traversal_of_a_Binary_Tree.md): the same column labels, every node kept
-* [199. Binary Tree Right Side View](../Trees/199.Binary_Tree_Right_Side_View.md): one node per depth instead of per column
-* [102. Binary Tree Level Order Traversal](../Trees/102.Binary_Tree_Level_Order_Traversal.md): the BFS skeleton
-* [GFG 4. Bottom View of Binary Tree](GFG04.Bottom_View_of_Binary_Tree.md): the mirror problem
 
 ## Code Snippet (Brute Force)
 
@@ -158,3 +104,57 @@ Builds on the [Trees & BST template](../Trees/README.md#template) (block C); onl
 | `seen.append((col, depth, node.data))` | Depth is recorded as well as the column, because DFS order is not depth order: a deeper node can be reached before a shallower one in the same column. |
 | `for col in sorted({c for c, _, _ in seen}):` | The distinct columns, sorted so the view comes out from left to right. |
 | `if c == col and (best is None or depth < best[0]):` | Strictly shallower replaces the current best. On equal depth the first one seen stays, and preorder visits the left one first, which matches BFS. |
+
+## Dry Run
+
+`root = [10, 20, 30, 40, 60, 90, 100]` (BFS order):
+
+| node | column | action |
+|---|---|---|
+| 10 | 0 | first in column 0, keep |
+| 20 | -1 | keep |
+| 30 | 1 | keep |
+| 40 | -2 | keep |
+| 60 | 0 | column 0 already has 10, skip |
+| 90 | 0 | skip |
+| 100 | 2 | keep |
+
+Columns `-2..2` give `[40, 20, 10, 30, 100]`.
+
+## Bugs to Watch
+
+> [!WARNING]
+> * `if col not in top` keeps the first node; overwriting always (as the bottom view does) would show the deepest instead.
+> * Adding to the answer when a column is first seen gives discovery order, not left-to-right. Keep a dict and read the columns in order.
+> * Use `deque.popleft()`. `list.pop(0)` is `O(n)` and turns a `10^5` node tree into a quadratic loop.
+> * "Left spine, root, right spine" is not the top view: a node in a right-hanging branch of the left subtree can stick out past the root (the last test case).
+
+## Test Cases
+
+* Example: `root = [10, 20, 30, 40, 60, 90, 100]` → `[40, 20, 10, 30, 100]`
+* Three nodes: `root = [1, 2, 3]` → `[2, 1, 3]`
+* Single node: `root = [5]` → `[5]`
+* Left chain: `root = [1, 2, null, 3, null, 4]` → `[4, 3, 2, 1]`
+* Right chain: `root = [1, null, 2, null, 3]` → `[1, 2, 3]`
+* Deeper nodes hidden: `root = [1, 2, 3, null, 4, 5]` → `[2, 1, 3]` (`4` and `5` fall in column `0`, under `1`)
+* A view node off the two root spines: `root = [1, 2, null, null, 4, null, 5]` → `[2, 1, 5]`
+
+## Clarifying Questions
+
+* Same column, same depth? → The one earlier in level order, which BFS gives for free. (GFG's statement only says "topmost"; level order is the usual tie-break.)
+* Why not DFS? → A DFS can reach a deeper node of a column first, so it has to carry depths and compare them. BFS needs no comparison.
+* Output order? → Smallest column first, so no sorting if you read the columns `lo..hi` of a dict.
+
+## Follow-ups & Variations
+
+* Bottom view? → Same walk, overwrite instead of keeping the first ([GFG 4](GFG04.Bottom_View_of_Binary_Tree.md)).
+* Left or right side view? → Keep the first node per depth instead of per column ([199](../Trees/199.Binary_Tree_Right_Side_View.md)).
+* Every node by column? → Keep all, and order ties by depth, then value ([987](../Trees/987.Vertical_Order_Traversal_of_a_Binary_Tree.md)).
+* Deep skewed tree? → BFS is iterative, so it has no recursion limit.
+
+## Related
+
+* [987. Vertical Order Traversal of a Binary Tree](../Trees/987.Vertical_Order_Traversal_of_a_Binary_Tree.md): the same column labels, every node kept
+* [199. Binary Tree Right Side View](../Trees/199.Binary_Tree_Right_Side_View.md): one node per depth instead of per column
+* [102. Binary Tree Level Order Traversal](../Trees/102.Binary_Tree_Level_Order_Traversal.md): the BFS skeleton
+* [GFG 4. Bottom View of Binary Tree](GFG04.Bottom_View_of_Binary_Tree.md): the mirror problem

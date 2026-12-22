@@ -21,13 +21,6 @@ At a party of `n` people, `mat[i][j] = 1` means person `i` knows person `j`. A c
 > [!TIP]
 > "One special element that everyone points to and that points to nobody" → each question "does `a` know `b`?" eliminates one of the two, so `n − 1` questions leave one candidate.
 
-## Clarifying Questions
-
-* Can there be two celebrities? → No: each would have to know the other, which a celebrity does not.
-* One person? → That person is the celebrity (`[[1]]` → `0`).
-* Does the diagonal matter? → No: skip `i == candidate` when checking the row and the column.
-* Is the matrix symmetric? → No: knowing is one-way.
-
 ## Approach Ladder
 
 | Step | Idea | Time | Space |
@@ -38,49 +31,6 @@ At a party of `n` people, `mat[i][j] = 1` means person `i` knows person `j`. A c
 ## Why It Works
 
 If `a` knows `b`, then `a` is not the celebrity, since celebrities know nobody. If `a` does not know `b`, then `b` is not the celebrity, since everyone must know the celebrity. Either way one person is discarded for good, so after `n − 1` questions one candidate is left. The questions never confirm anyone, they only rule people out, so the survivor still has to be checked: its row must be all zeros (apart from the diagonal) and its column all ones.
-
-## Dry Run
-
-`mat = [[1, 1, 0], [0, 1, 0], [0, 1, 1]]`:
-
-| step | `a`, `b` | question | result |
-|---|---|---|---|
-| 1 | 0, 2 | `mat[0][2] = 0`: 0 does not know 2 | 2 is out, `b = 1` |
-| 2 | 0, 1 | `mat[0][1] = 1`: 0 knows 1 | 0 is out, `a = 1` |
-| check | 1 | row 1 outside the diagonal: `mat[1][0] = 0`, `mat[1][2] = 0`; column 1: `mat[0][1] = 1`, `mat[2][1] = 1` | celebrity `1` |
-
-For `[[1, 1], [1, 1]]` the elimination leaves person `1`, but `mat[1][0] = 1` fails the check, so the answer is `-1`.
-
-## Test Cases
-
-* Example: `mat = [[1, 1, 0], [0, 1, 0], [0, 1, 1]]` → `1`
-* Nobody qualifies: `mat = [[1, 1], [1, 1]]` → `-1`
-* One person: `mat = [[1]]` → `0`
-* Celebrity is first: `mat = [[1, 0, 0], [1, 1, 0], [1, 0, 1]]` → `0`
-* Celebrity is last: `mat = [[1, 0, 1], [1, 1, 1], [0, 0, 1]]` → `2`
-* Nobody knows anybody: `mat = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]` → `-1`
-* Known by all but knows someone: `mat = [[1, 1, 0], [1, 1, 0], [1, 1, 1]]` → `-1`
-
-## Bugs to Watch
-
-> [!WARNING]
-> * The two-pointer loop only produces a candidate; skipping the verification pass returns a wrong index for `[[1, 1], [1, 1]]`.
-> * Verify both halves: the row (`mat[a][i]` must be `0`) and the column (`mat[i][a]` must be `1`). Checking only one half accepts a person nobody knows, or someone who knows people.
-> * Skip `i == a` in the check, because `mat[a][a] = 1` would otherwise fail the row test.
-> * When `a` knows `b`, discard `a`, not `b`; mixing it up leaves the wrong candidate.
-> * Return `-1`, not `None` or `0`, when there is no celebrity.
-
-## Follow-ups & Variations
-
-* Only a `knows(a, b)` call is available, not the matrix? → Same algorithm; it makes at most `3(n − 1)` calls. This is LeetCode 277, Find the Celebrity.
-* Stack version? → Push everyone, pop two, push back the one who might still be the celebrity; verify the last one.
-* Trust edges instead of a matrix? → Count in-degree and out-degree: the celebrity has in-degree `n − 1` and out-degree `0`, as in [997. Find the Town Judge](../Arrays_and_Hashing/997.Find_the_Town_Judge.md).
-
-## Related
-
-* [997. Find the Town Judge](../Arrays_and_Hashing/997.Find_the_Town_Judge.md): the same "known by everyone, knows nobody" test, with edges and degree counts
-* [11. Container With Most Water](../Two_Pointers/11.Container_With_Most_Water.md): two pointers where each comparison discards one end
-* [GFG 11. Count Subarrays with XOR](GFG11.Count_Subarrays_with_XOR.md): another one-pass counting idea
 
 ## Code Snippet (Brute Force)
 
@@ -140,3 +90,53 @@ Builds on the [Two Pointers template](../Two_Pointers/README.md#template) (block
 | `for c in range(n):` | Test each person as the possible celebrity. |
 | `not mat[c][i] and mat[i][c]` | `c` must not know `i`, and `i` must know `c`. `if i != c` skips the diagonal, where a person may be marked as knowing themselves. |
 | `return -1` | Reached only after every person failed the test, so there is no celebrity. |
+
+## Dry Run
+
+`mat = [[1, 1, 0], [0, 1, 0], [0, 1, 1]]`:
+
+| step | `a`, `b` | question | result |
+|---|---|---|---|
+| 1 | 0, 2 | `mat[0][2] = 0`: 0 does not know 2 | 2 is out, `b = 1` |
+| 2 | 0, 1 | `mat[0][1] = 1`: 0 knows 1 | 0 is out, `a = 1` |
+| check | 1 | row 1 outside the diagonal: `mat[1][0] = 0`, `mat[1][2] = 0`; column 1: `mat[0][1] = 1`, `mat[2][1] = 1` | celebrity `1` |
+
+For `[[1, 1], [1, 1]]` the elimination leaves person `1`, but `mat[1][0] = 1` fails the check, so the answer is `-1`.
+
+## Bugs to Watch
+
+> [!WARNING]
+> * The two-pointer loop only produces a candidate; skipping the verification pass returns a wrong index for `[[1, 1], [1, 1]]`.
+> * Verify both halves: the row (`mat[a][i]` must be `0`) and the column (`mat[i][a]` must be `1`). Checking only one half accepts a person nobody knows, or someone who knows people.
+> * Skip `i == a` in the check, because `mat[a][a] = 1` would otherwise fail the row test.
+> * When `a` knows `b`, discard `a`, not `b`; mixing it up leaves the wrong candidate.
+> * Return `-1`, not `None` or `0`, when there is no celebrity.
+
+## Test Cases
+
+* Example: `mat = [[1, 1, 0], [0, 1, 0], [0, 1, 1]]` → `1`
+* Nobody qualifies: `mat = [[1, 1], [1, 1]]` → `-1`
+* One person: `mat = [[1]]` → `0`
+* Celebrity is first: `mat = [[1, 0, 0], [1, 1, 0], [1, 0, 1]]` → `0`
+* Celebrity is last: `mat = [[1, 0, 1], [1, 1, 1], [0, 0, 1]]` → `2`
+* Nobody knows anybody: `mat = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]` → `-1`
+* Known by all but knows someone: `mat = [[1, 1, 0], [1, 1, 0], [1, 1, 1]]` → `-1`
+
+## Clarifying Questions
+
+* Can there be two celebrities? → No: each would have to know the other, which a celebrity does not.
+* One person? → That person is the celebrity (`[[1]]` → `0`).
+* Does the diagonal matter? → No: skip `i == candidate` when checking the row and the column.
+* Is the matrix symmetric? → No: knowing is one-way.
+
+## Follow-ups & Variations
+
+* Only a `knows(a, b)` call is available, not the matrix? → Same algorithm; it makes at most `3(n − 1)` calls. This is LeetCode 277, Find the Celebrity.
+* Stack version? → Push everyone, pop two, push back the one who might still be the celebrity; verify the last one.
+* Trust edges instead of a matrix? → Count in-degree and out-degree: the celebrity has in-degree `n − 1` and out-degree `0`, as in [997. Find the Town Judge](../Arrays_and_Hashing/997.Find_the_Town_Judge.md).
+
+## Related
+
+* [997. Find the Town Judge](../Arrays_and_Hashing/997.Find_the_Town_Judge.md): the same "known by everyone, knows nobody" test, with edges and degree counts
+* [11. Container With Most Water](../Two_Pointers/11.Container_With_Most_Water.md): two pointers where each comparison discards one end
+* [GFG 11. Count Subarrays with XOR](GFG11.Count_Subarrays_with_XOR.md): another one-pass counting idea

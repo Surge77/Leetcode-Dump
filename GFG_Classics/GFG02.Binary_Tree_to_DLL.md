@@ -21,13 +21,6 @@ Turn a binary tree into a doubly linked list in place, reusing the same nodes: `
 > [!TIP]
 > "Rearrange the nodes of a tree into a list, in place, in sorted or in-order order" → walk in-order and keep a `prev` pointer; each visit links the current node to `prev`.
 
-## Clarifying Questions
-
-* Which node is the head? → The first one visited in-order: the leftmost node.
-* May I make new nodes? → No: relink the existing ones; `left` and `right` change meaning.
-* One node? → It is the head and both links stay `None`.
-* A tree 10^6 deep? → A recursive walk overflows Python's stack; use an explicit stack.
-
 ## Approach Ladder
 
 | Step | Idea | Time | Space |
@@ -41,52 +34,6 @@ Turn a binary tree into a doubly linked list in place, reusing the same nodes: `
 ## Why It Works
 
 In-order visits a node after its whole left subtree and before its right subtree, so two nodes visited one after the other are exactly neighbours in the list. Linking each node to `prev` as it is visited builds the list in one pass. Overwriting pointers is safe: `cur.left` is no longer needed once the left subtree is done, and `cur.right` is only overwritten at the next visit, by which time the walk has already moved into that right subtree.
-
-## Dry Run
-
-`root = [10, 20, 30, 40, 60]`, in-order visits:
-
-| visit | prev | links made | head |
-|---|---|---|---|
-| 40 | none | `40.left = None` | 40 |
-| 20 | 40 | `40.right = 20`, `20.left = 40` | 40 |
-| 60 | 20 | `20.right = 60`, `60.left = 20` | 40 |
-| 10 | 60 | `60.right = 10`, `10.left = 60` | 40 |
-| 30 | 10 | `10.right = 30`, `30.left = 10` | 40 |
-
-The last node's `right` was already `None`, so the list ends cleanly.
-
-## Test Cases
-
-* Example: `root = [10, 20, 30, 40, 60]` → forwards `[40, 20, 60, 10, 30]`, backwards `[30, 10, 60, 20, 40]`
-* Three nodes: `root = [1, 2, 3]` → forwards `[2, 1, 3]`, backwards `[3, 1, 2]`
-* Single node: `root = [7]` → forwards `[7]`, backwards `[7]`
-* Left chain: `root = [3, 2, null, 1]` → forwards `[1, 2, 3]`
-* Right chain: `root = [1, null, 2, null, 3]` → forwards `[1, 2, 3]`
-* Left child with a right grandchild: `root = [2, 1, null, null, 3]` → forwards `[1, 3, 2]`
-* A million-node chain: no recursion limit is hit and the links are correct in both directions.
-
-## Bugs to Watch
-
-> [!WARNING]
-> * Link at visit time, after the left subtree is finished. Overwriting `cur.left` while still descending cuts the path to the left subtree.
-> * Only the first node has no `prev`, so it is the one that sets `head`; do not set `head` on every visit.
-> * Both directions need to be right. A forward walk can look correct while a `left` link is stale, so check the list backwards from the tail too.
-> * The last node's `right` must be `None`; it is, because the last in-order node has no right child, but a version that builds a new list must set it.
-
-## Follow-ups & Variations
-
-* True `O(1)` space? → Morris traversal: thread each node's in-order predecessor to it, visit when the thread is seen again, and link visited nodes as you go. It is correct but easier to get wrong; the stack version is the one to write first.
-* Circular DLL? → After the walk, join `head.left = prev` and `prev.right = head`.
-* Convert a sorted list back to a balanced tree? → Pick the middle as the root and recurse on each half (the reverse operation).
-* Singly linked result (`right` only)? → That is [114. Flatten Binary Tree to Linked List](../Trees/114.Flatten_Binary_Tree_to_Linked_List.md), in pre-order.
-
-## Related
-
-* [114. Flatten Binary Tree to Linked List](../Trees/114.Flatten_Binary_Tree_to_Linked_List.md): the pre-order, singly linked cousin
-* [94. Binary Tree Inorder Traversal](../Trees/94.Binary_Tree_Inorder_Traversal.md): the traversal this relies on, recursive and iterative
-* [173. Binary Search Tree Iterator](../Trees/173.Binary_Search_Tree_Iterator.md): the same explicit-stack in-order walk, one step at a time
-* [GFG 1. Flatten Linked List](GFG01.Flatten_Linked_List.md): another in-place relinking
 
 ## Code Snippet (Brute Force)
 
@@ -153,3 +100,56 @@ Builds on the [Trees & BST template](../Trees/README.md#template) (block D); onl
 | `nodes.append(node)` | Placed between the two recursive calls, which is what makes it in-order: left subtree, the node, then the right subtree. |
 | `node.left = nodes[i - 1] if i else None` | The first node has no predecessor. Without the `if i`, `nodes[-1]` would wrap around to the last node. |
 | `node.right = nodes[i + 1] if i + 1 < len(nodes) else None` | The last node has no successor, and `nodes[i + 1]` would be out of range. |
+
+## Dry Run
+
+`root = [10, 20, 30, 40, 60]`, in-order visits:
+
+| visit | prev | links made | head |
+|---|---|---|---|
+| 40 | none | `40.left = None` | 40 |
+| 20 | 40 | `40.right = 20`, `20.left = 40` | 40 |
+| 60 | 20 | `20.right = 60`, `60.left = 20` | 40 |
+| 10 | 60 | `60.right = 10`, `10.left = 60` | 40 |
+| 30 | 10 | `10.right = 30`, `30.left = 10` | 40 |
+
+The last node's `right` was already `None`, so the list ends cleanly.
+
+## Bugs to Watch
+
+> [!WARNING]
+> * Link at visit time, after the left subtree is finished. Overwriting `cur.left` while still descending cuts the path to the left subtree.
+> * Only the first node has no `prev`, so it is the one that sets `head`; do not set `head` on every visit.
+> * Both directions need to be right. A forward walk can look correct while a `left` link is stale, so check the list backwards from the tail too.
+> * The last node's `right` must be `None`; it is, because the last in-order node has no right child, but a version that builds a new list must set it.
+
+## Test Cases
+
+* Example: `root = [10, 20, 30, 40, 60]` → forwards `[40, 20, 60, 10, 30]`, backwards `[30, 10, 60, 20, 40]`
+* Three nodes: `root = [1, 2, 3]` → forwards `[2, 1, 3]`, backwards `[3, 1, 2]`
+* Single node: `root = [7]` → forwards `[7]`, backwards `[7]`
+* Left chain: `root = [3, 2, null, 1]` → forwards `[1, 2, 3]`
+* Right chain: `root = [1, null, 2, null, 3]` → forwards `[1, 2, 3]`
+* Left child with a right grandchild: `root = [2, 1, null, null, 3]` → forwards `[1, 3, 2]`
+* A million-node chain: no recursion limit is hit and the links are correct in both directions.
+
+## Clarifying Questions
+
+* Which node is the head? → The first one visited in-order: the leftmost node.
+* May I make new nodes? → No: relink the existing ones; `left` and `right` change meaning.
+* One node? → It is the head and both links stay `None`.
+* A tree 10^6 deep? → A recursive walk overflows Python's stack; use an explicit stack.
+
+## Follow-ups & Variations
+
+* True `O(1)` space? → Morris traversal: thread each node's in-order predecessor to it, visit when the thread is seen again, and link visited nodes as you go. It is correct but easier to get wrong; the stack version is the one to write first.
+* Circular DLL? → After the walk, join `head.left = prev` and `prev.right = head`.
+* Convert a sorted list back to a balanced tree? → Pick the middle as the root and recurse on each half (the reverse operation).
+* Singly linked result (`right` only)? → That is [114. Flatten Binary Tree to Linked List](../Trees/114.Flatten_Binary_Tree_to_Linked_List.md), in pre-order.
+
+## Related
+
+* [114. Flatten Binary Tree to Linked List](../Trees/114.Flatten_Binary_Tree_to_Linked_List.md): the pre-order, singly linked cousin
+* [94. Binary Tree Inorder Traversal](../Trees/94.Binary_Tree_Inorder_Traversal.md): the traversal this relies on, recursive and iterative
+* [173. Binary Search Tree Iterator](../Trees/173.Binary_Search_Tree_Iterator.md): the same explicit-stack in-order walk, one step at a time
+* [GFG 1. Flatten Linked List](GFG01.Flatten_Linked_List.md): another in-place relinking

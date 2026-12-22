@@ -274,3 +274,9 @@
 .md-typeset .nb-fold:hover,
 .md-typeset .nb-fold:focus-visible { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
 .md-typeset .nb-fold[hidden] { display: none; }
+
+/* The home page's recording: keep its place while it loads, so the text under it does not jump. */
+.md-typeset img[src$="dry-run.gif"] {
+  width: 100%;
+  aspect-ratio: 1200 / 602;
+}

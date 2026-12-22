@@ -34,6 +34,13 @@ class RewriteLinksTest(unittest.TestCase):
         self.assertEqual(self.rewrite("[t](tools/review.py)", "README.md"), f"[t]({GH}/blob/master/tools/review.py)")
         self.assertEqual(self.rewrite("[d](tools)", "README.md"), f"[d]({GH}/tree/master/tools)")
 
+    def test_the_sites_own_images_are_served_by_the_site(self):
+        self.assertEqual(self.rewrite("![a](tools/site/assets/images/dry-run.gif)", "README.md"),
+                         "![a](images/dry-run.gif)")
+        self.assertEqual(self.rewrite("![a](../tools/site/assets/images/dry-run.gif)", "DP/README.md"),
+                         "![a](../images/dry-run.gif)")
+        self.assertTrue((REPO / "tools/site/assets/images/dry-run.gif").exists())
+
     def test_external_and_anchor_links_are_untouched(self):
         for text in ("[x](https://leetcode.com/problems/a/)", "[y](#local)"):
             self.assertEqual(self.rewrite(text, "README.md"), text)

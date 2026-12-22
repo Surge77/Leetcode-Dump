@@ -3,35 +3,16 @@
 [![verify-solutions](https://github.com/Surge77/Leetcode-Dump/actions/workflows/verify.yml/badge.svg)](https://github.com/Surge77/Leetcode-Dump/actions/workflows/verify.yml)
 [![sql-check](https://github.com/Surge77/Leetcode-Dump/actions/workflows/sql-check.yml/badge.svg)](https://github.com/Surge77/Leetcode-Dump/actions/workflows/sql-check.yml)
 
-Interview problem notes whose code is tested like software. Each LeetCode problem has a note with a paraphrased
-statement, the reasoning behind the approach, and two Python solutions, a brute force and an optimized one, kept
-in the Markdown itself. CI runs both against LeetCode's official examples, compares the optimized one with the
-brute force (or an independent reference) on random inputs, and times it at the problem's maximum constraints.
-A spaced-repetition drill picks each day's problems, judges my own solutions against the same checks, and logs
-my accepted LeetCode submissions every night.
+**LeetCode notes whose code is tested like software.** Every note explains how to recognise the pattern and why the
+approach works, and CI runs its brute-force and optimized Python solutions on every push.
 
-The repository also contains a practice kit for the Infosys Specialist Programmer / Digital Specialist Engineer
-online test, SQL solutions checked on four database engines and in Pandas, and reference pages for the
-non-coding rounds.
+**[Today's problems](https://surge77.github.io/Leetcode-Dump/today/)** ·
+**[Train spotting the pattern](https://surge77.github.io/Leetcode-Dump/practice/)** ·
+**[Browse all notes](https://surge77.github.io/Leetcode-Dump/INDEX/)**
 
-Browsable version: <https://surge77.github.io/Leetcode-Dump/>, with today's problems on its
-[Today page](https://surge77.github.io/Leetcode-Dump/today/). On the site, most notes on arrays, strings,
-linked lists, grids and binary search play their optimized solution step by step under **Dry Run**: the code
-with the line about to run, the pointers moving over the array or list, and every variable as it changes.
-**Quiz me** turns that run into practice, on about 400 notes: it stops before key lines and asks what
-happens next (is this test True, what does this variable hold now, what is returned), then scores you.
-Recursive solutions (about 120 notes) also get a **call tree**: each call appears as it is made, return values
-flow back up, calls a memo answers show as pruned grey branches, and work plain recursion repeats is dashed.
-Binary Search notes also get a **bug replay** under Bugs to Watch: the correct code and a copy with one listed bug
-(`lo < hi` for `lo <= hi`, `hi = mid` for `mid - 1`, ...) run side by side and stop where they split, ending on the
-wrong answer, the crash or the loop that never ends (45 bugs, each checked to really fail).
-**Visuals: off** in a note's header folds all of these to one-line bars when you only want the text and code.
-Under each **Approach Ladder**, *Brute force vs optimized* counts the steps both solutions take on the
-note's input and charts their time as the input doubles (about 300 notes get the chart).
-The [Practice](https://surge77.github.io/Leetcode-Dump/practice/) page trains the step before coding:
-**Which pattern?** shows a problem with its title hidden and asks for its pattern, and **Which
-algorithm?** is a flowchart from the problem's shape to the pattern, with a constraints calculator that
-turns the input size into the running time to aim for.
+[![The Dry Run player steps through a binary search: the next line is highlighted and the lo, hi and mid pointers move over the array until the target is found](tools/site/assets/images/dry-run.gif)](https://surge77.github.io/Leetcode-Dump/Binary_Search/704.Binary_Search/#dry-run)
+
+*The Dry Run player on [704. Binary Search](Binary_Search/704.Binary_Search.md), playing the note's own solution.*
 
 <!-- generated:stats -->
 | | |
@@ -43,6 +24,22 @@ turns the input size into the running time to aim for.
 | Infosys mock problems | 30 across 10 timed tests |
 | Automated checks | 2485 |
 <!-- /generated:stats -->
+
+## What the site adds to the notes
+
+The [site](https://surge77.github.io/Leetcode-Dump/) shows the same Markdown, plus:
+
+| Feature | What it does |
+|---|---|
+| **Dry Run player** | Plays the optimized solution of most array, string, linked list, grid and binary search notes step by step: the line about to run, the pointers, and every variable as it changes. |
+| **Quiz me** | On about 400 notes, stops that run before key lines, asks what happens next (is this test True, what does this variable hold now, what is returned), then scores you. |
+| **Call tree** | On about 120 recursive solutions, draws each call as it is made and its value as it returns. Calls a memo answers are grey, and work plain recursion repeats is dashed. |
+| **Bug replay** | On Binary Search notes, runs the correct code beside a copy with one listed bug (`lo < hi` for `lo <= hi`, `hi = mid` for `mid - 1`, ...) and stops where they split: 45 bugs, each checked to really fail. |
+| **Brute force vs optimized** | Counts the steps both solutions take on the note's input and, on about 300 notes, charts their time as the input doubles. |
+| [**Practice page**](https://surge77.github.io/Leetcode-Dump/practice/) | *Which pattern?* hides a problem's title and asks for its pattern. *Which algorithm?* is a flowchart from the problem's shape to the pattern, with a calculator that turns the input size into the running time to aim for. |
+| [**Today page**](https://surge77.github.io/Leetcode-Dump/today/) | The day's problems from the spaced-repetition drill described [below](#practice-workflow). |
+
+**Visuals: off** in a note's header folds the animations and charts to one-line bars when you only want the text and code.
 
 ## How the notes are kept correct
 
@@ -58,11 +55,12 @@ turns the input size into the running time to aim for.
 
 ## Who wrote what
 
-Most notes, the SQL solutions and the `Interview_Prep/` pages were drafted with an AI assistant (Claude) and are
-held to the checks above. A note's **Status** line says whether I have solved the problem myself: `Needs review`
-means not yet, and `Solved` means I have. I marked 89 notes `Solved` before the practice log existed, so nothing here
-proves those; the numbers above and the lists count them as `Re-check` until a logged review confirms each one. My accepted LeetCode submissions are logged as reviews every night, and each one
-adds a dated line to the note's **My Attempts** section.
+Most notes, the SQL solutions and the `Interview_Prep/` pages were drafted with an AI assistant (Claude) and are held
+to the checks above. A note's **Status** line says whether I have solved the problem myself: `Needs review` means not
+yet, and `Solved` means I have. I marked 89 notes `Solved` before the practice log existed, so nothing here proves
+those; the numbers above and the lists count them as `Re-check` until a logged review confirms each one. My accepted
+LeetCode submissions are logged as reviews every night, and each one adds a dated line to the note's **My Attempts**
+section.
 
 ## Contents
 

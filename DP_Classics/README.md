@@ -2,7 +2,7 @@
 
 Striver's (take U forward) dynamic programming playlist, DP 1 to DP 56, mapped to the notes in this repo. Most lectures are LeetCode problems and link to their regular note in a pattern folder. The lectures that use GeeksforGeeks or Code Studio problems have their notes **in this folder**, in the same format: problem statement, recognition signal, approach ladder, dry run, a brute force and an optimized solution, both checked by `python tools/verify/verify.py DP19` (and so on) in `tools/verify/tests_dp_classics.py`.
 
-Notes in this folder are not LeetCode problems, so the review drill (`tools/review.py`), INDEX.md and the sheets do not list them. Practise them from this page.
+Notes in this folder are not LeetCode problems, so INDEX.md and the sheets do not list them. This page is their index.
 
 ## How to use it with the playlist
 

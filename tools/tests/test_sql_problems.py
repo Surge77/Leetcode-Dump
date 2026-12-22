@@ -35,14 +35,14 @@ def note_text(headings=(", ".join(SHARED), "Oracle", "Pandas"), **front):
     head = "".join(f"{k}: {v}\n" for k, v in fields.items())
     body = [f"---\n{head}---\n", "# 1757. Recyclable and Low Fat Products\n",
             "**Link:** [LeetCode 1757](https://leetcode.com/problems/recyclable-and-low-fat-products/)",
-            "**Status:** Needs review", "**Theory:** [09. Basics](../Interview_Prep/SQL/09_Basics.md)\n",
+            "**Theory:** [09. Basics](../Interview_Prep/SQL/09_Basics.md)\n",
             "## Problem\n\nPick rows.\n", "## Example\n\n**Input**\n\n`T (id INT, ok ENUM('Y', 'N'))`\n",
             "| id | ok |\n| --- | --- |\n| 1 | Y |\n| 2 | N |\n", "**Output**\n\n| id |\n| --- |\n| 1 |\n",
             "## Approach\n\nFilter.\n"]
     for heading in headings:
         name = heading.split(", ")[0]
         body.append(f"## {heading}\n\n```{'python' if name == 'Pandas' else 'sql'}\n{SOLUTIONS[name]}\n```\n")
-    body += [f"## {name}\n\nText.\n" for name in ("Dialect Differences", "Traps", "Say It Out Loud", "My Attempts")]
+    body += [f"## {name}\n\nText.\n" for name in ("Dialect Differences", "Traps", "Say It Out Loud")]
     return "\n".join(body)
 
 

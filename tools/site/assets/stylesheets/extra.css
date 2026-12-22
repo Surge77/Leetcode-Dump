@@ -15,11 +15,6 @@
   margin: 0.2rem 0 1.4rem;
 }
 
-/* On a phone the switches that study.js and visuals.js add take a second row: keep its place. */
-@media (max-width: 30em) {
-  .md-typeset .nb-meta > p { min-height: 2.7rem; }
-}
-
 .md-typeset .nb-chip {
   display: inline-block;
   padding: 0.05rem 0.6rem;
@@ -33,13 +28,10 @@
 .nb-chip--easy { color: #00796b; background-color: rgb(0 184 163 / 14%); }
 .nb-chip--medium { color: #8a5a00; background-color: rgb(255 192 30 / 24%); }
 .nb-chip--hard { color: #c2183f; background-color: rgb(255 55 95 / 13%); }
-.nb-chip--solved { color: #1a7f37; background-color: rgb(26 127 55 / 12%); }
-.nb-chip--review { color: var(--md-default-fg-color--light); background-color: var(--md-default-fg-color--lightest); }
 
 [data-md-color-scheme="slate"] .nb-chip--easy { color: #00b8a3; background-color: rgb(0 184 163 / 16%); }
 [data-md-color-scheme="slate"] .nb-chip--medium { color: #ffc01e; background-color: rgb(255 192 30 / 16%); }
 [data-md-color-scheme="slate"] .nb-chip--hard { color: #ff5c7c; background-color: rgb(255 55 95 / 16%); }
-[data-md-color-scheme="slate"] .nb-chip--solved { color: #3fb950; background-color: rgb(63 185 80 / 16%); }
 
 .md-typeset .nb-meta__item {
   font-size: 0.72rem;
@@ -130,8 +122,8 @@
   color: var(--md-default-fg-color--light);
 }
 
-/* Practice mode (study.js): the answer sections blur until clicked. */
-.md-typeset .nb-practice-toggle {
+/* The Visuals switch (visuals.js) in a note's header row. */
+.md-typeset .nb-visuals-toggle {
   padding: 0.05rem 0.7rem;
   border: 0.05rem solid var(--md-default-fg-color--lighter);
   border-radius: 1rem;
@@ -141,22 +133,9 @@
   cursor: pointer;
 }
 
-.md-typeset .nb-practice-toggle[aria-pressed="true"] {
+.md-typeset .nb-visuals-toggle[aria-pressed="true"] {
   border-color: var(--md-accent-fg-color);
   color: var(--md-accent-fg-color);
-}
-
-.nb-practice .nb-hide:not(.nb-shown) {
-  filter: blur(0.3rem);
-  opacity: 0.6;
-  cursor: pointer;
-  user-select: none;
-  transition: filter 150ms, opacity 150ms;
-}
-
-.nb-practice .nb-hide:not(.nb-shown):hover {
-  filter: blur(0.22rem);
-  opacity: 0.75;
 }
 
 /* Dry-run stepper (study.js): one row at a time. */
@@ -225,24 +204,6 @@
 
 .md-typeset th.nb-sortable[aria-sort="ascending"]::after { content: " \2191"; }
 .md-typeset th.nb-sortable[aria-sort="descending"]::after { content: " \2193"; }
-
-/* Home page: a card per pattern with a solved bar. */
-.md-typeset .nb-patterns .nb-bar {
-  display: block;
-  height: 0.25rem;
-  margin-top: 0.4rem;
-  border-radius: 0.2rem;
-  background-color: var(--md-default-fg-color--lightest);
-  overflow: hidden;
-}
-
-.md-typeset .nb-patterns .nb-bar > span {
-  display: block;
-  height: 100%;
-  background-color: #1a7f37;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .nb-patterns .nb-bar > span { background-color: #3fb950; }
 
 /* "Edit this page on GitHub" at the bottom of each page. */
 .md-typeset .nb-edit {

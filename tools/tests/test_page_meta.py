@@ -22,8 +22,6 @@ tags: [binary-search]
 
 **Link:** [LeetCode 704](https://leetcode.com/problems/binary-search/)
 
-**Status:** Needs review
-
 ## Problem Statement
 
 Given a **sorted** array `nums` and a [target](x.md),

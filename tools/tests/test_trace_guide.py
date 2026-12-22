@@ -113,7 +113,7 @@ class HelpTest(unittest.TestCase):
     def test_the_key_lists_only_what_this_player_draws(self):
         script = f"""const H = require({json.dumps(str(HELP_JS))});
 const win = {{views: [{{kind: "array", name: "nums", pointers: ["left", "right"], cells: [], window: ["left", "right"]}}]}};
-const range = {{views: [{{kind: "range", pair: ["lo", "hi"], mid: "mid"}}], quiz: [{{}}]}};
+const range = {{views: [{{kind: "range", pair: ["lo", "hi"], mid: "mid"}}]}};
 console.log(JSON.stringify([H.items(win).map(i => i[0]), H.items(range).map(i => i[0]), H.items(win)[2][1]]));"""
         done = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=60)
         self.assertEqual(done.returncode, 0, done.stderr)
@@ -121,7 +121,6 @@ console.log(JSON.stringify([H.items(win).map(i => i[0]), H.items(range).map(i =>
         self.assertIn("Shaded band", win)
         self.assertNotIn("Number line", win)
         self.assertIn("Number line", rng)
-        self.assertIn("Quiz me", rng)
         self.assertNotIn("Coloured tags", rng)
         self.assertIn("left, right", tags)
 

@@ -32,10 +32,6 @@ class Solution:
                 return i
         return -1
 ```
-
-## My Attempts
-
-- 2026-12-01 · ok
 """
 ENTRY = {"base": {"page": "Sliding_Window", "block": None},
          "optimized": [["seen = {}", "A map from value to index, so one lookup replaces a scan."],
@@ -69,13 +65,13 @@ class RenderParseTest(unittest.TestCase):
 
 
 class PlacementTest(unittest.TestCase):
-    def test_inserted_before_my_attempts_and_replaced_in_place(self):
+    def test_added_at_the_end_and_replaced_in_place(self):
         once = wt.with_section(NOTE, wt.render(ENTRY, "Sliding_Window"))
-        self.assertLess(once.index("## Code, line by line"), once.index("## My Attempts"))
-        self.assertTrue(once.endswith("- 2026-12-01 · ok\n"), "the personal section is untouched")
+        self.assertTrue(once.startswith(NOTE + "\n## Code, line by line\n"))
         changed = dict(ENTRY, base=None)
         twice = wt.with_section(once, wt.render(changed, "Sliding_Window"))
         self.assertEqual(twice.count("## Code, line by line"), 1)
+        self.assertTrue(twice.endswith(" |\n"), "one newline at the end of the file")
         self.assertEqual(wt.parse(twice, "Sliding_Window"), changed)
 
 

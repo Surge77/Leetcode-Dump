@@ -1,8 +1,7 @@
 """Put a pointer animation under the `## Dry Run` heading of every note that has one (tools/site/build_site.py).
 
 The data trace_run.py records goes into a `data-trace` attribute, so the page needs no extra request and the
-site search does not index it; tools/site/assets/javascripts/trace.js turns the box into the player. Being
-inside the Dry Run section, the box is blurred with the rest of it in practice mode (study.js).
+site search does not index it; tools/site/assets/javascripts/trace.js turns the box into the player.
 """
 import html
 import json

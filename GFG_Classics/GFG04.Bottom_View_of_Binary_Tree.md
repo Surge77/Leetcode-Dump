@@ -41,10 +41,6 @@ Look at a binary tree from below. Give each node a column: the root is column `0
 
 BFS visits nodes in non-decreasing depth, left to right within a level. The last node written to a column is therefore the deepest one, and among equally deep ones the rightmost. Each child sits one column away from its parent, so the columns form an unbroken range and no sort is needed.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 `root = [1, 2, 3, 4, 5, null, 6]` (BFS order):
@@ -160,7 +156,3 @@ Builds on the [Trees & BST template](../Trees/README.md#template) (block C); onl
 | `seen.append((col, depth, node.data))` | Depth is recorded with the column, because DFS order is not depth order: a shallower node can be reached after a deeper one in the same column. |
 | `for col in sorted({c for c, _, _ in seen}):` | The distinct columns, sorted so the view comes out from left to right. |
 | `depth >= best[0]` | At least as deep replaces the current best, so on equal depth the later one wins. Preorder visits the right one later, which matches BFS. With `>` the leftmost of equals would stay. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

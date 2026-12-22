@@ -42,10 +42,6 @@ An undirected graph has `V` vertices numbered `0..V-1`, given as an adjacency li
 
 A colouring is built vertex by vertex; a vertex only ever conflicts with neighbours that are already coloured, so checking those is enough, and a conflict-free prefix may or may not extend, hence the undo on failure. Colours are interchangeable: any valid colouring can be renamed so that colours first appear in the order `1, 2, 3, ...`. The search therefore only needs the colours `1..used + 1` at each vertex, which cuts every set of colourings that differ only by renaming down to one.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 `adj = [[1, 3, 2], [0, 3], [3, 0], [1, 2, 0]]`, `m = 3` (`used` is how many colours appear so far):
@@ -165,7 +161,3 @@ Builds on the [Backtracking template](../Backtracking/README.md#template) (block
 | `for colors in product(range(m), repeat=len(adj)):` | Every assignment of `m` colours to the vertices, `m^V` of them. `repeat=len(adj)` gives one colour slot per vertex. |
 | `if all(colors[u] != colors[w] for u, w in edges):` | An assignment is valid when the two ends of every edge differ. Even one equal pair rejects it. |
 | `return False` | Only reached after every assignment has failed, so no colouring with `m` colours exists. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

@@ -41,10 +41,6 @@ Look at a binary tree from above. Give each node a column: the root is column `0
 
 BFS visits nodes in non-decreasing depth, level by level and left to right, so the first node seen in a column is the shallowest one and, at equal depth, the leftmost. A child's column differs from its parent's by exactly one, so the columns of a tree form an unbroken range; reading `min..max` of the dict gives the view in order with no sort.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 `root = [10, 20, 30, 40, 60, 90, 100]` (BFS order):
@@ -162,7 +158,3 @@ Builds on the [Trees & BST template](../Trees/README.md#template) (block C); onl
 | `seen.append((col, depth, node.data))` | Depth is recorded as well as the column, because DFS order is not depth order: a deeper node can be reached before a shallower one in the same column. |
 | `for col in sorted({c for c, _, _ in seen}):` | The distinct columns, sorted so the view comes out from left to right. |
 | `if c == col and (best is None or depth < best[0]):` | Strictly shallower replaces the current best. On equal depth the first one seen stays, and preorder visits the left one first, which matches BFS. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

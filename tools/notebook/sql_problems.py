@@ -1,6 +1,6 @@
 """SQL_Problems/: parse and lint the LeetCode SQL notes, and render the folder's progress table.
 
-A note (LeetcodeTemplates/SqlTemplate.md) starts with front matter, then its title, link, status and theory link:
+A note (LeetcodeTemplates/SqlTemplate.md) starts with front matter, then its title, link and theory link:
 
     ---
     difficulty: Easy
@@ -10,7 +10,6 @@ A note (LeetcodeTemplates/SqlTemplate.md) starts with front matter, then its tit
     # 1757. Recyclable and Low Fat Products
 
     **Link:** [LeetCode 1757](https://leetcode.com/problems/recyclable-and-low-fat-products/)
-    **Status:** Needs review
     **Theory:** [09. SQL Basics](../Interview_Prep/SQL/09_Basics_Filters_and_Set_Operators.md)
 
 * `order` is `any` (rows compared as a set) or `required` (the problem fixes the row order).
@@ -26,8 +25,8 @@ import json
 import re
 from dataclasses import dataclass
 
-from notebook.model import (DIFFICULTIES, EMOJI_RE, HEADER_RE, LINK_LINE_RE, REPO, STATUS_RE, STATUSES,
-                            front_matter, leetcode_slug, note_paths, number_bullet_errors, title_letters)
+from notebook.model import (DIFFICULTIES, EMOJI_RE, HEADER_RE, LINK_LINE_RE, REPO, front_matter,
+                            leetcode_slug, note_paths, number_bullet_errors, title_letters)
 from notebook.sql_tables import parse_examples
 
 FOLDER = REPO / "SQL_Problems"
@@ -35,8 +34,7 @@ PLAN_FILE = REPO / "tools" / "sql_plan.json"
 DIALECTS = ("MySQL", "PostgreSQL", "SQL Server", "Oracle")
 SOLUTIONS = DIALECTS + ("Pandas",)
 DIALECT_SEP = ", "
-REQUIRED_SECTIONS = ("Problem", "Example", "Approach", "Dialect Differences", "Traps", "Say It Out Loud",
-                     "My Attempts")
+REQUIRED_SECTIONS = ("Problem", "Example", "Approach", "Dialect Differences", "Traps", "Say It Out Loud")
 KINDS = ("query", "delete", "function")
 ORDERS = ("any", "required")
 THEORY_RE = re.compile(r"^\*\*Theory:\*\* \[[^\]]+\]\((\.\./Interview_Prep/SQL/[\w.-]+\.md)\)$", re.M)
@@ -49,7 +47,6 @@ class SqlNote:
     number: int
     title: str
     difficulty: str
-    status: str
     order: str
     kind: str
     table: str | None
@@ -115,7 +112,7 @@ def plan():
 
 
 def check_head(fields, body, path, number):
-    """Front matter, title, link, status and theory errors."""
+    """Front matter, title, link and theory errors."""
     errors = []
     if fields.get("difficulty") not in DIFFICULTIES:
         errors.append(f"difficulty must be one of {DIFFICULTIES}")
@@ -139,9 +136,6 @@ def check_head(fields, body, path, number):
                 or not LINK_LINE_RE.search(body):
             errors.append(f"the link line must read '**Link:** [LeetCode {number}]"
                           f"(https://leetcode.com/problems/{slug}/)'")
-    statuses = STATUS_RE.findall(body)
-    if len(statuses) != 1 or statuses[0].strip() not in STATUSES:
-        errors.append(f"need exactly one status line, one of {list(STATUSES)}")
     theory = THEORY_RE.search(body)
     if not theory or not (path.parent / theory.group(1)).resolve().is_file():
         errors.append("need a '**Theory:** [title](../Interview_Prep/SQL/NN_Page.md)' line to an existing page")
@@ -176,9 +170,8 @@ def parse(path):
         errors.append("unfinished: the note still says TODO")
     if errors or header is None:
         return None, [f"{rel}: {e}" for e in errors]
-    note = SqlNote(path, number, header.group(2).strip(), fields["difficulty"],
-                   STATUSES[STATUS_RE.findall(body)[0].strip()], fields["order"], fields.get("kind", "query"),
-                   fields.get("table"), examples, solutions)
+    note = SqlNote(path, number, header.group(2).strip(), fields["difficulty"], fields["order"],
+                   fields.get("kind", "query"), fields.get("table"), examples, solutions)
     return note, []
 
 
@@ -209,22 +202,18 @@ def load():
 def render_progress(notes):
     """The README's generated block: every planned problem by section, linked to its note when it exists."""
     by_number = {n.number: n for n in notes}
-    solved = sum(n.status == "solved" for n in notes)
     total = sum(len(s["problems"]) for s in plan()["sections"])
-    lines = [README_START, "", f"**{len(notes)} of {total} written; {solved} marked Solved.**"]
+    lines = [README_START, "", f"**{len(notes)} of {total} written.**"]
     for section in plan()["sections"]:
-        lines += ["", f"### {section['name']}", "", "| # | Problem | Difficulty | Status | Theory |",
-                  "|---|---|---|---|---|"]
+        lines += ["", f"### {section['name']}", "", "| # | Problem | Difficulty | Theory |", "|---|---|---|---|"]
         for p in section["problems"]:
             note = by_number.get(p["number"])
             theory = f"[{p['theory'][:2]}](../Interview_Prep/SQL/{p['theory']})"
             if note:
-                status = "Solved" if note.status == "solved" else "Needs review"
-                lines.append(f"| {p['number']} | [{note.title}]({note.path.name}) | {note.difficulty} | "
-                             f"{status} | {theory} |")
+                lines.append(f"| {p['number']} | [{note.title}]({note.path.name}) | {note.difficulty} | {theory} |")
             else:
                 url = f"https://leetcode.com/problems/{leetcode_slug(p['title'])}/"
-                lines.append(f"| {p['number']} | [{p['title']}]({url}) (no note yet) | | | {theory} |")
+                lines.append(f"| {p['number']} | [{p['title']}]({url}) (no note yet) | | {theory} |")
     return "\n".join(lines + ["", README_END])
 
 

@@ -8,8 +8,8 @@ to draw:
   pairs; a two-dimensional one is drawn as a grid with its (row, column) cell pointers;
 * list: linked-list nodes, with the variables that point at them;
 * range: no array, but a lo/hi-style pair of integers (binary search on the answer), drawn on a number line.
-A run with nothing to draw still gets the player (code and variables only) when quiz mode has at least
-MIN_QUIZ questions for it (trace_quiz.py).
+A run with nothing to draw still gets the player, code and variables only, when it has at least MIN_PLAIN_STEPS
+steps.
 """
 import copy
 import json
@@ -19,7 +19,6 @@ import sys
 from pathlib import Path
 
 import trace_code
-import trace_quiz
 import trace_say
 
 VERIFY = Path(__file__).resolve().parents[1] / "verify"
@@ -33,7 +32,8 @@ MAX_CELLS = 24  # longer arrays stay text in the variables panel
 MAX_GRID = 10
 MAX_NODES = 30
 MAX_VIEWS = 4
-MIN_QUIZ = 2  # questions a run needs to get the player without anything to draw
+MIN_STEPS = 3
+MIN_PLAIN_STEPS = 5  # with nothing to draw, a shorter run shows too little to be worth a player
 WINDOW_PAIRS = trace_code.WINDOW_PAIRS
 
 
@@ -237,12 +237,8 @@ def trace_note(path, entry):
     except Exception:  # noqa: BLE001 - over MAX_STEPS, or an input this solution was never meant for
         return None
     views = views_for(func, steps, nodes)
-    quiz = trace_quiz.questions(code, func, steps, returned)
-    if len(steps) < 3 or not views and len(quiz) < MIN_QUIZ:
+    if len(steps) < (MIN_STEPS if views else MIN_PLAIN_STEPS):
         return None
-    data = {"input": shown, "source": source, "code": code.rstrip("\n").split("\n"),
-            "views": views, "steps": steps, "returned": returned}
-    if quiz:
-        data["quiz"] = quiz
-    data["say"] = trace_say.narrate(code, func, steps, returned)
-    return data
+    return {"input": shown, "source": source, "code": code.rstrip("\n").split("\n"),
+            "views": views, "steps": steps, "returned": returned,
+            "say": trace_say.narrate(code, func, steps, returned)}

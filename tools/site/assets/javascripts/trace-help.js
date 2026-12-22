@@ -29,7 +29,6 @@
     out.push(["Yellow flash", "a value the last line changed."]);
     out.push(["Variables", "every other variable and its value right now."]);
     out.push(["What just happened", "the last line's effect, in words."]);
-    if (data.quiz && data.quiz.length) out.push(["Quiz me", "stops before key lines so you can predict them."]);
     out.push(["Keys", "→ next step, ← back, Space play or pause, Home back to the start."]);
     return out;
   }

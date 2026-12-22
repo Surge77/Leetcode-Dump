@@ -1,8 +1,6 @@
 # Mock 8 · Q2 (Medium): Island Hopping
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 8, Question 2
-**Status:** Needs review
-
 ## Problem Statement
 
 A map of an archipelago is an `R × C` grid: `.` is land, `~` is water. A swimmer starts on the land cell `S` and wants to reach the land cell `T`, moving up, down, left or right one cell at a time. Walking onto a land cell (including `S` and `T`) costs nothing; **entering a water cell costs 1 unit of energy**.

@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 1
 
-**Status:** Needs review
-
 ## Problem Statement
 
 `N` server slots are arranged in a **circle**. Slot `i` holds an active server (`1`) or is empty (`0`), given as a binary string `S`. In one operation you may **swap the contents of any two slots**.

@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 2
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A courier must travel from city `1` to city `N`. There are `M` two-way roads; road `j` connects `u` and `v` and charges a toll `w`. The courier owns **one free pass**: it makes the toll of **one** road on the route zero (it may also stay unused).

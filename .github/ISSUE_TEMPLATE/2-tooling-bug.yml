@@ -7,7 +7,7 @@ body:
     id: command
     attributes:
       label: Command
-      placeholder: "python tools/review.py check 322 my_322.py --log"
+      placeholder: "python tools/verify/verify.py 322"
     validations:
       required: true
   - type: textarea

@@ -232,7 +232,7 @@ optimise it.
 
 The table picks the most exam-relevant problems per topic, ordered by how often the topic came up in the October
 and November 2026 in-person reports: High (about a third of all problems or more), Medium (several problems), Low
-(one or two) and None (no report). For the full set, work through [SHEETS.md](../SHEETS.md) topic by topic and drill daily with `python tools/review.py`. For DP lecture by lecture, follow [DP_Classics](../DP_Classics/README.md).
+(one or two) and None (no report). For the full set, work through [SHEETS.md](../SHEETS.md) topic by topic. For DP lecture by lecture, follow [DP_Classics](../DP_Classics/README.md).
 
 | Topic | 2026 | Slot | Problems |
 |---|---|---|---|

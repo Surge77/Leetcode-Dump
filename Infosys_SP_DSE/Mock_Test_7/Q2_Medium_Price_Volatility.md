@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 7, Question 2
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A trader records the price of a stock on `N` consecutive days. The *swing* of a window of consecutive days is its highest price minus its lowest price.

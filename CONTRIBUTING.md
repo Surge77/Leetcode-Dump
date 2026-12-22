@@ -26,7 +26,6 @@ The pre-commit hook runs `tools/build_index.py --check` on the staged snapshot. 
 | `INDEX.md`, `SHEETS.md`, `TAGS.md`, `COMPANIES.md` | Generated. Do not edit. |
 | `tools/verify/` | Verification harness and checks (`tests_*.py`), plus `official_examples.json`. |
 | `tools/notebook/` | Note model, linter, link maintenance and page generators. |
-| `tools/drill/` | The practice drill used by `tools/review.py`. |
 | `tools/judge/` | Offline judge for the Infosys mock problems. |
 | `tools/site/` | Stages the Markdown for the static site (`zensical.toml`). |
 
@@ -38,11 +37,10 @@ Notes follow [`LeetcodeTemplates/ActiveTemplate.md`](LeetcodeTemplates/ActiveTem
   least one of which belongs to the note's folder.
 * A `# N. Title` heading with LeetCode's exact title, in a file named after it (`N.Title_With_Underscores.md`;
   letters, digits and their case must match the title).
-* The link line `**Link:** [LeetCode N](https://leetcode.com/problems/<slug>/)`, whose slug is the title's, and
-  a `**Status:**` line that reads `Solved` or `Needs review`.
+* The link line `**Link:** [LeetCode N](https://leetcode.com/problems/<slug>/)`, whose slug is the title's.
 * Every section of the template, in order: Problem Statement, Recognition Signal, Clarifying Questions, Approach
-  Ladder, Why It Works, Say It Out Loud, Dry Run, Test Cases, Bugs to Watch, Follow-ups & Variations, Related,
-  the two code sections, and My Attempts.
+  Ladder, Why It Works, Dry Run, Test Cases, Bugs to Watch, Follow-ups & Variations, Related, and the two code
+  sections.
 * Links to other notes as relative Markdown links. `build_index.py` repairs them when notes move.
 
 Further conventions:
@@ -51,7 +49,6 @@ Further conventions:
 * The optimized solution is the last Python block in the note. The brute force comes before it.
 * Test Cases bullets written as `` `arg1`, `name = arg2` → `expected` `` are executed against the optimized
   solution. Use that form wherever the inputs fit on one line.
-* "Say It Out Loud" and "My Attempts" are personal sections. Leave the template's placeholder in new notes.
 
 ## Adding a note
 
@@ -72,9 +69,9 @@ This creates the note from the template and appends a failing `@case(2999)` stub
 ## Notes outside LeetCode
 
 `DP_Classics/` holds notes for problems that only exist on GeeksforGeeks or Code Studio. Their file names start
-with `DPnn.` (the lecture number in Striver's DP series), not a LeetCode number, so the note linter, the review
-drill, `INDEX.md` and the sheets skip them. They still follow the template's sections, with a `**Link:**` to the
-problem's own judge and a `**Lecture:**` line instead of a status line.
+with `DPnn.` (the lecture number in Striver's DP series), not a LeetCode number, so the note linter, `INDEX.md` and
+the sheets skip them. They still follow the template's sections, with a `**Link:**` to the problem's own judge and a
+`**Lecture:**` line.
 
 1. Write the note in `DP_Classics/` and add its row to `DP_Classics/README.md`.
 2. Add a check to `tools/verify/tests_dp_classics.py` keyed `"DPnn"`: the judge's examples, brute force against
@@ -139,6 +136,6 @@ upstream, a compatible license and no known vulnerabilities, and must be pinned 
 ## Commits and pull requests
 
 * Branch from `master` as `feature/…`, `fix/…` or `docs/…`.
-* Use Conventional Commits with a scope, for example `feat(drill): add --company filter` or
+* Use Conventional Commits with a scope, for example `feat(site): add a call tree` or
   `fix(trees): handle a skewed tree in 104`.
 * Every change goes through a pull request. CI must pass before merging.

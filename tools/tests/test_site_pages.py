@@ -24,7 +24,6 @@ tags: [dp-1d]
 # 198. House Robber
 
 **Link:** [LeetCode 198](https://leetcode.com/problems/house-robber/)
-**Status:** Needs review
 
 ## Bugs to Watch
 
@@ -46,12 +45,11 @@ tags: [dp-1d]
 
 
 class MetaHeaderTest(unittest.TestCase):
-    def test_link_and_status_lines_become_one_chip_row(self):
+    def test_the_link_line_becomes_a_row_with_the_difficulty(self):
         out = pt.meta_header(NOTE)
         self.assertIn('<span class="nb-chip nb-chip--medium">Medium</span>', out)
-        self.assertIn('<span class="nb-chip nb-chip--review">Needs review</span>', out)
         self.assertIn('<span class="nb-meta__item">[LeetCode 198](https://leetcode.com/problems/house-robber/)</span>', out)
-        self.assertNotIn("**Status:**", out)
+        self.assertNotIn("**Link:**", out)
         self.assertLess(out.index("# 198. House Robber"), out.index('<div class="nb-meta" markdown>'))
 
     def test_theory_and_lecture_lines_keep_their_label(self):
@@ -59,18 +57,14 @@ class MetaHeaderTest(unittest.TestCase):
         out = pt.meta_header(text)
         self.assertIn("Lecture: [DP 3](https://y)", out)
         self.assertIn("Theory: [05](../a.md)", out)
-        self.assertNotIn("nb-chip--", out)  # no front matter, no status: no chips
+        self.assertNotIn("nb-chip--", out)  # no front matter: no chips
 
     def test_blank_lines_between_meta_lines_are_allowed(self):
-        text = "---\ndifficulty: Easy\n---\n\n# 141. X\n\n**Link:** [LeetCode 141](https://l)\n\n**Status:** Solved\n\n## A\n"
+        text = "---\ndifficulty: Easy\n---\n\n# 141. X\n\n**Link:** [LeetCode 141](https://l)\n\n**Theory:** [05](../a.md)\n\n## A\n"
         out = pt.meta_header(text)
-        self.assertIn('<span class="nb-chip nb-chip--solved">Solved</span>', out)
-        self.assertNotIn("**Status:**", out)
+        self.assertIn("Theory: [05](../a.md)", out)
+        self.assertNotIn("**Theory:**", out)
         self.assertIn("</div>\n\n## A", out)
-
-    def test_a_free_form_status_stays_visible(self):
-        out = pt.meta_header("# Template\n\n**Status:** Memorise it before the exam.\n")
-        self.assertIn('<span class="nb-meta__item">Status: Memorise it before the exam.</span>', out)
 
     def test_pages_without_meta_lines_are_unchanged(self):
         text = "# Title\n\nProse **Link:** inline.\n"

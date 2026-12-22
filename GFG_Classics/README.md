@@ -2,7 +2,7 @@
 
 Eleven problems that the popular Indian DSA sheets (Striver's A2Z, Love Babbar's 450, Apna College's 375, Arsh Goyal's sheet and AlgoPrep's 151) keep asking for, but that have no free LeetCode version. Most appear in three or more of those sheets. Each note uses the usual template: problem statement, recognition signal, approach ladder, dry run, a brute force and an optimized solution, both checked by `python tools/verify/verify.py GFG01` (and so on) in `tools/verify/tests_gfg_classics.py`.
 
-Like [DP_Classics](../DP_Classics/README.md), these notes are not LeetCode problems, so the review drill (`tools/review.py`), INDEX.md and the sheets do not list them. Practise them from this page.
+Like [DP_Classics](../DP_Classics/README.md), these notes are not LeetCode problems, so INDEX.md and the sheets do not list them. This page is their index.
 
 Sheet codes: S = Striver A2Z, B = Love Babbar 450, A = Apna College 375, R = Arsh Goyal, P = AlgoPrep 151.
 

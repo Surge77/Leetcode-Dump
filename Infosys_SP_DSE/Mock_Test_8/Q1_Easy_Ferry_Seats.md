@@ -1,8 +1,6 @@
 # Mock 8 · Q1 (Easy): Ferry Seats
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 8, Question 1
-**Status:** Needs review
-
 ## Problem Statement
 
 `N` passengers wait at a river crossing; passenger `i` weighs `W[i]`. Every ferry trip uses a fresh boat that carries **at most two** passengers whose total weight is **at most `C`**.

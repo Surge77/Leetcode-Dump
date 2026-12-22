@@ -41,10 +41,6 @@ The problem is a definition to implement, so there is no middle rung.
 
 Every node of the outline is exactly one of: the root, a non-leaf on the left edge, a leaf, or a non-leaf on the right edge. The two edges start at different children of the root, so they cannot overlap, and both stop before leaves, which are collected separately in left-to-right order by a DFS that visits the left child first. Collecting the right edge top-down and reversing it lists it bottom-up, as required.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 `root = [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9]` (`5` has children `8` and `9`):
@@ -188,7 +184,3 @@ No pattern template fits this solution, so every key line is explained.
 | `return [node.data] + left_edge(node.left or node.right)` | The node's own value goes first, since the left edge is listed top to bottom. It continues to the left child, or to the right child when there is no left one. |
 | `return right_edge(node.right or node.left) + [node.data]` | The recursive call comes first and the node's own value last, so the list is already bottom to top and no reverse is needed. |
 | `if node is None or is_leaf(node):` | Stops at a leaf and returns nothing. Leaves belong to the leaf part, and listing them here as well would repeat them. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

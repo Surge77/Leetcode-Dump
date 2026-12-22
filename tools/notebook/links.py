@@ -76,7 +76,7 @@ def link_leetcode_to_notes(text, from_dir, index):
 
 def markdown_files(repo=REPO):
     """Every hand-written Markdown file whose links we maintain."""
-    skip = {"tools", ".github", ".githooks", "practice", "exports", "site", "site_src", "docs_src"}
+    skip = {"tools", ".github", ".githooks", "site", "site_src", "docs_src"}
     return sorted(p for p in repo.rglob("*.md")
                   if ".git" not in p.parts and p.relative_to(repo).parts[0] not in skip
                   and not (p.parent == repo and p.name in GENERATED))

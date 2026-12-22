@@ -1,8 +1,6 @@
 # Mock 9 · Q2 (Medium): Exam Hall
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 9, Question 2
-**Status:** Needs review
-
 ## Problem Statement
 
 An exam hall has `N` desks in a single long row; desk `i` stands at position `X[i]` metres from the door (all positions are different). `K` students must be seated at `K` different desks. To discourage copying, the invigilator wants the **closest pair** of seated students to be as far apart as possible.

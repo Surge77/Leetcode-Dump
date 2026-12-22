@@ -21,7 +21,7 @@ from pathlib import Path
 import race_inputs
 import race_run
 import trace_code
-import trace_quiz
+import trace_values
 import trace_run
 import trace_say
 
@@ -139,13 +139,13 @@ def run_data(code, method, call, label):
         say[-1] = f"It crashes: {reason}."
         end = f"crashes: {reason}"
     else:
-        end = "returns " + trace_quiz.fmt(returned, {})
+        end = "returns " + trace_values.fmt(returned, {})
     return {"label": label, "code": code.rstrip("\n").split("\n"), "steps": steps, "say": say, "end": end}
 
 
 def split_at(a, b):
     """The first player state (step index) where the two runs differ in line or variables."""
-    sa, sb = trace_quiz.states(a), trace_quiz.states(b)
+    sa, sb = trace_values.states(a), trace_values.states(b)
     for k in range(min(len(a), len(b))):
         if a[k]["l"] != b[k]["l"] or json.dumps(sa[k][0], sort_keys=True) != json.dumps(sb[k][0], sort_keys=True):
             return k

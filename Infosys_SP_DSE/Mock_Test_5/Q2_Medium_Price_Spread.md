@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 2
 
-**Status:** Needs review
-
 ## Problem Statement
 
 You are given the closing prices `P[1..N]` of a stock. Answer `Q` queries: for days `l..r`, print the **spread** = (highest price) − (lowest price) in that range. Prices never change.

@@ -5,7 +5,7 @@
 * code_annotations: on pattern pages, a code block numbered `# (k)` followed by its `| # | What | Why |` table
   becomes Zensical code annotations (a clickable marker on each line opens its explanation); the full table stays
   below in a collapsed box.
-* dashboard: the home page gets a card per pattern folder with its notes and how many are solved.
+* dashboard: the home page gets a card per pattern folder with its number of notes.
 * edit_link / glossary: an "Edit this page on GitHub" link, and hover definitions for the acronyms in GLOSSARY.
 """
 import re
@@ -116,19 +116,14 @@ def code_annotations(text):
 
 
 def dashboard(text, folders):
-    """Pattern cards after the README's stats block. `folders`: [(title, link, notes, solved)]."""
+    """Pattern cards after the README's stats block. `folders`: [(title, link, number of notes)]."""
     anchor = "<!-- /generated:stats -->"
     if anchor not in text or not folders:
         return text
-    cards = ['', '## Patterns', '', 'Not sure which one a problem needs? Train it on the [Practice](practice.md) page.', '',
+    cards = ['', '## Patterns', '', 'Not sure which one a problem needs? Use the [flowchart](which-algorithm.md).', '',
              '<div class="grid cards nb-patterns" markdown>', '']
-    for title, link, total, solved in folders:
-        share = round(100 * solved / total) if total else 0
-        cards += [f"-   [**{title}**]({link})", "", f"    {total} notes" + (f" · {solved} solved" if solved else "")]
-        if solved:
-            cards.append(f'    <span class="nb-bar" title="{share}% solved"><span style="width: {share}%"></span>'
-                         "</span>")
-        cards.append("")
+    for title, link, total in folders:
+        cards += [f"-   [**{title}**]({link})", "", f"    {total} notes", ""]
     cards += ["</div>", ""]
     return text.replace(anchor, anchor + "\n" + "\n".join(cards), 1)
 

@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 2, Question 3
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A robot stands on cell `S` of an `R × C` warehouse grid. Cells are `.` (free), `#` (wall), `S` (start, free) or `T` (a treasure, free). Each move goes to an adjacent free cell (up, down, left, right) and takes one step.

@@ -1,6 +1,6 @@
 """Max-constraint runs, part 0: hand-written ones for notes whose worst shape broke the old solution.
 
-The optimized solution must finish inside the limit; VERIFY_TIMING=1 and `review.py check` enforce it.
+The optimized solution must finish inside the limit; VERIFY_TIMING=1 enforces it.
 """
 from harness import TreeNode, case, lc
 from tests_b10 import timed_call

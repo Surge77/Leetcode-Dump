@@ -39,10 +39,6 @@ Item `i` weighs `wt[i]` and is worth `val[i]`; the bag holds at most `capacity` 
 
 Per unit of weight, item `i` is worth `val[i] / wt[i]`. If the bag holds some weight of a lower-ratio item while a higher-ratio item is not fully in, swapping that weight over never loses value. So an optimal bag fills items in ratio order, whole except possibly the last one it reaches; and once the bag is full, nothing more can be added.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 `val = [60, 100, 120]`, `wt = [10, 20, 30]`, `capacity = 50`; ratios `6, 5, 4`:
@@ -150,7 +146,3 @@ No pattern template fits this solution, so every key line is explained.
 | `if weight > capacity:` | Whole items that do not fit cannot be the base of a bag. Only subsets that fit are tried. |
 | `for j in range(n):` | An optimal bag splits at most one item, so try each item outside the subset as the split one. |
 | `part = min(Fraction(1), Fraction(capacity - weight, wt[j]))` | The share of item `j` that fits in the leftover room, at most 1 (the whole item). `Fraction` keeps the comparison exact, with no float error. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

@@ -137,11 +137,10 @@ def problems(text, entry):
 
 
 def with_section(text, section):
-    """The note text with its section replaced, or inserted just before '## My Attempts'."""
+    """The note text with its section replaced, or added at the end."""
     if SECTION_RE.search(text):
-        return SECTION_RE.sub(lambda _: section + "\n", text, count=1)
-    i = text.index("## My Attempts")
-    return text[:i] + section + "\n" + text[i:]
+        return SECTION_RE.sub(lambda _: section + "\n", text, count=1).rstrip("\n") + "\n"
+    return text.rstrip("\n") + "\n\n" + section
 
 
 def classic_paths():

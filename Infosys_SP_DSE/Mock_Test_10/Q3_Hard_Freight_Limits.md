@@ -1,8 +1,6 @@
 # Mock 10 · Q3 (Hard): Freight Limits
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 10, Question 3
-**Status:** Needs review
-
 ## Problem Statement
 
 A logistics company serves `N` warehouses joined by `N − 1` roads; every warehouse can reach every other one, so there is exactly one route between any two. Road `i` joins `u` and `v` and has a toll class `w`. A truck driving from one warehouse to another needs a permit for the **highest** toll class on its route.

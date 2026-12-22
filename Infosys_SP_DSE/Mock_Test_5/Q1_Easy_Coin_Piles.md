@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 1
 
-**Status:** Needs review
-
 ## Problem Statement
 
 There are `N` piles of coins; pile `i` has `A[i]` coins. Two players move alternately; **First** moves first. A move removes between `1` and `K` coins from **one** pile. A player who cannot move (all piles empty) loses.

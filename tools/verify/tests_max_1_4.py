@@ -1,6 +1,6 @@
 """Max-constraint timing runs, part 1.4: one input at the upper constraints per note.
 
-The optimized solution must finish inside the limit; VERIFY_TIMING=1 and `review.py check` enforce it.
+The optimized solution must finish inside the limit; VERIFY_TIMING=1 enforces it.
 """
 import random
 

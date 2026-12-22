@@ -42,10 +42,6 @@ A list of lists: `n` head nodes are chained through `next`, and under each head 
 
 Merging two sorted chains costs the sum of their lengths and keeps the result sorted. When the chains are merged in rounds, the number of chains halves each round, so a node is touched in at most `log₂ n` merges. Folding left to right instead re-walks the growing result every time, which is how a node ends up in up to `n` merges.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 Chains `[5, 7, 8, 30]`, `[10]`, `[19, 22, 50]`, `[28]`:
@@ -167,7 +163,3 @@ No pattern template fits this solution, so every key line is explained.
 | `head.next = None` | Detach each head from the row so only `bottom` links matter. `nxt` was saved before, so the walk can continue to the next head. |
 | `nodes.sort(key=lambda node: node.data)` | Sort the node objects, not just the values, so the same nodes are relinked and nothing is copied. |
 | `nodes[-1].bottom = None` | The largest node still points at whatever followed it in the old chain. Without this the result would not end where it should. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

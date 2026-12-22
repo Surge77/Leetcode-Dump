@@ -1,8 +1,7 @@
-"""Note format v2: front matter + tags, link maintenance, generated pages, attempts log, scaffolder, companies."""
+"""Note format v2: front matter + tags, link maintenance, generated pages, scaffolder, companies."""
 import sys
 import tempfile
 import unittest
-from datetime import date
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -10,9 +9,7 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import new_note  # noqa: E402
 import refresh_companies  # noqa: E402
-import review  # noqa: E402
 from build_index import checked_notes  # noqa: E402
-from drill import picks  # noqa: E402
 from notebook import links, model, pages, render  # noqa: E402
 
 NOTES = checked_notes()
@@ -166,34 +163,10 @@ class PagesTest(unittest.TestCase):
             self.assertEqual(len(tags), len(set(tags)), (number, tags))
         self.assertEqual(membership[78].count("A2Z"), 1)  # listed under two A2Z topics
 
-    def test_company_lookup(self):
-        data = {"companies": {"Google": {"all": ["two-sum"], "recent": ["lru-cache"]},
-                              "Goldman Sachs": {"all": [], "recent": []}}}
-        self.assertEqual(pages.company_slugs("google", data), {"two-sum", "lru-cache"})
-        with self.assertRaises(SystemExit):
-            pages.company_slugs("g", data)
-
-
-class ScopeTest(unittest.TestCase):
-    def test_topic_matches_tags_and_company_matches_slugs(self):
-        mono = picks.scope(NOTES, topic="monotonic-stack")
-        self.assertTrue(mono and all("monotonic-stack" in n.tags or "monotonic" in n.folder.lower() for n in mono))
-        asked = picks.scope(NOTES, company="x", company_slugs={"word-break", "two-sum"})
-        self.assertEqual(sorted(n.number for n in asked), [1, 139])
-
-
-class AttemptsLogTest(unittest.TestCase):
-    def test_lines_replace_the_placeholder_and_accumulate(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "1.X.md"
-            path.write_text("## Code\n\nx\n\n## My Attempts\n\n*One line per attempt, e.g. …*\n", encoding="utf-8")
-            today = date(2026, 12, 1)
-            self.assertTrue(review.add_attempt(path, review.attempt_line(today, "fail", 31, "edge", "empty input")))
-            review.add_attempt(path, review.attempt_line(today, "ok"))
-            text = path.read_text(encoding="utf-8")
-            self.assertTrue(text.endswith("## My Attempts\n\n- 2026-12-01 · 31 min · fail · edge: empty input\n"
-                                          "- 2026-12-01 · ok\n"), text)
-            self.assertNotIn("One line per attempt", text)
+    def test_the_lists_do_not_track_progress(self):
+        for text in (render.render_index(NOTES), render.render_sheets(NOTES), render.render_tags(NOTES),
+                     pages.render_companies(NOTES), pages.ladder("Stack", NOTES), render.render_stats(NOTES)):
+            self.assertNotRegex(text or "", r"\| (Status|Solved|Progress) \||Re-check|to review")
 
 
 class ScaffoldTest(unittest.TestCase):

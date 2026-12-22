@@ -7,8 +7,6 @@ tags: [{{tags}}]
 
 **Link:** [LeetCode {{number}}](https://leetcode.com/problems/{{slug}}/)
 
-**Status:** Needs review
-
 <!-- Created by `python tools/new_note.py`, which fills the {{…}} fields. difficulty: Easy | Medium | Hard.
      tags: 1-4 slugs from tools/taxonomy.json, at least one from the folder's tags_any list.
      `python tools/build_index.py --check` enforces the format. Delete this comment. -->
@@ -40,10 +38,6 @@ A 2-4 sentence paraphrase. Never copy LeetCode's wording.
 ## Why It Works
 
 The invariant or exchange argument that makes the optimal approach correct, in 1-3 sentences.
-
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
 
 ## Dry Run
 
@@ -79,7 +73,3 @@ A short trace of the optimal approach on one small example (a table works well).
 ```python
 # must be the LAST python block: tools/verify loads it as the reference solution
 ```
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`. `python tools/review.py log N <grade> --mins M --note "…"` adds it for you.*

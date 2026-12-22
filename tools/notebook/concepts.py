@@ -12,7 +12,6 @@ harness and the link fixer recognise LeetCode notes.
 import re
 from pathlib import Path
 
-from drill.sections import sections
 from notebook.model import EMOJI_RE, REPO
 
 PREP_DIR = "Interview_Prep"
@@ -29,6 +28,7 @@ META_RE = re.compile(r"^\*\*Subject:\*\* (.+) · \*\*Status:\*\* (\w+) · \*\*As
 QUESTION_RE = re.compile(r"^### Q: \S", re.M)
 TOPIC_RE = re.compile(r"^\d\d_\w+\.md$")
 ROW_RE = re.compile(r"\]\(([^)#\s]+\.md)\)\s*\|\s*(\w+)\s*\|")
+H2_RE = re.compile(r"^## (.+)$", re.M)
 
 
 def concept_paths(repo=REPO):
@@ -39,6 +39,12 @@ def concept_paths(repo=REPO):
         out += sorted(p for p in folder.glob("*.md") if TOPIC_RE.match(p.name))
         out += sorted((folder / "case_studies").glob("*.md"))
     return out
+
+
+def sections(text):
+    """{heading: body} for every `## heading`, in order."""
+    parts = H2_RE.split(text)
+    return {name.strip(): body.strip("\n") for name, body in zip(parts[1::2], parts[2::2])}
 
 
 def meta(text):

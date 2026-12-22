@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 2
 
-**Status:** Needs review
-
 ## Problem Statement
 
 `N` students (numbered `1..N`) must be split into **two teams** (a team may be empty), and every student must join exactly one. There are `M` rival pairs; two rivals may not be on the same team.

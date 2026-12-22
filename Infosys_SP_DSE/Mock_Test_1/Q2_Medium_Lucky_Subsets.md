@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 2
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A team has `N` coupons with values `A[1..N]`. A **non-empty** set of coupons is *lucky* if the sum of its values is divisible by `M`.

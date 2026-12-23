@@ -66,8 +66,9 @@ This creates the note from the template and appends a failing `@case(2999)` stub
 3. Add the problem's official examples to `tools/verify/official_examples.json`. Both solutions run on them:
    `N-official` checks the optimized one, `N-official-brute` every block before it.
 4. Write the "Code, line by line" section as JSON and add it with `python tools/walkthrough.py apply rows.json` (the
-   format is at the top of that file). Every line of the optimized code needs a row that says why it is there. The
-   solution as a whole is explained before the code, in "How It Works".
+   format is at the top of that file). Every line of the optimized code needs a row that says why it is there. A
+   solution between the brute force and the optimized one can have a table of its own. The solution as a whole is
+   explained before the code, in "How It Works".
 5. Run the checks below, then `python tools/build_index.py` to regenerate the indexes.
 
 ## Notes outside LeetCode

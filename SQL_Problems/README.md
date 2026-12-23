@@ -10,9 +10,11 @@ column below links the page for each one.
 ## How to use it with the study plan
 
 1. Solve the problem on LeetCode in the dialect your target company uses (MySQL if unsure) before opening the note.
-2. Compare with the note's version, then read **Dialect Differences**: those are the questions an interviewer asks
+2. Read **How It Works**, then the query with **Query, clause by clause** next to it: one row per clause, in the
+   order the database runs them, which is not the order they are written in.
+3. Compare the note's version with yours, then read **Dialect Differences**: those are the questions an interviewer asks
    when you switch databases (`LIMIT` vs `TOP` vs `FETCH FIRST`, `IFNULL` vs `COALESCE`, date arithmetic).
-3. Read **Traps** for the mistakes that give a wrong answer.
+4. Read **Traps** for the mistakes that give a wrong answer.
 
 ## How the notes are checked
 

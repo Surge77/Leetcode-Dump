@@ -17,6 +17,8 @@ order: any
      then a Markdown table whose header repeats the column names; NULL is SQL NULL.
      Dialects whose queries are identical share one heading (`## MySQL, PostgreSQL, SQL Server, Oracle`); give a
      dialect its own heading only when its query differs.
+     The clause table covers every word of the first query: FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY,
+     LIMIT; an inner query comes before the outer one. `…` stands for a part that another row explains.
      `python tools/build_index.py --check` enforces the format; `python tools/verify/sql_check.py N` runs it.
      Delete this comment. -->
 
@@ -41,10 +43,10 @@ Two or three sentences in your own words. Never copy LeetCode's wording.
 | --- |
 | 1   |
 
-## Approach
+## How It Works
 
-The idea in 2-4 sentences, clause by clause in the order SQL runs them (FROM/JOIN, WHERE, GROUP BY, HAVING,
-SELECT, ORDER BY).
+At least 25 plain words that walk through the whole query: what one row means after each step, and why the result is
+the answer. Say why the less obvious part is there (the LEFT JOIN, the DISTINCT, the inner query).
 
 ## MySQL, PostgreSQL, SQL Server
 
@@ -68,6 +70,12 @@ def solution(table_name: pd.DataFrame) -> pd.DataFrame:
     return table_name
 ```
 
+## Query, clause by clause
+
+| Clause | What it does |
+|---|---|
+| `SELECT 1` | One row per clause of the first query above, in the order the database runs them. |
+
 ## Dialect Differences
 
 > [!NOTE]
@@ -77,7 +85,3 @@ def solution(table_name: pd.DataFrame) -> pd.DataFrame:
 
 > [!WARNING]
 > * The mistake that gets a wrong answer (NULL in NOT IN, COUNT(*) vs COUNT(col), integer division...).
-
-## Say It Out Loud
-
-How you would explain the query to an interviewer, in two sentences.

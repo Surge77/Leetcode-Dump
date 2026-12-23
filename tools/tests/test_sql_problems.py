@@ -16,7 +16,7 @@ import new_note  # noqa: E402
 import sql_check  # noqa: E402
 import sql_engines as eng  # noqa: E402
 import sql_pandas  # noqa: E402
-from notebook import sql_problems as sp  # noqa: E402
+from notebook import sql_clauses, sql_problems as sp  # noqa: E402
 from notebook.sql_tables import Example, Table, format_examples, parse_examples, row_cells  # noqa: E402
 
 HAS_PANDAS = importlib.util.find_spec("pandas") is not None
@@ -26,6 +26,9 @@ SOLUTIONS = {"MySQL": "SELECT id FROM T WHERE ok = 'Y';", "PostgreSQL": "SELECT 
                        "    return t[t['ok'] == 'Y'][['id']]\n"}
 
 
+CLAUSES = """| `FROM T` | Read every row of the table. |
+| `WHERE ok = 'Y'` | Keep the rows that are fine. |
+| `SELECT id` | Return only the id. |"""
 SHARED = ("MySQL", "PostgreSQL", "SQL Server")  # the dialects whose fixture query is identical
 
 
@@ -38,11 +41,12 @@ def note_text(headings=(", ".join(SHARED), "Oracle", "Pandas"), **front):
             "**Theory:** [09. Basics](../Interview_Prep/SQL/09_Basics.md)\n",
             "## Problem\n\nPick rows.\n", "## Example\n\n**Input**\n\n`T (id INT, ok ENUM('Y', 'N'))`\n",
             "| id | ok |\n| --- | --- |\n| 1 | Y |\n| 2 | N |\n", "**Output**\n\n| id |\n| --- |\n| 1 |\n",
-            "## Approach\n\nFilter.\n"]
+            f"## How It Works\n\n{'The query keeps the rows that are fine. ' * 4}\n"]
     for heading in headings:
         name = heading.split(", ")[0]
         body.append(f"## {heading}\n\n```{'python' if name == 'Pandas' else 'sql'}\n{SOLUTIONS[name]}\n```\n")
-    body += [f"## {name}\n\nText.\n" for name in ("Dialect Differences", "Traps", "Say It Out Loud")]
+    body.append(f"## Query, clause by clause\n\n| Clause | What it does |\n|---|---|\n{CLAUSES}\n")
+    body += [f"## {name}\n\nText.\n" for name in ("Dialect Differences", "Traps")]
     return "\n".join(body)
 
 
@@ -96,6 +100,9 @@ class NoteTest(Fixture):
                  "## Oracle needs exactly one": note_text().replace(SOLUTIONS["Oracle"], ""),
                  "Theory": note_text().replace("09_Basics.md", "99_Missing.md"),
                  "## Example": note_text().replace("**Output**\n\n| id |\n| --- |\n| 1 |\n", ""),
+                 "in words": note_text().replace("The query keeps the rows that are fine. ", ""),
+                 "unknown section '## Say It Out Loud'": note_text() + "\n## Say It Out Loud\n\nText.\n",
+                 "no row explains `SELECT id`": note_text().replace("| `SELECT id` | Return only the id. |", ""),
                  "link line": note_text().replace("recyclable-and-low-fat-products/", "other/"),
                  "still says TODO": note_text().replace("Pick rows.", "TODO")}
         for expected, text in cases.items():
@@ -125,6 +132,26 @@ class NoteTest(Fixture):
         text = sp.readme_with_progress(f"x\n{sp.README_START}\nSTALE-ROW\n{sp.README_END}\n", [])
         self.assertIn("1757", text)
         self.assertNotIn("STALE-ROW", text)
+
+
+class ClausesTest(unittest.TestCase):
+    QUERY = "SELECT id FROM (\n  SELECT id, COUNT(*) AS n FROM T GROUP BY id\n) t\nWHERE n > 1 AND day = 'a, b';"
+
+    def test_quotes_cover_the_query_across_lines_brackets_and_gaps(self):
+        quotes = ["FROM T GROUP BY id", "SELECT id, COUNT(*) AS n", "FROM ( … ) t", "WHERE n > 1 AND day = 'a, b'",
+                  "SELECT id"]
+        self.assertEqual(sql_clauses.unexplained(self.QUERY, quotes), ([], []))
+
+    def test_missing_wrong_and_repeated_quotes_are_reported(self):
+        whole = self.QUERY.rstrip(";")
+        self.assertEqual(sql_clauses.unexplained(self.QUERY, ["FROM ( … ) t"])[1][:4], ["SELECT", "id", "SELECT", "id"])
+        self.assertEqual(sql_clauses.unexplained(self.QUERY, [whole, "WHERE n > 2"])[0], ["WHERE n > 2"])
+        self.assertEqual(sql_clauses.unexplained(self.QUERY, [whole, "WHERE n > 1"])[0], ["WHERE n > 1"])
+
+    def test_a_cell_can_hold_several_quotes_and_backticks(self):
+        table = "| `SET M = 1;` `SET N = 2;` | Two steps. |\n| ``AS `day` `` | A quoted alias. |\n"
+        self.assertEqual(sql_clauses.rows(table), [(["SET M = 1;", "SET N = 2;"], "Two steps."),
+                                                   (["AS `day`"], "A quoted alias.")])
 
 
 class EnginesTest(unittest.TestCase):

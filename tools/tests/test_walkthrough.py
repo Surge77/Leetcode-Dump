@@ -38,6 +38,11 @@ ENTRY = {"base": {"page": "Sliding_Window", "block": None},
                        ["if x | 1 == 3:", "The bitwise or sets the lowest bit, so both 2 and 3 match."]],
          "brute": [["for i in range(len(nums)):", "Try every index, because nothing is known about the order."]]}
 
+FULL = dict(ENTRY, idea="Walk the list once and keep the index of each value. " * 3 + "Stop at the first match.",
+            optimized=ENTRY["optimized"] + [["for i, x in enumerate(nums):", "One pass, with index and value together."],
+                                            ["return i", "The first match is the answer, so stop here."],
+                                            ["return -1", "Reaching the end means there was no match."]])
+
 
 class RenderParseTest(unittest.TestCase):
     def test_round_trip_keeps_pipes_and_base(self):
@@ -59,6 +64,12 @@ class RenderParseTest(unittest.TestCase):
         parsed = wt.parse(section, "DP")
         assert parsed is not None
         self.assertIsNone(parsed["base"])
+
+    def test_a_full_explanation_round_trips_and_keeps_its_pattern(self):
+        section = wt.render(FULL, "Sliding_Window")
+        self.assertIn("Every line is explained here.", section)
+        self.assertNotIn("only the lines that differ", section)
+        self.assertEqual(wt.parse(section, "Sliding_Window"), FULL)
 
     def test_a_note_without_the_section_parses_to_none(self):
         self.assertIsNone(wt.parse(NOTE, "DP"))
@@ -104,6 +115,12 @@ class ProblemsTest(unittest.TestCase):
         self.assertIn("brute: 0 rows, expected 1-3", self.problems(brute=[]))
         short = self.problems(brute=[["for i in range(len(nums)):", "every index"]])
         self.assertTrue(any("too short" in p for p in short))
+
+    def test_a_full_explanation_covers_every_line_of_the_optimized_code(self):
+        self.assertEqual(wt.problems(NOTE, FULL), [])
+        missing = wt.problems(NOTE, dict(FULL, optimized=FULL["optimized"][:-1]))
+        self.assertEqual(missing, ["optimized: no row explains `return -1`"])
+        self.assertIn("too short", wt.problems(NOTE, dict(FULL, idea="A map."))[0])
 
     def test_the_base_must_be_a_numbered_template_and_a_real_block(self):
         self.assertTrue(self.problems(base={"page": "Trees", "block": None}))

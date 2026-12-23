@@ -8,6 +8,8 @@ Sections are written as JSON, one entry per note, and applied by this script, so
 
 `base` names the pattern page (and lettered block) whose numbered template the solution builds on, in which case
 only the lines that differ from it are explained; null means no template fits and every key line is explained.
+An entry with an `idea` (a few sentences that walk through the whole solution in words) explains its solution in
+full: every line of the optimized code needs a row, and `base` only names the pattern it uses.
 Each row quotes part of one line of the note's optimized (last) or brute-force (first) python block, and a quote
 that is not there is rejected, so a table can never drift from the code it explains.
 
@@ -39,10 +41,15 @@ TEMPLATE_PAGES = ("Arrays_and_Hashing", "Backtracking", "Binary_Search", "Bit_Ma
                   "Matrix_and_Simulation", "Prefix_Sum", "Range_Queries", "Sliding_Window", "Stack", "Strings",
                   "Top_K_Elements", "Trees", "Trie", "Two_Pointers")
 ROWS = {"optimized": (2, 8), "brute": (1, 3)}
+FULL_ROWS = {"optimized": (2, 32), "brute": (1, 6)}  # for an entry with an idea
+DOCSTRING_RE = re.compile(r'^[ \t]*""".*?"""', re.S | re.M)
+IDEA_RE = re.compile(r"^\*\*In words:\*\* (.+)$", re.M)
+# Lines that need no row in a full explanation: imports, signatures, a bare else, comments, closing brackets.
+PLAIN_LINE_RE = re.compile(r"(?:from|import|class|def|#)\b|#|@|else:|[\])}]+$")
 HEADINGS = {"optimized": "**Optimized solution**", "brute": "**Brute force**"}
 CODE_RE = re.compile(r"^([ \t]*)```python[ \t]*\n(.*?)^\1```", re.S | re.M)
 SECTION_RE = re.compile(rf"^## {re.escape(TITLE)}\n.*?(?=^## |\Z)", re.S | re.M)
-BASE_RE = re.compile(r"^Builds on the \[[^\]]+\]\((?:\.\./(\w+)/)?README\.md#template\)(?: \(block ([A-Z])\))?",
+BASE_RE = re.compile(r"^(?:Builds on|Uses) the \[[^\]]+\]\((?:\.\./(\w+)/)?README\.md#template\)(?: \(block ([A-Z])\))?",
                      re.M)
 ROW_RE = re.compile(r"^\| `(.+?)` \| (.+) \|$")
 BLOCK_HEADING_RE = re.compile(r"^### ([A-Z])\. ", re.M)
@@ -73,11 +80,12 @@ def render(entry, folder):
         target = "README.md" if base["page"] == folder else f"../{base['page']}/README.md"
         title = taxonomy()["folders"][base["page"]]["title"]
         block = f" (block {base['block']})" if base.get("block") else ""
-        lead = (f"Builds on the [{title} template]({target}#template){block}; only the lines that differ from "
-                "it are explained.")
+        link = f"the [{title} template]({target}#template){block}"
+        lead = (f"Uses {link}. Every line is explained here." if entry.get("idea") else
+                f"Builds on {link}; only the lines that differ from it are explained.")
     else:
         lead = "No pattern template fits this solution, so every key line is explained."
-    parts = [f"## {TITLE}", "", lead]
+    parts = [f"## {TITLE}", ""] + ([f"**In words:** {entry['idea'].strip()}", ""] if entry.get("idea") else []) + [lead]
     for kind in ("optimized", "brute"):
         parts += ["", HEADINGS[kind], "", "| Line | Why it is written this way |", "|---|---|"]
         parts += [f"| `{escape(code.strip())}` | {escape(why.strip())} |" for code, why in entry[kind]]
@@ -93,6 +101,9 @@ def parse(text, folder):
     found = BASE_RE.search(section)
     base = {"page": found.group(1) or folder, "block": found.group(2)} if found else None
     entry: dict = {"base": base}
+    idea = IDEA_RE.search(section)
+    if idea:
+        entry["idea"] = idea.group(1)
     for kind in ("optimized", "brute"):
         start = section.find(HEADINGS[kind])
         rows = []
@@ -107,6 +118,14 @@ def parse(text, folder):
     return entry
 
 
+def unexplained(code, rows):
+    """The lines of a solution that no row quotes, for an entry that explains it in full."""
+    quotes = [squash(quote) for quote, _ in rows]
+    lines = [squash(line) for line in DOCSTRING_RE.sub("", code).splitlines()]
+    return [line for line in lines
+            if line and not PLAIN_LINE_RE.match(line) and not any(q in line for q in quotes if q)]
+
+
 def problems(text, entry):
     """Everything wrong with `entry` as the section of a note with this text, as messages."""
     out = []
@@ -114,7 +133,14 @@ def problems(text, entry):
     if len(blocks) < 2:
         return ["needs a brute-force and an optimized python block"]
     code = {"optimized": blocks[-1], "brute": blocks[0]}
-    for kind, (low, high) in ROWS.items():
+    full = "idea" in entry
+    if full and len(entry["idea"].split()) < 25:
+        out.append("the idea is too short: walk through the whole solution in words")
+    if full and "\n" in entry["idea"].strip():
+        out.append("the idea must be one paragraph")
+    if full:
+        out += [f"optimized: no row explains `{line}`" for line in unexplained(code["optimized"], entry["optimized"])]
+    for kind, (low, high) in (FULL_ROWS if full else ROWS).items():
         rows = entry.get(kind) or []
         if not low <= len(rows) <= high:
             out.append(f"{kind}: {len(rows)} rows, expected {low}-{high}")

@@ -35,6 +35,8 @@ Take the jobs with the highest profit first. Put each job into the latest free s
 
 Why take the highest profit first? Suppose a best plan leaves out the job with the highest profit. Then this job can take the place of another job in a slot before its deadline, and the total does not get smaller. So there is always a best plan that contains it, and the same thought works for the jobs after it.
 
+**Scan for a free slot** shows the greedy idea in its simplest form. Take the jobs with the highest profit first. Do each one as late as its deadline allows, because then the earlier slots stay free for other jobs. To find the slot, go backwards from the deadline until one is free. If there is none, the job is left out. Every job already placed earns at least as much, so nobody has to leave. The scan can take O(n) for each job, which is too slow for 100,000 jobs with late deadlines. Union-find jumps to the free slot directly.
+
 ## Code Snippet (Brute Force)
 
 ```python
@@ -54,6 +56,27 @@ class Solution:
                 if total > best[1]:
                     best = [len(picked), total]
         return best
+```
+
+## Code Snippet (Scan for a Free Slot)
+
+```python
+from typing import List
+
+
+class Solution:
+    def jobSequencing(self, deadline: List[int], profit: List[int]) -> List[int]:
+        jobs = sorted(zip(profit, deadline), reverse=True)
+        taken = [False] * (max(deadline) + 1)
+        count = total = 0
+        for gain, last in jobs:
+            for slot in range(last, 0, -1):
+                if not taken[slot]:
+                    taken[slot] = True
+                    count += 1
+                    total += gain
+                    break
+        return [count, total]
 ```
 
 ## Code Snippet (Optimized)
@@ -111,6 +134,22 @@ class Solution:
 | `count += 1` | One more job is done. |
 | `total += profit[i]` | Add the profit of this job. |
 | `return [count, total]` | The number of jobs and their total profit. |
+
+**Scan for a Free Slot**
+
+| Line | Why it is written this way |
+|---|---|
+| `jobs = sorted(zip(profit, deadline), reverse=True)` | The job with the highest profit comes first. |
+| `taken = [False] * (max(deadline) + 1)` | One entry for each time slot; slot 0 is not used. |
+| `count = total = 0` | Number of jobs and their profit. |
+| `for gain, last in jobs:` | Decide for each job in this order. |
+| `for slot in range(last, 0, -1):` | From the latest allowed slot down to the first. |
+| `if not taken[slot]:` | This slot is still free. |
+| `taken[slot] = True` | The job is done here. |
+| `count += 1` | One more job is done. |
+| `total += gain` | Its profit is added as well. |
+| `break` | Each job is done only once. |
+| `return [count, total]` | The two numbers the problem asks for. |
 
 **Brute force**
 

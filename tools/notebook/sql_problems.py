@@ -20,6 +20,8 @@ A note (LeetcodeTemplates/SqlTemplate.md) starts with front matter, then its tit
 * Every section in REQUIRED_SECTIONS is present, plus one section per solution in SOLUTIONS, each holding exactly
   one code block. SQL dialects whose queries are identical share one heading, listed in DIALECTS order
   (`## MySQL, PostgreSQL, SQL Server`): two separate dialect sections with the same query are an error.
+* `## How It Works` explains the first query in words and `## Query, clause by clause` explains every part of it
+  (tools/notebook/sql_clauses.py). No other sections are allowed.
 """
 import json
 import re
@@ -27,6 +29,7 @@ from dataclasses import dataclass
 
 from notebook.model import (DIFFICULTIES, EMOJI_RE, HEADER_RE, LINK_LINE_RE, REPO, front_matter,
                             leetcode_slug, note_paths, number_bullet_errors, title_letters)
+from notebook.sql_clauses import HOW, TITLE, issues
 from notebook.sql_tables import parse_examples
 
 FOLDER = REPO / "SQL_Problems"
@@ -34,7 +37,7 @@ PLAN_FILE = REPO / "tools" / "sql_plan.json"
 DIALECTS = ("MySQL", "PostgreSQL", "SQL Server", "Oracle")
 SOLUTIONS = DIALECTS + ("Pandas",)
 DIALECT_SEP = ", "
-REQUIRED_SECTIONS = ("Problem", "Example", "Approach", "Dialect Differences", "Traps", "Say It Out Loud")
+REQUIRED_SECTIONS = ("Problem", "Example", HOW, TITLE, "Dialect Differences", "Traps")
 KINDS = ("query", "delete", "function")
 ORDERS = ("any", "required")
 THEORY_RE = re.compile(r"^\*\*Theory:\*\* \[[^\]]+\]\((\.\./Interview_Prep/SQL/[\w.-]+\.md)\)$", re.M)
@@ -155,8 +158,13 @@ def parse(path):
     found = sections(body)
     errors += [f"missing the section '## {name}' (see LeetcodeTemplates/SqlTemplate.md)"
                for name in REQUIRED_SECTIONS if name not in found]
+    errors += [f"unknown section '## {name}'" for name in found if name not in REQUIRED_SECTIONS
+               and not all(part in SOLUTIONS for part in name.split(DIALECT_SEP))]
     solutions, problems = solution_blocks(found)
     errors += problems
+    query = next((solutions[d] for h in found for d in h.split(DIALECT_SEP) if d in DIALECTS and d in solutions), "")
+    if query:
+        errors += issues(found, query)
     examples = ()
     try:
         examples = parse_examples(found.get("Example", ""))

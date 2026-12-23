@@ -20,7 +20,7 @@ NOT_PROSE = ("#", "|", "<", ">", "*[", "```", "!!!", "???", "===", "---", "[![",
 LIST_ITEM_RE = re.compile(r"^\s*(?:[*+-]|\d+\.)\s")
 # Sections that repeat code or other sections, or hold trace numbers.
 UNSEARCHED = {"Solutions", "Solution", "Pandas", "Code, line by line", "Dry Run", "Test Cases",
-              "Say It Out Loud", "Related", "Clarifying Questions", "At a glance", "Example"}
+              "Query, clause by clause", "Related", "Clarifying Questions", "At a glance", "Example"}
 
 
 def plain(text):

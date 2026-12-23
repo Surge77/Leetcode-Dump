@@ -129,9 +129,9 @@ class ProblemsTest(unittest.TestCase):
 
     def test_a_full_explanation_may_have_forty_rows(self):
         row = ["return -1", "Reaching the end means there was no match."]
-        fits = FULL["optimized"] + [row] * (40 - len(FULL["optimized"]))
+        fits = [*FULL["optimized"], *[row] * (40 - len(FULL["optimized"]))]
         self.assertEqual(wt.problems(NOTE, dict(FULL, optimized=fits)), [])
-        self.assertIn("optimized: 41 rows, expected 2-40", wt.problems(NOTE, dict(FULL, optimized=fits + [row])))
+        self.assertIn("optimized: 41 rows, expected 2-40", wt.problems(NOTE, dict(FULL, optimized=[*fits, row])))
 
     def test_the_base_must_be_a_numbered_template_and_a_real_block(self):
         self.assertTrue(self.problems(base={"page": "Trees", "block": None}))

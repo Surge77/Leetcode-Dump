@@ -122,6 +122,17 @@ class ProblemsTest(unittest.TestCase):
         self.assertEqual(missing, ["optimized: no row explains `return -1`"])
         self.assertIn("too short", wt.problems(NOTE, dict(FULL, idea="A map."))[0])
 
+    def test_a_docstring_needs_no_row(self):
+        note = NOTE.replace("        seen = {}", '        """Find the value.\n\n        Returns its index."""\n        seen = {}')
+        self.assertIn("Returns its index", note)
+        self.assertEqual(wt.problems(note, FULL), [])
+
+    def test_a_full_explanation_may_have_forty_rows(self):
+        row = ["return -1", "Reaching the end means there was no match."]
+        fits = [*FULL["optimized"], *[row] * (40 - len(FULL["optimized"]))]
+        self.assertEqual(wt.problems(NOTE, dict(FULL, optimized=fits)), [])
+        self.assertIn("optimized: 41 rows, expected 2-40", wt.problems(NOTE, dict(FULL, optimized=[*fits, row])))
+
     def test_the_base_must_be_a_numbered_template_and_a_real_block(self):
         self.assertTrue(self.problems(base={"page": "Trees", "block": None}))
         self.assertTrue(self.problems(base={"page": "Greedy", "block": "Z"}))

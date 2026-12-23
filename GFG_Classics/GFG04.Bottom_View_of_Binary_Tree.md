@@ -83,16 +83,24 @@ class Solution:
 
 ## Code, line by line
 
-Builds on the [Trees & BST template](../Trees/README.md#template) (block C); only the lines that differ from it are explained.
+**In words:** Give every node a column: the root has column 0, a left child is one column to the left, and a right child one to the right. From below, only the lowest node of each column can be seen. A queue visits the tree level by level, so the last node met in a column is the lowest one. So let every node replace the earlier one in its column. At the end, list the columns from left to right.
+
+Uses the [Trees & BST template](../Trees/README.md#template) (block C). Every line is explained here.
 
 **Optimized solution**
 
 | Line | Why it is written this way |
 |---|---|
 | `if root is None:` | An empty tree has no view. Return early, because `min(bottom)` on an empty dict would raise an error. |
+| `return []` | So the view is empty. |
 | `bottom = {}` | Maps a column to the value of its bottom node. A dict, because columns can be negative. |
-| `queue = deque([(root, 0)])` | The queue holds pairs of node and column, root at column 0. Unlike the template there is no per-level inner loop: BFS order alone decides which node is last. |
+| `queue = deque([(root, 0)])` | Pairs of a node and its column; the root has column 0. |
+| `while queue:` | Visit the nodes level by level. |
+| `node, col = queue.popleft()` | The next node, from top to bottom. |
 | `bottom[col] = node.data` | Always overwrite. A node seen later in BFS is deeper, or equally deep and further right, so the last write in a column is the bottom node. The top view only writes when the column is empty. |
+| `if node.left:` | Only real children are used; a missing one is skipped. |
+| `queue.append((node.left, col - 1))` | A left child is one column to the left. |
+| `if node.right:` | The same check for the right child. |
 | `queue.append((node.right, col + 1))` | A right child is one column to the right (and left is `col - 1`). Left goes in first, so on equal depth the right node is written last. |
 | `return [bottom[c] for c in range(min(bottom), max(bottom) + 1)]` | Each child is one column from its parent, so the columns have no gaps. Walking from smallest to largest lists them left to right with no sort. `+ 1` because `range` excludes its end. |
 

@@ -93,20 +93,33 @@ class Solution:
 
 ## Code, line by line
 
-Builds on the [Backtracking template](../Backtracking/README.md#template) (block C); only the lines that differ from it are explained.
+**In words:** Try all ways through the maze with recursion. Mark the current cell as used, so the path never crosses itself, and go to every open neighbor that is not used. When the last cell is reached, store the moves made so far. After all four directions have been tried, remove the mark again, because another path may use this cell. The moves are tried in alphabetical order, so the paths are found already sorted.
+
+Uses the [Backtracking template](../Backtracking/README.md#template) (block C). Every line is explained here.
 
 **Optimized solution**
 
 | Line | Why it is written this way |
 |---|---|
-| `moves = [("D", 1, 0), ("L", 0, -1), ("R", 0, 1), ("U", -1, 0)]` | Letters in alphabetical order. The DFS tries the smaller letter first, so paths are found already sorted and no sort is needed at the end. |
+| `n = len(maze)` | The maze has `n` rows and `n` columns. |
 | `if maze[0][0] == 0 or maze[n - 1][n - 1] == 0:` | A blocked start or end means no path. Return `[]` before the walk, otherwise a path could be recorded through a wall. |
+| `return []` | No path can exist. |
+| `return` | The path ends here. |
+| `moves = [("D", 1, 0), ("L", 0, -1), ("R", 0, 1), ("U", -1, 0)]` | Letters in alphabetical order. The DFS tries the smaller letter first, so paths are found already sorted and no sort is needed at the end. |
 | `seen = [[False] * n for _ in range(n)]` | Cells on the current path only, not every cell ever visited: another path may use the same cell later. The comprehension makes separate rows. |
-| `paths.append("".join(path))` | `join` makes a string copy of the moves, so later pushes and pops on `path` cannot change the saved answer. This is the template's copy of the solution. |
+| `paths, path = [], []` | The finished paths, and the moves of the current one. |
+| `if r == n - 1 and c == n - 1:` | The last cell has been reached. |
+| `paths.append("".join(path))` | Store the moves as a string. Later changes to the list cannot change it. |
 | `seen[r][c] = True` | The choose step: mark this cell as on the path before trying moves, so no neighbour can step back onto it. |
+| `for ch, dr, dc in moves:` | Try all four directions. |
+| `nr, nc = r + dr, c + dc` | The cell in this direction. |
 | `if 0 <= nr < n and 0 <= nc < n and maze[nr][nc] == 1 and not seen[nr][nc]:` | The pruning check before stepping. Bounds come first, so a negative index never wraps around. Then the cell must be open and not already on the path. |
+| `path.append(ch)` | The move now belongs to the path. |
+| `walk(nr, nc)` | Try every way from that cell. |
 | `path.pop()` | Every `append` has exactly one `pop`, right after the recursive call returns. This puts `path` back as it was before the move. |
 | `seen[r][c] = False` | The un-choose step, after all four moves were tried. Once the walk leaves this cell, other paths may pass through it again. Forget it and answers go missing. |
+| `walk(0, 0)` | Begin in the first cell. |
+| `return paths` | All paths in alphabetical order. |
 
 **Brute force**
 

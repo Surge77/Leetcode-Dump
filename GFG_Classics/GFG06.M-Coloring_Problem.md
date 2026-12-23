@@ -85,19 +85,30 @@ class Solution:
 
 ## Code, line by line
 
-Builds on the [Backtracking template](../Backtracking/README.md#template) (block C); only the lines that differ from it are explained.
+**In words:** Color the vertices one after another. For each vertex, find out which colors its neighbors already have, and try only the others. If a color works, go on with the next vertex. If a later vertex cannot be colored at all, take the color back and try the next one. Colors that have not been used yet are all equivalent, so it is enough to try one new color. When every vertex has a color, the answer is yes.
+
+Uses the [Backtracking template](../Backtracking/README.md#template) (block C). Every line is explained here.
 
 **Optimized solution**
 
 | Line | Why it is written this way |
 |---|---|
+| `v = len(adj)` | The number of vertices. |
+| `nbrs = [set(row) for row in adj]` | The neighbors of each vertex, as sets. |
+| `for u, row in enumerate(adj):` | Go through all edges once more. |
+| `for w in row:` | `u` has an edge to `w`. |
 | `nbrs[w].add(u)` | Edges may be listed one way only, but two adjacent vertices must differ either way round. Adding the reverse edge makes the sets symmetric, so a clash is found whichever of the two is coloured second. |
 | `if any(u in nbrs[u] for u in range(v)):` | A vertex joined to itself can never differ from itself, so no colouring exists. Return False before any search. |
-| `color = [0] * v` | `color[u]` is the colour of vertex `u`. 0 means not coloured yet, which is why real colours are 1 to `m`. It plays the role of the template's `queen_col`. |
-| `banned = {color[w] for w in nbrs[u]}` | The template's attack check as one set: the colours already on neighbours of `u`. An uncoloured neighbour contributes 0, which no candidate colour equals, so it is ignored. |
+| `return False` | So the answer is no before any search. |
+| `color = [0] * v` | The color of each vertex. 0 means that it has none yet; the real colors are 1 to `m`. |
+| `if u == v:` | Every vertex has got a color. |
+| `return True` | A complete coloring has been found. |
+| `banned = {color[w] for w in nbrs[u]}` | The colors that the neighbors already have. A neighbor without a color adds 0, which is never tried. |
 | `for c in range(1, min(m, used + 1) + 1):` | Only colours 1 up to `used + 1`, and never above `m`. A brand-new colour is interchangeable with any other unused colour, so trying one of them is enough. The final `+ 1` is because `range` excludes its end. |
-| `if place(u + 1, max(used, c)):` | The question is yes or no, so return True up the stack at the first full colouring. The template collects all solutions instead. `max(used, c)` raises the count of colours in use only when `c` was the new one. |
-| `color[u] = 0` | Undo when the deeper call failed. A stale colour would make later vertices see a neighbour colour that is no longer there. This is the template's un-choose line. |
+| `if c not in banned:` | No neighbor has this color. |
+| `color[u] = c` | Try this color for the vertex. |
+| `if place(u + 1, max(used, c)):` | Can all later vertices be colored as well? The number of used colors only grows if `c` is a new one. |
+| `color[u] = 0` | It did not work out, so take the color back before the next try. |
 | `return place(0, 0)` | Start at vertex 0 with no colours used yet. |
 
 **Brute force**

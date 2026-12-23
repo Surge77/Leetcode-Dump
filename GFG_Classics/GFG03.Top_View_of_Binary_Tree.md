@@ -84,17 +84,26 @@ class Solution:
 
 ## Code, line by line
 
-Builds on the [Trees & BST template](../Trees/README.md#template) (block C); only the lines that differ from it are explained.
+**In words:** Give every node a column: the root has column 0, a left child is one column to the left, and a right child one to the right. From above, only the highest node of each column can be seen. A queue visits the tree level by level, so the first node met in a column is the highest one. Store only this first one. At the end, list the columns from left to right.
+
+Uses the [Trees & BST template](../Trees/README.md#template) (block C). Every line is explained here.
 
 **Optimized solution**
 
 | Line | Why it is written this way |
 |---|---|
-| `if root is None:` | An empty tree has no view. Return early, because `min(top)` on an empty dict would raise an error. The template did not need this because an empty queue was enough. |
+| `if root is None:` | An empty tree has no columns, and `min(top)` would fail. |
+| `return []` | So the view is empty. |
 | `top = {}` | Maps a column to the value of its top node. A dict, because columns can be negative, which a list cannot index. |
-| `queue = deque([(root, 0)])` | The queue holds pairs of node and column. The root is column 0. There is no per-level inner loop as in the template: here the BFS order alone is enough, and level boundaries do not matter. |
+| `queue = deque([(root, 0)])` | Pairs of a node and its column; the root has column 0. |
+| `while queue:` | Visit the nodes level by level. |
+| `node, col = queue.popleft()` | The next node, from top to bottom. |
 | `if col not in top:` | BFS reaches shallower nodes first, so the first node seen in a column is the topmost. Later ones are below it and must not overwrite it. |
+| `top[col] = node.data` | It is the highest node of this column. |
+| `if node.left:` | Only real children are used; a missing one is skipped. |
 | `queue.append((node.left, col - 1))` | A left child is one column to the left. Left is added before right, so on equal depth the leftmost node reaches a column first. |
+| `if node.right:` | The same check for the right child. |
+| `queue.append((node.right, col + 1))` | A right child is one column to the right. |
 | `return [top[c] for c in range(min(top), max(top) + 1)]` | Each child is one column from its parent, so the columns have no gaps. Walking from the smallest to the largest column lists them left to right without sorting. `+ 1` because `range` excludes its end. |
 
 **Brute force**

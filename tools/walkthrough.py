@@ -41,7 +41,8 @@ TEMPLATE_PAGES = ("Arrays_and_Hashing", "Backtracking", "Binary_Search", "Bit_Ma
                   "Matrix_and_Simulation", "Prefix_Sum", "Range_Queries", "Sliding_Window", "Stack", "Strings",
                   "Top_K_Elements", "Trees", "Trie", "Two_Pointers")
 ROWS = {"optimized": (2, 8), "brute": (1, 3)}
-FULL_ROWS = {"optimized": (2, 20), "brute": (1, 6)}  # for an entry with an idea
+FULL_ROWS = {"optimized": (2, 32), "brute": (1, 6)}  # for an entry with an idea
+DOCSTRING_RE = re.compile(r'^[ \t]*""".*?"""', re.S | re.M)
 IDEA_RE = re.compile(r"^\*\*In words:\*\* (.+)$", re.M)
 # Lines that need no row in a full explanation: imports, signatures, a bare else, comments, closing brackets.
 PLAIN_LINE_RE = re.compile(r"(?:from|import|class|def|#)\b|#|@|else:|[\])}]+$")
@@ -120,7 +121,7 @@ def parse(text, folder):
 def unexplained(code, rows):
     """The lines of a solution that no row quotes, for an entry that explains it in full."""
     quotes = [squash(quote) for quote, _ in rows]
-    lines = [squash(line) for line in code.splitlines()]
+    lines = [squash(line) for line in DOCSTRING_RE.sub("", code).splitlines()]
     return [line for line in lines
             if line and not PLAIN_LINE_RE.match(line) and not any(q in line for q in quotes if q)]
 

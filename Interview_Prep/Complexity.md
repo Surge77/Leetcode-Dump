@@ -37,17 +37,21 @@ The constraints tell you how fast the solution has to be, before you have any id
 
 | Largest n | Time that fits | Steps at that size | What usually has this time |
 |---|---|---|---|
-| 10 | O(n!) | 3.6 million | trying all orders: [46](../Backtracking/46.Permutations.md) |
-| 20 | O(2ⁿ) | 1 million | trying all subsets, bitmask DP: [78](../Backtracking/78.Subsets.md), [1125](../DP_Advanced/1125.Smallest_Sufficient_Team.md) |
+| 10 | O(n!) | 3.6 million orders | trying all orders: [46](../Backtracking/46.Permutations.md) |
+| 20 | O(2ⁿ) | 1 million subsets | trying all subsets, bitmask DP: [78](../Backtracking/78.Subsets.md), [1125](../DP_Advanced/1125.Smallest_Sufficient_Team.md) |
 | 300 | O(n³) | 27 million, and interval DP needs only a sixth of it | interval DP, Floyd-Warshall: [312](../DP_Advanced/312.Burst_Balloons.md) |
 | 2,000 to 5,000 | O(n²) | 4 to 25 million | all pairs, a table over two strings: [1143](../DP_Grid_and_Strings/1143.Longest_Common_Subsequence.md) |
 | 10⁵ | O(n log n) | 1.7 million | sorting, a heap, binary search for each element: [56](../Intervals/56.Merge_Intervals.md) |
 | 10⁶ | O(n) | 1 million | one pass, two pointers, a hash map, prefix sums: [1](../Arrays_and_Hashing/1.Two_Sum.md) |
-| 10⁹ and more | O(log n) or O(√n) | 30, or about 32,000 | binary search on the answer, math: [875](../Binary_Search/875.Koko_Eating_Bananas.md), [50](../Divide_and_Conquer/50.Powx_n.md) |
+| 10⁹ and more | O(log n) or O(√n) | 30, or about 32,000 | halving, math: [50](../Divide_and_Conquer/50.Powx_n.md) |
 
-Use it in both directions. `n ≤ 10⁵` says that two nested loops are too slow, because 10¹⁰ steps take minutes. `n ≤ 20` says that you may try everything, and that there is probably no fast solution.
+Use it in both directions. `n ≤ 10⁵` says that two nested loops with n rounds each are too slow, because 10¹⁰ steps take minutes. `n ≤ 20` says that you may try everything, and that there is probably no fast solution.
 
-With two inputs, use the product: a table over `m = 1,000` and `n = 1,000` has 1 million cells.
+Then multiply by the work for each step:
+
+- Copying each subset or each order costs another factor n, so 20 elements need about 20 million steps.
+- A table over `m = 1,000` and `n = 1,000` has 1 million cells, times the work in one cell.
+- Binary search on the answer tries about 30 values, and each try scans the whole input: [875](../Binary_Search/875.Koko_Eating_Bananas.md) is O(n log M) for n piles and a largest pile of M.
 
 ## Recursion: the master method
 

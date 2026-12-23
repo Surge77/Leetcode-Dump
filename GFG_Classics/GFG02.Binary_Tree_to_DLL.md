@@ -79,18 +79,27 @@ class Solution:
 
 ## Code, line by line
 
-Builds on the [Trees & BST template](../Trees/README.md#template) (block D); only the lines that differ from it are explained.
+**In words:** The list must hold the nodes in inorder, so walk through the tree in this order with a stack: go left as far as possible, handle the top node, and go on with its right subtree. Remember the node handled before. When a new node is handled, connect the two in both directions: `left` points to the previous node and `right` to the next one. The first node handled is the head of the list. No new nodes are created.
+
+Uses the [Trees & BST template](../Trees/README.md#template) (block D). Every line is explained here.
 
 **Optimized solution**
 
 | Line | Why it is written this way |
 |---|---|
 | `head = prev = None` | `prev` is the node visited just before, `head` will be the first node visited. Both are `None` because nothing has been visited yet. |
+| `stack, cur = [], root` | The nodes that are waiting, and the current node. |
+| `while stack or cur:` | Continue while a node is waiting or still has to be visited. |
+| `while cur:` | Go down to the left as far as possible. |
+| `stack.append(cur)` | The node waits until its left subtree is finished. |
+| `cur = cur.left` | The left subtree comes before the node itself. |
+| `cur = stack.pop()` | The next node in inorder. |
 | `cur.left = prev` | In the list, `left` means the previous node. Overwriting is safe: the left subtree is already fully visited, so the old `left` pointer is not needed again. |
+| `if prev:` | There is a node before this one. |
 | `prev.right = cur` | Completes the link in the other direction, so the pair points at each other. It runs for every node except the first, which has no `prev`. |
 | `head = cur` | With no `prev`, this is the very first visit, which is the leftmost node: the head of the list. It runs once. |
 | `prev = cur` | After linking, this node becomes the previous one for the next visit. Doing it before the links would link a node to itself. |
-| `cur = cur.right` | The template's `node = node.right`. It still holds the original right child, because `cur.right` is only overwritten at the next visit, after the walk has moved into that subtree. |
+| `cur = cur.right` | The right subtree comes next. This pointer is still the old one, because it is only changed when the next node is handled. |
 | `return head` | The first node visited. An empty tree never sets it, so it returns `None`. |
 
 **Brute force**

@@ -41,7 +41,7 @@ TEMPLATE_PAGES = ("Arrays_and_Hashing", "Backtracking", "Binary_Search", "Bit_Ma
                   "Matrix_and_Simulation", "Prefix_Sum", "Range_Queries", "Sliding_Window", "Stack", "Strings",
                   "Top_K_Elements", "Trees", "Trie", "Two_Pointers")
 ROWS = {"optimized": (2, 8), "brute": (1, 3)}
-FULL_ROWS = {"optimized": (2, 32), "brute": (1, 6)}  # for an entry with an idea
+FULL_ROWS = {"optimized": (2, 40), "brute": (1, 6)}  # for an entry with an idea
 DOCSTRING_RE = re.compile(r'^[ \t]*""".*?"""', re.S | re.M)
 IDEA_RE = re.compile(r"^\*\*In words:\*\* (.+)$", re.M)
 # Lines that need no row in a full explanation: imports, signatures, a bare else, comments, closing brackets.

@@ -69,16 +69,21 @@ class Solution:
 
 ## Code, line by line
 
-Builds on the [Prefix Sum & Difference Arrays template](../Prefix_Sum/README.md#template) (block B); only the lines that differ from it are explained.
+**In words:** Keep the XOR of all elements from the beginning up to the current one. The XOR of a subarray is the XOR of two such values: the one at its end and the one just before its beginning. So for every position, ask how many earlier values are equal to `prefix ^ k`. Each of them begins a subarray with XOR `k` that ends here. A dictionary counts how often each value has occurred, so the time is O(n).
+
+Uses the [Prefix Sum & Difference Arrays template](../Prefix_Sum/README.md#template) (block B). Every line is explained here.
 
 **Optimized solution**
 
 | Line | Why it is written this way |
 |---|---|
-| `seen = {0: 1}` | The template's lines 1 and 2 together: a plain dict that starts with the empty prefix, whose XOR is 0, counted once. Without it, subarrays starting at index 0 are never counted. A plain dict means reads use `.get(..., 0)`. |
+| `seen = {0: 1}` | How often each XOR value has occurred. The empty beginning has the value 0 and counts once; without it, subarrays that begin at index 0 would be missed. |
+| `prefix = count = 0` | The XOR so far, and the number of subarrays found. |
+| `for x in arr:` | Every element is the possible end of a subarray. |
 | `prefix ^= x` | `^` replaces `+` as the running combine. `prefix` is the XOR of everything seen so far. |
 | `count += seen.get(prefix ^ k, 0)` | The key line, with `^` in place of subtraction. A subarray ending here has XOR `k` when `prefix ^ earlier == k`. XOR undoes itself, so that means `earlier == prefix ^ k`. `.get(..., 0)` because a missing key means zero earlier prefixes. |
 | `seen[prefix] = seen.get(prefix, 0) + 1` | Stored after counting. Storing first would let this prefix pair with itself, which counts an empty subarray when `k = 0`. |
+| `return count` | The number of subarrays with XOR `k`. |
 
 **Brute force**
 

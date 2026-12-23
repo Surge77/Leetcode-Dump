@@ -70,18 +70,24 @@ class Solution:
 
 ## Code, line by line
 
-Builds on the [Two Pointers template](../Two_Pointers/README.md#template) (block A); only the lines that differ from it are explained.
+**In words:** One question rules out one person. If `a` knows `b`, then `a` is not the celebrity, because a celebrity knows nobody. If `a` does not know `b`, then `b` is not the celebrity, because everybody knows the celebrity. So begin with the first and the last person and drop one of them after each question. After `n - 1` questions, one person is left. This one is only a candidate, so check at the end that they know nobody and that everybody knows them.
+
+Uses the [Two Pointers template](../Two_Pointers/README.md#template) (block A). Every line is explained here.
 
 **Optimized solution**
 
 | Line | Why it is written this way |
 |---|---|
-| `a, b = 0, n - 1` | Same two ends as the template, but the input is not sorted. The two pointers mean that everyone from `a` to `b` is still a possible celebrity. |
+| `n = len(mat)` | The number of people. |
+| `a, b = 0, n - 1` | Everyone from `a` to `b` could still be the celebrity. |
+| `while a < b:` | Continue until one person is left. |
 | `if mat[a][b]:` | The pair test is a question, not a sum: does `a` know `b`? If yes, `a` cannot be the celebrity, because a celebrity knows nobody. |
+| `a += 1` | Drop `a` and go on with the next person. |
 | `b -= 1` | If `a` does not know `b`, then `b` cannot be the celebrity, since everyone must know the celebrity. Exactly one pointer moves each round, so after `n - 1` questions one person remains. |
-| `for i in range(n):` | The loop only rules people out and never confirms anyone, unlike the template's found case. So the one survivor is checked once against everybody. |
+| `for i in range(n):` | Check the last candidate once against everybody. |
 | `if i != a and (mat[a][i] or not mat[i][a]):` | Skip `a` itself (the diagonal may hold a 1). The survivor fails if it knows anyone, or if anyone does not know it. |
 | `return -1` | A real celebrity would have survived every round, so if the survivor fails, there is no celebrity at all. |
+| `return a` | The candidate has passed every check. |
 
 **Brute force**
 

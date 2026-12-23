@@ -75,6 +75,8 @@ class Solution:
 
 ## Code, line by line
 
+**In words:** Parts of an item are allowed, so what counts is the value for each unit of weight. Sort the items by this ratio, with the best one first, and fill the bag in this order. Take each item completely as long as there is room for it. When an item no longer fits, take only the part that does, and then the bag is full. No other choice can be better, because any other item would bring less for the same weight. The time is O(n log n) for the sorting.
+
 No pattern template fits this solution, so every key line is explained.
 
 **Optimized solution**
@@ -84,6 +86,7 @@ No pattern template fits this solution, so every key line is explained.
 | `total, room = 0.0, capacity` | `total` is a float because a part of an item is allowed. `room` is the weight that still fits in the bag. |
 | `for i in sorted(range(len(val)), key=lambda i: val[i] / wt[i], reverse=True):` | The best value per unit of weight goes first. Sorting indexes keeps `val` and `wt` paired. The ratio is the key, not the raw value, because weight is what the bag is short of. |
 | `if room == 0:` | The bag is full, so later items add nothing. This also avoids taking 0 weight from every remaining item. |
+| `break` | No more weight can be added. |
 | `take = min(wt[i], room)` | The whole item, or just the part that fits. At most one item is ever split, the first one that does not fit whole, and `min` handles both cases with no `if`. |
 | `total += val[i] * take / wt[i]` | The share `take / wt[i]` of the item's value. When the whole item is taken this is exactly `val[i]`. |
 | `room -= take` | Use up that weight. It reaches 0 right after a split item, which stops the loop at the next check. |

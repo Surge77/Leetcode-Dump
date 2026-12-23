@@ -9,7 +9,8 @@ Sections are written as JSON, one entry per note, and applied by this script, so
 `base` names the pattern page (and lettered block) whose numbered template the solution builds on, in which case
 only the lines that differ from it are explained; null means no template fits and every key line is explained.
 An entry with an `idea` (a few sentences that walk through the whole solution in words) explains its solution in
-full: every line of the optimized code needs a row, and `base` only names the pattern it uses.
+full: every line of the optimized code needs a row, and `base` only names the pattern it uses. `check` requires this
+form of every note.
 Each row quotes part of one line of the note's optimized (last) or brute-force (first) python block, and a quote
 that is not there is rejected, so a table can never drift from the code it explains.
 
@@ -30,9 +31,7 @@ sys.path.insert(0, str(HERE))
 from notebook.model import REPO, note_paths, taxonomy  # noqa: E402
 
 TITLE = "Code, line by line"
-# Every pattern folder: each note must have the section.
-REQUIRED_FOLDERS = tuple(taxonomy()["folders"])
-# Non-LeetCode notes (DPnn / GFGnn): keyed by that prefix and number, and required to have the section too.
+# Non-LeetCode notes (DPnn / GFGnn): keyed by that prefix and number.
 CLASSIC_FOLDERS = {"DP_Classics": "DP", "GFG_Classics": "GFG"}
 # Pattern pages whose template is explained line by line, so a note may build on them.
 TEMPLATE_PAGES = ("Arrays_and_Hashing", "Backtracking", "Binary_Search", "Bit_Manipulation", "DP", "DP_Advanced",
@@ -226,17 +225,19 @@ def apply(entries, write=True):
     return skipped
 
 
+def section_issues(text, folder):
+    """Everything wrong with the section of a note that must have one: it has to explain the solution in full."""
+    entry = parse(text, folder)
+    if entry is None:
+        return [f"missing ## {TITLE}"]
+    return problems(text, entry) + ([] if "idea" in entry else ["no **In words:** paragraph"])
+
+
 def check():
-    """{relative path: [problems]} over every note that has, or must have, a section."""
+    """{relative path: [problems]} over every note."""
     out = {}
     for path in all_paths():
-        text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
-        entry = parse(text, path.parent.name)
-        if entry is None:
-            required = path.parent.name in REQUIRED_FOLDERS or path.parent.name in CLASSIC_FOLDERS
-            issues = [f"missing ## {TITLE}"] if required else []
-        else:
-            issues = problems(text, entry)
+        issues = section_issues(path.read_text(encoding="utf-8").replace("\r\n", "\n"), path.parent.name)
         if issues:
             out[path.relative_to(REPO).as_posix()] = issues
     return out

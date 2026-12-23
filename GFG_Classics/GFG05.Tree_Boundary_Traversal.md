@@ -109,28 +109,47 @@ class Solution:
 
 ## Code, line by line
 
+**In words:** The boundary consists of four parts: the root, the left edge from top to bottom, all leaves from left to right, and the right edge from bottom to top. Collect each part on its own. Leaves are left out of the two edges, so no node appears twice. An edge follows the outer child, and if this one is missing, the other child. The right edge is collected from top to bottom and turned around at the end. Every node is visited a few times at most, so the time is O(n).
+
 No pattern template fits this solution, so every key line is explained.
 
 **Optimized solution**
 
 | Line | Why it is written this way |
 |---|---|
+| `if root is None:` | The tree is empty. |
+| `return []` | So there is no boundary. |
 | `return node.left is None and node.right is None` | A leaf has no children at all. A node with only one child is not a leaf. All three parts use this test, which keeps a leaf from being listed twice. |
 | `if is_leaf(root):` | A one-node tree: the root is also its only leaf. Without this early return the root would be listed twice, once as the root and once in the leaf pass. |
+| `return [root.data]` | The only node is the whole boundary. |
+| `left = []` | The left edge without its leaf. |
+| `node = root.left` | Begin at the left child of the root. |
 | `while node and not is_leaf(node):` | Walk down the edge while there is a node that is not a leaf. Leaves are left out here because the leaf pass collects them. `node` is `None` at the start when the root has no child on that side, so the loop is skipped. |
+| `left.append(node.data)` | This node belongs to the left edge. |
 | `node = node.left or node.right` | The left edge follows the left child, and falls back to the right child when the left is missing, since the outline then continues down the right. `or` picks the right child when the left is `None`. |
+| `right = []` | The right edge without its leaf. |
+| `node = root.right` | Begin at the right child of the root. |
+| `right.append(node.data)` | This node belongs to the right edge. |
 | `node = node.right or node.left` | The mirror for the right edge: prefer the right child, fall back to the left. |
 | `leaves, stack = [], [root]` | Leaves come from an explicit stack instead of recursion, so a very deep tree cannot hit Python's recursion limit. |
+| `while stack:` | Go through the whole tree to find the leaves. |
+| `node = stack.pop()` | The next node, always from left to right. |
+| `if is_leaf(node):` | The node has no children. |
+| `leaves.append(node.data)` | Add it to the row of leaves. |
+| `continue` | A leaf has nothing below it. |
+| `if node.right:` | The right child exists. |
 | `stack.append(node.right)` | The right child is pushed first so the left one is popped first. A stack is last in, first out, so this gives leaves left to right. |
-| `return [root.data] + left + leaves + right[::-1]` | The outline order is the root, the left edge top to bottom, the leaves left to right, then the right edge bottom to top. The right edge was collected top to bottom, so it is reversed. |
+| `if node.left:` | The left child exists. |
+| `stack.append(node.left)` | The left child lies on top, so it comes first. |
+| `return [root.data] + left + leaves + right[::-1]` | The root, the left edge from top to bottom, the leaves from left to right, and the right edge from bottom to top. The right edge was collected from the top, so it is reversed. |
 
 **Brute force**
 
 | Line | Why it is written this way |
 |---|---|
+| `if node is None or is_leaf(node):` | Stops at a leaf and returns nothing. Leaves belong to the leaf part, and listing them here as well would repeat them. |
 | `return [node.data] + left_edge(node.left or node.right)` | The node's own value goes first, since the left edge is listed top to bottom. It continues to the left child, or to the right child when there is no left one. |
 | `return right_edge(node.right or node.left) + [node.data]` | The recursive call comes first and the node's own value last, so the list is already bottom to top and no reverse is needed. |
-| `if node is None or is_leaf(node):` | Stops at a leaf and returns nothing. Leaves belong to the leaf part, and listing them here as well would repeat them. |
 
 ## Dry Run
 

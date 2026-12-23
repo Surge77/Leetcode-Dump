@@ -133,6 +133,13 @@ class ProblemsTest(unittest.TestCase):
         self.assertEqual(wt.problems(NOTE, dict(FULL, optimized=fits)), [])
         self.assertIn("optimized: 41 rows, expected 2-40", wt.problems(NOTE, dict(FULL, optimized=[*fits, row])))
 
+    def test_every_note_must_explain_its_solution_in_full(self):
+        def issues(entry):
+            return wt.section_issues(wt.with_section(NOTE, wt.render(entry, "Sliding_Window")), "Sliding_Window")
+        self.assertEqual(issues(FULL), [])
+        self.assertEqual(issues(ENTRY), ["no **In words:** paragraph"])
+        self.assertEqual(wt.section_issues(NOTE, "Sliding_Window"), ["missing ## Code, line by line"])
+
     def test_the_base_must_be_a_numbered_template_and_a_real_block(self):
         self.assertTrue(self.problems(base={"page": "Trees", "block": None}))
         self.assertTrue(self.problems(base={"page": "Greedy", "block": "Z"}))

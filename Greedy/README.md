@@ -2,7 +2,7 @@
 
 Take the locally best choice when an exchange argument shows it never hurts. Cue: scheduling, jumps, gas stations, "minimum number of …" where sorting reveals the order to decide in.
 
-## Recognise it
+## Recognize it
 
 * "Minimum number of …", "can you reach …", "maximum profit" where a sort or a running best reveals the order to decide in.
 * Jump game, gas station, task scheduling, assigning cookies, candy distribution, stock buy/sell with unlimited trades.

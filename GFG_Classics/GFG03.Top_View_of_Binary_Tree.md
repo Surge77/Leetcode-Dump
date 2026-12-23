@@ -31,9 +31,9 @@ Look at a binary tree from above. Give each node a column: the root is column `0
 
 `c` is the number of columns, at most `n`.
 
-## Why It Works
+## How It Works
 
-BFS visits nodes in non-decreasing depth, level by level and left to right, so the first node seen in a column is the shallowest one and, at equal depth, the leftmost. A child's column differs from its parent's by exactly one, so the columns of a tree form an unbroken range; reading `min..max` of the dict gives the view in order with no sort.
+Give every node a column: the root has column 0, a left child is one column to the left, and a right child one to the right. From above, only the highest node of each column can be seen. A queue visits the tree level by level, so the first node met in a column is the highest one. Store only this first one. At the end, list the columns from left to right.
 
 ## Code Snippet (Brute Force)
 
@@ -83,10 +83,6 @@ class Solution:
 ```
 
 ## Code, line by line
-
-**In words:** Give every node a column: the root has column 0, a left child is one column to the left, and a right child one to the right. From above, only the highest node of each column can be seen. A queue visits the tree level by level, so the first node met in a column is the highest one. Store only this first one. At the end, list the columns from left to right.
-
-Uses the [Trees & BST template](../Trees/README.md#template) (block C). Every line is explained here.
 
 **Optimized solution**
 

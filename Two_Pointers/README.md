@@ -2,7 +2,7 @@
 
 Two indices that move toward each other or at different speeds over a sorted array, a string or a linked list. Cue: sorted input, pairs or triplets with a target sum, in-place compaction, palindromes, cycle detection.
 
-## Recognise it
+## Recognize it
 
 * Sorted input (or you may sort) and you need pairs/triplets meeting a target.
 * In-place compaction: remove duplicates or a value, move zeros, merge sorted arrays from the back.
@@ -95,13 +95,13 @@ Trace on `[1, 1, 2, 3, 3]`:
 | Slot | Where | Examples |
 |---|---|---|
 | Move rule | A: lines 5-6 | sum vs target (Two Sum II); move the **shorter** wall (Container With Most Water); move both when characters match (Valid Palindrome) |
-| Outer loop | before A | 3Sum: fix `i`, run A on `i + 1..n - 1`, skip equal neighbours after a hit |
+| Outer loop | before A | 3Sum: fix `i`, run A on `i + 1..n - 1`, skip equal neighbors after a hit |
 | Keep rule | B: line 3 | `nums[read] != val` (Remove Element); `nums[read] != 0` (Move Zeroes); allow two copies: compare with `nums[write - 2]` |
 | Speed | lists | fast moves 2, slow moves 1: middle node, cycle detection |
 
 ## Pitfalls
 
-* 3Sum: skip equal neighbours *after* recording a triplet, or you'll report duplicates.
+* 3Sum: skip equal neighbors *after* recording a triplet, or you'll report duplicates.
 * `lo < hi` vs `lo <= hi`: a pair needs two distinct indices.
 * Floyd's cycle start: after the meet, reset one pointer to the head and move both one step at a time.
 

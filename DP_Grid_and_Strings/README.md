@@ -2,7 +2,7 @@
 
 Two-dimensional states: dp[i][j] over a grid or over prefixes of two strings, plus state machines such as buy/sell/cooldown. Cue: edit distance, LCS, unique paths, stock problems with limits.
 
-## Recognise it
+## Recognize it
 
 * Two strings and "edit distance / longest common subsequence / interleaving / distinct subsequences / wildcard match".
 * A grid and "number of paths / minimum path sum / largest square".
@@ -10,7 +10,7 @@ Two-dimensional states: dp[i][j] over a grid or over prefixes of two strings, pl
 
 ## Core idea
 
-`dp[i][j]` describes prefixes `a[:i]` and `b[:j]` (or the cell `(i, j)`). Each cell depends on its left, top and top-left neighbours, so fill row by row; one rolling row is usually enough. State machines keep one value per state (holding, not holding, cooling down) per day.
+`dp[i][j]` describes prefixes `a[:i]` and `b[:j]` (or the cell `(i, j)`). Each cell depends on its left, top and top-left neighbors, so fill row by row; one rolling row is usually enough. State machines keep one value per state (holding, not holding, cooling down) per day.
 
 ## Template
 
@@ -84,8 +84,8 @@ assert min_path_sum([[1, 2, 3], [4, 5, 6]]) == 12 and min_path_sum([[5]]) == 5 a
 | 1 | `dp[j]`: the cheapest way to reach column `j` of the row being processed | A cell needs only the cell above (the old `dp[j]`) and the cell to its left (the new `dp[j - 1]`), so one row is enough. Infinity means "not reachable yet". |
 | 2 | The cost before the first row is 0 | Line 4 adds the first cell's own cost to it. |
 | 3 | One row at a time, top to bottom | Every cell above the current row is final. |
-| 4 | Column 0 can only be entered from above | There is no left neighbour: the old value plus this cell. |
-| 5 | The other columns, left to right | The left neighbour must already hold this row's value, which is why the order matters. |
+| 4 | Column 0 can only be entered from above | There is no left neighbor: the old value plus this cell. |
+| 5 | The other columns, left to right | The left neighbor must already hold this row's value, which is why the order matters. |
 | 6 | This cell plus the cheaper way in | `dp[j]` is still last row's value (from above); `dp[j - 1]` is already this row's (from the left). |
 | 7 | The bottom-right cell | The last column after the last row. |
 
@@ -146,8 +146,8 @@ Buy at 2, sell at 6 (gain 4), buy at 0, sell at 3 (gain 3): **7**.
 |---|---|---|
 | First row | A: line 1; B: lines 1-2 | zeros for LCS; `range(len(b) + 1)` for Edit Distance (turning an empty string into `b[:j]` costs `j`, and `cur = [i] + ...` for column 0); `[1] * n` for Unique Paths |
 | When the characters match | A: line 6 | LCS adds 1 to the diagonal; Edit Distance copies `prev[j - 1]`; Distinct Subsequences adds `ways[j - 1]` to `ways[j]` |
-| When they do not | A: line 7 | LCS takes the `max` of the two neighbours; Edit Distance takes `1 + min(prev[j], cur[j - 1], prev[j - 1])` (delete, insert, replace); Delete Operation for Two Strings is `m + n - 2 * lcs` |
-| Combining neighbours | B: line 6 | `min` for Minimum Path Sum; a sum for Unique Paths (`dp[j] += dp[j - 1]`); an obstacle sets `dp[j] = 0` (Unique Paths II); Triangle starts from the last row and works up |
+| When they do not | A: line 7 | LCS takes the `max` of the two neighbors; Edit Distance takes `1 + min(prev[j], cur[j - 1], prev[j - 1])` (delete, insert, replace); Delete Operation for Two Strings is `m + n - 2 * lcs` |
+| Combining neighbors | B: line 6 | `min` for Minimum Path Sum; a sum for Unique Paths (`dp[j] += dp[j - 1]`); an obstacle sets `dp[j] = 0` (Unique Paths II); Triangle starts from the last row and works up |
 | The diagonal as well | B: line 6 | Maximal Square: save `diag = up` before `dp[j]` is overwritten |
 | The states | C: lines 1-2, 5-6 | `buy` and `sell` per transaction; with a cooldown, `hold, sold, rest = max(hold, rest - p), hold + p, max(rest, sold)`, all three from yesterday's values; Stock III is `k = 2`; when `2 * k >= len(prices)` the limit never binds, so sum every rise |
 

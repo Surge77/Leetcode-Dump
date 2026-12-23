@@ -2,7 +2,7 @@
 
 Dijkstra for non-negative weights, 0-1 BFS for weights of 0 or 1, Bellman-Ford with negative edges or a hop limit, Floyd-Warshall for all pairs on small graphs. Cue: "cheapest / fastest route".
 
-## Recognise it
+## Recognize it
 
 * Weighted edges and "cheapest / fastest / minimum cost route".
 * Edge weights only 0 or 1: 0-1 BFS with a deque.
@@ -47,11 +47,11 @@ assert dijkstra(3, [(0, 1, 5)], 0) == [0, 5, float("inf")]
 
 | # | What it does | Why it is written this way |
 |---|---|---|
-| 1 | Out-edges of each node, as (neighbour, cost) | The loop on line 6 needs "everything leaving `u`" in one lookup. On a grid, skip this and compute the neighbours of a cell on the fly. |
+| 1 | Out-edges of each node, as (neighbor, cost) | The loop on line 6 needs "everything leaving `u`" in one lookup. On a grid, skip this and compute the neighbors of a cell on the fly. |
 | 2 | Best cost found so far to each node; `inf` means not reached | An entry can still drop until the node is popped. Nodes that stay `inf` are unreachable: callers turn that into -1. |
 | 3 | Heap of (cost, node), seeded with the source at cost 0 | The cost comes first in the tuple because the heap orders tuples left to right: the cheapest candidate is always on top. |
 | 4 | Take the cheapest candidate | With non-negative weights nothing later can reach `u` more cheaply, so this cost is final. A negative edge breaks exactly this claim. |
-| 5 | A popped cost larger than `dist[u]` is stale: skip it | The heap cannot lower a key, so an old entry stays inside after `dist[u]` improves. Without this line the answer is still right, but every stale entry repeats `u`'s whole neighbour loop. |
+| 5 | A popped cost larger than `dist[u]` is stale: skip it | The heap cannot lower a key, so an old entry stays inside after `dist[u]` improves. Without this line the answer is still right, but every stale entry repeats `u`'s whole neighbor loop. |
 | 6 | Every edge leaving the settled node | |
 | 7 | Is this route to `v` strictly better? | Strict `<`: with `<=`, a zero-weight cycle would push the same nodes forever. |
 | 8 | Record the better cost | |
@@ -151,7 +151,7 @@ assert floyd_warshall(3, [(0, 1, 2)])[0][2] == float("inf")
 
 | Slot | Where | Examples |
 |---|---|---|
-| Graph | A: lines 1, 6 | an edge list (Network Delay Time, numbered from 1: size `n + 1`); a grid whose neighbours are computed on the fly (Path With Minimum Effort, Swim in Rising Water) |
+| Graph | A: lines 1, 6 | an edge list (Network Delay Time, numbered from 1: size `n + 1`); a grid whose neighbors are computed on the fly (Path With Minimum Effort, Swim in Rising Water) |
 | Cost of a step | A: line 7 | `d + w`; `max(d, abs(height difference))` (Path With Minimum Effort); `max(d, cell)` (Swim in Rising Water). `max` works because a path's cost never goes down |
 | Extra value per node | A: lines 2, 8 | number of shortest routes (Number of Ways to Arrive: `ways[v] = ways[u]` on a strictly better cost, add on an equal one) |
 | When to stop | A: line 4 | when the target is popped (Path With Minimum Effort); or run dry and take `max(dist)`, -1 if any is `inf` (Network Delay Time) |
@@ -162,7 +162,7 @@ assert floyd_warshall(3, [(0, 1, 2)])[0][2] == float("inf")
 ## Pitfalls
 
 * Negative edges break Dijkstra silently; check the constraints.
-* "Minimise the maximum edge on the path" (minimax) is Dijkstra with `max` instead of `+`.
+* "Minimize the maximum edge on the path" (minimax) is Dijkstra with `max` instead of `+`.
 * State-space Dijkstra (node, extra state) is common in hard problems: put the state in the heap tuple and in `dist`.
 
 <!-- generated:ladder -->

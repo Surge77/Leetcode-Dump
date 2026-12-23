@@ -2,7 +2,7 @@
 
 Recursion on left and right subtrees (DFS) or level by level (BFS); BST order gives sorted traversal and O(h) search. Cue: depth, paths, ancestors, level views, validating or building trees.
 
-## Recognise it
+## Recognize it
 
 * Anything on a binary tree: depth, diameter, paths, balanced, symmetric, lowest common ancestor.
 * "Level by level", "right side view", "zigzag": BFS.

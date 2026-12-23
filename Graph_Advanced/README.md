@@ -2,7 +2,7 @@
 
 Union-Find for dynamic connectivity, Kruskal or Prim for minimum spanning trees, Tarjan for bridges and articulation points, Eulerian paths. Cue: "connect everything cheaply", "critical connection", merging groups.
 
-## Recognise it
+## Recognize it
 
 * Merging groups as edges arrive: "accounts merge", "redundant connection", "number of provinces": **Union-Find**.
 * "Connect all points with minimum total cost": a **minimum spanning tree** (Kruskal = sort edges + union-find).
@@ -166,13 +166,13 @@ assert bridges(2, [(0, 1), (0, 1)]) == []
 | 1 | Adjacency list whose entries carry the edge's id | Line 7 must skip the exact edge we arrived by. Skipping by parent node would also skip a parallel edge back to the parent, and a doubled cable is not a bridge. |
 | 2 | `disc[u]`: when `u` was first reached; `low[u]`: the earliest `disc` reachable from `u`'s subtree using one back edge | `-1` in `disc` doubles as the visited flag. |
 | 3 | A new node starts with `low` equal to its own time | It can only go down from here, as back edges are found. |
-| 4 | Explicit stack of (node, edge it was entered by, next neighbour index) | A path of 10^5 nodes overflows Python's recursion limit. The index lets a node resume its neighbour loop after a child finishes. |
-| 5 | `u` still has a neighbour to look at | Otherwise `u` is finished (line 10). |
-| 6 | Move `u`'s index on before doing anything with the neighbour | Done before the child is pushed; otherwise `u` would resume at the same neighbour and loop forever. |
+| 4 | Explicit stack of (node, edge it was entered by, next neighbor index) | A path of 10^5 nodes overflows Python's recursion limit. The index lets a node resume its neighbor loop after a child finishes. |
+| 5 | `u` still has a neighbor to look at | Otherwise `u` is finished (line 10). |
+| 6 | Move `u`'s index on before doing anything with the neighbor | Done before the child is pushed; otherwise `u` would resume at the same neighbor and loop forever. |
 | 7 | Do not walk back along the edge just used | Going back would make every node look as if it could reach its own parent, so no edge would ever be a bridge. |
 | 8 | `v` is new: a tree edge | Give it its time and push it; the DFS continues from `v`. |
 | 9 | `v` was reached already: a back edge | `u` can reach `v`'s time without using its parent edge. Use `disc[v]`: the one back edge counts, not what lies behind `v`. |
-| 10 | `u` has no neighbours left: it is finished | Finishing order puts all of `u`'s subtree before it, so `low[u]` is final now. |
+| 10 | `u` has no neighbors left: it is finished | Finishing order puts all of `u`'s subtree before it, so `low[u]` is final now. |
 | 11 | Pass `u`'s reach up to its parent | `p`'s subtree contains `u`'s, so whatever `u` reaches, `p` reaches. |
 | 12 | The bridge test | `low[u] > disc[p]`: nothing in `u`'s subtree reaches `p` or earlier except through edge `p-u`. With `>=` you would also flag edges that sit on a cycle through `p`. |
 

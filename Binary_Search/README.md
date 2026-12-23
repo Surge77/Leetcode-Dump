@@ -2,7 +2,7 @@
 
 Halve a sorted space each step, either an array or the range of possible answers. Cue: sorted or rotated input, "minimum X such that …", a monotonic yes/no check, n up to 10⁹.
 
-## Recognise it
+## Recognize it
 
 * Sorted or rotated array, or a matrix sorted by rows and columns.
 * "Minimum capacity / speed / days such that …": a yes/no check that flips once as the answer grows. That's **binary search on the answer**.
@@ -67,7 +67,7 @@ assert first_true(0, 10, lambda x: x * x >= 50) == 8
 |---|---|---|
 | Range `[lo, hi]` | line 9 | smallest and largest possible answer: `1..max(piles)`, `max(weights)..sum(weights)` |
 | The question | lines 7-8 | "can she finish in time?", "can we ship within D days?", in a sorted array `nums[i] >= target` |
-| First true or last true | lines 1-5 | maximise instead: search for the first `x` where the answer is **no** and return `x - 1` |
+| First true or last true | lines 1-5 | maximize instead: search for the first `x` where the answer is **no** and return `x - 1` |
 | Sorted array | | `first_true(0, len(nums), lambda i: i == len(nums) or nums[i] >= target)` is `bisect_left` |
 
 ## Pitfalls

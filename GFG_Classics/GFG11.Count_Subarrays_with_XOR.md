@@ -28,9 +28,9 @@ Given an integer array `arr` and a number `k`, count the contiguous subarrays wh
 | Brute force | For every start, extend the end and keep a running XOR; count the ones equal to `k`. | O(n²) | O(1) |
 | Optimal | Running prefix XOR `p`; the number of earlier prefixes equal to `p ^ k` is the number of subarrays ending here. | O(n) | O(n) |
 
-## Why It Works
+## How It Works
 
-XOR cancels itself (`x ^ x = 0`), so `prefix[j] ^ prefix[i]` is the XOR of `arr[i..j-1]`. That equals `k` exactly when `prefix[i] = prefix[j] ^ k`. At each position, the number of earlier prefixes with that value is the number of subarrays that end at the current element; summing over all positions counts every subarray exactly once. The empty prefix (value `0`) starts in the map, so subarrays that begin at index `0` are included.
+Keep the XOR of all elements from the beginning up to the current one. The XOR of a subarray is the XOR of two such values: the one at its end and the one just before its beginning. So for every position, ask how many earlier values are equal to `prefix ^ k`. Each of them begins a subarray with XOR `k` that ends here. A dictionary counts how often each value has occurred, so the time is O(n).
 
 ## Code Snippet (Brute Force)
 
@@ -68,10 +68,6 @@ class Solution:
 ```
 
 ## Code, line by line
-
-**In words:** Keep the XOR of all elements from the beginning up to the current one. The XOR of a subarray is the XOR of two such values: the one at its end and the one just before its beginning. So for every position, ask how many earlier values are equal to `prefix ^ k`. Each of them begins a subarray with XOR `k` that ends here. A dictionary counts how often each value has occurred, so the time is O(n).
-
-Uses the [Prefix Sum & Difference Arrays template](../Prefix_Sum/README.md#template) (block B). Every line is explained here.
 
 **Optimized solution**
 
@@ -142,4 +138,4 @@ Uses the [Prefix Sum & Difference Arrays template](../Prefix_Sum/README.md#templ
 * [560. Subarray Sum Equals K](../Prefix_Sum/560.Subarray_Sum_Equals_K.md): the same prefix-and-count pattern with sums
 * [974. Subarray Sums Divisible by K](../Prefix_Sum/974.Subarray_Sums_Divisible_by_K.md): the same pattern with remainders
 * [421. Maximum XOR of Two Numbers in an Array](../Trie/421.Maximum_XOR_of_Two_Numbers_in_an_Array.md): XOR with a trie
-* [136. Single Number](../Bit_Manipulation/136.Single_Number.md): XOR cancelling pairs
+* [136. Single Number](../Bit_Manipulation/136.Single_Number.md): XOR canceling pairs

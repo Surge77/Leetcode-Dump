@@ -10,7 +10,7 @@ tags: [tree-dfs]
 
 ## Problem Statement
 
-Return the outline of a binary tree, anticlockwise, as three parts glued together. First the root and the left boundary: the non-leaf nodes on the path that starts at the root's left child and always steps to the left child, or to the right child when there is no left one. Then every leaf, left to right. Then the right boundary in reverse: the non-leaf nodes on the path from the root's right child that prefers the right child, listed bottom to top. The root appears once; if the root is a leaf, the answer is just the root.
+Return the outline of a binary tree, counterclockwise, as three parts glued together. First the root and the left boundary: the non-leaf nodes on the path that starts at the root's left child and always steps to the left child, or to the right child when there is no left one. Then every leaf, left to right. Then the right boundary in reverse: the non-leaf nodes on the path from the root's right child that prefers the right child, listed bottom to top. The root appears once; if the root is a leaf, the answer is just the root.
 
 * **Example:** `root = [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9]` → `[1, 2, 4, 8, 9, 6, 7, 3]` (left boundary `[2]`, leaves `[4, 8, 9, 6, 7]`, right boundary `[3]`)
 * **Constraints:** `1 ≤ n ≤ 10^5`, `1 ≤ data ≤ 10^5`. GFG expects `O(n)` time and `O(h)` space.
@@ -30,9 +30,9 @@ Return the outline of a binary tree, anticlockwise, as three parts glued togethe
 
 The problem is a definition to implement, so there is no middle rung.
 
-## Why It Works
+## How It Works
 
-Every node of the outline is exactly one of: the root, a non-leaf on the left edge, a leaf, or a non-leaf on the right edge. The two edges start at different children of the root, so they cannot overlap, and both stop before leaves, which are collected separately in left-to-right order by a DFS that visits the left child first. Collecting the right edge top-down and reversing it lists it bottom-up, as required.
+The boundary consists of four parts: the root, the left edge from top to bottom, all leaves from left to right, and the right edge from bottom to top. Collect each part on its own. Leaves are left out of the two edges, so no node appears twice. An edge follows the outer child, and if this one is missing, the other child. The right edge is collected from top to bottom and turned around at the end. Every node is visited a few times at most, so the time is O(n).
 
 ## Code Snippet (Brute Force)
 
@@ -108,10 +108,6 @@ class Solution:
 ```
 
 ## Code, line by line
-
-**In words:** The boundary consists of four parts: the root, the left edge from top to bottom, all leaves from left to right, and the right edge from bottom to top. Collect each part on its own. Leaves are left out of the two edges, so no node appears twice. An edge follows the outer child, and if this one is missing, the other child. The right edge is collected from top to bottom and turned around at the end. Every node is visited a few times at most, so the time is O(n).
-
-No pattern template fits this solution, so every key line is explained.
 
 **Optimized solution**
 

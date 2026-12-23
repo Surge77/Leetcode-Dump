@@ -2,7 +2,7 @@
 
 Sort by start (or end), then merge, count overlaps or sweep through events. Cue: meetings, ranges, overlapping segments, "minimum rooms", inserting into a sorted range list.
 
-## Recognise it
+## Recognize it
 
 * Meetings, bookings, ranges, segments: merge, insert, count overlaps, "minimum rooms", "remove the fewest to make them disjoint".
 

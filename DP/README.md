@@ -2,7 +2,7 @@
 
 Define a state, write the recurrence from smaller states, then fill a table bottom-up or memoize top-down. Cue: "number of ways", "min/max cost", choices at each step with overlapping subproblems.
 
-## Recognise it
+## Recognize it
 
 * "Number of ways", "minimum / maximum cost", "is it possible" with choices at every step.
 * The brute force recursion recomputes the same subproblems (draw the recursion tree: repeated nodes).
@@ -45,7 +45,7 @@ assert rob([5]) == 5 and rob_two_vars([]) == 0
 | 1 | `dp[i]` = best total using the **first i houses** | Size n + 1 so `dp[0]` means "no houses", which is 0. |
 | 2 | Fill from small to large | `dp[i]` needs `dp[i - 1]` and `dp[i - 2]`, so those must already be filled. |
 | 3 | Choice 1: skip house `i` | Then the best is whatever the first `i - 1` houses give. |
-| 4 | Choice 2: rob house `i` | Its neighbour is off limits, so add the best of the first `i - 2` houses. House `i` is `houses[i - 1]` because of the shift by one. |
+| 4 | Choice 2: rob house `i` | Its neighbor is off limits, so add the best of the first `i - 2` houses. House `i` is `houses[i - 1]` because of the shift by one. |
 | 5 | Take the better choice | This is the recurrence: `dp[i] = max(dp[i-1], houses[i-1] + dp[i-2])`. |
 | 6 | The answer covers all n houses | |
 | 7 | Keep only the last two `dp` values | `prev2 = dp[i - 2]`, `prev1 = dp[i - 1]`: the table is never looked at further back. |

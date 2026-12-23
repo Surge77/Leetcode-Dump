@@ -38,15 +38,16 @@ Notes follow [`LeetcodeTemplates/ActiveTemplate.md`](LeetcodeTemplates/ActiveTem
 * A `# N. Title` heading with LeetCode's exact title, in a file named after it (`N.Title_With_Underscores.md`;
   letters, digits and their case must match the title).
 * The link line `**Link:** [LeetCode N](https://leetcode.com/problems/<slug>/)`, whose slug is the title's.
-* Every section of the template, in order: Problem Statement, Recognition Signal, Approach Ladder, Why It
-  Works, the two code sections, Code line by line, Dry Run, Bugs to Watch, Test Cases, Clarifying Questions,
-  Follow-ups & Variations, and Related.
+* Every section of the template and no others, in order: Problem Statement, Recognition Signal, Approach Ladder, How
+  It Works, the code sections, Code line by line, Dry Run, Bugs to Watch, Test Cases, Clarifying Questions, Follow-ups &
+  Variations, and Related.
+* The brute force is the first solution, and `## Code Snippet (Optimized)` holds the last Python block, the one the note
+  explains. Another solution goes between them, and a Java version after them.
 * Links to other notes as relative Markdown links. `build_index.py` repairs them when notes move.
 
 Further conventions:
 
 * The problem statement is a paraphrase, never a copy of LeetCode's text.
-* The optimized solution is the last Python block in the note. The brute force comes before it.
 * Test Cases bullets written as `` `arg1`, `name = arg2` → `expected` `` are executed against the optimized
   solution. Use that form wherever the inputs fit on one line.
 
@@ -65,8 +66,8 @@ This creates the note from the template and appends a failing `@case(2999)` stub
 3. Add the problem's official examples to `tools/verify/official_examples.json`. Both solutions run on them:
    `N-official` checks the optimized one, `N-official-brute` every block before it.
 4. Write the "Code, line by line" section as JSON and add it with `python tools/walkthrough.py apply rows.json` (the
-   format is at the top of that file). It begins with an "In words" paragraph that walks through the whole solution,
-   and every line of the optimized code needs a row that says why it is there.
+   format is at the top of that file). Every line of the optimized code needs a row that says why it is there. The
+   solution as a whole is explained before the code, in "How It Works".
 5. Run the checks below, then `python tools/build_index.py` to regenerate the indexes.
 
 ## Notes outside LeetCode

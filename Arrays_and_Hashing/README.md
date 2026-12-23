@@ -2,7 +2,7 @@
 
 Trade memory for time: a hash map or set answers "have I seen this / how many times?" in O(1), turning nested loops into one pass. Cue: pairs, duplicates, anagrams, frequencies, grouping.
 
-## Recognise it
+## Recognize it
 
 * "Have I seen this before?", "how many times?", "group the ones that match", "find a pair with sum k".
 * A nested loop that searches for something you could have remembered instead.

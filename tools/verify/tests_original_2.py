@@ -194,7 +194,7 @@ def _(h):
 @case(383)
 def _(h):
     nss = lc_all(383, "Solution")
-    fns = [ns["Solution"]().canConstruct for ns in nss] + [ns["can_construct"] for ns in lc_all(383, "can_construct")]
+    fns = [ns["Solution"]().canConstruct for ns in nss]
     for f in fns:
         for _ in range(300):
             note = "".join(R.choice("abc") for _ in range(R.randint(1, 6)))

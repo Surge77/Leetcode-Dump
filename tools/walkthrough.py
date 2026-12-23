@@ -1,18 +1,13 @@
-"""The `## Code, line by line` section of a note: why each key line of its solutions is written that way.
+"""The `## Code, line by line` section of a note: why each line of its solutions is written that way.
 
 Sections are written as JSON, one entry per note, and applied by this script, so bulk writing stays mechanical:
 
-    {"3": {"base": {"page": "Sliding_Window", "block": null},  # or "DP03" / "GFG05" for a classics note
-           "optimized": [["if last.get(c, -1) >= left:", "a copy before left is outside the window ..."], ...],
+    {"3": {"optimized": [["if last.get(c, -1) >= left:", "a copy before left is outside the window ..."], ...],
            "brute": [["for start in range(len(s)):", "every substring starts somewhere ..."]]}}
 
-`base` names the pattern page (and lettered block) whose numbered template the solution builds on, in which case
-only the lines that differ from it are explained; null means no template fits and every key line is explained.
-An entry with an `idea` (a few sentences that walk through the whole solution in words) explains its solution in
-full: every line of the optimized code needs a row, and `base` only names the pattern it uses. `check` requires this
-form of every note.
 Each row quotes part of one line of the note's optimized (last) or brute-force (first) python block, and a quote
-that is not there is rejected, so a table can never drift from the code it explains.
+that is not there is rejected, so a table can never drift from the code it explains. Every line of the optimized code
+needs a row. The solution as a whole is explained in the note's `## How It Works` section, before the code.
 
     python tools/walkthrough.py manifest out.json DP Greedy    # what a writer needs for each note of those folders
     python tools/walkthrough.py validate rows.json             # report problems, write nothing
@@ -28,30 +23,21 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from notebook.model import REPO, note_paths, taxonomy  # noqa: E402
+from notebook.model import REPO, note_paths  # noqa: E402
 
 TITLE = "Code, line by line"
 # Non-LeetCode notes (DPnn / GFGnn): keyed by that prefix and number.
 CLASSIC_FOLDERS = {"DP_Classics": "DP", "GFG_Classics": "GFG"}
-# Pattern pages whose template is explained line by line, so a note may build on them.
-TEMPLATE_PAGES = ("Arrays_and_Hashing", "Backtracking", "Binary_Search", "Bit_Manipulation", "DP", "DP_Advanced",
-                  "DP_Grid_and_Strings", "DP_Knapsack", "Design", "Divide_and_Conquer", "Graph_Advanced",
-                  "Graph_Shortest_Path", "Graphs", "Greedy", "Intervals", "Linked_List", "Math",
-                  "Matrix_and_Simulation", "Prefix_Sum", "Range_Queries", "Sliding_Window", "Stack", "Strings",
-                  "Top_K_Elements", "Trees", "Trie", "Two_Pointers")
-ROWS = {"optimized": (2, 8), "brute": (1, 3)}
-FULL_ROWS = {"optimized": (2, 40), "brute": (1, 6)}  # for an entry with an idea
+HOW = "How It Works"
+HOW_WORDS = 25  # its first paragraph walks through the whole solution, so it cannot be shorter
+ROWS = {"optimized": (2, 40), "brute": (1, 6)}
 DOCSTRING_RE = re.compile(r'^[ \t]*""".*?"""', re.S | re.M)
-IDEA_RE = re.compile(r"^\*\*In words:\*\* (.+)$", re.M)
-# Lines that need no row in a full explanation: imports, signatures, a bare else, comments, closing brackets.
+# Lines that need no row: imports, signatures, a bare else, comments, closing brackets.
 PLAIN_LINE_RE = re.compile(r"(?:from|import|class|def|#)\b|#|@|else:|[\])}]+$")
 HEADINGS = {"optimized": "**Optimized solution**", "brute": "**Brute force**"}
 CODE_RE = re.compile(r"^([ \t]*)```python[ \t]*\n(.*?)^\1```", re.S | re.M)
 SECTION_RE = re.compile(rf"^## {re.escape(TITLE)}\n.*?(?=^## |\Z)", re.S | re.M)
-BASE_RE = re.compile(r"^(?:Builds on|Uses) the \[[^\]]+\]\((?:\.\./(\w+)/)?README\.md#template\)(?: \(block ([A-Z])\))?",
-                     re.M)
 ROW_RE = re.compile(r"^\| `(.+?)` \| (.+) \|$")
-BLOCK_HEADING_RE = re.compile(r"^### ([A-Z])\. ", re.M)
 
 
 def python_blocks(text):
@@ -62,47 +48,25 @@ def squash(s):
     return " ".join(s.split())
 
 
-def page_blocks(page):
-    """Lettered template blocks of a pattern page (empty when it has a single template)."""
-    text = (REPO / page / "README.md").read_text(encoding="utf-8")
-    template = text[text.index("## Template"):text.index("## Pitfalls")]
-    return BLOCK_HEADING_RE.findall(template)
-
-
 def escape(cell):
     return cell.replace("|", "\\|")
 
 
-def render(entry, folder):
-    base = entry.get("base")
-    if base:
-        target = "README.md" if base["page"] == folder else f"../{base['page']}/README.md"
-        title = taxonomy()["folders"][base["page"]]["title"]
-        block = f" (block {base['block']})" if base.get("block") else ""
-        link = f"the [{title} template]({target}#template){block}"
-        lead = (f"Uses {link}. Every line is explained here." if entry.get("idea") else
-                f"Builds on {link}; only the lines that differ from it are explained.")
-    else:
-        lead = "No pattern template fits this solution, so every key line is explained."
-    parts = [f"## {TITLE}", ""] + ([f"**In words:** {entry['idea'].strip()}", ""] if entry.get("idea") else []) + [lead]
+def render(entry):
+    parts = [f"## {TITLE}"]
     for kind in ("optimized", "brute"):
         parts += ["", HEADINGS[kind], "", "| Line | Why it is written this way |", "|---|---|"]
         parts += [f"| `{escape(code.strip())}` | {escape(why.strip())} |" for code, why in entry[kind]]
     return "\n".join(parts) + "\n"
 
 
-def parse(text, folder):
-    """The note's section as {"base", "optimized", "brute"}, or None when it has none."""
+def parse(text):
+    """The note's section as {"optimized", "brute"}, or None when it has none."""
     match = SECTION_RE.search(text)
     if not match:
         return None
     section = match.group(0)
-    found = BASE_RE.search(section)
-    base = {"page": found.group(1) or folder, "block": found.group(2)} if found else None
-    entry: dict = {"base": base}
-    idea = IDEA_RE.search(section)
-    if idea:
-        entry["idea"] = idea.group(1)
+    entry = {}
     for kind in ("optimized", "brute"):
         start = section.find(HEADINGS[kind])
         rows = []
@@ -118,7 +82,7 @@ def parse(text, folder):
 
 
 def unexplained(code, rows):
-    """The lines of a solution that no row quotes, for an entry that explains it in full."""
+    """The lines of a solution that no row quotes."""
     quotes = [squash(quote) for quote, _ in rows]
     lines = [squash(line) for line in DOCSTRING_RE.sub("", code).splitlines()]
     return [line for line in lines
@@ -132,14 +96,8 @@ def problems(text, entry):
     if len(blocks) < 2:
         return ["needs a brute-force and an optimized python block"]
     code = {"optimized": blocks[-1], "brute": blocks[0]}
-    full = "idea" in entry
-    if full and len(entry["idea"].split()) < 25:
-        out.append("the idea is too short: walk through the whole solution in words")
-    if full and "\n" in entry["idea"].strip():
-        out.append("the idea must be one paragraph")
-    if full:
-        out += [f"optimized: no row explains `{line}`" for line in unexplained(code["optimized"], entry["optimized"])]
-    for kind, (low, high) in (FULL_ROWS if full else ROWS).items():
+    out += [f"optimized: no row explains `{line}`" for line in unexplained(code["optimized"], entry["optimized"])]
+    for kind, (low, high) in ROWS.items():
         rows = entry.get(kind) or []
         if not low <= len(rows) <= high:
             out.append(f"{kind}: {len(rows)} rows, expected {low}-{high}")
@@ -150,14 +108,6 @@ def problems(text, entry):
                 out.append(f"{kind}: `{quote}` is not part of one line of the {kind} code")
             if len(why.split()) < 4:
                 out.append(f"{kind}: the explanation of `{quote}` is too short")
-    base = entry.get("base")
-    if base:
-        if base.get("page") not in TEMPLATE_PAGES:
-            out.append(f"base page {base.get('page')!r} has no line-by-line template")
-        else:
-            letters = page_blocks(base["page"])
-            if (base.get("block") or None) not in (letters or [None]):
-                out.append(f"base block {base.get('block')!r} is not one of {letters or 'none'} on {base['page']}")
     return out
 
 
@@ -203,7 +153,7 @@ def manifest(folders):
         blocks = python_blocks(text)
         out.append({"number": key_of(path), "title": text.split("\n# ", 1)[1].split("\n")[0],
                     "folder": folder, "approach_ladder": section_text(text, "Approach Ladder"),
-                    "why_it_works": section_text(text, "Why It Works"), "brute": blocks[0], "optimized": blocks[-1]})
+                    "how_it_works": section_text(text, HOW), "brute": blocks[0], "optimized": blocks[-1]})
     return out
 
 
@@ -221,23 +171,23 @@ def apply(entries, write=True):
             skipped[key] = issues
             continue
         if write:
-            path.write_text(with_section(text, render(entry, path.parent.name)), encoding="utf-8", newline="\n")
+            path.write_text(with_section(text, render(entry)), encoding="utf-8", newline="\n")
     return skipped
 
 
-def section_issues(text, folder):
-    """Everything wrong with the section of a note that must have one: it has to explain the solution in full."""
-    entry = parse(text, folder)
-    if entry is None:
-        return [f"missing ## {TITLE}"]
-    return problems(text, entry) + ([] if "idea" in entry else ["no **In words:** paragraph"])
+def section_issues(text):
+    """Everything wrong with how a note explains its solution: in words before the code, then line by line."""
+    first = section_text(text, HOW).split("\n\n")[0]
+    issues = [] if len(first.split()) >= HOW_WORDS else [f"## {HOW} must walk through the whole solution in words"]
+    entry = parse(text)
+    return issues + (problems(text, entry) if entry else [f"missing ## {TITLE}"])
 
 
 def check():
     """{relative path: [problems]} over every note."""
     out = {}
     for path in all_paths():
-        issues = section_issues(path.read_text(encoding="utf-8").replace("\r\n", "\n"), path.parent.name)
+        issues = section_issues(path.read_text(encoding="utf-8").replace("\r\n", "\n"))
         if issues:
             out[path.relative_to(REPO).as_posix()] = issues
     return out

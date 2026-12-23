@@ -2,7 +2,7 @@
 
 Pick items under a capacity: 0/1 (each item once, iterate capacity downward) or unbounded (reuse items, iterate upward). Cue: subset sums, partitions, coin change, "target sum".
 
-## Recognise it
+## Recognize it
 
 * Choose a subset of items under a capacity: subset sum, partition equal subset, target sum, "ones and zeroes".
 * Coin change and combination sums where items can repeat: **unbounded** knapsack.

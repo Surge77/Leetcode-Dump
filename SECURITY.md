@@ -16,4 +16,4 @@ Report vulnerabilities privately through GitHub: open the repository's **Securit
 **Report a vulnerability**. Do not open a public issue for a security problem.
 
 Please include the affected file or command, the steps to reproduce, and the impact. You can expect an
-acknowledgement within seven days.
+acknowledgment within seven days.

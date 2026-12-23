@@ -2,7 +2,7 @@
 
 Segment trees and Fenwick trees answer range queries and point (or range) updates in O(log n). Cue: many interleaved updates and range sum/min/max queries, counting inversions or smaller elements.
 
-## Recognise it
+## Recognize it
 
 * Many interleaved **updates** and **range queries** (sum, min, max, gcd) where a prefix sum would have to be rebuilt each time.
 * "Count smaller elements after self", inversions, "longest increasing subsequence II": process values in order and query a structure over indices (or vice versa).

@@ -2,7 +2,7 @@
 
 Split into halves, solve each recursively, combine; meet in the middle enumerates each half of a search space and joins them. Cue: merge sort, building trees from traversals, fast power, n ≈ 40 subset problems.
 
-## Recognise it
+## Recognize it
 
 * Sort, count inversions, merge k lists, build a tree from traversals, compute `x^n` quickly: split in half, solve each half, combine.
 * Subset problems with n ≈ 40 (2⁴⁰ is too many, 2²⁰ per half is fine): **meet in the middle**.

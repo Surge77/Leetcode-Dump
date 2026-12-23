@@ -14,7 +14,7 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import new_note  # noqa: E402
 from notebook import concepts  # noqa: E402
-from walkthrough import TEMPLATE_PAGES as ANNOTATED  # noqa: E402  (numbered `# (k)` lines, one row each)
+from notebook.model import taxonomy  # noqa: E402
 
 PREP = REPO / "Interview_Prep"
 BLOCK_RE = re.compile(r"^```python\n(.*?)^```", re.S | re.M)
@@ -75,7 +75,7 @@ class PatternTemplatesTest(unittest.TestCase):
 
     def test_numbered_template_lines_are_each_explained(self):
         """A `# (k)` marker in a template block needs row k in the first table after the block, and vice versa."""
-        for folder in ANNOTATED:
+        for folder in taxonomy()["folders"]:
             text = (REPO / folder / "README.md").read_text(encoding="utf-8")
             self.assertIn("Trace", text, f"{folder}/README.md has no trace")
             annotated = 0

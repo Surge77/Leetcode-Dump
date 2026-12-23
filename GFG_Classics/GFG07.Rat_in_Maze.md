@@ -30,9 +30,9 @@ A square grid has `1` for open cells and `0` for blocked ones. A rat starts at t
 
 Both are exponential; the number of simple corner-to-corner paths grows quickly (`8512` on a `5 × 5` grid of open cells, `1262816` on `6 × 6`).
 
-## Why It Works
+## How It Works
 
-Every valid answer is a simple path in the grid, and the DFS builds each simple path one step at a time: it extends the current path by every legal move, then removes the cell again, so the state is the same before and after each try. A path that reaches the destination is recorded and the search backs out. Because the moves are tried in alphabetical order, of any two answers the one with the smaller letter at their first difference is found first, which is the lexicographic order.
+Try all ways through the maze with recursion. Mark the current cell as used, so the path never crosses itself, and go to every open neighbor that is not used. When the last cell is reached, store the moves made so far. After all four directions have been tried, remove the mark again, because another path may use this cell. The moves are tried in alphabetical order, so the paths are found already sorted.
 
 ## Code Snippet (Brute Force)
 
@@ -93,10 +93,6 @@ class Solution:
 
 ## Code, line by line
 
-**In words:** Try all ways through the maze with recursion. Mark the current cell as used, so the path never crosses itself, and go to every open neighbor that is not used. When the last cell is reached, store the moves made so far. After all four directions have been tried, remove the mark again, because another path may use this cell. The moves are tried in alphabetical order, so the paths are found already sorted.
-
-Uses the [Backtracking template](../Backtracking/README.md#template) (block C). Every line is explained here.
-
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -110,7 +106,7 @@ Uses the [Backtracking template](../Backtracking/README.md#template) (block C). 
 | `paths, path = [], []` | The finished paths, and the moves of the current one. |
 | `if r == n - 1 and c == n - 1:` | The last cell has been reached. |
 | `paths.append("".join(path))` | Store the moves as a string. Later changes to the list cannot change it. |
-| `seen[r][c] = True` | The choose step: mark this cell as on the path before trying moves, so no neighbour can step back onto it. |
+| `seen[r][c] = True` | The choose step: mark this cell as on the path before trying moves, so no neighbor can step back onto it. |
 | `for ch, dr, dc in moves:` | Try all four directions. |
 | `nr, nc = r + dr, c + dc` | The cell in this direction. |
 | `if 0 <= nr < n and 0 <= nc < n and maze[nr][nc] == 1 and not seen[nr][nc]:` | The pruning check before stepping. Bounds come first, so a negative index never wraps around. Then the cell must be open and not already on the path. |
@@ -148,7 +144,7 @@ Backing out to `(1, 0)`, the move `R` leads to `(1, 1)`, and then `D`, `D`, `R`,
 ## Bugs to Watch
 
 > [!WARNING]
-> * Clear the cell when you back out (`seen[r][c] = False`); without it only the first path is ever found.
+> * Clear the cell when you back out (`seen[r][c] = False`); without it, every path that shares this cell with an earlier try is lost.
 > * Return as soon as the destination is reached, before marking or expanding it.
 > * Check the start and end cells first: a blocked start must give `[]`, not a crash or a path.
 > * Move order matters for the output: `D, L, R, U`. The common `U, D, L, R` order gives unsorted results, and you would have to sort at the end.

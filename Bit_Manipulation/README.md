@@ -2,7 +2,7 @@
 
 Work on the bits directly: XOR cancels pairs, `x & (x - 1)` drops the lowest set bit, masks enumerate subsets. Cue: "single number", powers of two, counting bits, no extra space.
 
-## Recognise it
+## Recognize it
 
 * "Every element appears twice except one", "missing number", "count set bits", "power of two / four".
 * Enumerate all subsets of a small set (n ≤ 20) as integers.

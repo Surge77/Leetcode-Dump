@@ -135,20 +135,20 @@
  ],
  "74": [
   {
-   "watch": "map with `divmod(mid, n)`",
-   "from": "r, c = divmod(mid, n)",
-   "to": "r, c = divmod(mid, m)",
+   "watch": "comparing with its first number",
+   "from": "if target > matrix[row][COLS - 1]:",
+   "to": "if target > matrix[row][0]:",
    "input": {
     "matrix": [
      [
       1,
-      2,
-      3
+      3,
+      5
      ],
      [
-      4,
-      5,
-      6
+      7,
+      9,
+      11
      ]
     ],
     "target": 3

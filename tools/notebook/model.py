@@ -41,7 +41,7 @@ LINK_RE = re.compile(r"^\*\*Link:\*\* .*https://leetcode\.com/problems/([\w-]+)"
 LINK_LINE_RE = re.compile(r"^\*\*Link:\*\* \[LeetCode (\d+)\]\(https://leetcode\.com/problems/[\w-]+/\)$", re.M)
 DIFFICULTIES = ("Easy", "Medium", "Hard")
 REQUIRED_SECTIONS = ("Problem Statement", "Recognition Signal", "Clarifying Questions", "Approach Ladder",
-                     "Why It Works", "Dry Run", "Test Cases", "Bugs to Watch", "Follow-ups & Variations",
+                     "How It Works", "Dry Run", "Test Cases", "Bugs to Watch", "Follow-ups & Variations",
                      "Related")
 MAX_TAGS = 4
 EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⭕]")  # pictographs and dingbats

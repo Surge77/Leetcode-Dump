@@ -156,7 +156,7 @@
     head.appendChild(el("span", "nb-trace__src", data.source === "dry run" ? "the Dry Run input"
       : data.source === "bigger" ? "a bigger n than the example, so the tree has a shape" : "LeetCode's first example"));
     var tabs = el("div", "nb-ct__tabs"), holder = el("div"), legend = el("p", "nb-ct__legend");
-    legend.textContent = "Accent: the calls still open. Grey: answered by the memo. Dashed: a value an earlier " +
+    legend.textContent = "Accent: the calls still open. Gray: answered by the memo. Dashed: a value an earlier " +
       "call with the same arguments already returned, worked out again.";
     box.textContent = "";
     box.tabIndex = 0;

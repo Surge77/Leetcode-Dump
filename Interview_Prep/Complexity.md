@@ -31,6 +31,28 @@ In interviews people say "Big-O" and mean the tightest bound, which is really Θ
 
 Look for hidden loops too: `x in list`, slicing, `list.pop(0)` and `s + t` on strings are all O(n).
 
+## From the input size to the time you need
+
+The constraints tell you how fast the solution has to be, before you have any idea how to solve the problem. Python does about 10 million simple steps per second, and Java or C++ about 100 million. Put the largest `n` into a time and see if the number of steps is still small enough.
+
+| Largest n | Time that fits | Steps at that size | What usually has this time |
+|---|---|---|---|
+| 10 | O(n!) | 3.6 million orders | trying all orders: [46](../Backtracking/46.Permutations.md) |
+| 20 | O(2ⁿ) | 1 million subsets | trying all subsets, bitmask DP: [78](../Backtracking/78.Subsets.md), [1125](../DP_Advanced/1125.Smallest_Sufficient_Team.md) |
+| 300 | O(n³) | 27 million, and interval DP needs only a sixth of it | interval DP, Floyd-Warshall: [312](../DP_Advanced/312.Burst_Balloons.md) |
+| 2,000 to 5,000 | O(n²) | 4 to 25 million | all pairs, a table over two strings: [1143](../DP_Grid_and_Strings/1143.Longest_Common_Subsequence.md) |
+| 10⁵ | O(n log n) | 1.7 million | sorting, a heap, binary search for each element: [56](../Intervals/56.Merge_Intervals.md) |
+| 10⁶ | O(n) | 1 million | one pass, two pointers, a hash map, prefix sums: [1](../Arrays_and_Hashing/1.Two_Sum.md) |
+| 10⁹ and more | O(log n) or O(√n) | 30, or about 32,000 | halving, math: [50](../Divide_and_Conquer/50.Powx_n.md) |
+
+Use it in both directions. `n ≤ 10⁵` says that two nested loops with n rounds each are too slow, because 10¹⁰ steps take minutes. `n ≤ 20` says that you may try everything, and that there is probably no fast solution.
+
+Then multiply by the work for each step:
+
+- Copying each subset or each order costs another factor n, so 20 elements need about 20 million steps.
+- A table over `m = 1,000` and `n = 1,000` has 1 million cells, times the work in one cell.
+- Binary search on the answer tries about 30 values, and each try scans the whole input: [875](../Binary_Search/875.Koko_Eating_Bananas.md) is O(n log M) for n piles and a largest pile of M.
+
 ## Recursion: the master method
 
 Draw the calls as a tree and add up the work level by level. For a function that calls itself `a` times on inputs of size `n / b` and does `n^d` work outside the calls, the master method gives the answer directly:
@@ -141,8 +163,6 @@ A small change in the question can move it from easy to hard:
 * **Small numbers:** DP over the sum or the weight, as in [416](../DP_Knapsack/416.Partition_Equal_Subset_Sum.md).
 * **A special shape:** on trees and on graphs without cycles many hard problems become easy, for example the longest path.
 * **Good enough is enough:** a greedy method or a heuristic, without the promise of the best answer.
-
-In an interview, `n ≤ 20` in the constraints is the usual hint that an exponential solution is expected.
 
 ## Interview Questions
 

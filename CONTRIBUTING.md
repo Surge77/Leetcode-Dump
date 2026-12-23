@@ -38,9 +38,9 @@ Notes follow [`LeetcodeTemplates/ActiveTemplate.md`](LeetcodeTemplates/ActiveTem
 * A `# N. Title` heading with LeetCode's exact title, in a file named after it (`N.Title_With_Underscores.md`;
   letters, digits and their case must match the title).
 * The link line `**Link:** [LeetCode N](https://leetcode.com/problems/<slug>/)`, whose slug is the title's.
-* Every section of the template, in order: Problem Statement, Recognition Signal, Clarifying Questions, Approach
-  Ladder, Why It Works, Dry Run, Test Cases, Bugs to Watch, Follow-ups & Variations, Related, and the two code
-  sections.
+* Every section of the template, in order: Problem Statement, Recognition Signal, Approach Ladder, Why It
+  Works, the two code sections, Code line by line, Dry Run, Bugs to Watch, Test Cases, Clarifying Questions,
+  Follow-ups & Variations, and Related.
 * Links to other notes as relative Markdown links. `build_index.py` repairs them when notes move.
 
 Further conventions:

@@ -10,7 +10,7 @@ sys.path.insert(0, str(REPO / "tools"))
 import new_note  # noqa: E402
 import refresh_companies  # noqa: E402
 from build_index import checked_notes  # noqa: E402
-from notebook import links, model, pages, render  # noqa: E402
+from notebook import links, model, order, pages, render  # noqa: E402
 
 NOTES = checked_notes()
 BY_NUMBER = {n.number: n for n in NOTES}
@@ -43,6 +43,20 @@ class FrontMatterTest(unittest.TestCase):
             note, errors = model.parse(path)
         self.assertIsNone(note)
         self.assertTrue(any("missing the section '## Dry Run'" in e for e in errors), errors)
+
+    def test_sections_out_of_order_are_an_error(self):
+        good = ("## Problem Statement\n\n## Why It Works\n\n## Code Snippet (Brute Force)\n\n```python\n## Related\n```\n\n"
+                "## Code Snippet (Optimized)\n\n## Code, line by line\n\n## Dry Run\n\n## Key Takeaways\n\n## Related\n")
+        self.assertEqual(order.order_errors(good), [])
+        moved = good.replace("## Dry Run\n\n", "").replace("## Why It Works", "## Dry Run\n\n## Why It Works")
+        self.assertIn("'## Why It Works' must come before '## Dry Run'", order.order_errors(moved)[0])
+
+    def test_the_template_and_every_note_follow_the_order(self):
+        paths = [REPO / "LeetcodeTemplates" / "ActiveTemplate.md", *REPO.glob("DP_Classics/DP*.md"),
+                 *REPO.glob("GFG_Classics/GFG*.md"), *(n.path for n in NOTES)]
+        self.assertGreater(len(paths), 550)
+        for path in paths:
+            self.assertEqual(order.order_errors(path.read_text(encoding="utf-8")), [], path.name)
 
     def test_a_bullet_starting_with_an_unescaped_number_is_an_error(self):
         text = BY_NUMBER[139].path.read_text(encoding="utf-8") + "\n* 740. Delete and Earn\n\n```\n* 5. in code\n```\n"

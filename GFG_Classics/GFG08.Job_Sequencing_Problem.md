@@ -21,13 +21,6 @@ You have jobs, each with a deadline and a profit. Every job takes exactly one un
 > [!TIP]
 > "Unit-time jobs with deadlines and profits" → sort by profit, give each job the latest free slot at or before its deadline, skip it if there is none.
 
-## Clarifying Questions
-
-* Job lengths? → All one unit.
-* Deadline larger than `n`? → Not allowed here, but cap it at `n`: no more than `n` jobs can ever run.
-* Is the count of jobs unique? → Yes: every maximum-profit schedule has the same number of jobs, because profits are positive and all maximal feasible sets have the same size.
-* Do I need the order of the jobs? → Not in GFG's version.
-
 ## Approach Ladder
 
 | Step | Idea | Time | Space |
@@ -39,52 +32,6 @@ You have jobs, each with a deadline and a profit. Every job takes exactly one un
 ## Why It Works
 
 Taking jobs in descending profit and keeping each one that still fits is optimal because the sets of jobs that can all meet their deadlines form a matroid: whenever one feasible set is larger than another, some job of the larger can be added to the smaller. For such structures, greedy by weight is optimal. Placing a job in the latest free slot before its deadline is safe: it leaves the earlier slots, the ones that jobs with tighter deadlines can still use, as open as possible. Union-find points each taken slot at `slot - 1`, so the next lookup falls through to the next free slot below.
-
-## Dry Run
-
-`deadline = [3, 1, 2, 2]`, `profit = [50, 10, 20, 30]`; `free = [0, 1, 2, 3, 4]` (`free[t]` is the latest free slot at or before `t`, `0` meaning none):
-
-| job (profit, deadline) | latest free slot | action | `count`, `total` |
-|---|---|---|---|
-| (50, 3) | 3 | take; `free[3] = 2` | 1, 50 |
-| (30, 2) | 2 | take; `free[2] = 1` | 2, 80 |
-| (20, 2) | 1 (`2 → 1`) | take; `free[1] = 0` | 3, 100 |
-| (10, 1) | 0 (`1 → 0`) | none left, skip | 3, 100 |
-
-The answer is `[3, 100]`.
-
-## Test Cases
-
-* Example: `deadline = [3, 1, 2, 2]`, `profit = [50, 10, 20, 30]` → `[3, 100]`
-* Three jobs share slot `1`: `deadline = [4, 1, 1, 1]`, `profit = [20, 10, 40, 30]` → `[2, 60]`
-* More jobs than slots: `deadline = [2, 1, 2, 1, 1]`, `profit = [100, 19, 27, 25, 15]` → `[2, 127]`
-* Single job: `deadline = [1]`, `profit = [7]` → `[1, 7]`
-* All deadlines `1`: `deadline = [1, 1, 1]`, `profit = [5, 9, 2]` → `[1, 9]`
-* Everything fits: `deadline = [1, 2, 3]`, `profit = [5, 9, 2]` → `[3, 16]`
-* Total profit counts, not the number of jobs: `deadline = [2, 2, 1]`, `profit = [1, 1, 100]` → `[2, 101]`
-
-## Bugs to Watch
-
-> [!WARNING]
-> * A deadline above `n` indexes past the array; use `min(deadline[i], n)`.
-> * Slot `0` is the sentinel for "none free"; count a job only when the slot found is positive.
-> * After using `slot`, link it to `slot - 1`, not `slot + 1`, or taken slots get reused.
-> * Sorting by deadline first and then taking the biggest profits is wrong without evictions; sort by profit.
-> * Compress the path inside `latest`, or long runs of taken slots make each lookup linear.
-
-## Follow-ups & Variations
-
-* The classic version that returns the schedule? → Record the job id in the slot you take, then read the slots in order.
-* A heap instead of union-find? → Sort by deadline, push each profit onto a min-heap, and pop the smallest whenever the heap is larger than the current deadline: `O(n log n)`.
-* Jobs that take different times? → The matroid argument breaks. [630. Course Schedule III](../Greedy/630.Course_Schedule_III.md) handles durations with a max-heap that swaps out the longest job, but it maximises how many jobs fit, not their profit: with `(time, deadline, profit)` jobs `(2, 2, 100)`, `(1, 2, 1)`, `(1, 2, 1)` that eviction keeps profit 2 instead of 100. With profits it is a knapsack-style DP over time, jobs sorted by deadline.
-* Jobs with start and end times, weighted? → [1235. Maximum Profit in Job Scheduling](../DP/1235.Maximum_Profit_in_Job_Scheduling.md), a DP with binary search.
-
-## Related
-
-* [630. Course Schedule III](../Greedy/630.Course_Schedule_III.md): deadlines with a heap, but with different durations
-* [1235. Maximum Profit in Job Scheduling](../DP/1235.Maximum_Profit_in_Job_Scheduling.md): weighted jobs on a timeline
-* [435. Non-overlapping Intervals](../Intervals/435.Non-overlapping_Intervals.md): the unweighted greedy on intervals
-* [GFG 9. Fractional Knapsack](GFG09.Fractional_Knapsack.md): another greedy by a sorted key
 
 ## Code Snippet (Brute Force)
 
@@ -161,3 +108,56 @@ No pattern template fits this solution, so every key line is explained.
 | `for mask in range(1 << n):` | Every subset of jobs is a mask. The feasible ones are checked below, and the best profit is kept. |
 | `slots = sorted(deadline[i] for i in picked)` | Deadlines in increasing order, which is the order a feasible schedule must serve them in: tightest deadline first. |
 | `if all(d >= k for k, d in enumerate(slots, 1)):` | `enumerate(slots, 1)` starts at 1: the k-th job in deadline order finishes at time k, so it needs a deadline of at least k. If every job passes, a schedule exists. |
+
+## Dry Run
+
+`deadline = [3, 1, 2, 2]`, `profit = [50, 10, 20, 30]`; `free = [0, 1, 2, 3, 4]` (`free[t]` is the latest free slot at or before `t`, `0` meaning none):
+
+| job (profit, deadline) | latest free slot | action | `count`, `total` |
+|---|---|---|---|
+| (50, 3) | 3 | take; `free[3] = 2` | 1, 50 |
+| (30, 2) | 2 | take; `free[2] = 1` | 2, 80 |
+| (20, 2) | 1 (`2 → 1`) | take; `free[1] = 0` | 3, 100 |
+| (10, 1) | 0 (`1 → 0`) | none left, skip | 3, 100 |
+
+The answer is `[3, 100]`.
+
+## Bugs to Watch
+
+> [!WARNING]
+> * A deadline above `n` indexes past the array; use `min(deadline[i], n)`.
+> * Slot `0` is the sentinel for "none free"; count a job only when the slot found is positive.
+> * After using `slot`, link it to `slot - 1`, not `slot + 1`, or taken slots get reused.
+> * Sorting by deadline first and then taking the biggest profits is wrong without evictions; sort by profit.
+> * Compress the path inside `latest`, or long runs of taken slots make each lookup linear.
+
+## Test Cases
+
+* Example: `deadline = [3, 1, 2, 2]`, `profit = [50, 10, 20, 30]` → `[3, 100]`
+* Three jobs share slot `1`: `deadline = [4, 1, 1, 1]`, `profit = [20, 10, 40, 30]` → `[2, 60]`
+* More jobs than slots: `deadline = [2, 1, 2, 1, 1]`, `profit = [100, 19, 27, 25, 15]` → `[2, 127]`
+* Single job: `deadline = [1]`, `profit = [7]` → `[1, 7]`
+* All deadlines `1`: `deadline = [1, 1, 1]`, `profit = [5, 9, 2]` → `[1, 9]`
+* Everything fits: `deadline = [1, 2, 3]`, `profit = [5, 9, 2]` → `[3, 16]`
+* Total profit counts, not the number of jobs: `deadline = [2, 2, 1]`, `profit = [1, 1, 100]` → `[2, 101]`
+
+## Clarifying Questions
+
+* Job lengths? → All one unit.
+* Deadline larger than `n`? → Not allowed here, but cap it at `n`: no more than `n` jobs can ever run.
+* Is the count of jobs unique? → Yes: every maximum-profit schedule has the same number of jobs, because profits are positive and all maximal feasible sets have the same size.
+* Do I need the order of the jobs? → Not in GFG's version.
+
+## Follow-ups & Variations
+
+* The classic version that returns the schedule? → Record the job id in the slot you take, then read the slots in order.
+* A heap instead of union-find? → Sort by deadline, push each profit onto a min-heap, and pop the smallest whenever the heap is larger than the current deadline: `O(n log n)`.
+* Jobs that take different times? → The matroid argument breaks. [630. Course Schedule III](../Greedy/630.Course_Schedule_III.md) handles durations with a max-heap that swaps out the longest job, but it maximises how many jobs fit, not their profit: with `(time, deadline, profit)` jobs `(2, 2, 100)`, `(1, 2, 1)`, `(1, 2, 1)` that eviction keeps profit 2 instead of 100. With profits it is a knapsack-style DP over time, jobs sorted by deadline.
+* Jobs with start and end times, weighted? → [1235. Maximum Profit in Job Scheduling](../DP/1235.Maximum_Profit_in_Job_Scheduling.md), a DP with binary search.
+
+## Related
+
+* [630. Course Schedule III](../Greedy/630.Course_Schedule_III.md): deadlines with a heap, but with different durations
+* [1235. Maximum Profit in Job Scheduling](../DP/1235.Maximum_Profit_in_Job_Scheduling.md): weighted jobs on a timeline
+* [435. Non-overlapping Intervals](../Intervals/435.Non-overlapping_Intervals.md): the unweighted greedy on intervals
+* [GFG 9. Fractional Knapsack](GFG09.Fractional_Knapsack.md): another greedy by a sorted key

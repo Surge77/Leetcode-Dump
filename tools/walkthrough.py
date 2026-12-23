@@ -137,9 +137,11 @@ def problems(text, entry):
 
 
 def with_section(text, section):
-    """The note text with its section replaced, or added at the end."""
+    """The note text with its section replaced, or added before the Dry Run (at the end without one)."""
     if SECTION_RE.search(text):
         return SECTION_RE.sub(lambda _: section + "\n", text, count=1).rstrip("\n") + "\n"
+    if "\n## Dry Run\n" in text:
+        return text.replace("\n## Dry Run\n", "\n" + section + "\n## Dry Run\n", 1)
     return text.rstrip("\n") + "\n\n" + section
 
 

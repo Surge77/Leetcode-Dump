@@ -21,13 +21,6 @@ A list of lists: `n` head nodes are chained through `next`, and under each head 
 > [!TIP]
 > "Several sorted sequences, one sorted result" → merge. With many sequences, merge them in pairs (as merge sort does) instead of folding them in one at a time.
 
-## Clarifying Questions
-
-* Do `next` pointers matter in the answer? → The judge follows `bottom` only; the code still clears `next` so the result is one clean chain.
-* Empty input? → `n = 0` is allowed: return `None`.
-* Equal values in different chains? → Allowed; any order between equal nodes is fine.
-* May I allocate new nodes? → Nothing forbids it, but relinking is the point and needs no new nodes.
-
 ## Approach Ladder
 
 | Step | Idea | Time | Space |
@@ -41,46 +34,6 @@ A list of lists: `n` head nodes are chained through `next`, and under each head 
 ## Why It Works
 
 Merging two sorted chains costs the sum of their lengths and keeps the result sorted. When the chains are merged in rounds, the number of chains halves each round, so a node is touched in at most `log₂ n` merges. Folding left to right instead re-walks the growing result every time, which is how a node ends up in up to `n` merges.
-
-## Dry Run
-
-Chains `[5, 7, 8, 30]`, `[10]`, `[19, 22, 50]`, `[28]`:
-
-| round | chains |
-|---|---|
-| start | `[5, 7, 8, 30]` `[10]` `[19, 22, 50]` `[28]` |
-| 1 | `[5, 7, 8, 10, 30]` `[19, 22, 28, 50]` |
-| 2 | `[5, 7, 8, 10, 19, 22, 28, 30, 50]` |
-
-## Test Cases
-
-* Example: `head = [[5, 7, 8, 30], [10], [19, 22, 50], [28]]` → `[5, 7, 8, 10, 19, 22, 28, 30, 50]`
-* Longer chains: `head = [[5, 7, 8], [10, 20], [19, 22], [28, 40, 45]]` → `[5, 7, 8, 10, 19, 20, 22, 28, 40, 45]`
-* No chains: `head = []` → `[]` (the result is `None`)
-* One chain: `head = [[1, 2, 3]]` → `[1, 2, 3]`
-* Five single nodes, so an odd chain is carried into the next round: `head = [[1], [2], [3], [4], [5]]` → `[1, 2, 3, 4, 5]`
-* Equal values: `head = [[4, 4], [4], [4, 4]]` → `[4, 4, 4, 4, 4]`
-* A long chain under an early head: `head = [[1, 100], [2, 3], [4, 5]]` → `[1, 2, 3, 4, 5, 100]`
-
-## Bugs to Watch
-
-> [!WARNING]
-> * `head, head.next = head.next, None` rebinds `head` first, so the second assignment clears the wrong node's `next`. Save `nxt = head.next` before cutting.
-> * In `merge`, `tail.bottom = a or b` hangs the whole leftover chain at once; stopping at one node drops the rest.
-> * With an odd number of chains, the last one must be carried into the next round, or it vanishes.
-> * In the brute force, the largest node keeps its old `bottom` unless it is reset, which leaves a stray tail (or a cycle).
-
-## Follow-ups & Variations
-
-* Heap instead of pairs? → Push every head, pop the smallest, push its `bottom`: O(N log n) time and O(n) space, and the same idea as [23. Merge k Sorted Lists](../Divide_and_Conquer/23.Merge_k_Sorted_Lists.md).
-* Flatten recursively (merge `head` with the flattened rest)? → Short, but it recurses `n` deep, which passes Python's default limit at `n = 10^4`, and it is the quadratic fold.
-* Return the result through `next` instead? → Swap the pointer name in `merge`, and also relink the paths that never reach `merge`: a list with a single chain, and the odd chain carried to the next round, still hang off `bottom`, so walk the final chain once and copy each `bottom` into `next`.
-
-## Related
-
-* [21. Merge Two Sorted Lists](../Two_Pointers/21.Merge_Two_Sorted_Lists.md): the merge step used here
-* [23. Merge k Sorted Lists](../Divide_and_Conquer/23.Merge_k_Sorted_Lists.md): the same job with `next` links instead of `bottom`
-* [GFG 2. Binary Tree to DLL](GFG02.Binary_Tree_to_DLL.md): another in-place relinking of existing nodes
 
 ## Code Snippet (Brute Force)
 
@@ -163,3 +116,50 @@ No pattern template fits this solution, so every key line is explained.
 | `head.next = None` | Detach each head from the row so only `bottom` links matter. `nxt` was saved before, so the walk can continue to the next head. |
 | `nodes.sort(key=lambda node: node.data)` | Sort the node objects, not just the values, so the same nodes are relinked and nothing is copied. |
 | `nodes[-1].bottom = None` | The largest node still points at whatever followed it in the old chain. Without this the result would not end where it should. |
+
+## Dry Run
+
+Chains `[5, 7, 8, 30]`, `[10]`, `[19, 22, 50]`, `[28]`:
+
+| round | chains |
+|---|---|
+| start | `[5, 7, 8, 30]` `[10]` `[19, 22, 50]` `[28]` |
+| 1 | `[5, 7, 8, 10, 30]` `[19, 22, 28, 50]` |
+| 2 | `[5, 7, 8, 10, 19, 22, 28, 30, 50]` |
+
+## Bugs to Watch
+
+> [!WARNING]
+> * `head, head.next = head.next, None` rebinds `head` first, so the second assignment clears the wrong node's `next`. Save `nxt = head.next` before cutting.
+> * In `merge`, `tail.bottom = a or b` hangs the whole leftover chain at once; stopping at one node drops the rest.
+> * With an odd number of chains, the last one must be carried into the next round, or it vanishes.
+> * In the brute force, the largest node keeps its old `bottom` unless it is reset, which leaves a stray tail (or a cycle).
+
+## Test Cases
+
+* Example: `head = [[5, 7, 8, 30], [10], [19, 22, 50], [28]]` → `[5, 7, 8, 10, 19, 22, 28, 30, 50]`
+* Longer chains: `head = [[5, 7, 8], [10, 20], [19, 22], [28, 40, 45]]` → `[5, 7, 8, 10, 19, 20, 22, 28, 40, 45]`
+* No chains: `head = []` → `[]` (the result is `None`)
+* One chain: `head = [[1, 2, 3]]` → `[1, 2, 3]`
+* Five single nodes, so an odd chain is carried into the next round: `head = [[1], [2], [3], [4], [5]]` → `[1, 2, 3, 4, 5]`
+* Equal values: `head = [[4, 4], [4], [4, 4]]` → `[4, 4, 4, 4, 4]`
+* A long chain under an early head: `head = [[1, 100], [2, 3], [4, 5]]` → `[1, 2, 3, 4, 5, 100]`
+
+## Clarifying Questions
+
+* Do `next` pointers matter in the answer? → The judge follows `bottom` only; the code still clears `next` so the result is one clean chain.
+* Empty input? → `n = 0` is allowed: return `None`.
+* Equal values in different chains? → Allowed; any order between equal nodes is fine.
+* May I allocate new nodes? → Nothing forbids it, but relinking is the point and needs no new nodes.
+
+## Follow-ups & Variations
+
+* Heap instead of pairs? → Push every head, pop the smallest, push its `bottom`: O(N log n) time and O(n) space, and the same idea as [23. Merge k Sorted Lists](../Divide_and_Conquer/23.Merge_k_Sorted_Lists.md).
+* Flatten recursively (merge `head` with the flattened rest)? → Short, but it recurses `n` deep, which passes Python's default limit at `n = 10^4`, and it is the quadratic fold.
+* Return the result through `next` instead? → Swap the pointer name in `merge`, and also relink the paths that never reach `merge`: a list with a single chain, and the odd chain carried to the next round, still hang off `bottom`, so walk the final chain once and copy each `bottom` into `next`.
+
+## Related
+
+* [21. Merge Two Sorted Lists](../Two_Pointers/21.Merge_Two_Sorted_Lists.md): the merge step used here
+* [23. Merge k Sorted Lists](../Divide_and_Conquer/23.Merge_k_Sorted_Lists.md): the same job with `next` links instead of `bottom`
+* [GFG 2. Binary Tree to DLL](GFG02.Binary_Tree_to_DLL.md): another in-place relinking of existing nodes

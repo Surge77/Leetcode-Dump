@@ -13,7 +13,7 @@ Every LeetCode note starts with front matter, then its title and link:
 
 * `difficulty` is Easy, Medium or Hard; `tags` are 1-4 slugs from tools/taxonomy.json, and at least one must be
   in the note's folder's `tags_any` list.
-* The note has every section of LeetcodeTemplates/ActiveTemplate.md (REQUIRED_SECTIONS).
+* The note has every section of LeetcodeTemplates/ActiveTemplate.md (REQUIRED_SECTIONS), in the order of order.py.
 * No emoji: headings and prose are plain text.
 * The link line is exactly `**Link:** [LeetCode N](https://leetcode.com/problems/<slug>/)`, the title is
   LeetCode's (its slug is the link's), and the file name spells the title (punctuation aside).
@@ -26,6 +26,8 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+
+from notebook.order import order_errors
 
 REPO = Path(__file__).resolve().parents[2]
 TAXONOMY_FILE = REPO / "tools" / "taxonomy.json"
@@ -169,6 +171,7 @@ def parse(path):
     for name in REQUIRED_SECTIONS:
         if not re.search(rf"^## {re.escape(name)}$", body, re.M):
             errors.append(f"missing the section '## {name}' (see LeetcodeTemplates/ActiveTemplate.md)")
+    errors += order_errors(body)
     emoji = EMOJI_RE.search(body)
     if emoji:
         line = body[:emoji.start()].count("\n") + 1

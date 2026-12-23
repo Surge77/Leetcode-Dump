@@ -21,13 +21,6 @@ An undirected graph has `V` vertices numbered `0..V-1`, given as an adjacency li
 > [!TIP]
 > "Can this be assigned with some rule between neighbours" and `V ≤ 10` → place one vertex at a time, try each allowed colour, undo on failure: backtracking.
 
-## Clarifying Questions
-
-* Is `adj` symmetric? → For an undirected graph it should be; the code symmetrises it anyway.
-* Disconnected graph? → Allowed; loop over all vertices in order, not a DFS from vertex `0`.
-* Self-loop? → A vertex adjacent to itself can never be coloured; the code returns `False` for it.
-* Must all `m` colours be used? → No, "at most `m`".
-
 ## Approach Ladder
 
 | Step | Idea | Time | Space |
@@ -41,53 +34,6 @@ An undirected graph has `V` vertices numbered `0..V-1`, given as an adjacency li
 ## Why It Works
 
 A colouring is built vertex by vertex; a vertex only ever conflicts with neighbours that are already coloured, so checking those is enough, and a conflict-free prefix may or may not extend, hence the undo on failure. Colours are interchangeable: any valid colouring can be renamed so that colours first appear in the order `1, 2, 3, ...`. The search therefore only needs the colours `1..used + 1` at each vertex, which cuts every set of colourings that differ only by renaming down to one.
-
-## Dry Run
-
-`adj = [[1, 3, 2], [0, 3], [3, 0], [1, 2, 0]]`, `m = 3` (`used` is how many colours appear so far):
-
-| vertex | coloured neighbours' colours | allowed range | pick |
-|---|---|---|---|
-| 0 | none | `1..1` | 1 |
-| 1 | `{1}` (from 0) | `1..2` | 2 |
-| 2 | `{1}` (from 0; vertex 3 is not coloured yet) | `1..3` | 2 |
-| 3 | `{2, 2, 1}` | `1..3` | 3 |
-
-All four placed, so `True`. For the triangle with `m = 2`: vertices `0, 1` get `1, 2`; vertex `2` sees `{1, 2}` and has no colour; vertex `1` has nothing left to try, vertex `0` can only be `1` (range `1..1`), so the answer is `False`.
-
-## Test Cases
-
-* Example: `adj = [[1, 3, 2], [0, 3], [3, 0], [1, 2, 0]]`, `m = 3` → `true`
-* Triangle, two colours: `adj = [[1, 2], [0, 2], [0, 1]]`, `m = 2` → `false`
-* Triangle, three colours: `adj = [[1, 2], [0, 2], [0, 1]]`, `m = 3` → `true`
-* One vertex: `adj = [[]]`, `m = 1` → `true`
-* No edges: `adj = [[], [], []]`, `m = 1` → `true`
-* Odd cycle (`C5`), two colours: `adj = [[1, 4], [0, 2], [1, 3], [2, 4], [3, 0]]`, `m = 2` → `false`
-* Odd cycle (`C5`), three colours: `adj = [[1, 4], [0, 2], [1, 3], [2, 4], [3, 0]]`, `m = 3` → `true`
-* Disconnected, a triangle plus an isolated vertex: `adj = [[1, 2], [0, 2], [0, 1], []]`, `m = 3` → `true`
-
-## Bugs to Watch
-
-> [!WARNING]
-> * Reset `color[u] = 0` after a failed branch; a stale colour blocks later attempts.
-> * Read neighbours from the symmetrised sets: a one-way adjacency list would let a later vertex ignore an earlier one.
-> * Pass `max(used, c)` down, not `used + 1`; otherwise the range grows even when an old colour was reused.
-> * Colour every vertex in `0..V-1`, not only those reachable from vertex `0`.
-> * A neighbour that is not coloured yet reads `0`, which no colour in `1..m` equals, so it never blocks anything.
-
-## Follow-ups & Variations
-
-* Return the colouring? → Keep the `color` array when `place` returns `True`.
-* Fewest colours (the chromatic number)? → Try `m = 1, 2, 3, ...` until it works.
-* Exactly two colours? → Just a bipartite check: BFS or DFS in `O(V + E)`, as in 785 and 886.
-* Bigger graphs? → The problem is NP-hard for `m ≥ 3`; real tools use heuristics such as DSATUR (colour the most constrained vertex first).
-
-## Related
-
-* [785. Is Graph Bipartite?](../Graphs/785.Is_Graph_Bipartite.md): `m = 2`, solved in linear time
-* [886. Possible Bipartition](../Graphs/886.Possible_Bipartition.md): the same two-colouring idea
-* [51. N-Queens](../Backtracking/51.N-Queens.md): the same place, check, recurse, undo skeleton
-* [37. Sudoku Solver](../Backtracking/37.Sudoku_Solver.md): colouring with row, column and box constraints
 
 ## Code Snippet (Brute Force)
 
@@ -161,3 +107,57 @@ Builds on the [Backtracking template](../Backtracking/README.md#template) (block
 | `for colors in product(range(m), repeat=len(adj)):` | Every assignment of `m` colours to the vertices, `m^V` of them. `repeat=len(adj)` gives one colour slot per vertex. |
 | `if all(colors[u] != colors[w] for u, w in edges):` | An assignment is valid when the two ends of every edge differ. Even one equal pair rejects it. |
 | `return False` | Only reached after every assignment has failed, so no colouring with `m` colours exists. |
+
+## Dry Run
+
+`adj = [[1, 3, 2], [0, 3], [3, 0], [1, 2, 0]]`, `m = 3` (`used` is how many colours appear so far):
+
+| vertex | coloured neighbours' colours | allowed range | pick |
+|---|---|---|---|
+| 0 | none | `1..1` | 1 |
+| 1 | `{1}` (from 0) | `1..2` | 2 |
+| 2 | `{1}` (from 0; vertex 3 is not coloured yet) | `1..3` | 2 |
+| 3 | `{2, 2, 1}` | `1..3` | 3 |
+
+All four placed, so `True`. For the triangle with `m = 2`: vertices `0, 1` get `1, 2`; vertex `2` sees `{1, 2}` and has no colour; vertex `1` has nothing left to try, vertex `0` can only be `1` (range `1..1`), so the answer is `False`.
+
+## Bugs to Watch
+
+> [!WARNING]
+> * Reset `color[u] = 0` after a failed branch; a stale colour blocks later attempts.
+> * Read neighbours from the symmetrised sets: a one-way adjacency list would let a later vertex ignore an earlier one.
+> * Pass `max(used, c)` down, not `used + 1`; otherwise the range grows even when an old colour was reused.
+> * Colour every vertex in `0..V-1`, not only those reachable from vertex `0`.
+> * A neighbour that is not coloured yet reads `0`, which no colour in `1..m` equals, so it never blocks anything.
+
+## Test Cases
+
+* Example: `adj = [[1, 3, 2], [0, 3], [3, 0], [1, 2, 0]]`, `m = 3` → `true`
+* Triangle, two colours: `adj = [[1, 2], [0, 2], [0, 1]]`, `m = 2` → `false`
+* Triangle, three colours: `adj = [[1, 2], [0, 2], [0, 1]]`, `m = 3` → `true`
+* One vertex: `adj = [[]]`, `m = 1` → `true`
+* No edges: `adj = [[], [], []]`, `m = 1` → `true`
+* Odd cycle (`C5`), two colours: `adj = [[1, 4], [0, 2], [1, 3], [2, 4], [3, 0]]`, `m = 2` → `false`
+* Odd cycle (`C5`), three colours: `adj = [[1, 4], [0, 2], [1, 3], [2, 4], [3, 0]]`, `m = 3` → `true`
+* Disconnected, a triangle plus an isolated vertex: `adj = [[1, 2], [0, 2], [0, 1], []]`, `m = 3` → `true`
+
+## Clarifying Questions
+
+* Is `adj` symmetric? → For an undirected graph it should be; the code symmetrises it anyway.
+* Disconnected graph? → Allowed; loop over all vertices in order, not a DFS from vertex `0`.
+* Self-loop? → A vertex adjacent to itself can never be coloured; the code returns `False` for it.
+* Must all `m` colours be used? → No, "at most `m`".
+
+## Follow-ups & Variations
+
+* Return the colouring? → Keep the `color` array when `place` returns `True`.
+* Fewest colours (the chromatic number)? → Try `m = 1, 2, 3, ...` until it works.
+* Exactly two colours? → Just a bipartite check: BFS or DFS in `O(V + E)`, as in 785 and 886.
+* Bigger graphs? → The problem is NP-hard for `m ≥ 3`; real tools use heuristics such as DSATUR (colour the most constrained vertex first).
+
+## Related
+
+* [785. Is Graph Bipartite?](../Graphs/785.Is_Graph_Bipartite.md): `m = 2`, solved in linear time
+* [886. Possible Bipartition](../Graphs/886.Possible_Bipartition.md): the same two-colouring idea
+* [51. N-Queens](../Backtracking/51.N-Queens.md): the same place, check, recurse, undo skeleton
+* [37. Sudoku Solver](../Backtracking/37.Sudoku_Solver.md): colouring with row, column and box constraints

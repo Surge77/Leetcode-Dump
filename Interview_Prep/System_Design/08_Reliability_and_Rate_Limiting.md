@@ -175,7 +175,7 @@ interval: a sliding log is exact but stores every timestamp; a sliding counter a
 fixed window. Use a token bucket when short bursts are acceptable, a sliding window when the limit must hold over any
 interval.
 
-*Follow-ups:* fail open or fail closed when Redis is down (open favours availability, closed favours protection; say
+*Follow-ups:* fail open or fail closed when Redis is down (open favors availability, closed favors protection; say
 which and why).
 
 ## Gotchas

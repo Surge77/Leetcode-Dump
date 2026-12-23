@@ -22,7 +22,7 @@ Redundancy is the symptom; a dependency on something other than the whole key is
 | **3NF** | 2NF + no **transitive** dependency (non-key → non-key) | `emp → dept_id → dept_name` |
 | **BCNF** | For every dependency `X → Y`, `X` is a super key | rare edge cases 3NF allows |
 
-*Why normalise:* removes redundancy and update/insert/delete anomalies. *Why denormalise sometimes:* fewer joins for read-heavy reporting.
+*Why normalize:* removes redundancy and update/insert/delete anomalies. *Why denormalize sometimes:* fewer joins for read-heavy reporting.
 
 ## Details
 

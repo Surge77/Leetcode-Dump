@@ -11,7 +11,7 @@
 (function () {
   "use strict";
 
-  var PALETTE = 5;  /* pointer colours: .nb-tp--0 ... --4 in trace.css */
+  var PALETTE = 5;  /* pointer colors: .nb-tp--0 ... --4 in trace.css */
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);

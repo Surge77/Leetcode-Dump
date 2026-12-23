@@ -118,7 +118,7 @@ often, so check the provider's current pricing page before quoting any.
 
 A token is the unit a model reads and writes: a subword piece from the tokenizer's vocabulary, about four characters of
 English on average. It matters because context limits, pricing, rate limits and latency are all measured in tokens,
-and because tokenization explains odd behaviour: poor letter counting, different costs for different languages, and
+and because tokenization explains odd behavior: poor letter counting, different costs for different languages, and
 code being more token-heavy than prose.
 
 *Follow-ups:* how many tokens is 1,000 English words (roughly 1,300-1,500; measure with the actual tokenizer).

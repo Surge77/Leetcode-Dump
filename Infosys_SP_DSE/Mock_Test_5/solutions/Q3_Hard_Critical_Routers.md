@@ -38,7 +38,7 @@
 
 ## Tricks & Patterns Used
 
-* **Low-link values** summarise back edges of a whole subtree.
+* **Low-link values** summarize back edges of a whole subtree.
 * **Explicit stack** to simulate recursion.
 
 ## Alternative Data Structures

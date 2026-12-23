@@ -148,7 +148,7 @@ Count: `staff.stream().collect(groupingBy(Emp::dept, counting()))`. Second-highe
 ## Gotchas
 
 * Modifying the source collection inside a stream pipeline causes `ConcurrentModificationException` or undefined
-  behaviour.
+  behavior.
 * `forEach` with side effects into a shared list breaks under `parallelStream()`; use `collect`.
 * `peek` is for debugging; it may not run at all if the terminal operation does not need the elements.
 * `Stream.toList()` (Java 16) returns an unmodifiable list; `collect(Collectors.toList())` makes no such promise.

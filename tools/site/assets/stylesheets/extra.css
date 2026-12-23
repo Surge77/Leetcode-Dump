@@ -24,7 +24,7 @@
   line-height: 1.6;
 }
 
-/* LeetCode's difficulty colours, darkened on the light theme to keep the text readable. */
+/* LeetCode's difficulty colors, darkened on the light theme to keep the text readable. */
 .nb-chip--easy { color: #00796b; background-color: rgb(0 184 163 / 14%); }
 .nb-chip--medium { color: #8a5a00; background-color: rgb(255 192 30 / 24%); }
 .nb-chip--hard { color: #c2183f; background-color: rgb(255 55 95 / 13%); }

@@ -2,7 +2,7 @@
 
 A heap of size k keeps the best k items in O(n log k); quickselect or bucket sort can beat sorting. Cue: "k largest/smallest/most frequent", merging k sorted lists, a running median (two heaps).
 
-## Recognise it
+## Recognize it
 
 * "k largest / smallest / most frequent / closest".
 * Merge k sorted lists or streams.

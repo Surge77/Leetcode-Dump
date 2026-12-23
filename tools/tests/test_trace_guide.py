@@ -121,7 +121,7 @@ console.log(JSON.stringify([H.items(win).map(i => i[0]), H.items(range).map(i =>
         self.assertIn("Shaded band", win)
         self.assertNotIn("Number line", win)
         self.assertIn("Number line", rng)
-        self.assertNotIn("Coloured tags", rng)
+        self.assertNotIn("Colored tags", rng)
         self.assertIn("left, right", tags)
 
 

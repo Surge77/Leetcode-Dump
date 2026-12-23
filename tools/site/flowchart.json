@@ -119,7 +119,7 @@
      "patterns": [
       "Strings"
      ],
-     "say": "KMP, Z-function or a rolling hash match in linear time; expand around centres for palindromes."
+     "say": "KMP, Z-function or a rolling hash match in linear time; expand around centers for palindromes."
     },
     {
      "label": "Following a process exactly: spiral, rotate, simulate",

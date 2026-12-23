@@ -2,7 +2,7 @@
 
 Grow the right edge, shrink the left edge while the window breaks a rule, and update the answer as you go: O(n) for contiguous subarrays and substrings. Cue: "longest/shortest/count of contiguous …" with a constraint.
 
-## Recognise it
+## Recognize it
 
 * "Longest / shortest / number of **contiguous** subarrays or substrings" with a condition.
 * A fixed window size k ("max sum of k consecutive", "anagrams of p in s").

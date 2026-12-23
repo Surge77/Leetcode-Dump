@@ -2,7 +2,7 @@
 
 Explore nodes with BFS (shortest path in unweighted graphs) or DFS (components, cycles), on explicit edges or a grid; topological sort orders dependencies. Cue: islands, flood fill, prerequisites, word ladders.
 
-## Recognise it
+## Recognize it
 
 * Islands, regions, flood fill, "rotting oranges": a grid is a graph.
 * Connected components, cycle detection, bipartite checks, clone a graph.
@@ -53,10 +53,10 @@ assert num_islands(["110", "010", "001"]) == 2
 | 4 | Count it now | The BFS below marks the rest of this island, so the scan will not count it again. |
 | 5 | Start the BFS from this cell, marked | Mark when a cell **enters** the queue, never later. |
 | 6 | Process cells until the island is exhausted | `popleft` gives first in, first out: level by level. |
-| 7 | The four neighbours | The neighbour rule is the only grid-specific line; diagonals would add four more pairs. |
+| 7 | The four neighbors | The neighbor rule is the only grid-specific line; diagonals would add four more pairs. |
 | 8 | Skip cells off the grid | Check bounds **before** indexing `grid`; otherwise -1 wraps around in Python. |
 | 9 | Unvisited land joins this island | |
-| 10 | Mark on enqueue | Marking on dequeue lets the same cell enter the queue from several neighbours. |
+| 10 | Mark on enqueue | Marking on dequeue lets the same cell enter the queue from several neighbors. |
 
 Trace on `["110", "010", "001"]`:
 
@@ -113,7 +113,7 @@ Trace, edges `0→1, 0→2, 1→3, 2→3`: in-degrees `[0, 1, 1, 2]`, queue `[0]
 | Slot | Where | Examples |
 |---|---|---|
 | What a node is | A: line 1 | a cell, a course, a word, a lock combination |
-| Neighbours | A: line 7 | 4 directions, adjacency list, words one letter apart |
+| Neighbors | A: line 7 | 4 directions, adjacency list, words one letter apart |
 | Start | A: line 5 | one source; **all** sources at once (Rotting Oranges, 01 Matrix) |
 | What to record | A: lines 4, 10 | a count, a distance per level (process `len(q)` items per round), a parent |
 | Order constraints | B | prerequisites, build order, alien dictionary |
@@ -122,7 +122,7 @@ Trace, edges `0→1, 0→2, 1→3, 2→3`: in-degrees `[0, 1, 1, 2]`, queue `[0]
 
 * Mark visited when you **enqueue**; marking on dequeue lets a node enter the queue many times.
 * Recursive DFS on a 10⁵-cell grid overflows Python's stack: use BFS or an explicit stack.
-* Directed cycle detection needs three colours (unvisited, in progress, done), not just a visited set.
+* Directed cycle detection needs three colors (unvisited, in progress, done), not just a visited set.
 
 <!-- generated:ladder -->
 

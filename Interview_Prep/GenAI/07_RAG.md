@@ -113,7 +113,7 @@ assert mrr(results, relevant) == (1 + 0.5 + 0) / 3
 ### Q: Explain RAG and why you would use it instead of fine-tuning.
 
 RAG retrieves relevant passages from your data at query time and gives them to the model as context, so answers reflect
-current, private information and can cite their sources. Fine-tuning changes model weights; it is good for behaviour
+current, private information and can cite their sources. Fine-tuning changes model weights; it is good for behavior
 and style but poor at injecting facts, expensive to update, and cannot cite. For knowledge that changes or must be
 traceable, RAG is the default; fine-tuning complements it for format or tone.
 
@@ -140,7 +140,7 @@ accurately than embedding similarity, so only the best few go to the LLM.
 
 ### Q: How do you evaluate a RAG system?
 
-Separately for each stage. Retrieval: a labelled set of questions with their relevant chunks, measured with hit rate at
+Separately for each stage. Retrieval: a labeled set of questions with their relevant chunks, measured with hit rate at
 k, recall at k and MRR. Generation: faithfulness (is every claim supported by the retrieved passages), answer
 correctness and relevance, citation accuracy, and correct refusals when the answer is absent, judged by people or an
 LLM judge calibrated against people. Run the set on every change.

@@ -28,9 +28,9 @@ Item `i` weighs `wt[i]` and is worth `val[i]`; the bag holds at most `capacity` 
 | Brute force | For every subset of whole items that fits, try each remaining item as the single split item, and keep the best value. | O(n · 2ⁿ) | O(1) |
 | Optimal | Sort by `val / wt`, descending; take whole items while they fit, then the fitting fraction of the next one. | O(n log n) | O(n) |
 
-## Why It Works
+## How It Works
 
-Per unit of weight, item `i` is worth `val[i] / wt[i]`. If the bag holds some weight of a lower-ratio item while a higher-ratio item is not fully in, swapping that weight over never loses value. So an optimal bag fills items in ratio order, whole except possibly the last one it reaches; and once the bag is full, nothing more can be added.
+Parts of an item are allowed, so what counts is the value for each unit of weight. Sort the items by this ratio, with the best one first, and fill the bag in this order. Take each item completely as long as there is room for it. When an item no longer fits, take only the part that does, and then the bag is full. No other choice can be better, because any other item would bring less for the same weight. The time is O(n log n) for the sorting.
 
 ## Code Snippet (Brute Force)
 
@@ -74,10 +74,6 @@ class Solution:
 ```
 
 ## Code, line by line
-
-**In words:** Parts of an item are allowed, so what counts is the value for each unit of weight. Sort the items by this ratio, with the best one first, and fill the bag in this order. Take each item completely as long as there is room for it. When an item no longer fits, take only the part that does, and then the bag is full. No other choice can be better, because any other item would bring less for the same weight. The time is O(n log n) for the sorting.
-
-No pattern template fits this solution, so every key line is explained.
 
 **Optimized solution**
 

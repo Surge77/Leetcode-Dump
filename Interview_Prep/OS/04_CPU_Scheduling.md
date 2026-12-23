@@ -170,9 +170,9 @@ a set of processes make no progress at all).
 ### Q: How does a multilevel feedback queue work?
 
 Several queues with decreasing priority and increasing quanta. New processes enter the top. Using a full quantum
-demotes a process (CPU-bound behaviour); giving up the CPU early keeps it high (interactive behaviour). The scheduler
+demotes a process (CPU-bound behavior); giving up the CPU early keeps it high (interactive behavior). The scheduler
 always runs the highest non-empty queue, and a periodic priority boost lifts everything back to the top so demoted
-jobs cannot starve and jobs that change behaviour are re-evaluated.
+jobs cannot starve and jobs that change behavior are re-evaluated.
 
 *Follow-ups:* how can a process game it (yield just before its quantum ends to stay on top; fixed by accounting
 total CPU used per level rather than per quantum).

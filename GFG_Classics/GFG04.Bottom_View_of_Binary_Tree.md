@@ -31,9 +31,9 @@ Look at a binary tree from below. Give each node a column: the root is column `0
 
 `c` is the number of columns, at most `n`.
 
-## Why It Works
+## How It Works
 
-BFS visits nodes in non-decreasing depth, left to right within a level. The last node written to a column is therefore the deepest one, and among equally deep ones the rightmost. Each child sits one column away from its parent, so the columns form an unbroken range and no sort is needed.
+Give every node a column: the root has column 0, a left child is one column to the left, and a right child one to the right. From below, only the lowest node of each column can be seen. A queue visits the tree level by level, so the last node met in a column is the lowest one. So let every node replace the earlier one in its column. At the end, list the columns from left to right.
 
 ## Code Snippet (Brute Force)
 
@@ -82,10 +82,6 @@ class Solution:
 ```
 
 ## Code, line by line
-
-**In words:** Give every node a column: the root has column 0, a left child is one column to the left, and a right child one to the right. From below, only the lowest node of each column can be seen. A queue visits the tree level by level, so the last node met in a column is the lowest one. So let every node replace the earlier one in its column. At the end, list the columns from left to right.
-
-Uses the [Trees & BST template](../Trees/README.md#template) (block C). Every line is explained here.
 
 **Optimized solution**
 

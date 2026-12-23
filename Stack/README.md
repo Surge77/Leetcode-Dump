@@ -2,7 +2,7 @@
 
 Last-in-first-out for matching and nesting; a monotonic stack finds the next greater or smaller element for every index in O(n). Cue: parentheses, expression parsing, "next greater", histogram areas.
 
-## Recognise it
+## Recognize it
 
 * Matching or nesting: parentheses, tags, nested expressions, "decode string".
 * Evaluate expressions (RPN, calculators).

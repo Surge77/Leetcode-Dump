@@ -35,7 +35,7 @@ For SDE-1/SDE-2 rounds: a repeatable 45-minute structure, the building blocks wi
 | [Collaborative Editor](case_studies/Collaborative_Editor.md) | Draft |
 | [Video Streaming (YouTube-Style)](case_studies/Video_Streaming.md) | Draft |
 
-## How to Practise
+## How to Practice
 
 * Say each sketch aloud with a 45-minute timer, drawing boxes on paper.
 * For every component you add, state the trade-off you're making ("cache-aside, so a write must invalidate the key").

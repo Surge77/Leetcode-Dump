@@ -56,7 +56,7 @@ def main(argv=None):
     for key, (slot, difficulty, budget) in zip(paper, SLOTS):
         prob = problem(key)
         print(f"  Q{slot} {difficulty:<6} ({budget:>9})  {prob.statement.relative_to(REPO).as_posix()}")
-    print("\nRules: read only the statements. Q1 fully → brute force for Q3 → Q2 → optimise Q3.")
+    print("\nRules: read only the statements. Q1 fully → brute force for Q3 → Q2 → optimize Q3.")
     print("Judge each answer:")
     for key in paper:
         print(f"  python tools/judge/judge.py {key} my_{key.lower()}.py")

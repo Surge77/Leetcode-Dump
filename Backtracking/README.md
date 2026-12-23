@@ -2,7 +2,7 @@
 
 Build candidates one choice at a time and undo the choice on the way back, pruning dead branches early. Cue: "all subsets / permutations / combinations", constraint puzzles, n up to about 15-20.
 
-## Recognise it
+## Recognize it
 
 * "Return **all** subsets / permutations / combinations / partitions / boards".
 * Constraint puzzles: N-Queens, Sudoku, word search.
@@ -47,13 +47,13 @@ assert combination_sum2([2], 1) == []
 
 | # | What it does | Why it is written this way |
 |---|---|---|
-| 1 | Sort the candidates | Equal values become neighbours, so line 7 can spot a repeat by looking one step back. Sorted order also lets line 8 stop the loop early. |
+| 1 | Sort the candidates | Equal values become neighbors, so line 7 can spot a repeat by looking one step back. Sorted order also lets line 8 stop the loop early. |
 | 2 | `result` holds the answers, `path` is the one list that is built and undone in place | Pushing and popping on a shared list costs O(1). Passing `path + [x]` down copies the list at every call. |
 | 3 | `start` is the first index still allowed, `remain` is what is left to add | `start` only moves forward, so each combination is built in one order: `[1, 2]` is found, `[2, 1]` is not. Without `start` every order of the same set is reported. |
 | 4 | The target is reached | With positive numbers `remain == 0` means the path is complete and nothing can be added to it. |
 | 5 | Store a **copy** of the path | `path` keeps changing. Storing `path` itself puts the same list in `result` many times, and at the end it is empty. |
 | 6 | Each index from `start` on is one branch | Looping from `start` instead of 0 is what stops an element used earlier from coming back. |
-| 7 | Skip a value equal to its left neighbour, but only inside this loop | The test is `i > start`, not `i > 0`. At a deeper level the equal value that was just used sits at index `start - 1` and must stay allowed (`[1, 1, 6]`). Only a repeat among siblings would grow the same subtree twice. |
+| 7 | Skip a value equal to its left neighbor, but only inside this loop | The test is `i > start`, not `i > 0`. At a deeper level the equal value that was just used sits at index `start - 1` and must stay allowed (`[1, 1, 6]`). Only a repeat among siblings would grow the same subtree twice. |
 | 8 | Stop at a candidate larger than `remain` | The list is sorted, so everything after it is larger too: `break`, not `continue`. Whole subtrees are never built. |
 | 9 | Choose: put the candidate on the path | |
 | 10 | Explore from the next index | `i + 1` uses each element at most once. `dfs(i, ...)` would allow reuse (Combination Sum). |
@@ -66,13 +66,13 @@ assert combination_sum2([2], 1) == []
 | `dfs(0, 4)` | `[]` | i = 0: take 1 |
 | `dfs(1, 3)` | `[1]` | i = 1: take 2 |
 | `dfs(2, 1)` | `[1, 2]` | i = 2: 2 > 1, so `break`; return and pop the 2 |
-| `dfs(1, 3)` | `[1]` | i = 2: equal to its left neighbour and `i > start`, skip; i = 3: take 3 |
+| `dfs(1, 3)` | `[1]` | i = 2: equal to its left neighbor and `i > start`, skip; i = 3: take 3 |
 | `dfs(4, 0)` | `[1, 3]` | `remain == 0`: record **[1, 3]**; return and pop |
 | `dfs(0, 4)` | `[]` | i = 1: take 2 |
 | `dfs(2, 2)` | `[2]` | i = 2: take 2 (`i == start`, so this is not a skip) |
 | `dfs(3, 0)` | `[2, 2]` | `remain == 0`: record **[2, 2]**; return and pop |
 | `dfs(2, 2)` | `[2]` | i = 3: 3 > 2, so `break` |
-| `dfs(0, 4)` | `[]` | i = 2: equal to its left neighbour, skip; i = 3: take 3, and `dfs(4, 1)` has no candidates left |
+| `dfs(0, 4)` | `[]` | i = 2: equal to its left neighbor, skip; i = 3: take 3, and `dfs(4, 1)` has no candidates left |
 
 ### B. Fill the positions one by one: swap into place (Permutations)
 

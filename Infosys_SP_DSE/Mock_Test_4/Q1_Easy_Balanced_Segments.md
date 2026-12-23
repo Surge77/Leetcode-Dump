@@ -33,7 +33,7 @@ Count the balanced segments.
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m4q1.py`.
 2. Judge it: `python tools/judge/judge.py M4Q1 my_m4q1.py` — sample, random and max-size tests with

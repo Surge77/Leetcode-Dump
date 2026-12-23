@@ -100,7 +100,7 @@ class Main {
 ### Rules for an immutable class
 
 * Declare the class `final` (or make constructors private with factory methods), so subclasses cannot add mutable
-  state or override behaviour.
+  state or override behavior.
 * Make all fields `private final`; assign them once in the constructor; no setters.
 * Copy mutable arguments in, and never hand out references to mutable internals (copy them, or wrap them
   unmodifiable).

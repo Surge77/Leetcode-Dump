@@ -7,7 +7,7 @@
 Behavioral patterns organize **how objects communicate and share responsibility**. **Strategy** puts interchangeable
 algorithms behind one interface and picks one at runtime (pricing, split rules, eviction), and it is the single most
 useful pattern in machine-coding rounds. **Observer** lets subscribers react to an event without the publisher knowing
-them (notify waiting users when a slot frees). **State** moves behaviour that depends on a lifecycle stage into one class
+them (notify waiting users when a slot frees). **State** moves behavior that depends on a lifecycle stage into one class
 per state, replacing sprawling `if`/`switch` blocks (a vending machine, an order). **Command** turns a request into an
 object, enabling queues, logging and undo. **Template Method** fixes an algorithm's skeleton in a base class and lets
 subclasses fill in steps. **Chain of Responsibility** passes a request along handlers until one deals with it
@@ -159,7 +159,7 @@ class Main {
 ### Q: Strategy vs State?
 
 Both delegate to an object behind an interface. In Strategy, the client chooses the algorithm and strategies are
-independent of each other (flat or hourly pricing). In State, the object's behaviour changes as its internal state
+independent of each other (flat or hourly pricing). In State, the object's behavior changes as its internal state
 changes, and states usually decide the transitions themselves (a paid order can ship; a created one cannot). Strategy is
 about *how* something is done; State is about *what is allowed now*.
 

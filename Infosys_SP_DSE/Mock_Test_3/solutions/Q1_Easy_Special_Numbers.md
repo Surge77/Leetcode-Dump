@@ -37,7 +37,7 @@
 
 ## Tricks & Patterns Used
 
-* **Divisor function** from the prime factorisation.
+* **Divisor function** from the prime factorization.
 * **Offline max:** sieve only up to `√(largest query)`.
 * **`itertools.accumulate`** for prefix counts.
 

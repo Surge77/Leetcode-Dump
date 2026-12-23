@@ -35,7 +35,7 @@ Count the different routes, modulo `10⁹ + 7`.
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m7q3.py`.
 2. Judge it: `python tools/judge/judge.py M7Q3 my_m7q3.py` — sample, random and max-size tests with

@@ -2,7 +2,7 @@
 
 Carefully implement a process exactly as described: spirals, rotations, in-place markers, text layout, numeral conversions. Cue: no clever algorithm needed, just index bookkeeping without off-by-one errors.
 
-## Recognise it
+## Recognize it
 
 * Spiral order, rotate an image, set matrix zeroes, game of life: index bookkeeping on a grid.
 * Integer ↔ Roman, zigzag conversion, text justification, count-and-say: follow the rules exactly.
@@ -91,15 +91,15 @@ assert b == [[0, 1, 0]]
 
 | # | What it does | Why it is written this way |
 |---|---|---|
-| 1 | Add up the 3x3 window around the cell, reading only bit 0 | Cells earlier in this pass may already hold their next state in bit 1. `& 1` ignores it and reads the **old** state; without it a cell holding 3 would count as 3 neighbours. `max` and `min` clip the window at the edges, so there are no bounds checks. |
-| 2 | Take the cell itself out of the sum | The window includes the centre. Its bit 1 is written only after this line, so `board[i][j]` is still 0 or 1 here. |
-| 3 | The rules: 3 neighbours always lives, 2 keeps a live cell alive | `live == 3` covers both a birth and a survival. Every other case is a death or stays dead, which needs no write because bit 1 starts at 0. |
+| 1 | Add up the 3x3 window around the cell, reading only bit 0 | Cells earlier in this pass may already hold their next state in bit 1. `& 1` ignores it and reads the **old** state; without it a cell holding 3 would count as 3 neighbors. `max` and `min` clip the window at the edges, so there are no bounds checks. |
+| 2 | Take the cell itself out of the sum | The window includes the center. Its bit 1 is written only after this line, so `board[i][j]` is still 0 or 1 here. |
+| 3 | The rules: 3 neighbors always lives, 2 keeps a live cell alive | `live == 3` covers both a birth and a survival. Every other case is a death or stays dead, which needs no write because bit 1 starts at 0. |
 | 4 | Record the next state in bit 1 | Bit 0 is untouched, so cells not yet processed still see this cell's old state. Writing 0 or 1 straight into the cell would corrupt them. |
 | 5 | Shift every cell right by one | Bit 1 becomes the state and the old state falls off: 3 becomes 1, 2 becomes 1, 1 becomes 0, 0 stays 0. |
 
 ### Trace: `[[1, 1, 1]]`
 
-| cell | value now | neighbours read with `& 1` | action | value after the pass |
+| cell | value now | neighbors read with `& 1` | action | value after the pass |
 |---|---|---|---|---|
 | (0, 0) | 1 | 1 | `live == 1`: no write | 1 |
 | (0, 1) | 1 | 2 | `live == 2` and alive: `\|= 2` | 3 |
@@ -149,7 +149,7 @@ assert all(roman_to_int(int_to_roman(n)) == n for n in range(1, 4000))
 | 5 | Join once at the end | Building the string with `+=` in a loop is quadratic. |
 | 6 | Symbol to value | A dictionary lookup replaces a chain of `if`s. |
 | 7 | A symbol directly before a larger one | `IV`, `IX`, `XL`, ...: the subtractive pairs. `i + 1 < len(s)` keeps the last character from reading past the end. |
-| 8 | Subtract it | Its larger neighbour is added on the next step, so `IV` gives -1 + 5 = 4. |
+| 8 | Subtract it | Its larger neighbor is added on the next step, so `IV` gives -1 + 5 = 4. |
 | 9 | Otherwise add it | The common case, including a smaller symbol that comes last. |
 
 ### Trace: `int_to_roman(1994)`

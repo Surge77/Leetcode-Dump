@@ -35,7 +35,7 @@ Count the lucky sets. Two sets are different if they contain different coupon **
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m1q2.py`.
 2. Judge it: `python tools/judge/judge.py M1Q2 my_m1q2.py` — sample, random and max-size tests with

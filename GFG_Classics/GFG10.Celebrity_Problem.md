@@ -28,9 +28,9 @@ At a party of `n` people, `mat[i][j] = 1` means person `i` knows person `j`. A c
 | Brute force | For each person, check that their row has no other `1` and their column is all `1`. | O(n²) | O(1) |
 | Optimal | Two pointers `a = 0`, `b = n − 1`: if `a` knows `b`, `a` is out, else `b` is out. One candidate survives; verify its row and column once. | O(n) | O(1) |
 
-## Why It Works
+## How It Works
 
-If `a` knows `b`, then `a` is not the celebrity, since celebrities know nobody. If `a` does not know `b`, then `b` is not the celebrity, since everyone must know the celebrity. Either way one person is discarded for good, so after `n − 1` questions one candidate is left. The questions never confirm anyone, they only rule people out, so the survivor still has to be checked: its row must be all zeros (apart from the diagonal) and its column all ones.
+One question rules out one person. If `a` knows `b`, then `a` is not the celebrity, because a celebrity knows nobody. If `a` does not know `b`, then `b` is not the celebrity, because everybody knows the celebrity. So begin with the first and the last person and drop one of them after each question. After `n - 1` questions, one person is left. This one is only a candidate, so check at the end that they know nobody and that everybody knows them.
 
 ## Code Snippet (Brute Force)
 
@@ -69,10 +69,6 @@ class Solution:
 ```
 
 ## Code, line by line
-
-**In words:** One question rules out one person. If `a` knows `b`, then `a` is not the celebrity, because a celebrity knows nobody. If `a` does not know `b`, then `b` is not the celebrity, because everybody knows the celebrity. So begin with the first and the last person and drop one of them after each question. After `n - 1` questions, one person is left. This one is only a candidate, so check at the end that they know nobody and that everybody knows them.
-
-Uses the [Two Pointers template](../Two_Pointers/README.md#template) (block A). Every line is explained here.
 
 **Optimized solution**
 

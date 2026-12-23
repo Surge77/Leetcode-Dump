@@ -182,7 +182,7 @@ WebSockets, the server validating every move).
 * Scanning the whole board after every move is O(N²) per move; interviewers expect the counter trick for large N.
 * Forgetting the anti-diagonal condition `r + c == n - 1`.
 * Allowing moves after the game is won.
-* With an odd N, the centre cell is on both diagonals; update both.
+* With an odd N, the center cell is on both diagonals; update both.
 
 ## Where I Used It
 

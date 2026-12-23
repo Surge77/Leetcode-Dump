@@ -83,7 +83,7 @@ else:                   # parent: pid is the child's PID
 ### Process vs thread, and context switches
 
 * **Process:** a program in execution with its **own** address space; switching between processes is relatively expensive.
-* **Thread:** a unit of execution **inside** a process; threads share the process's memory (heap, globals) but each has its own stack and registers — cheaper to create and switch, but shared data needs synchronisation.
+* **Thread:** a unit of execution **inside** a process; threads share the process's memory (heap, globals) but each has its own stack and registers — cheaper to create and switch, but shared data needs synchronization.
 * **Context switch:** saving one task's registers/state and loading another's — pure overhead.
 
 A process switch also changes the address space (the page table base register), which invalidates TLB entries

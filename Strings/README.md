@@ -2,11 +2,11 @@
 
 Parsing and comparing strings, plus linear-time matching: KMP and the Z-function, rolling hashes, Manacher for palindromes. Cue: find a pattern, repeated substrings, longest palindrome, string rotations.
 
-## Recognise it
+## Recognize it
 
 * Parsing and simulation: `atoi`, reverse words, longest common prefix, string compression.
 * Find a pattern in text, repeated substrings, rotations, shortest palindrome: **KMP / Z-function / rolling hash**.
-* Longest palindromic substring in O(n): Manacher (expand-around-centre is the O(n²) interview answer).
+* Longest palindromic substring in O(n): Manacher (expand-around-center is the O(n²) interview answer).
 
 ## Core idea
 
@@ -174,7 +174,7 @@ Trace of `"(())()"`: the first `(` is seen at depth 0 and skipped (depth 1); the
 | What the hash map keeps | B: lines 3, 5, 6 | start positions of one string; a set of the first array's hashes, with the second array streamed against it (Maximum Length of Repeated Subarray); the hashes common to every path, shortest path first (Longest Common Subpath) |
 | Choosing the base | B: line 1 | a fixed `BASE` can be attacked with colliding inputs; Longest Common Subpath and Maximum Length of Repeated Subarray pick it at random |
 | The one running number | C: lines 1-5 | the nesting depth: Maximum Nesting Depth keeps `best = max(best, depth)` after each `(`; String to Integer keeps the number so far and checks `result > (limit - digit) // 10` **before** multiplying by 10, to catch overflow |
-| Scans that need no template | | Length of Last Word and Largest Odd Number walk from the end; Longest Common Prefix goes column by column; Palindromic Substrings uses Manacher: put `#` between the characters so every palindrome has odd length, and start each centre from its mirror inside the palindrome already known |
+| Scans that need no template | | Length of Last Word and Largest Odd Number walk from the end; Longest Common Prefix goes column by column; Palindromic Substrings uses Manacher: put `#` between the characters so every palindrome has odd length, and start each center from its mirror inside the palindrome already known |
 
 ## Pitfalls
 

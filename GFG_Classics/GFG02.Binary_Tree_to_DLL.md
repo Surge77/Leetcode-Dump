@@ -25,15 +25,17 @@ Turn a binary tree into a doubly linked list in place, reusing the same nodes: `
 
 | Step | Idea | Time | Space |
 |---|---|---|---|
-| Brute force | Collect the nodes in in-order into a list, then link each neighbour pair. | O(n) | O(n) |
+| Brute force | Collect the nodes in in-order into a list, then link each neighbor pair. | O(n) | O(n) |
 | Better | Recursive in-order carrying a `prev` pointer; link as you visit. | O(n) | O(h) call stack |
 | Optimal | The same walk with an explicit stack: no recursion limit, links made in one pass. | O(n) | O(h) |
 
 `h` is the height. Morris traversal reaches GFG's `O(1)`; see Follow-ups.
 
-## Why It Works
+## How It Works
 
-In-order visits a node after its whole left subtree and before its right subtree, so two nodes visited one after the other are exactly neighbours in the list. Linking each node to `prev` as it is visited builds the list in one pass. Overwriting pointers is safe: `cur.left` is no longer needed once the left subtree is done, and `cur.right` is only overwritten at the next visit, by which time the walk has already moved into that right subtree.
+The list must hold the nodes in inorder, so walk through the tree in this order with a stack: go left as far as possible, handle the top node, and go on with its right subtree. Remember the node handled before. When a new node is handled, connect the two in both directions: `left` points to the previous node and `right` to the next one. The first node handled is the head of the list. No new nodes are created.
+
+Overwriting the links is safe. When a node is handled, its left subtree is already finished. Its `right` link is changed only when the next node is handled, and by then the walk has already used it.
 
 ## Code Snippet (Brute Force)
 
@@ -78,10 +80,6 @@ class Solution:
 ```
 
 ## Code, line by line
-
-**In words:** The list must hold the nodes in inorder, so walk through the tree in this order with a stack: go left as far as possible, handle the top node, and go on with its right subtree. Remember the node handled before. When a new node is handled, connect the two in both directions: `left` points to the previous node and `right` to the next one. The first node handled is the head of the list. No new nodes are created.
-
-Uses the [Trees & BST template](../Trees/README.md#template) (block D). Every line is explained here.
 
 **Optimized solution**
 

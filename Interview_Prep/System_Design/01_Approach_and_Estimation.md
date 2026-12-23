@@ -108,7 +108,7 @@ a CDN, and the database only holds metadata.
 ### Q: Which latency numbers should you know by heart?
 
 Roughly: L1 cache about 1 ns, main memory about 100 ns, SSD random read about 100 µs, a round trip within a data
-centre about 0.5 ms, a disk seek about 10 ms, a round trip across a continent 50-150 ms. Each step is about two to
+center about 0.5 ms, a disk seek about 10 ms, a round trip across a continent 50-150 ms. Each step is about two to
 three orders of magnitude, which is why caching in memory, keeping data close and avoiding cross-region round trips
 dominate design decisions.
 

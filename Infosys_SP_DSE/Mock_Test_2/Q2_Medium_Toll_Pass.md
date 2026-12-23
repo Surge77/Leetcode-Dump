@@ -38,7 +38,7 @@ Print the minimum total toll from city `1` to city `N`, or `-1` if city `N` is u
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m2q2.py`.
 2. Judge it: `python tools/judge/judge.py M2Q2 my_m2q2.py` — sample, random and max-size tests with

@@ -2,7 +2,7 @@
 
 A tree of characters for prefix queries over many words. Cue: autocomplete, "starts with", word search on a board, maximum XOR (binary trie).
 
-## Recognise it
+## Recognize it
 
 * Many words and prefix questions: autocomplete, "starts with", replace words by their shortest root.
 * Word search for a whole dictionary on a board (one trie walk instead of one search per word).
@@ -121,7 +121,7 @@ assert find_words([["o", "a", "t"]], ["oat", "oak"]) == ["oat"] and find_words([
 | 4 | The child for this cell's letter | `None` means no word continues with this letter, so the path stops here. This pruning is why a trie beats checking each word separately. |
 | 5 | A word ends here: collect it and delete the marker | `pop` keeps another path to the same word from adding it a second time. |
 | 6 | Mark this cell as used | A cell may be used once per word. `#` matches no child. |
-| 7 | Step to a neighbour only if it is inside the board and its letter is a child | The test reads the **current** `node`, so branches pruned by an earlier neighbour are skipped without a call. |
+| 7 | Step to a neighbor only if it is inside the board and its letter is a child | The test reads the **current** `node`, so branches pruned by an earlier neighbor are skipped without a call. |
 | 8 | Restore the cell | Paths from other starting cells need this letter. This is the un-choose of backtracking. |
 | 9 | Remove an empty node from its parent | When every word below has been found, nothing is left to reach through this branch. Later walks skip it, so a board with few words left stops being re-walked. |
 
@@ -129,9 +129,9 @@ assert find_words([["o", "a", "t"]], ["oat", "oak"]) == ["oat"] and find_words([
 
 | call | letter | what happens |
 |---|---|---|
-| `dfs(0, 0, root)` | o | the root has `o`; no marker; mark the cell; the neighbour `a` is a child |
-| `dfs(0, 1, o-node)` | a | the `o` node has `a`; no marker; the neighbour `t` is a child |
-| `dfs(0, 2, a-node)` | t | the `a` node has `t`, and it carries the marker: collect **"oat"**; no neighbour fits; restore; the `t` node is empty, so line 9 deletes it |
+| `dfs(0, 0, root)` | o | the root has `o`; no marker; mark the cell; the neighbor `a` is a child |
+| `dfs(0, 1, o-node)` | a | the `o` node has `a`; no marker; the neighbor `t` is a child |
+| `dfs(0, 2, a-node)` | t | the `a` node has `t`, and it carries the marker: collect **"oat"**; no neighbor fits; restore; the `t` node is empty, so line 9 deletes it |
 | back in `dfs(0, 1, ...)` | a | restore; the `a` node still has the child `k` (for "oak"), so it stays |
 | `dfs(0, 1, root)`, `dfs(0, 2, root)` | a, t | the root has no `a` or `t`: return at once |
 

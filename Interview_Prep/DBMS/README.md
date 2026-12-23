@@ -1,6 +1,6 @@
 # DBMS
 
-Database theory for the technical round: modelling, normal forms, transactions, concurrency, indexing and recovery. Query writing lives in [SQL](../SQL/README.md).
+Database theory for the technical round: modeling, normal forms, transactions, concurrency, indexing and recovery. Query writing lives in [SQL](../SQL/README.md).
 
 **Status** is `Stub` (outline, plus any material migrated from the old single page), `Draft` (written in full, not yet reviewed) or `Reviewed` (checked and rewritten in the author's own words). Every note follows [the concept template](../../LeetcodeTemplates/ConceptTemplate.md).
 

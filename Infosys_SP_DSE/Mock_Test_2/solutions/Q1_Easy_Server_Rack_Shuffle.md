@@ -37,7 +37,7 @@
 
 ## Tricks & Patterns Used
 
-* **Double the string** to linearise a circle.
+* **Double the string** to linearize a circle.
 * **Lower bound + construction** argument for the swap count.
 
 ## Alternative Data Structures

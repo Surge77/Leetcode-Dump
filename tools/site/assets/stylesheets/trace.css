@@ -182,7 +182,7 @@
 
 .md-typeset .nb-tv__grid { display: grid; gap: var(--nb-gap); }
 
-/* A pointer: a coloured tag with an arrow up to its cell, sliding between cells. */
+/* A pointer: a colored tag with an arrow up to its cell, sliding between cells. */
 .md-typeset .nb-tp {
   position: absolute;
   transform: translateX(-50%);

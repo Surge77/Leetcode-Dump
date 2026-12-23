@@ -183,7 +183,7 @@ categories into columns. The same pattern with `THEN amount` sums amounts per ca
 
 * `COUNT(*)` after a `LEFT JOIN` counts the unmatched row; count a column from the right table.
 * `SUM` over no rows is `NULL`, not 0.
-* `AVG` of an integer column is an integer in some databases (SQL Server, older MySQL behaviour with `DIV`); cast
+* `AVG` of an integer column is an integer in some databases (SQL Server, older MySQL behavior with `DIV`); cast
   when you need decimals.
 * `GROUP BY 1, 2` (by position) is convenient but breaks silently when someone reorders the select list.
 

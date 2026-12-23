@@ -29,9 +29,11 @@ You have jobs, each with a deadline and a profit. Every job takes exactly one un
 | Better | Sort by profit, descending. For each job scan the slots down from its deadline to find a free one. | O(n²) | O(n) |
 | Optimal | The same greedy, but a union-find "latest free slot at or before `t`" replaces the scan. | O(n log n) | O(n) |
 
-## Why It Works
+## How It Works
 
-Taking jobs in descending profit and keeping each one that still fits is optimal because the sets of jobs that can all meet their deadlines form a matroid: whenever one feasible set is larger than another, some job of the larger can be added to the smaller. For such structures, greedy by weight is optimal. Placing a job in the latest free slot before its deadline is safe: it leaves the earlier slots, the ones that jobs with tighter deadlines can still use, as open as possible. Union-find points each taken slot at `slot - 1`, so the next lookup falls through to the next free slot below.
+Take the jobs with the highest profit first. Put each job into the latest free slot before its deadline, because then the earlier slots stay free for jobs with closer deadlines. If there is no free slot, leave the job out. To find the latest free slot quickly, every taken slot points to the one before it. Following these pointers leads to a free slot, and the way is shortened each time. So apart from the sorting, which takes O(n log n), every job needs almost constant time.
+
+Why take the highest profit first? Suppose a best plan leaves out the job with the highest profit. Then this job can take the place of another job in a slot before its deadline, and the total does not get smaller. So there is always a best plan that contains it, and the same thought works for the jobs after it.
 
 ## Code Snippet (Brute Force)
 
@@ -86,10 +88,6 @@ class Solution:
 ```
 
 ## Code, line by line
-
-**In words:** Take the jobs with the highest profit first. Put each job into the latest free slot before its deadline, because then the earlier slots stay free for jobs with closer deadlines. If there is no free slot, leave the job out. To find the latest free slot quickly, every taken slot points to the one before it. Following these pointers leads to a free slot, and the way is shortened each time. So apart from the sorting, which takes O(n log n), every job needs almost constant time.
-
-No pattern template fits this solution, so every key line is explained.
 
 **Optimized solution**
 
@@ -165,7 +163,7 @@ The answer is `[3, 100]`.
 
 * The classic version that returns the schedule? → Record the job id in the slot you take, then read the slots in order.
 * A heap instead of union-find? → Sort by deadline, push each profit onto a min-heap, and pop the smallest whenever the heap is larger than the current deadline: `O(n log n)`.
-* Jobs that take different times? → The matroid argument breaks. [630. Course Schedule III](../Greedy/630.Course_Schedule_III.md) handles durations with a max-heap that swaps out the longest job, but it maximises how many jobs fit, not their profit: with `(time, deadline, profit)` jobs `(2, 2, 100)`, `(1, 2, 1)`, `(1, 2, 1)` that eviction keeps profit 2 instead of 100. With profits it is a knapsack-style DP over time, jobs sorted by deadline.
+* Jobs that take different times? → The matroid argument breaks. [630. Course Schedule III](../Greedy/630.Course_Schedule_III.md) handles durations with a max-heap that swaps out the longest job, but it maximizes how many jobs fit, not their profit: with `(time, deadline, profit)` jobs `(2, 2, 100)`, `(1, 2, 1)`, `(1, 2, 1)` that eviction keeps profit 2 instead of 100. With profits it is a knapsack-style DP over time, jobs sorted by deadline.
 * Jobs with start and end times, weighted? → [1235. Maximum Profit in Job Scheduling](../DP/1235.Maximum_Profit_in_Job_Scheduling.md), a DP with binary search.
 
 ## Related

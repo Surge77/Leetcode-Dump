@@ -26,7 +26,7 @@ express.
 
 ### Views
 
-* **Views:** saved queries; **materialised views** store the result and must be refreshed.
+* **Views:** saved queries; **materialized views** store the result and must be refreshed.
 * **Updatable views:** a simple view over one table (no aggregates, `DISTINCT`, `GROUP BY` or joins in most
   databases) accepts `INSERT`/`UPDATE`/`DELETE`, which are applied to the base table. `WITH CHECK OPTION` rejects
   writes through the view that the view itself could not see.

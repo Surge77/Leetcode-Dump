@@ -2,7 +2,7 @@
 
 Number theory (gcd, sieve, modular inverse), combinatorics (nCr mod p), geometry, and game theory (Grundy numbers). Cue: answers "modulo 10⁹ + 7", divisibility, primes, "both players play optimally".
 
-## Recognise it
+## Recognize it
 
 * "Return the answer modulo 10⁹ + 7": counting with modular arithmetic, nCr, fast power.
 * Primes, divisors, gcd/lcm, "count numbers divisible by a or b" (inclusion–exclusion).
@@ -67,7 +67,7 @@ assert factorize(84, spf) == {2: 2, 3: 1, 7: 1} and factorize(97, spf) == {97: 1
 | 4 | no, `spf[4] == 2` | skipped | |
 | 5 | yes | 25, 30 | 25 (30 already belongs to 2) |
 
-Primes up to 30 are the `x` with `spf[x] == x`: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. Factorising 84 divides by `spf` each time: 84 by 2 gives 42, by 2 gives 21, by 3 gives 7, by 7 gives 1, so **{2: 2, 3: 1, 7: 1}**.
+Primes up to 30 are the `x` with `spf[x] == x`: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. Factorizing 84 divides by `spf` each time: 84 by 2 gives 42, by 2 gives 21, by 3 gives 7, by 7 gives 1, so **{2: 2, 3: 1, 7: 1}**.
 
 ### B. Counting modulo a prime: fast power and nCr (Count Good Numbers, Number of Ways to Reach a Position)
 
@@ -133,7 +133,7 @@ assert stone_game_iii([1, 2, 3, -9]) == 15 and stone_game_iii([]) == 0
 
 | # | What it does | Why it is written this way |
 |---|---|---|
-| 1 | `best[i]`: the most the player to move can lead by, when the piles from `i` on remain | Both players play perfectly, so one number per position summarises the whole future. `best[n] = 0`: with no piles left nobody gains anything. |
+| 1 | `best[i]`: the most the player to move can lead by, when the piles from `i` on remain | Both players play perfectly, so one number per position summarizes the whole future. `best[n] = 0`: with no piles left nobody gains anything. |
 | 2 | From the last pile back to the first | `best[i]` depends only on later positions, which are already filled in. |
 | 3 | Reset the running total and the best option | `taken` adds up the piles grabbed so far; the best starts at minus infinity so that every option beats it. |
 | 4 | Try taking 1, 2 or 3 piles | `min(3, n - i)` stops at the end of the row. |
@@ -156,7 +156,7 @@ The second player wins by 1, so Bob wins.
 
 | Slot | Where | Examples |
 |---|---|---|
-| Yes or no per number, or the full factorisation | A: lines 1-5, 6-9 | Count Primes only needs yes or no, so a `bytearray` and `sieve[p * p::p] = bytes(len(range(p * p, n, p)))` is enough; Distinct Prime Factors and Count the Number of Ideal Arrays need the exponents too |
+| Yes or no per number, or the full factorization | A: lines 1-5, 6-9 | Count Primes only needs yes or no, so a `bytearray` and `sieve[p * p::p] = bytes(len(range(p * p, n, p)))` is enough; Distinct Prime Factors and Count the Number of Ideal Arrays need the exponents too |
 | One huge value instead of many small ones | A: line 2 | no sieve: trial division with `while p * p <= x` (Count Ways to Make Array With Product, Split the Array to Make Coprime Products) |
 | What multiplies | B: lines 1-2 | independent choices (Count Good Numbers); `ans * i * (2 * i - 1)` (Pickup and Delivery); stars and bars `comb(n + e - 1, e)` per prime exponent (Ideal Arrays) |
 | Which choose | B: line 6 | which of the `k` steps go right (Number of Ways to Reach a Position); the sizes of two subtrees (Reorder Array to Get Same BST) |

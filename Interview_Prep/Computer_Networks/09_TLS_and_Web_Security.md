@@ -89,7 +89,7 @@ assert safe == []                                                               
 
 ### The usual web attacks
 
-| Attack | What happens | Defences |
+| Attack | What happens | Defenses |
 |---|---|---|
 | XSS | Attacker's script runs in other users' browsers (stored in a comment, reflected from a URL) | Escape output by context, Content-Security-Policy, `HttpOnly` cookies, sanitize HTML |
 | CSRF | A malicious site makes the victim's browser send a request that carries their cookies | `SameSite` cookies, anti-CSRF tokens, checking `Origin` |
@@ -102,7 +102,7 @@ assert safe == []                                                               
 
 * **XSS**: injected script runs in other users' browsers → escape output, Content-Security-Policy, `HttpOnly` cookies.
 * **CSRF**: a forged request rides the victim's cookies → `SameSite` cookies, anti-CSRF tokens.
-* **SQL injection** → parameterised queries, never string concatenation.
+* **SQL injection** → parameterized queries, never string concatenation.
 * **DDoS** → rate limiting, CDN/WAF absorption, autoscaling.
 * **Sessions vs JWT**: server-side session store (easy revocation) vs a signed self-contained token (stateless, hard to revoke before it expires; keep expiry short and refresh).
 

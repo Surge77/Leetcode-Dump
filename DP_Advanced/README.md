@@ -2,7 +2,7 @@
 
 DP over intervals (burst balloons), bitmasks (visit all nodes), digits (count numbers ≤ N), trees (rerooting) and matrix powers (linear recurrences with huge n). Cue: n ≤ 20 for bitmasks, "count integers in [L, R]".
 
-## Recognise it
+## Recognize it
 
 * **Interval DP**: the answer for `[i, j]` combines answers for smaller intervals: burst balloons, minimum cost to cut a stick, palindrome partitioning. n ≤ ~500.
 * **Bitmask DP**: "visit every node once" or assign tasks to people with n ≤ ~20; the state is a subset.

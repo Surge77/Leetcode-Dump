@@ -72,7 +72,7 @@ assert [s for s, _ in conv.messages] == [1, 2]
 
 50 M daily users sending 40 messages a day is 2 billion messages a day, about 23,000 per second on average and about
 70,000 at peak. At about 100 bytes each, that is 200 GB a day of new messages, roughly 70 TB a year before
-replication, which favours a write-optimized, horizontally partitioned store (Cassandra, ScyllaDB, HBase). Concurrent
+replication, which favors a write-optimized, horizontally partitioned store (Cassandra, ScyllaDB, HBase). Concurrent
 WebSocket connections are the other scaling axis: at around 50,000-100,000 connections per server, 10 M concurrent
 users need on the order of 100-200 servers.
 

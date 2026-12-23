@@ -7,7 +7,7 @@ may not, and need at least MIN_QUESTIONS `### Q:` headings and real sources. Eac
 note with the same status the note declares. build_index.py runs concept_errors() in both of its modes.
 
 File names use an underscore after the number (`03_Normalization.md`), never a dot: `<digits>.` is how the
-harness and the link fixer recognise LeetCode notes.
+harness and the link fixer recognize LeetCode notes.
 """
 import re
 from pathlib import Path

@@ -184,7 +184,7 @@ dead-letter validation errors immediately).
 
 Kafka is a distributed log: messages are retained, ordered per partition, and consumed by offset, so several consumer
 groups read independently and can replay history; it suits event streaming at very high throughput. RabbitMQ is a
-traditional broker with flexible routing, per-message acknowledgements and priorities, good for task queues. SQS is a
+traditional broker with flexible routing, per-message acknowledgments and priorities, good for task queues. SQS is a
 fully managed queue with almost no operations, good when you are on AWS and need simple decoupling.
 
 *Follow-ups:* how does Kafka scale consumers (one consumer per partition within a group; more partitions allow more

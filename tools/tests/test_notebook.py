@@ -44,12 +44,30 @@ class FrontMatterTest(unittest.TestCase):
         self.assertIsNone(note)
         self.assertTrue(any("missing the section '## Dry Run'" in e for e in errors), errors)
 
-    def test_sections_out_of_order_are_an_error(self):
-        good = ("## Problem Statement\n\n## Why It Works\n\n## Code Snippet (Brute Force)\n\n```python\n## Related\n```\n\n"
-                "## Code Snippet (Optimized)\n\n## Code, line by line\n\n## Dry Run\n\n## Key Takeaways\n\n## Related\n")
-        self.assertEqual(order.order_errors(good), [])
-        moved = good.replace("## Dry Run\n\n", "").replace("## Why It Works", "## Dry Run\n\n## Why It Works")
-        self.assertIn("'## Why It Works' must come before '## Dry Run'", order.order_errors(moved)[0])
+    GOOD = ("## Problem Statement\n\n## How It Works\n\n## Code Snippet (Brute Force)\n\n```python\n## Related\n```\n\n"
+            "## Code Snippet (Trie)\n\n```python\n```\n\n## Code Snippet (Optimized)\n\n```python\n```\n\n"
+            "## Code, line by line\n\n## Dry Run\n\n## Related\n")
+
+    def assert_order_error(self, text, message):
+        errors = order.order_errors(text)
+        self.assertTrue(errors and message in errors[0], errors)
+
+    def test_sections_out_of_order_or_repeated_are_an_error(self):
+        self.assertEqual(order.order_errors(self.GOOD), [])
+        moved = self.GOOD.replace("## Dry Run\n\n", "").replace("## How It Works", "## Dry Run\n\n## How It Works")
+        self.assert_order_error(moved, "'## How It Works' must come before '## Dry Run'")
+        self.assert_order_error(self.GOOD + "\n## Related\n", "'## Related' must come before '## Related'")
+
+    def test_a_section_that_notes_do_not_have_is_an_error(self):
+        self.assert_order_error(self.GOOD + "\n## Key Takeaways\n", "'## Key Takeaways' is not a section of a note")
+
+    def test_the_brute_force_is_first_and_the_explained_solution_is_the_last_python_block(self):
+        no_brute = self.GOOD.replace("(Brute Force)", "(Naive)")
+        self.assert_order_error(no_brute, "the first solution must be '## Code Snippet (Brute Force)'")
+        late = self.GOOD.replace("(Trie)", "(Other)").replace("(Optimized)", "(Trie)").replace("(Other)", "(Optimized)")
+        self.assert_order_error(late, "the last python block must be the one under '## Code Snippet (Optimized)'")
+        java = self.GOOD.replace("## Code, line", "## Code Snippet (Java)\n\n```java\n```\n\n## Code, line")
+        self.assertEqual(order.order_errors(java), [], "Java may follow the optimized Python")
 
     def test_the_template_and_every_note_follow_the_order(self):
         paths = [REPO / "LeetcodeTemplates" / "ActiveTemplate.md", *REPO.glob("DP_Classics/DP*.md"),

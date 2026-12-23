@@ -24,7 +24,7 @@
 * **Optimal Approach:** BFS from 1 for `depth`, `up[0]`, `heavy[0]` (weight to parent). Level `j`: `up[j][x] = up[j−1][up[j−1][x]]`, `heavy[j][x] = max(heavy[j−1][x], heavy[j−1][up[j−1][x]])`. Query: lift the deeper endpoint by the depth difference, then lift both while their ancestors differ, then take the last two parent edges.
 * **Why This Works?** A jump of `2ʲ` edges is two jumps of `2ʲ⁻¹`, and max is associative, so the table entries compose; the LCA climb covers each edge of `u → lca` and `v → lca` exactly once.
 * **Edge Cases Considered:**
-  * `u` is an ancestor of `v` — after equalising depths they coincide.
+  * `u` is an ancestor of `v` — after equalizing depths they coincide.
   * A path-shaped tree (depth 10⁵) — everything is iterative.
 
 ## Pattern Recognition

@@ -111,7 +111,7 @@ constructor overloading, so default arguments and `@classmethod` factories do th
 
 | Question | Short answer |
 |---|---|
-| What is a constructor? | Code that initialises a new object (`__init__` in Python, a method named after the class in Java). Java can overload constructors. |
+| What is a constructor? | Code that initializes a new object (`__init__` in Python, a method named after the class in Java). Java can overload constructors. |
 | `this` / `self`? | The current object; Java passes it implicitly, Python explicitly as the first parameter. |
 | Can a constructor be private? | Yes — used for singletons and factory methods. |
 
@@ -119,7 +119,7 @@ constructor overloading, so default arguments and `@classmethod` factories do th
 
 ### Q: Class vs object?
 
-A class is the type: it describes fields and behaviour but holds no per-object data. An object is an instance
+A class is the type: it describes fields and behavior but holds no per-object data. An object is an instance
 created from it at runtime, with its own state on the heap. One `Account` class, many account objects.
 
 *Follow-ups:* where are static fields stored (once per class, not per object); is a class itself an object (in

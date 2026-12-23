@@ -30,24 +30,24 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 
 ## CollabBoard: real-time collaborative whiteboard with AI
 
-**Pitch:** an infinite canvas where several people draw together with live cursors, plus AI that generates diagrams from a prompt and summarises the board. Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind v4 · Auth.js v5 (Google + GitHub OAuth) · Liveblocks for real-time sync · deployed on Vercel.
+**Pitch:** an infinite canvas where several people draw together with live cursors, plus AI that generates diagrams from a prompt and summarizes the board. Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind v4 · Auth.js v5 (Google + GitHub OAuth) · Liveblocks for real-time sync · deployed on Vercel.
 
 **The decision that matters:** it ships in two canvas variants, tldraw and Excalidraw. tldraw's Business Source License restricts commercial whiteboard products and its free tier renders a watermark, so the Excalidraw build (MIT) exists alongside it with the same auth, database, real-time layer and AI features.
 
 **Questions to prepare:**
 * How does real-time sync work? (Liveblocks rooms, presence vs storage, conflict resolution: what happens when two people move the same shape?)
 * Why OAuth via Auth.js, and where are boards persisted?
-* How do you test two-client real-time behaviour? (Two-client E2E tests.)
+* How do you test two-client real-time behavior? (Two-client E2E tests.)
 * How does the AI feature turn a prompt into shapes, and what stops it from producing garbage?
 * What would change at 1,000 users per board?
 
-**My story notes:** *(a production incident or bug and what you changed so it can't recur; the licence decision as a "trade-off" story)*
+**My story notes:** *(a production incident or bug and what you changed so it can't recur; the license decision as a "trade-off" story)*
 
 ## Citewise: answers from your PDFs, with the page to prove it (RAG)
 
 **Pitch:** upload PDFs, ask a question, get a short answer where every claim cites its document and page, or a refusal when the documents don't contain the answer.
 
-**Design decisions:** chunking on sentence boundaries that never crosses a page, so citations are exact. Hybrid search: embeddings for paraphrases plus BM25 for exact terms, merged by rank so the score scales never need to agree. A cross-encoder reranker. Refusal decided *before* the LLM call, so off-topic questions cost nothing and can't produce a made-up answer. A whole-library mode when everything fits in one prompt (60,000 characters), for "summarise this PDF" questions that search can't answer.
+**Design decisions:** chunking on sentence boundaries that never crosses a page, so citations are exact. Hybrid search: embeddings for paraphrases plus BM25 for exact terms, merged by rank so the score scales never need to agree. A cross-encoder reranker. Refusal decided *before* the LLM call, so off-topic questions cost nothing and can't produce a made-up answer. A whole-library mode when everything fits in one prompt (60,000 characters), for "summarize this PDF" questions that search can't answer.
 
 **Numbers to quote:** retrieval eval on 20 answerable + 6 off-topic questions. hit@1: meaning-only 0.90 → hybrid 0.70 → **hybrid + rerank 1.00**; MRR 0.93 → 0.82 → **1.00**; off-topic refused 1.00. Be ready to say why hybrid alone scored *lower* than meaning-only here, and why 26 questions on one 10-page PDF is a baseline, not a benchmark.
 
@@ -72,7 +72,7 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 
 **Pitch:** reads your Word and PowerPoint templates, researches the web and a knowledge base, and writes editable documents and decks in your template's own style, then keeps editing them in conversation without losing formatting.
 
-**The decision that matters:** every artifact is a **content plan**; the DOCX/PPTX file is only a rendering of it. The renderer writes through the uploaded template's own styles, so fonts, colours and masters are inherited, never reconstructed. Edits are operations on the plan, document ↔ deck is a pure transform with no model call, and a version is a plan snapshot plus the operations that produced it.
+**The decision that matters:** every artifact is a **content plan**; the DOCX/PPTX file is only a rendering of it. The renderer writes through the uploaded template's own styles, so fonts, colors and masters are inherited, never reconstructed. Edits are operations on the plan, document ↔ deck is a pure transform with no model call, and a version is a plan snapshot plus the operations that produced it.
 
 **Questions to prepare:** how the agents divide the work and hand off; how you keep LLM output inside the plan schema; why local Chroma and local embeddings by default (no keys, privacy); how scanned PDFs are handled (a vision model; not available on every provider); what you'd do about cost and latency.
 

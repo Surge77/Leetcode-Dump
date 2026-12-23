@@ -27,13 +27,13 @@ A list of lists: `n` head nodes are chained through `next`, and under each head 
 |---|---|---|---|
 | Brute force | Collect every node, sort by `data`, relink through `bottom`. | O(N log N) | O(N) |
 | Better | Merge the chains into a running result one at a time. It uses the sorted order but rescans the result each time. | O(N · n) | O(1) |
-| Optimal | Merge neighbouring chains in rounds: `n` chains, then `n / 2`, then `n / 4`, until one is left. | O(N log n) | O(n) |
+| Optimal | Merge neighboring chains in rounds: `n` chains, then `n / 2`, then `n / 4`, until one is left. | O(N log n) | O(n) |
 
 `N` is the total number of nodes.
 
-## Why It Works
+## How It Works
 
-Merging two sorted chains costs the sum of their lengths and keeps the result sorted. When the chains are merged in rounds, the number of chains halves each round, so a node is touched in at most `log₂ n` merges. Folding left to right instead re-walks the growing result every time, which is how a node ends up in up to `n` merges.
+Every node in the upper row is the beginning of a sorted chain. First separate these chains by cutting the links between them. Then combine them in pairs, as in merge sort: two sorted chains become one by always taking the smaller first node. After each round, only half as many chains are left, until there is only one. Every node is handled once per round. With `n` chains and `N` nodes in total, the time is O(N log n), and only links are changed.
 
 ## Code Snippet (Brute Force)
 
@@ -94,10 +94,6 @@ class Solution:
 
 ## Code, line by line
 
-**In words:** Every node in the upper row is the beginning of a sorted chain. First separate these chains by cutting the links between them. Then combine them in pairs, as in merge sort: two sorted chains become one by always taking the smaller first node. After each round, only half as many chains are left, until there is only one. Every node is handled once per round. With `n` chains and `N` nodes in total, the time is O(N log n), and only links are changed.
-
-No pattern template fits this solution, so every key line is explained.
-
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -108,7 +104,7 @@ No pattern template fits this solution, so every key line is explained.
 | `nxt = head.next` | Save the next chain before cutting. |
 | `head.next = None` | Cut the `next` link so every head becomes a standalone sorted chain. The next head was saved in `nxt` first, because after the cut it can no longer be reached. The result then carries no stale `next` pointers. |
 | `head = nxt` | Go on with the saved chain. |
-| `while len(chains) > 1:` | Each round merges neighbouring chains, halving their number. It stops at one chain. `> 1` and not `> 0`, because the last chain has nothing left to merge with. |
+| `while len(chains) > 1:` | Each round merges neighboring chains, halving their number. It stops at one chain. `> 1` and not `> 0`, because the last chain has nothing left to merge with. |
 | `for i in range(0, len(chains) - 1, 2)` | Pairs `(0, 1)`, `(2, 3)` and so on. The stop value `len(chains) - 1` guarantees `chains[i + 1]` exists, so with an odd count the last chain is not paired. |
 | `if len(chains) % 2:` | With an odd count the last chain had no partner. It is carried into the next round unchanged, otherwise it would be dropped and its nodes lost. |
 | `merged.append(chains[-1])` | Take the last chain into the next round. |
@@ -173,7 +169,7 @@ Chains `[5, 7, 8, 30]`, `[10]`, `[19, 22, 50]`, `[28]`:
 ## Follow-ups & Variations
 
 * Heap instead of pairs? → Push every head, pop the smallest, push its `bottom`: O(N log n) time and O(n) space, and the same idea as [23. Merge k Sorted Lists](../Divide_and_Conquer/23.Merge_k_Sorted_Lists.md).
-* Flatten recursively (merge `head` with the flattened rest)? → Short, but it recurses `n` deep, which passes Python's default limit at `n = 10^4`, and it is the quadratic fold.
+* Flatten recursively (merge `head` with the flattened rest)? → Short, but it recurses `n` deep, which is too much for Python's default limit at `n = 10^4`, and it is the quadratic fold.
 * Return the result through `next` instead? → Swap the pointer name in `merge`, and also relink the paths that never reach `merge`: a list with a single chain, and the odd chain carried to the next round, still hang off `bottom`, so walk the final chain once and copy each `bottom` into `next`.
 
 ## Related

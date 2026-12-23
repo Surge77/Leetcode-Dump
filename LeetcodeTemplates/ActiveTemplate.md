@@ -31,9 +31,12 @@ A 2-4 sentence paraphrase. Never copy LeetCode's wording.
 | Better | a real middle step, if there is one (memoization, sorting first, a heap) | O(?) | O(?) |
 | Optimal | the approach in the last code block | O(?) | O(?) |
 
-## Why It Works
+## How It Works
 
-The invariant or exchange argument that makes the optimal approach correct, in 1-3 sentences.
+Walk through the whole optimal solution in plain words, before any code: what it keeps track of, what it does at each
+step, and where the answer comes from. Short sentences, 4 to 6 of them.
+
+If the reader could still ask "but why is that correct?", answer it in a second short paragraph.
 
 ## Code Snippet (Brute Force)
 
@@ -44,8 +47,10 @@ The invariant or exchange argument that makes the optimal approach correct, in 1
 ## Code Snippet (Optimized)
 
 ```python
-# must be the LAST python block: tools/verify loads it as the reference solution
+# must be the LAST python block: tools/verify loads it as the reference solution, and the next section explains it
 ```
+
+<!-- `python tools/walkthrough.py apply rows.json` adds "Code, line by line" here: a reason for every line. -->
 
 ## Dry Run
 

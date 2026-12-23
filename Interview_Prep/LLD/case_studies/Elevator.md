@@ -9,7 +9,7 @@ up, moving down) and pending stops. Requests come from inside (a destination flo
 a direction). A **dispatcher** assigns each hall request to the best elevator (a **strategy**: nearest idle car, or the
 nearest car already moving toward the floor in the same direction). Each car serves stops with the **elevator (SCAN /
 LOOK) algorithm**: keep moving in the current direction while there are stops ahead, then reverse, which avoids the
-starvation that "nearest stop first" causes. Simulate time in discrete **steps** so behaviour is testable. Extensions:
+starvation that "nearest stop first" causes. Simulate time in discrete **steps** so behavior is testable. Extensions:
 capacity and weight limits, door states, maintenance mode, peak-hour strategies, and concurrency for requests arriving
 while the car moves.
 
@@ -118,7 +118,7 @@ class Main {
 * **Scheduling:** first-come-first-served makes cars zig-zag; nearest-stop-first starves far floors; SCAN/LOOK (the disk
   scheduling algorithms) serve everything in one direction before reversing.
 * **State:** direction (and door open/closed, maintenance) decides which operations are valid; the State pattern fits
-  if behaviour per state grows.
+  if behavior per state grows.
 * **Time:** a discrete `step()` keeps the simulation deterministic; a real controller would be event-driven.
 * **Concurrency:** requests arrive from many threads while cars move; guard each car's stop set (a lock or a concurrent
   sorted set) and let the dispatcher read a consistent snapshot.
@@ -145,7 +145,7 @@ ones keep arriving).
 
 ### Q: Which parts are likely to change, and which pattern handles them?
 
-The dispatch policy (nearest car, least busy, zoning floors to cars, peak-hour modes) is a Strategy. Car behaviour that
+The dispatch policy (nearest car, least busy, zoning floors to cars, peak-hour modes) is a Strategy. Car behavior that
 depends on its mode (idle, moving, doors open, maintenance) suits the State pattern. Displays and logs observe car
 events (Observer). Requests can be Commands queued for processing.
 

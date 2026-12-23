@@ -95,7 +95,7 @@ main().catch(err => { console.error(err); process.exit(1); });
 * **Handle every rejection** (`catch`, `try/catch`, or a top-level handler); unhandled rejections crash modern Node.
 * **Start independent work before awaiting it** (`const [u, o] = await Promise.all([getUser(), getOrders()])`).
 * **Limit concurrency** for many calls (batches, or a pool such as `p-limit`) to avoid overwhelming an API.
-* **Cancellation:** promises cannot be cancelled themselves; `fetch` and many APIs accept an `AbortController` signal.
+* **Cancellation:** promises cannot be canceled themselves; `fetch` and many APIs accept an `AbortController` signal.
 * Callbacks → promises: wrap once with `new Promise` or use `util.promisify` in Node.
 
 ## Interview Questions
@@ -119,9 +119,9 @@ what could run concurrently.
 
 ### Q: Promise.all vs allSettled vs race vs any?
 
-`all` resolves with every result in order once all fulfil, and rejects as soon as one rejects. `allSettled` waits for
+`all` resolves with every result in order once all fulfill, and rejects as soon as one rejects. `allSettled` waits for
 all and reports each outcome, never rejecting. `race` settles like whichever promise settles first, success or failure
-(useful for timeouts). `any` resolves with the first fulfilment and rejects only if all reject (an `AggregateError`).
+(useful for timeouts). `any` resolves with the first fulfillment and rejects only if all reject (an `AggregateError`).
 
 *Follow-ups:* does `Promise.all` cancel the others when one fails (no, they keep running; only the combined promise
 rejects).

@@ -2,7 +2,7 @@
 
 Precompute running totals so any range sum is one subtraction; difference arrays do the reverse for range updates. Cue: many range-sum queries, "subarray sum equals k" (prefix sum + hash map).
 
-## Recognise it
+## Recognize it
 
 * Many "sum of range [l, r]" queries on a static array (or a 2-D grid).
 * "Number of subarrays with sum k / divisible by k": prefix sums + a hash map of counts.

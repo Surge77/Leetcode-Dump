@@ -2,7 +2,7 @@
 
 Pointer surgery with a dummy head, reversal in place, and fast/slow pointers for the middle or a cycle. Cue: "reverse", "merge", "reorder", "detect a cycle", O(1) extra space.
 
-## Recognise it
+## Recognize it
 
 * Reverse a list or a sub-range, reorder, merge sorted lists, remove the n-th node from the end.
 * Find the middle, detect a cycle or its start, check a palindrome in O(1) space.

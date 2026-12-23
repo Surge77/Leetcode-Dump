@@ -43,7 +43,7 @@ A trading desk records the profit `A[i]` (possibly negative) of each of `N` days
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m1q3.py`.
 2. Judge it: `python tools/judge/judge.py M1Q3 my_m1q3.py` — sample, random and max-size tests with

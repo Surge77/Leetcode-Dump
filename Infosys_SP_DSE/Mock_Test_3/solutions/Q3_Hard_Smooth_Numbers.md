@@ -17,12 +17,12 @@
 
 * **Brute Force:** Check every number in `[L, R]` — O((R - L) · 18) (partial score for small ranges).
 * **Optimized Solution:** O(19 · D · 11 · 2 · 2 · 10) per call — under a million transitions.
-* **Further Improvements Possible?** Iterative tabulation is faster, but the memoised version is easier to get right in the exam.
+* **Further Improvements Possible?** Iterative tabulation is faster, but the memoized version is easier to get right in the exam.
 
 ## Solution Breakdown
 
 * **Optimal Approach:** `go(pos, rem, prev, tight, started)` tries every digit `≤ limit`; skips `dig == prev` once started; leading zeros keep `started = False` and do not touch `rem`/`prev`. At the end count 1 if `started and rem == 0`.
-* **Why This Works?** Each number `≤ n` is one path through the digits; the future only depends on the five state values, so memoisation counts each state's completions once.
+* **Why This Works?** Each number `≤ n` is one path through the digits; the future only depends on the five state values, so memoization counts each state's completions once.
 * **Edge Cases Considered:**
   * `L = 1` → `f(0) = 0`.
   * `D = 1` → only the adjacency rule matters.

@@ -1,4 +1,4 @@
-"""Behaviour of tools/judge/judge.py: verdicts and scoring.  python -m unittest discover -s tools/tests"""
+"""Behavior of tools/judge/judge.py: verdicts and scoring.  python -m unittest discover -s tools/tests"""
 import sys
 import tempfile
 import unittest

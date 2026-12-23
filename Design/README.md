@@ -2,7 +2,7 @@
 
 Build a class whose operations meet stated complexity targets by combining structures (hash map + linked list for LRU, two stacks for a queue). Cue: "design / implement" with O(1) operations.
 
-## Recognise it
+## Recognize it
 
 * "Design / implement a class" with operations and a complexity target: LRU cache (O(1) get and put), min stack, hit counter, circular queue, file system, frequency stack.
 
@@ -76,7 +76,7 @@ assert one.get(1) == 5
 | 1 | `cache` maps a key to its **node** | The map finds a key in O(1). It stores the node, not the value, so the node can be moved in the list without searching for it. |
 | 2 | Two dummy nodes, `left` and `right`, at the ends of the list | Real nodes always sit between them, so inserting or removing never has to ask "is this the first or the last node?". `left.next` is the least recently used, `right.prev` the most recently used. |
 | 3 | Link the two dummies to each other | An empty cache is `left <-> right`. Every real node then has a `prev` and a `next` from the start. |
-| 4 | Unlink a node by joining its two neighbours | O(1) because the node knows both neighbours. A singly linked list would need the node before it, which is an O(n) walk. |
+| 4 | Unlink a node by joining its two neighbors | O(1) because the node knows both neighbors. A singly linked list would need the node before it, which is an O(n) walk. |
 | 5 | Insert a node just before the `right` dummy | New and freshly used nodes go to the most-recent end. Four pointers change, and the dummies mean no branch is needed. |
 | 6 | `get` takes the node out and puts it back at the most-recent end | A read counts as a use. Without this, the key just read can be the next one evicted. A miss returns `-1` and does not touch the order. |
 | 7 | `put` on an existing key: take the old node out first | Otherwise two nodes stay in the list for one key. Later the stale one gets evicted, and `del self.cache[key]` removes the entry of the live node too. |
@@ -140,7 +140,7 @@ assert q.pop() == 2 and q.peek() == 3 and q.pop() == 3 and q.pop() == 4 and q.em
 | 2 | `push` appends to `inbox` | O(1), with no shuffling at push time. |
 | 3 | Refill only when `outbox` is empty | While `outbox` has items its top is already the oldest of all. Pouring `inbox` on top of it would put the newest item on top, and it would come out first. |
 | 4 | Pour **all** of `inbox` | Moving only some would leave a newer item above older ones in `inbox`. Everything moves, so the order is reversed as a whole. |
-| 5 | Pop from `inbox`, append to `outbox` | The newest item goes in first and ends at the bottom. Each item moves from `inbox` to `outbox` at most once, so the cost is amortised O(1) per operation, although a single `pop` can take O(n). |
+| 5 | Pop from `inbox`, append to `outbox` | The newest item goes in first and ends at the bottom. Each item moves from `inbox` to `outbox` at most once, so the cost is amortized O(1) per operation, although a single `pop` can take O(n). |
 | 6 | `peek` and `pop` both refill first | One path for both, so the rule is written once. `peek` only reads; `pop` also removes. |
 | 7 | Empty only when both stacks are empty | Testing `outbox` alone reports "empty" while items still wait in `inbox`. |
 

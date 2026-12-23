@@ -6,7 +6,7 @@
 
 **Encapsulation** bundles an object's data with the methods that operate on it and keeps the data reachable only
 through those methods, so the object can protect its own **invariants** (a balance never goes negative, an email is
-always valid). In Java you make fields `private` and expose behaviour (`deposit`, `withdraw`) rather than raw
+always valid). In Java you make fields `private` and expose behavior (`deposit`, `withdraw`) rather than raw
 setters. **Data hiding** is the mechanism (restricting access with modifiers); encapsulation is the design goal it
 serves. Java has four access levels: `private` (class only), package-private (no keyword, same package),
 `protected` (package plus subclasses) and `public` (everyone). Python has no enforced privacy; `_x` is a convention
@@ -25,7 +25,7 @@ Default to the most restrictive level that works; widening later is easy, narrow
 
 ## Details
 
-### Java: behaviour instead of setters
+### Java: behavior instead of setters
 
 ```java
 class BankAccount {
@@ -134,7 +134,7 @@ else:
 
 ### Q: What is encapsulation, and how is it different from data hiding?
 
-Encapsulation is putting state and the behaviour that manages it together in one unit, with a small public
+Encapsulation is putting state and the behavior that manages it together in one unit, with a small public
 interface, so the object is responsible for staying valid. Data hiding is the technique of making the state
 inaccessible from outside (private fields). You can hide data and still break encapsulation (public setters for
 every field), so the test is whether outside code can put the object in an invalid state.
@@ -165,7 +165,7 @@ for immutable data carriers).
 
 By convention: a single underscore (`_balance`) means "internal, don't touch". A double underscore (`__balance`)
 triggers name mangling to `_ClassName__balance`, which prevents accidental clashes in subclasses but does not
-stop determined access. `@property` gives getter and setter behaviour behind attribute syntax.
+stop determined access. `@property` gives getter and setter behavior behind attribute syntax.
 
 *Follow-ups:* why does Python not enforce privacy ("we are all consenting adults": the language trusts callers and
 relies on documentation and convention).

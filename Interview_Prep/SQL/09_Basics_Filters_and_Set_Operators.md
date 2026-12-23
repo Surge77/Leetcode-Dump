@@ -16,7 +16,7 @@ keeps rows of the first result that the second lacks.
 
 ## Core Idea
 
-| Family | Commands | Transaction behaviour |
+| Family | Commands | Transaction behavior |
 |---|---|---|
 | DDL | `CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `RENAME` | Implicit commit in Oracle and MySQL; transactional in PostgreSQL, SQL Server and SQLite |
 | DML | `INSERT`, `UPDATE`, `DELETE`, `MERGE` | Needs `COMMIT` unless autocommit is on (MySQL's default) |

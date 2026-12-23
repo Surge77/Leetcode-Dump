@@ -2,7 +2,7 @@
  * note's recursive solution, inside the `.nb-calls` box tools/site/tree_page.py puts under its Dry Run heading.
  *
  * Each step is one event: a call starts (its node appears, the calls still open are the active path), a call
- * returns (its value shows under it and flows up), or a memo answers a call at once (a grey node: the branch
+ * returns (its value shows under it and flows up), or a memo answers a call at once (a gray node: the branch
  * that is never explored). A dashed node returns a value already computed by an earlier call with the same
  * arguments: plain recursion solving it again. With two recursive solutions, tabs switch between them.
  * Arrow keys step, space plays, Home restarts.
@@ -156,7 +156,7 @@
     head.appendChild(el("span", "nb-trace__src", data.source === "dry run" ? "the Dry Run input"
       : data.source === "bigger" ? "a bigger n than the example, so the tree has a shape" : "LeetCode's first example"));
     var tabs = el("div", "nb-ct__tabs"), holder = el("div"), legend = el("p", "nb-ct__legend");
-    legend.textContent = "Accent: the calls still open. Grey: answered by the memo. Dashed: a value an earlier " +
+    legend.textContent = "Accent: the calls still open. Gray: answered by the memo. Dashed: a value an earlier " +
       "call with the same arguments already returned, worked out again.";
     box.textContent = "";
     box.tabIndex = 0;

@@ -9,7 +9,7 @@ producers add items to a fixed-size buffer, consumers remove them; use a semapho
 N), a semaphore `full` (filled slots, starts at 0) and a mutex around the buffer itself. **Readers-writers:** many
 readers may read at once, but a writer needs exclusive access; the simple solution can starve writers, so a fair
 version blocks new readers once a writer is waiting. **Dining philosophers:** five philosophers each need both
-neighbouring forks; if all pick up the left fork first they deadlock. Fixes: number the forks and always take the
+neighboring forks; if all pick up the left fork first they deadlock. Fixes: number the forks and always take the
 lower-numbered one first, allow at most four at the table, or pick up both forks atomically.
 
 ## Core Idea
@@ -134,7 +134,7 @@ use a snapshot).
 
 ### Q: Dining philosophers: why it deadlocks and three fixes.
 
-If every philosopher picks up the left fork at the same moment, each holds one fork and waits for a neighbour who
+If every philosopher picks up the left fork at the same moment, each holds one fork and waits for a neighbor who
 will never release: all four Coffman conditions hold, including circular wait. Fixes: impose a global order on forks
 (always pick up the lower-numbered first), let at most four sit at once (a counting semaphore of 4), or have a
 philosopher pick up both forks only when both are free (inside a monitor), which removes hold-and-wait.

@@ -31,7 +31,7 @@ A robot climbs a staircase of `N` steps. In one move it climbs exactly `s` steps
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m6q2.py`.
 2. Judge it: `python tools/judge/judge.py M6Q2 my_m6q2.py` — sample, random and max-size tests with

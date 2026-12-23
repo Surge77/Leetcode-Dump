@@ -20,7 +20,7 @@ Common mistakes: a long setup and a one-line action; "we" throughout, so the int
 | **Conflict** | A disagreement with a teammate or reviewer. How did it end? |
 | **Ambiguity** | A time requirements were unclear. How did you decide what to build? |
 | **Learning fast** | A technology you had to learn quickly. How did you go about it? |
-| **Trade-offs / judgement** | A decision with no clear right answer. What did you give up? |
+| **Trade-offs / judgment** | A decision with no clear right answer. What did you give up? |
 | **Quality** | How do you know your code works? A time you raised the quality bar. |
 | **Deadlines** | A time you had too much to do. What did you cut? |
 | **Customer focus** | A time you changed course because of user feedback. |
@@ -55,7 +55,7 @@ Write each story once in full below the table, then map it to every theme it can
 
 Your own projects already contain most of these; see [Projects.md](Projects.md) for the facts. Prompts worth answering for each project:
 
-* **A decision you reversed.** What evidence changed your mind? (For example: a library or licence that turned out not to fit, and the alternative you shipped.)
+* **A decision you reversed.** What evidence changed your mind? (For example: a library or license that turned out not to fit, and the alternative you shipped.)
 * **Something that broke.** How you found the cause, how you fixed it, and what you changed so it can't happen again. Interviewers rate honesty about failure *plus* a concrete prevention step very highly.
 * **A number you measured instead of assumed.** Coverage, an evaluation score, a latency figure, and what you did when it was worse than expected.
 * **A trade-off you can defend.** What you chose not to build, and why.

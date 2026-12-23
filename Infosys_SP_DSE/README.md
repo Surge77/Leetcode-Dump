@@ -11,16 +11,16 @@ and no cut-off, and the format changes between hiring cycles, so check the notic
 
 ## Exam format (2026 off-campus, in person)
 
-* Four coding problems in three hours, labelled Easy, Medium, Hard and Complex, and nothing else: no MCQ,
+* Four coding problems in three hours, labeled Easy, Medium, Hard and Complex, and nothing else: no MCQ,
   aptitude, pseudocode or SQL section. Three-problem papers (36 hidden test cases) were the online first round and
-  older HackWithInfy tests. Some centres say "solve any three", but all four can be submitted.
+  older HackWithInfy tests. Some centers say "solve any three", but all four can be submitted.
 * Each problem has 3 visible samples, which do not count, and 12 hidden test cases: 48 in all. Marks are per hidden
   case passed, and a correct brute force typically passes 3 to 9 of the 12 before it runs out of time.
 * The numbering is only a rough guide to difficulty: candidates found Q3 easier than Q2, or spent two hours on Q4
   while an easier problem sat unread. Every statement is a long story. Even the Easy one runs three or four
   paragraphs, and one candidate needed 40 minutes just to work out its rules.
 * Candidates in the same slot and room get different sets (five or more per slot), but some problems repeat across
-  centres on the same day, and the same pattern families come back from drive to drive.
+  centers on the same day, and the same pattern families come back from drive to drive.
 * The test runs on Infosys's Wingspan assessment platform on the lab's desktops. Languages: C, C++, Java,
   Python 3 and JavaScript. Each problem comes with a function signature and pre-written input code, which has been
   wrong (see the Python notes). Expect no autocomplete, and expect pasting from outside the editor to be blocked.
@@ -34,13 +34,13 @@ and no cut-off, and the format changes between hiring cycles, so check the notic
 | Slot | Difficulty | Topics reported in 2026 | Examples from the drives |
 |---|---|---|---|
 | Q1 | Easy | Greedy with sorting, ceiling division and cost arithmetic, simulation | Seat couples and singles at tables; buy paint in cans or buckets; deepest folder after `cd` commands |
-| Q2 | Medium | Prefix sums from both ends, greedy with a heap, interval sweeps, 1-D DP | K cards from the ends, at most R from the right; fire stabilisers when strain passes a limit; count tilings |
-| Q3 | Hard | DP whose state also tracks a run length, colour, gear or fatigue; modified knapsack; subsequence DP | Choose gears for a ride; stack trophies with at most K of one colour in a row; a multi-day shopping knapsack |
-| Q4 | Complex | Interval DP, graph or tree plus DP, game theory | Fold paper at minimum cost; jump across stones under a colour rule; a Sprague–Grundy game |
+| Q2 | Medium | Prefix sums from both ends, greedy with a heap, interval sweeps, 1-D DP | K cards from the ends, at most R from the right; fire stabilizers when strain passes a limit; count tilings |
+| Q3 | Hard | DP whose state also tracks a run length, color, gear or fatigue; modified knapsack; subsequence DP | Choose gears for a ride; stack trophies with at most K of one color in a row; a multi-day shopping knapsack |
+| Q4 | Complex | Interval DP, graph or tree plus DP, game theory | Fold paper at minimum cost; jump across stones under a color rule; a Sprague–Grundy game |
 
 Across the problems reported from the October and November drives, DP was about 43% and greedy about a
 third: together about three quarters. Half of the DP was 1-D DP with a small extra state (a tiling rule, a run
-limit, a colour, fatigue, a gear), not a textbook problem. Segment and Fenwick trees, DSU, digit DP and bit tricks
+limit, a color, fatigue, a gear), not a textbook problem. Segment and Fenwick trees, DSU, digit DP and bit tricks
 appear in no report, and tree or bitmask DP in at most a couple. Compilations of the same reports disagree by a few points, so read these
 as rough weights, not exact shares.
 
@@ -62,7 +62,7 @@ In this table every shortlisted total below 24 includes one full 12/12, and 15 w
 problem fully solved, the second is partial marks on the others, and 24 or more (two full solves, or one plus two
 strong partials) is a safe margin. The role (DSE, or SP L1, L2 or L3) is decided after the interview. One on-campus
 dataset put DSE at 19 to 22, SP L1 at 23 to 26, L2 at 27 to 30 and L3 at 31 and above, and shortlist bars move with
-how the rest of the centre scored.
+how the rest of the center scored.
 
 ### Spending the three hours
 
@@ -71,7 +71,7 @@ how the rest of the centre scored.
 | 0–10 | Read all four statements, constraints first, and pick the one you can solve fully. |
 | 10–60 | Solve it to 12/12. |
 | 60–105 | Submit a brute force for two of the others to bank their small hidden cases. |
-| 105–170 | Optimise whichever partial is closest to passing everything. |
+| 105–170 | Optimize whichever partial is closest to passing everything. |
 | 170–180 | Check that every problem has a submission that passes its samples. |
 
 ## Problems reported from the 2026 drives
@@ -80,33 +80,33 @@ Paraphrased from candidates' recollections, which are often incomplete. Sets dif
 get these exact problems, but the patterns repeat. Where no close LeetCode problem exists, solve it from the line
 below.
 
-| Reported problem | Drive | Practise with |
+| Reported problem | Drive | Practice with |
 |---|---|---|
-| Take exactly K cards from the two ends of a row, at most R from the right; maximise the sum | 22 Nov, 4 centres | [1423](../Sliding_Window/1423.Maximum_Points_You_Can_Obtain_from_Cards.md) |
-| Cut strips into flags of exact length L with at most K cuts (no joining); maximise the flags | 22 Nov, 3 centres | none close: solve it from the line |
-| Pick L speakers (rating, topic) with at most K per topic; maximise the total rating | 22 Nov, 2 centres | [1090](https://leetcode.com/problems/largest-values-from-labels/) |
-| Tile a 2 × N board with dominoes and single squares, no two squares sharing an edge; count mod 10⁹ + 7 | 22 Nov, 2 centres | [790](../DP/790.Domino_and_Tromino_Tiling.md), [1411](../DP_Advanced/1411.Number_of_Ways_to_Paint_N_3_Grid.md) |
+| Take exactly K cards from the two ends of a row, at most R from the right; maximize the sum | 22 Nov, 4 centers | [1423](../Sliding_Window/1423.Maximum_Points_You_Can_Obtain_from_Cards.md) |
+| Cut strips into flags of exact length L with at most K cuts (no joining); maximize the flags | 22 Nov, 3 centers | none close: solve it from the line |
+| Pick L speakers (rating, topic) with at most K per topic; maximize the total rating | 22 Nov, 2 centers | [1090](https://leetcode.com/problems/largest-values-from-labels/) |
+| Tile a 2 × N board with dominoes and single squares, no two squares sharing an edge; count mod 10⁹ + 7 | 22 Nov, 2 centers | [790](../DP/790.Domino_and_Tromino_Tiling.md), [1411](../DP_Advanced/1411.Number_of_Ways_to_Paint_N_3_Grid.md) |
 | Seat c couples (kept together) and s singles at tables of T seats; minimum tables, or -1 | 22 Nov | none close: ceiling division |
-| Paint rooms needing x litres each from 1-litre cans or S-litre buckets, nothing carried over; minimum cost | 22 Nov | none close: compare the cases per room |
+| Paint rooms needing x liters each from 1-liter cans or S-liter buckets, nothing carried over; minimum cost | 22 Nov | none close: compare the cases per room |
 | Ride N segments in gears 1 to G, each gear with its own cost, switching costs s per gear step; minimum cost | 22 Nov | [Ninja's Training](../DP_Classics/DP07.Ninjas_Training.md), [1473](https://leetcode.com/problems/paint-house-iii/) |
 | Guards on towers in a circle, each covering two towers either side; minimum cost to cover all | 22 Nov | [213](../DP/213.House_Robber_II.md) |
-| Watch shows with at least D days between picks; maximise the value | 22 Nov | [2140](https://leetcode.com/problems/solving-questions-with-brainpower/), [198](../DP/198.House_Robber.md) |
+| Watch shows with at least D days between picks; maximize the value | 22 Nov | [2140](https://leetcode.com/problems/solving-questions-with-brainpower/), [198](../DP/198.House_Robber.md) |
 | Load items onto two ships of capacities C1 and C2 with a weight-difference limit | 22 Nov | [Minimum Subset Sum Difference](../DP_Classics/DP16.Minimum_Subset_Sum_Difference.md), [1049](https://leetcode.com/problems/last-stone-weight-ii/) |
-| Each module adds strain; past a limit, fire the largest stabiliser unlocked so far; minimum firings, or -1 | 29 Nov, 2 sets | [502](../Greedy/502.IPO.md), [871](https://leetcode.com/problems/minimum-number-of-refueling-stops/) |
-| Pair riders on tandem bikes: one licensed captain, at most d heavier than the partner; maximise the pairs | 29 Nov | [455](../Greedy/455.Assign_Cookies.md), [881](https://leetcode.com/problems/boats-to-save-people/) |
+| Each module adds strain; past a limit, fire the largest stabilizer unlocked so far; minimum firings, or -1 | 29 Nov, 2 sets | [502](../Greedy/502.IPO.md), [871](https://leetcode.com/problems/minimum-number-of-refueling-stops/) |
+| Pair riders on tandem bikes: one licensed captain, at most d heavier than the partner; maximize the pairs | 29 Nov | [455](../Greedy/455.Assign_Cookies.md), [881](https://leetcode.com/problems/boats-to-save-people/) |
 | Tile a hallway of length L with 1 m and 3 m tiles, every 3 m tile next to a 1 m tile; count the ways | 29 Nov | [790](../DP/790.Domino_and_Tromino_Tiling.md), [552](../DP_Advanced/552.Student_Attendance_Record_II.md) |
 | Binary strings of length N with no 000 inside (ends allowed), counted by their number of adjacent 1-pairs | 29 Nov | [552](../DP_Advanced/552.Student_Attendance_Record_II.md), [600](../DP_Advanced/600.Non-negative_Integers_without_Consecutive_Ones.md) |
-| Signal i is jammed by any frequency in [A_i, B_i], at most K signals per frequency; maximise the jammed | 29 Nov | [1353](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/), [1851](../Intervals/1851.Minimum_Interval_to_Include_Each_Query.md) |
-| Keep trophies in order with at most K of one colour in a row; maximise the value | 29 Nov | [Ninja's Training](../DP_Classics/DP07.Ninjas_Training.md), [552](../DP_Advanced/552.Student_Attendance_Record_II.md) |
+| Signal i is jammed by any frequency in [A_i, B_i], at most K signals per frequency; maximize the jammed | 29 Nov | [1353](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/), [1851](../Intervals/1851.Minimum_Interval_to_Include_Each_Query.md) |
+| Keep trophies in order with at most K of one color in a row; maximize the value | 29 Nov | [Ninja's Training](../DP_Classics/DP07.Ninjas_Training.md), [552](../DP_Advanced/552.Student_Attendance_Record_II.md) |
 | Count the common substrings of two strings | 29 Nov | [718](../Strings/718.Maximum_Length_of_Repeated_Subarray.md), [Longest Common Substring](../DP_Classics/DP27.Longest_Common_Substring.md) |
 | Fold a strip of weighted segments into one stack at minimum cost (Q4) | 29 Nov | [1547](../DP/1547.Minimum_Cost_to_Cut_a_Stick.md), [1000](https://leetcode.com/problems/minimum-cost-to-merge-stones/) |
 | Count subsequences of length M whose index gaps stay within a limit | 29 Nov | [300](../DP/300.Longest_Increasing_Subsequence.md), [2407](../Range_Queries/2407.Longest_Increasing_Subsequence_II.md) |
 | A Sprague–Grundy game (Q4) | 22 Nov | [292](../Math/292.Nim_Game.md), [1406](../Math/1406.Stone_Game_III.md), [Coin Piles](Mock_Test_5/Q1_Easy_Coin_Piles.md) |
 | Deepest folder after commands `./` (stay), `/name` (one level down), `~/` (back to the top) | 25 Oct, 3 reports | [1614](../Strings/1614.Maximum_Nesting_Depth_of_the_Parentheses.md), [71](../Stack/71.Simplify_Path.md) |
 | Longest palindromic subsequence allowing one mismatched pair | 25 Oct | [516](../DP_Advanced/516.Longest_Palindromic_Subsequence.md), [3472](https://leetcode.com/problems/longest-palindromic-subsequence-after-at-most-k-operations/) |
-| Place k dustbins at approved houses to minimise the largest walk to one | 12 Nov | [1011](../Binary_Search/1011.Capacity_To_Ship_Packages_Within_D_Days.md), [1552](https://leetcode.com/problems/magnetic-force-between-two-balls/) |
+| Place k dustbins at approved houses to minimize the largest walk to one | 12 Nov | [1011](../Binary_Search/1011.Capacity_To_Ship_Packages_Within_D_Days.md), [1552](https://leetcode.com/problems/magnetic-force-between-two-balls/) |
 | A star player scores less each match from fatigue; up to R rests, each scoring the substitute's points and cutting fatigue | 12 Nov | [Ninja's Training](../DP_Classics/DP07.Ninjas_Training.md), [CF 1195C](https://codeforces.com/problemset/problem/1195/C) |
-| Every dish in a small or a big container, total weight at most C; maximise satisfaction, or -1 | 12 Nov | [0/1 Knapsack](../DP_Classics/DP19.Zero_One_Knapsack.md) |
+| Every dish in a small or a big container, total weight at most C; maximize satisfaction, or -1 | 12 Nov | [0/1 Knapsack](../DP_Classics/DP19.Zero_One_Knapsack.md) |
 
 ## Mock tests
 
@@ -174,7 +174,7 @@ To sit a mock:
    add a fourth from the reported problems above and keep three hours, or give the paper 2 h 15 min (45 minutes a
    problem). Use no notes.
 2. Follow [Spending the three hours](#spending-the-three-hours): read everything, solve the surest problem fully,
-   bank brute forces on the others, then optimise.
+   bank brute forces on the others, then optimize.
 3. Judge every answer, then read the `solutions/` file. Mark a problem solved only when you can re-code the optimized version unaided and it scores 100.
 
 Know the input, binary-search-on-answer and recursion-fallback parts of
@@ -208,13 +208,13 @@ statement usually picks the technique. The first four rows are the shapes the 20
 
 | The statement asks | Try | Start with |
 |---|---|---|
-| Count or optimise a sequence under a rule about runs, colours or neighbours | State DP: one dimension per thing the rule must remember | [552](../DP_Advanced/552.Student_Attendance_Record_II.md), [Ninja's Training](../DP_Classics/DP07.Ninjas_Training.md), [790](../DP/790.Domino_and_Tromino_Tiling.md) |
+| Count or optimize a sequence under a rule about runs, colors or neighbors | State DP: one dimension per thing the rule must remember | [552](../DP_Advanced/552.Student_Attendance_Record_II.md), [Ninja's Training](../DP_Classics/DP07.Ninjas_Training.md), [790](../DP/790.Domino_and_Tromino_Tiling.md) |
 | Go through items in order and, when a limit breaks, use the biggest option seen so far | Greedy with a max-heap (`heapq` on negated values) | [502](../Greedy/502.IPO.md), [630](../Greedy/630.Course_Schedule_III.md) |
 | Take k items from the two ends of a row | Prefix sums from both ends | [1423](../Sliding_Window/1423.Maximum_Points_You_Can_Obtain_from_Cards.md) |
 | Pair items up under a size or weight limit | Sort, then two pointers | [455](../Greedy/455.Assign_Cookies.md) |
 | Count the ways, answer modulo 10⁹ + 7 | Counting DP; nCr mod p for arrangements | [DP 17](../DP_Classics/DP17.Count_Subsets_with_Sum_K.md), [2400](../Math/2400.Number_of_Ways_to_Reach_a_Position_After_Exactly_k_Steps.md) |
 | Pick a subset whose sum or weight stays within a limit | Knapsack DP over sums | [DP 19](../DP_Classics/DP19.Zero_One_Knapsack.md), [416](../DP_Knapsack/416.Partition_Equal_Subset_Sum.md) |
-| Minimise the largest part, or maximise the smallest | Binary search on the answer with a greedy check | [410](../Binary_Search/410.Split_Array_Largest_Sum.md), [1011](../Binary_Search/1011.Capacity_To_Ship_Packages_Within_D_Days.md) |
+| Minimize the largest part, or maximize the smallest | Binary search on the answer with a greedy check | [410](../Binary_Search/410.Split_Array_Largest_Sum.md), [1011](../Binary_Search/1011.Capacity_To_Ship_Packages_Within_D_Days.md) |
 | Many range queries, with updates between them | Fenwick or segment tree; with no updates, prefix sums or a sparse table | [307](../Range_Queries/307.Range_Sum_Query_Mutable.md), [304](../Prefix_Sum/304.Range_Sum_Query_2D_Immutable.md) |
 | Cheapest or shortest route | BFS for equal weights, 0-1 BFS for weights 0 and 1, Dijkstra for non-negative weights, Bellman-Ford for at most k edges | [994](../Graphs/994.Rotting_Oranges.md), [1368](../Graph_Shortest_Path/1368.Minimum_Cost_to_Make_at_Least_One_Valid_Path_in_a_Grid.md), [743](../Graph_Shortest_Path/743.Network_Delay_Time.md), [787](../Graph_Shortest_Path/787.Cheapest_Flights_Within_K_Stops.md) |
 | Tasks with prerequisites, or groups that merge | Topological sort; union-find (DSU) | [207](../Graphs/207.Course_Schedule.md), [684](../Graph_Advanced/684.Redundant_Connection.md) |
@@ -226,7 +226,7 @@ statement usually picks the technique. The first four rows are the shapes the 20
 | Find a pattern in a text, or a repeated substring | KMP, Z-function, rolling hash | [28](../Strings/28.Find_the_Index_of_the_First_Occurrence_in_a_String.md), [1044](../Strings/1044.Longest_Duplicate_Substring.md) |
 
 If nothing fits after ten minutes, write the brute force for the small tests first (about half the marks), then
-optimise it.
+optimize it.
 
 ## Topic map
 
@@ -236,7 +236,7 @@ and November 2026 in-person reports: High (about a third of all problems or more
 
 | Topic | 2026 | Slot | Problems |
 |---|---|---|---|
-| DP: 1-D and state machines (take or skip, runs, colours, tiling) | High | Q2–Q4 | [70](../DP/70.Climbing_Stairs.md), [746](../DP/746.Min_Cost_Climbing_Stairs.md), [198](../DP/198.House_Robber.md), [213](../DP/213.House_Robber_II.md), [Frog Jump](../DP_Classics/DP03.Frog_Jump.md), [Frog Jump with K Distances](../DP_Classics/DP04.Frog_Jump_with_K_Distances.md), [Ninja's Training](../DP_Classics/DP07.Ninjas_Training.md), [309](../DP/309.Best_Time_to_Buy_and_Sell_Stock_with_Cooldown.md), [714](../DP/714.Best_Time_to_Buy_and_Sell_Stock_with_Transaction_Fee.md), [91](../DP/91.Decode_Ways.md), [1696](../DP/1696.Jump_Game_VI.md), [790](../DP/790.Domino_and_Tromino_Tiling.md), [552](../DP_Advanced/552.Student_Attendance_Record_II.md), [600](../DP_Advanced/600.Non-negative_Integers_without_Consecutive_Ones.md), [1220](../DP_Advanced/1220.Count_Vowels_Permutation.md), [1411](../DP_Advanced/1411.Number_of_Ways_to_Paint_N_3_Grid.md); no note yet: [2140](https://leetcode.com/problems/solving-questions-with-brainpower/), [801](https://leetcode.com/problems/minimum-swaps-to-make-sequences-increasing/), [1473](https://leetcode.com/problems/paint-house-iii/) |
+| DP: 1-D and state machines (take or skip, runs, colors, tiling) | High | Q2–Q4 | [70](../DP/70.Climbing_Stairs.md), [746](../DP/746.Min_Cost_Climbing_Stairs.md), [198](../DP/198.House_Robber.md), [213](../DP/213.House_Robber_II.md), [Frog Jump](../DP_Classics/DP03.Frog_Jump.md), [Frog Jump with K Distances](../DP_Classics/DP04.Frog_Jump_with_K_Distances.md), [Ninja's Training](../DP_Classics/DP07.Ninjas_Training.md), [309](../DP/309.Best_Time_to_Buy_and_Sell_Stock_with_Cooldown.md), [714](../DP/714.Best_Time_to_Buy_and_Sell_Stock_with_Transaction_Fee.md), [91](../DP/91.Decode_Ways.md), [1696](../DP/1696.Jump_Game_VI.md), [790](../DP/790.Domino_and_Tromino_Tiling.md), [552](../DP_Advanced/552.Student_Attendance_Record_II.md), [600](../DP_Advanced/600.Non-negative_Integers_without_Consecutive_Ones.md), [1220](../DP_Advanced/1220.Count_Vowels_Permutation.md), [1411](../DP_Advanced/1411.Number_of_Ways_to_Paint_N_3_Grid.md); no note yet: [2140](https://leetcode.com/problems/solving-questions-with-brainpower/), [801](https://leetcode.com/problems/minimum-swaps-to-make-sequences-increasing/), [1473](https://leetcode.com/problems/paint-house-iii/) |
 | Greedy with sorting and two pointers | High | Q1–Q2 | [455](../Greedy/455.Assign_Cookies.md), [135](../Greedy/135.Candy.md), [763](../Greedy/763.Partition_Labels.md), [846](../Greedy/846.Hand_of_Straights.md), [55](../Greedy/55.Jump_Game.md), [45](../Greedy/45.Jump_Game_II.md), [134](../Greedy/134.Gas_Station.md), [435](../Intervals/435.Non-overlapping_Intervals.md), [452](../Intervals/452.Minimum_Number_of_Arrows_to_Burst_Balloons.md); no note yet: [881](https://leetcode.com/problems/boats-to-save-people/), [1090](https://leetcode.com/problems/largest-values-from-labels/) |
 | Greedy with heaps and interval sweeps | High | Q2–Q3 | [502](../Greedy/502.IPO.md), [630](../Greedy/630.Course_Schedule_III.md), [621](../Greedy/621.Task_Scheduler.md), [1046](../Top_K_Elements/1046.Last_Stone_Weight.md), [2542](../Top_K_Elements/2542.Maximum_Subsequence_Score.md), [253](../Intervals/253.Meeting_Rooms_II.md), [1851](../Intervals/1851.Minimum_Interval_to_Include_Each_Query.md), [1094](../Prefix_Sum/1094.Car_Pooling.md); no note yet: [871](https://leetcode.com/problems/minimum-number-of-refueling-stops/), [1353](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/) |
 | Sliding window and two pointers | Medium (the most repeated problem) | Q1–Q2 | [1423](../Sliding_Window/1423.Maximum_Points_You_Can_Obtain_from_Cards.md), [76](../Sliding_Window/76.Minimum_Window_Substring.md), [239](../Sliding_Window/239.Sliding_Window_Maximum.md), [42](../Stack/42.Trapping_Rain_Water.md), [Server Rack Shuffle](Mock_Test_2/Q1_Easy_Server_Rack_Shuffle.md) |
@@ -270,7 +270,7 @@ and November 2026 in-person reports: High (about a third of all problems or more
 * Input: `data = sys.stdin.buffer.read().split()` once, then walk an index. It reads the same values whether they
   sit on one line or many, and `input()` in a loop is slow for 10⁵ lines.
 * DP: write it bottom-up with loops, keeping only the rows you need. Candidates lost hidden cases to the time limit
-  with memoised recursion (`lru_cache`).
+  with memoized recursion (`lru_cache`).
 * Recursion: the default limit is 1000. Prefer iterative DFS/BFS (see 124, 337, 968, 1192 in this repo) or the threading fallback in the template.
 * Submitting: never replace a submission that passes some hidden cases with an untested edit. One candidate's 7/12
   became 0/12, and it is not known whether the best or the last submission counts.

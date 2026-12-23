@@ -4,12 +4,12 @@
 
 ## One-Minute Answer
 
-Separate the **catalogue** from the **physical copies**: a `Book` (ISBN, title, authors) has many `BookCopy`s (barcode,
+Separate the **catalog** from the **physical copies**: a `Book` (ISBN, title, authors) has many `BookCopy`s (barcode,
 status), and loans attach to a copy. Members borrow copies subject to **rules** (a maximum number of active loans, no
 borrowing with unpaid fines), each `Loan` has a due date, and returning late creates a **fine** computed by a pluggable
 **fine policy**. When all copies are out, members can **reserve** the title; on return, the copy is held for the first
 member in the **reservation queue**, who is **notified** (Observer). Search by title, author or ISBN uses indexes kept
-alongside the catalogue. Inject the clock for due dates. This is a favourite "OOP modelling" question at service
+alongside the catalog. Inject the clock for due dates. This is a favorite "OOP modeling" question at service
 companies as much as a machine-coding one.
 
 ## Core Idea
@@ -131,7 +131,7 @@ class Main {
 
 ### Design notes
 
-* **Catalogue vs copies:** title-level data (ISBN, authors, subjects) is stored once; status lives on copies.
+* **Catalog vs copies:** title-level data (ISBN, authors, subjects) is stored once; status lives on copies.
 * **Rules** (loan limits, durations by member type, fines) change often: keep them in policy objects or configuration,
   not hard-coded in `borrow`.
 * **Reservations:** a FIFO queue per title; on return, hold the copy for the first reserver with a pickup deadline and
@@ -144,7 +144,7 @@ class Main {
 
 ### Q: What are the requirements and core entities?
 
-Add books and copies, search the catalogue, register members, borrow and return with limits and due dates, compute fines,
+Add books and copies, search the catalog, register members, borrow and return with limits and due dates, compute fines,
 reserve unavailable titles and notify members when ready. Entities: Library (service), Book, BookCopy, Member, Loan,
 Reservation, Fine/FinePolicy, Notifier; Librarian as a role with admin operations.
 
@@ -165,7 +165,7 @@ different member types (student, faculty) with different limits via a policy per
 criteria as composable Specifications.
 
 *Follow-ups:* inheritance for member types (Student, Faculty subclasses) vs a MembershipType with limits (prefer data or
-policy objects; behaviour rarely differs).
+policy objects; behavior rarely differs).
 
 ### Q: How would you handle concurrency?
 

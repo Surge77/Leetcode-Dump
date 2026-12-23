@@ -4,7 +4,7 @@
 
 ## One-Minute Answer
 
-A classic warm-up machine-coding problem that tests clean modelling more than algorithms. Entities: a `Board` (size and
+A classic warm-up machine-coding problem that tests clean modeling more than algorithms. Entities: a `Board` (size and
 a map of **jumps**: snake heads to tails, ladder bottoms to tops, validated so no cell is both a start and an end of
 different jumps and no jump touches the last cell), `Player` (name, position), a `Dice` behind an interface (so tests can
 inject **deterministic rolls**, and variants can use two dice), and a `Game` that keeps players in a **queue**, takes

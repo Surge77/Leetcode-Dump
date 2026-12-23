@@ -129,7 +129,7 @@ assert read_model == {"transactions": 3, "balance": 750}
 Avoid needing distributed transactions where possible (keep data that must change atomically in one service). Otherwise
 use a saga: a sequence of local transactions coordinated by events or an orchestrator, each with a compensating action,
 with events published through an outbox so none are lost, idempotent handlers so redeliveries are harmless, and explicit
-states (PENDING, CONFIRMED, CANCELLED) visible to users. Accept eventual consistency and design the UX for it.
+states (PENDING, CONFIRMED, CANCELED) visible to users. Accept eventual consistency and design the UX for it.
 
 *Follow-ups:* what about reads that join data from several services (API composition at the gateway, or a read model
 built from events: CQRS).

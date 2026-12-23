@@ -27,8 +27,8 @@ When two nodes are joined, the one with the smaller frequency goes to the left. 
 
 | Step | Idea | Time | Space |
 |---|---|---|---|
-| Brute force | Keep the nodes in a list, sort it before every step, and join the first two. | O(n² log n) | O(n) |
-| Optimal | Keep the nodes in a min-heap: pop two, push the joined node back. Then walk the tree once to read the codes. | O(n log n) | O(n) |
+| Brute force | Keep the nodes in a list, sort it before every step, and join the first two. Every join copies all the codes inside. | O(n³) worst | O(n²) worst |
+| Optimal | Keep the nodes in a min-heap: pop two, push the joined node back. Then walk the tree once to read the codes, which have L characters together. | O(n log n + L) | O(n + L) |
 
 ## How It Works
 

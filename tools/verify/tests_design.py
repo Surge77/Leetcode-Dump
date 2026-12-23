@@ -116,3 +116,11 @@ def _(h):
     assert fill(range(5_000)) == 1
     assert fill(range(0, 10**6, 1_024)) <= 12  # an even number of buckets would put many of these into one
     timed_call(lambda: fill(rng.sample(range(10**6 + 1), 5_000)), 1)  # 10^4 calls: 5,000 put and 5,000 get
+
+    def one_bucket():  # the worst case: 869 keys that all land in one of the 1,151 buckets
+        m = opt_ns["MyHashMap"]()
+        for i in range(869):
+            m.put(1_151 * i, i)
+        assert max(map(len, m.buckets)) == 869
+        assert all(m.get(1_151 * 868) == 868 for _ in range(9_131))
+    timed_call(one_bucket, 5)

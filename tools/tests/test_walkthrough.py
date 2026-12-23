@@ -166,6 +166,8 @@ class OtherSolutionTest(unittest.TestCase):
     def test_the_name_must_be_a_solution_of_the_note(self):
         self.assertEqual(self.problems(MIDDLE_ROWS, "Heap"),
                          ["Heap: the note has no python block under '## Code Snippet (Heap)'"])
+        self.assertEqual(self.problems(MIDDLE_ROWS, "Brute force"),
+                         ["Brute force: this name belongs to another table, rename the solution"])
 
 
 class SectionIssuesTest(unittest.TestCase):

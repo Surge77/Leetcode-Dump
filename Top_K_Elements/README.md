@@ -193,7 +193,7 @@ class MinHeap:
             child = 2 * i + 1
             if child + 1 < len(a) and a[child + 1] < a[child]:  # (7)
                 child += 1
-            if a[i] <= a[child]:  # (8)
+            if not a[child] < a[i]:  # (8)
                 return
             a[i], a[child] = a[child], a[i]
             i = child
@@ -215,7 +215,7 @@ assert [heap.pop() for _ in range(6)] == [0, 1, 2, 3, 5, 8]  # popping everythin
 | 5 | The value now at the root is probably too large: move it down | Everything below the root is still in order, so only this one value has to find its place, in O(log n). |
 | 6 | Is there a left child? | A node without a left child has no right child either, because the levels are filled from the left. |
 | 7 | Take the smaller of the two children | It becomes the parent of the other one. If the larger child moved up, it would stand above a smaller value. |
-| 8 | No child is smaller: the place is found | `<=` stops at an equal value too, since swapping equal values changes nothing. |
+| 8 | No child is smaller: the place is found | It stops at an equal value too, since swapping equal values changes nothing. Only `<` is used, as in `heapq`, so any objects that define `<` work. |
 
 ### Trace: `push(0)` and then `pop()` on `[1, 2, 8, 3, 5]`
 

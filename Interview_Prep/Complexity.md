@@ -106,7 +106,7 @@ for n in (3, 4, 5, 6):  # no algorithm can do it with fewer than 3, 5, 7 and 10
     assert most_comparisons(n) >= ceil(log2(factorial(n)))
 ```
 
-**The way around it is not to compare.** Counting sort and bucket sort use the value itself as an index into an array, so the argument above does not cover them. They are O(n + range), which is only good when the range of the values is small: [75. Sort Colors](../Two_Pointers/75.Sort_Colors.md), [347. Top K Frequent Elements](../Top_K_Elements/347.Top_K_Frequent_Elements.md), [451. Sort Characters By Frequency](../Strings/451.Sort_Characters_By_Frequency.md).
+**The way around it is not to compare.** Counting sort uses the value itself as an index into an array, so the argument above does not cover it. It is O(n + range), which is only good when the range of the values is small. Buckets work in the same way for any small number that decides the order, such as how often a value appears (at most n): [75. Sort Colors](../Two_Pointers/75.Sort_Colors.md), [347. Top K Frequent Elements](../Top_K_Elements/347.Top_K_Frequent_Elements.md), [451. Sort Characters By Frequency](../Strings/451.Sort_Characters_By_Frequency.md).
 
 The bound helps in other places too. A heap that only compares cannot have both `push` and `pop` in O(1), because n pushes and n pops sort the input.
 

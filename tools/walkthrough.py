@@ -108,7 +108,9 @@ def problems(text, entry):
     out += table_problems("brute", blocks[0], entry.get("brute") or [], ROWS["brute"])
     named = named_blocks(text)
     for name, rows in entry.get("other", {}).items():
-        if name in named:
+        if f"**{name}**" in HEADINGS.values():
+            out.append(f"{name}: this name belongs to another table, rename the solution")
+        elif name in named:
             out += table_problems(name, named[name], rows, EVERY_LINE)
         else:
             out.append(f"{name}: the note has no python block under '## Code Snippet ({name})'")

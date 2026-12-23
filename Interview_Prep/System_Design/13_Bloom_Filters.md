@@ -69,8 +69,8 @@ assert 0.08 < false_positives(n, 5) < 0.11     # 5 bits per key:  about 9%
 assert 0.005 < false_positives(n, 10) < 0.012  # 10 bits per key: about 0.8%
 assert false_positives(n, 15) < 0.003          # 15 bits per key: about 0.07%
 
-set_of_keys = sum(len(f"user:{i}") for i in range(n)) * 8  # the characters alone, without any overhead
-assert set_of_keys > 8 * n                                 # already about 9 times the filter with 10 bits per key
+bits_of_keys = sum(len(f"user:{i}") for i in range(n)) * 8  # the characters alone, without any overhead
+assert bits_of_keys > 7 * (10 * n)                          # 7 times a filter with 10 real bits per key
 ```
 
 ### Choosing the size
@@ -85,6 +85,8 @@ With `m` bits, `n` keys and `k` hashes:
 
 * Numbers to remember: **10 bits per key, 7 hashes, about 1%**. Every 4.8 bits more per key divide the rate by 10.
 * With the best `k`, about half of the bits are set.
+* The formulas hold for large filters. With only a few keys the rate is much higher, so use a minimum size (strata
+  uses at least 64 bits).
 * You must know roughly how many keys will come. A filter that is filled beyond its size keeps working, but it says
   "probably yes" more and more often.
 
@@ -115,6 +117,9 @@ In front of a slow lookup that often finds nothing. An LSM database asks the fil
 file. A cache in front of a database uses it against requests for keys that do not exist (*cache penetration*). A
 sign-up form can use it to say at once that a username is free, and asks the database only for "probably taken". A web
 crawler uses it to skip pages it has seen, and accepts that it misses a few new ones.
+
+This works only if every key in the store is also in the filter, so add a new key to the filter before or together
+with the store. For usernames, the database still needs its unique constraint, since two people can sign up at once.
 
 *Follow-ups:* when is it useless (if most lookups find their key, since the filter then says "probably yes" and the
 read happens anyway).

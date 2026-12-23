@@ -20,6 +20,7 @@ For SDE-1/SDE-2 rounds: a repeatable 45-minute structure, the building blocks wi
 | 10 | [Observability](10_Observability.md) | Draft | product |
 | 11 | [Microservices and API Design](11_Microservices_and_APIs.md) | Draft | both |
 | 12 | [Distributed Transactions, Sagas and Event Sourcing](12_Distributed_Transactions_and_Events.md) | Draft | product |
+| 13 | [Bloom Filters](13_Bloom_Filters.md) | Draft | product |
 
 ## Case Studies
 

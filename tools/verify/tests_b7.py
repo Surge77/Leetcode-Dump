@@ -114,8 +114,8 @@ def _(h):
 
 @case(1584)
 def _(h):
-    S = h.lc(1584)["Solution"]()
-    assert S.minCostConnectPoints([[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]) == 20
+    kruskal, prim = (ns["Solution"]() for ns in h.lc_all(1584, "Solution")[1:])
+    assert prim.minCostConnectPoints([[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]) == 20
     for _ in range(200):
         pts = [[R.randint(-20, 20), R.randint(-20, 20)] for _ in range(R.randint(1, 12))]
         n = len(pts)
@@ -128,7 +128,7 @@ def _(h):
             for v in range(n):
                 if not in_tree[v]:
                     dist[v] = min(dist[v], abs(pts[u][0] - pts[v][0]) + abs(pts[u][1] - pts[v][1]))
-        assert S.minCostConnectPoints(pts) == total
+        assert kruskal.minCostConnectPoints(pts) == prim.minCostConnectPoints(pts) == total, pts
 
 
 @case(1192)

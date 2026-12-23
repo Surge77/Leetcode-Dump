@@ -176,7 +176,8 @@ keeps).
 ## Where I Used It
 
 strata, my LSM-tree storage engine, chooses the other main design. Writes go to an in-memory sorted memtable and
-are flushed as immutable sorted files (SSTables). A sparse index plus an optional Bloom filter per SSTable stops a
+are flushed as immutable sorted files (SSTables). A sparse index plus an optional
+[Bloom filter](../System_Design/13_Bloom_Filters.md) per SSTable stops a
 read from scanning every block. That makes writes sequential and cheap, and reads must check several files. A B+
 tree updates in place, so reads are cheap and writes cost random I/O. That trade-off (write, read and space
 amplification) is the LSM vs B-tree question in [Projects.md](../Projects.md).

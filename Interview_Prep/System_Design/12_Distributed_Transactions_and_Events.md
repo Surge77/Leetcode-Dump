@@ -183,6 +183,7 @@ the truth and tables are derived views).
 
 * [System Design index](README.md)
 * Previous: [Microservices and API Design](11_Microservices_and_APIs.md)
+* Next: [Bloom Filters](13_Bloom_Filters.md)
 * [Queues, the Outbox Pattern and Dead-Letter Queues](07_Queues_Outbox_DLQ.md)
 * [DBMS: Transactions and Serializability](../DBMS/04_Transactions_and_Serializability.md)
 

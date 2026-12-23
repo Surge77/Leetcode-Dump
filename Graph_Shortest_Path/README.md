@@ -6,7 +6,8 @@ Dijkstra for non-negative weights, 0-1 BFS for weights of 0 or 1, Bellman-Ford w
 
 * Weighted edges and "cheapest / fastest / minimum cost route".
 * Edge weights only 0 or 1: 0-1 BFS with a deque.
-* "At most k stops" or negative edges: Bellman-Ford (k + 1 rounds of relaxation).
+* "At most k stops": Bellman-Ford with k + 1 rounds of relaxation.
+* Negative edges, or "can the cost go down forever?" (a negative cycle): Bellman-Ford with n - 1 rounds and one more to check.
 * All pairs on a small graph (n ≤ ~400): Floyd-Warshall.
 
 ## Core idea
@@ -147,6 +148,54 @@ assert floyd_warshall(3, [(0, 1, 2)])[0][2] == float("inf")
 | 1 | via 1: `d[0][2]` = 5 + 1 = 6 beats 10 (and `d[2][0]` likewise) | `d[0][2] = d[2][0] = 6` |
 | 2 | via 2: `d[0][1]` would be 6 + 1 = 7, no gain | unchanged: `d[0][2]` = **6** |
 
+### D. Bellman-Ford with negative weights, and finding a negative cycle
+
+```python
+def bellman_ford(n, edges, source):  # edges are (u, v, weight), directed; None if a negative cycle is reachable
+    dist = [float("inf")] * n  # (1)
+    dist[source] = 0
+    for _ in range(n - 1):  # (2)
+        changed = False
+        for u, v, w in edges:
+            if dist[u] + w < dist[v]:  # (3)
+                dist[v] = dist[u] + w
+                changed = True
+        if not changed:  # (4)
+            return dist
+    if any(dist[u] + w < dist[v] for u, v, w in edges):  # (5)
+        return None
+    return dist
+
+
+assert bellman_ford(3, [(0, 1, 4), (0, 2, 5), (2, 1, -3)], 0) == [0, 2, 5]
+assert bellman_ford(4, [(0, 1, 1), (1, 2, 1), (2, 3, -3), (3, 1, 1)], 0) is None
+assert bellman_ford(3, [(1, 2, -1), (2, 1, -1)], 0) == [0, float("inf"), float("inf")]
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Best cost found so far; only the source is known | As in Dijkstra. An edge that starts at an unreached node changes nothing, because `inf + w` is still `inf`. |
+| 2 | `n - 1` rounds over all edges | A shortest path without a cycle visits each node at most once, so it has at most `n - 1` edges. After round `r`, every shortest path with up to `r` edges is right. |
+| 3 | Is the way through `u` cheaper? | No copy of the list is needed here, unlike in block B. Using a cost that improved in the same round only gets there faster, and there is no limit on the number of edges. |
+| 4 | A round without any change: finished | The next round would read the same numbers and change nothing either. |
+| 5 | One more round: can anything **still** improve? | Without a negative cycle everything is final after `n - 1` rounds. If a cost still drops, the path is going around a cycle whose total is below 0. Each time around makes it cheaper, so a shortest path does not exist. |
+
+Dijkstra gets the first example wrong if it never looks at a finished node again: it fixes node 1 at cost 4, before it sees the way through node 2 that costs 5 - 3 = 2.
+
+### Trace: edges `0→1 (1)`, `1→2 (1)`, `2→3 (-3)`, `3→1 (1)`, source 0
+
+The cycle 1 → 2 → 3 → 1 costs 1 - 3 + 1 = -1.
+
+| round | `dist` after |
+|---|---|
+| start | `[0, inf, inf, inf]` |
+| 1 | `[0, 0, 2, -1]` |
+| 2 | `[0, -1, 1, -2]` |
+| 3 | `[0, -2, 0, -3]` |
+| check | `1→2`: -2 + 1 = -1 is still less than 0, so there is a negative cycle |
+
+Three rounds are enough for four nodes, but the costs keep falling.
+
 ### The slots each problem fills in
 
 | Slot | Where | Examples |
@@ -156,12 +205,14 @@ assert floyd_warshall(3, [(0, 1, 2)])[0][2] == float("inf")
 | Extra value per node | A: lines 2, 8 | number of shortest routes (Number of Ways to Arrive: `ways[v] = ways[u]` on a strictly better cost, add on an equal one) |
 | When to stop | A: line 4 | when the target is popped (Path With Minimum Effort); or run dry and take `max(dist)`, -1 if any is `inf` (Network Delay Time) |
 | Weights only 0 or 1 | A, with a deque | `appendleft` for cost 0, `append` for cost 1: the deque stays sorted, so no heap (Minimum Cost to Make at Least One Valid Path) |
-| Hop limit or negative edges | B | stops allowed (Cheapest Flights Within K Stops) |
+| Hop limit | B | stops allowed (Cheapest Flights Within K Stops) |
+| Negative edges, negative cycles | D | currency exchange: with the weight `-log(rate)`, a negative cycle is a round of trades that ends with more money than it started with |
 | Every pair | C | count the cities within a threshold in each row `d[i]` (Find the City With the Smallest Number of Neighbors) |
 
 ## Pitfalls
 
 * Negative edges break Dijkstra silently; check the constraints.
+* `bellman_ford` finds only the cycles that the source can reach. To find any negative cycle in the graph, start with `dist = [0] * n`.
 * "Minimize the maximum edge on the path" (minimax) is Dijkstra with `max` instead of `+`.
 * State-space Dijkstra (node, extra state) is common in hard problems: put the state in the heap tuple and in `dist`.
 

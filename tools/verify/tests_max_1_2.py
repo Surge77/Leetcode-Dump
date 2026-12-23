@@ -5,7 +5,7 @@ The optimized solution must finish inside the limit; VERIFY_TIMING=1 enforces it
 import math
 import random
 
-from harness import TreeNode, build_list, build_tree, case, lc, list_to_py
+from harness import TreeNode, build_list, build_tree, case, lc, lc_all, list_to_py
 from tests_b10 import timed_call
 
 R = random.Random(102)
@@ -139,10 +139,13 @@ def _(h):
     n = 10**5
     nums = [i * 20001 // n - 10**4 for i in range(n)]
     k = n // 2
-    S = lc(215)["Solution"]()
-    out = []
-    timed_call(lambda: out.append(S.findKthLargest(nums, k)), 2)
-    assert out[0] == sorted(nums)[-k]
+    _, quickselect, heap = (ns["Solution"]() for ns in lc_all(215, "Solution"))
+    for S in (quickselect, heap):
+        out = []
+        timed_call(lambda: out.append(S.findKthLargest(nums[:], k)), 2)
+        assert out[0] == sorted(nums)[-k]
+    timed_call(lambda: out.append(quickselect.findKthLargest([7] * n, k)), 2)  # equal values must not make it O(n^2)
+    assert out[-1] == 7
 
 
 @case("226-max")

@@ -5,7 +5,7 @@ Union-Find for dynamic connectivity, Kruskal or Prim for minimum spanning trees,
 ## Recognize it
 
 * Merging groups as edges arrive: "accounts merge", "redundant connection", "number of provinces": **Union-Find**.
-* "Connect all points with minimum total cost": a **minimum spanning tree** (Kruskal = sort edges + union-find).
+* "Connect all points with minimum total cost": a **minimum spanning tree** (Kruskal = sort edges + union-find). When every pair of points is an edge, Prim is faster: see [1584](1584.Min_Cost_to_Connect_All_Points.md).
 * "Critical connections" (bridges) and cut vertices: Tarjan's low-link.
 * "Use every edge once" (itinerary): an Eulerian path (Hierholzer).
 

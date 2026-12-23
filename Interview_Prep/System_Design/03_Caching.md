@@ -148,7 +148,7 @@ in the background before it expires, and serving the stale value while one reque
 * **Eviction:** LRU (recency) suits most workloads; LFU (frequency) resists one-off scans pushing out popular keys;
   Redis offers both with `maxmemory-policy`.
 * **Cache penetration:** repeated requests for keys that do not exist bypass the cache every time; cache the "not
-  found" result briefly or use a Bloom filter.
+  found" result briefly or use a [Bloom filter](13_Bloom_Filters.md).
 
 ## Interview Questions
 

@@ -1,9 +1,11 @@
-"""Checks for GFG_Classics/ (part 2: GFG06-GFG11, backtracking, greedy and array problems).
+"""Checks for GFG_Classics/ (part 2: GFG06-GFG12, backtracking, greedy and array problems).
 
 Same shape as tests_gfg_classics.py (judge examples and the note's Test Cases, brute force against the
 optimized solution on random inputs, one max-size run); the `pair` helper comes from there.
 """
 import random
+from functools import lru_cache
+from itertools import combinations
 
 from harness import case
 from tests_b10 import timed_call
@@ -211,3 +213,44 @@ def _(h):
     assert b.subarrayXor(mid, 123) == o.subarrayXor(mid, 123)
     big = [R.randint(0, 100_000) for _ in range(100_000)]
     timed_call(lambda: o.subarrayXor(big, R.randint(0, 100_000)), 1)
+
+
+def cheapest_text(f):
+    """The fewest bits for these frequencies, over every order of joining the trees (no greedy choice)."""
+    @lru_cache(None)
+    def best(weights):
+        if len(weights) == 1:
+            return 0
+        out = []
+        for i, j in combinations(range(len(weights)), 2):
+            rest = [w for k, w in enumerate(weights) if k not in (i, j)]
+            joined = weights[i] + weights[j]
+            out.append(joined + best(tuple(sorted([*rest, joined]))))
+        return min(out)
+    return best(tuple(sorted(f)))
+
+
+@case("GFG12")
+def _(h):
+    b, o = pair(12)
+    examples = [
+        ("abcdef", [5, 9, 12, 13, 16, 45], ["0", "100", "101", "1100", "1101", "111"]),
+        ("z", [7], ["0"]),
+        ("ab", [3, 1], ["0", "1"]),
+        ("abcd", [1, 1, 1, 1], ["00", "01", "10", "11"]),
+        ("abcd", [1, 1, 2, 4], ["000", "001", "01", "1"]),
+    ]
+    for s, f, want in examples:
+        assert o.huffmanCodes(s, f) == b.huffmanCodes(s, f) == want, (s, f)
+    for _ in range(300):
+        f = [R.randint(1, R.choice((3, 20))) for _ in range(R.randint(1, 26))]
+        s = "".join(R.sample("abcdefghijklmnopqrstuvwxyz", len(f)))
+        codes = o.huffmanCodes(s, f)
+        assert codes == b.huffmanCodes(s, f), (s, f)
+        assert codes == sorted(codes) and len(codes) == len(f)  # the leaves from left to right
+        assert not any(y.startswith(x) for x, y in zip(codes, codes[1:])), codes  # sorted, so neighbors are enough
+    for _ in range(60):  # optimal: the longest code belongs to the rarest character, and no order of joining is better
+        f = [R.randint(1, 9) for _ in range(R.randint(2, 6))]
+        lengths = sorted(map(len, o.huffmanCodes("abcdef"[:len(f)], f)), reverse=True)
+        assert sum(n * w for n, w in zip(lengths, sorted(f))) == cheapest_text(tuple(f)), f
+    timed_call(lambda: o.huffmanCodes("abcdefghijklmnopqrstuvwxyz", [2**i for i in range(26)]), 1)

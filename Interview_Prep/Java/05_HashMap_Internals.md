@@ -173,6 +173,7 @@ Not used in a project yet as a standalone exercise.
 * Previous: [The Collections Framework](04_Collections_Framework.md)
 * Next: [Generics](06_Generics.md)
 * [OOP: Java Specifics](../OOP/08_Java_Specifics.md) for the `equals`/`hashCode` contract.
+* [706. Design HashMap](../../Design/706.Design_HashMap.md): a small hash map written by hand.
 
 ## Sources
 

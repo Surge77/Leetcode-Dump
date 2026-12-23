@@ -14,7 +14,7 @@
     if (arrays.length) out.push(["Boxes with small numbers", "an array or string; the small numbers are the indexes."]);
     var ptrs = [];
     arrays.forEach(function (v) { v.pointers.forEach(function (p) { if (ptrs.indexOf(p) === -1) ptrs.push(p); }); });
-    if (ptrs.length) out.push(["Coloured tags", "variables used as indexes (" + ptrs.join(", ") + "): each points at a box."]);
+    if (ptrs.length) out.push(["Colored tags", "variables used as indexes (" + ptrs.join(", ") + "): each points at a box."]);
     arrays.forEach(function (v) {
       if (v.window) out.push(["Shaded band", "the window from " + v.window[0] + " to " + v.window[1] +
         (v.open ? ", not counting " + v.window[1] : "") + "."]);

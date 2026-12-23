@@ -69,7 +69,9 @@ This creates the note from the template and appends a failing `@case(2999)` stub
    format is at the top of that file). Every line of the optimized code needs a row that says why it is there. A
    solution between the brute force and the optimized one can have a table of its own. The solution as a whole is
    explained before the code, in "How It Works".
-5. Run the checks below, then `python tools/build_index.py` to regenerate the indexes.
+5. For a tree, grid or graph problem, run `python tools/pictures.py`: it draws the example from the note's own input. A
+   grid or graph needs one line in `SPECS` (`tools/notebook/pictures.py`) that says how to read it.
+6. Run the checks below, then `python tools/build_index.py` to regenerate the indexes.
 
 ## Notes outside LeetCode
 

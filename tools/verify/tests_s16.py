@@ -30,7 +30,7 @@ R = random.Random(1616)
 
 
 def both(h, num, name="Solution"):
-    brute, opt = h.lc_all(num, name)
+    brute, opt = h.lc_pair(num, name)
     return brute[name](), opt[name]()
 
 
@@ -122,7 +122,7 @@ def _(h):
 
 @case(460)
 def _(h):
-    brute, opt = h.lc_all(460, "LFUCache")
+    brute, opt = h.lc_pair(460, "LFUCache")
     for cls in (brute["LFUCache"], opt["LFUCache"]):
         c = cls(2)
         out = [c.put(1, 1), c.put(2, 2), c.get(1), c.put(3, 3), c.get(2), c.get(3),
@@ -194,7 +194,7 @@ def _(h):
 
 @case(901)
 def _(h):
-    brute, opt = h.lc_all(901, "StockSpanner")
+    brute, opt = h.lc_pair(901, "StockSpanner")
     for cls in (brute["StockSpanner"], opt["StockSpanner"]):
         s = cls()
         assert [s.next(p) for p in [100, 80, 60, 70, 60, 75, 85]] == [1, 1, 1, 2, 1, 4, 6]

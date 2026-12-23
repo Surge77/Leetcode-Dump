@@ -43,6 +43,7 @@ Notes follow [`LeetcodeTemplates/ActiveTemplate.md`](LeetcodeTemplates/ActiveTem
   Variations, and Related.
 * The brute force is the first solution, and `## Code Snippet (Optimized)` holds the last Python block, the one the note
   explains. Another solution goes between them, and a Java version after them.
+  A solution between them is checked by `tools/verify/tests_middle.py` without a test of its own.
 * Links to other notes as relative Markdown links. `build_index.py` repairs them when notes move.
 
 Further conventions:

@@ -13,13 +13,13 @@ R = random.Random(23)
 
 
 def both(h, num):
-    brute, opt = h.lc_all(num, "Solution")
+    brute, opt = h.lc_pair(num, "Solution")
     return brute["Solution"](), opt["Solution"]()
 
 
 @case(295)
 def _(h):
-    brute, opt = h.lc_all(295, "MedianFinder")
+    brute, opt = h.lc_pair(295, "MedianFinder")
     m = opt["MedianFinder"]()
     m.addNum(1)
     m.addNum(2)
@@ -46,7 +46,7 @@ def _(h):
 
 @case(355)
 def _(h):
-    brute, opt = h.lc_all(355, "Twitter")
+    brute, opt = h.lc_pair(355, "Twitter")
     t = opt["Twitter"]()
     t.postTweet(1, 5)
     assert t.getNewsFeed(1) == [5]
@@ -112,7 +112,7 @@ def _(h):
 
 @case(703)
 def _(h):
-    brute, opt = h.lc_all(703, "KthLargest")
+    brute, opt = h.lc_pair(703, "KthLargest")
     kl = opt["KthLargest"](3, [4, 5, 8, 2])
     assert [kl.add(x) for x in (3, 5, 10, 9, 4)] == [4, 5, 5, 8, 8]
     kl = opt["KthLargest"](4, [7, 7, 7, 7, 8, 3])

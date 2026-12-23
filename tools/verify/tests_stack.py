@@ -29,7 +29,7 @@ def stack_realizable(pushed, popped):
 
 @case(946)
 def _(h):
-    brute, opt = h.lc_all(946, "Solution")
+    brute, opt = h.lc_pair(946, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for sol in (b, o):
         assert sol.validateStackSequences([1, 2, 3, 4, 5], [4, 5, 3, 2, 1]) is True

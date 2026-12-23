@@ -16,7 +16,7 @@ def best_min_gap(position, m):
 
 @case(1552)
 def _(h):
-    brute, opt = h.lc_all(1552, "Solution")
+    brute, opt = h.lc_pair(1552, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for sol in (b, o):
         assert sol.maxDistance([1, 2, 3, 4, 7], 3) == 3
@@ -51,7 +51,7 @@ def sorted_matrix(rng, n, lo, hi):
 
 @case(378)
 def _(h):
-    brute, opt = h.lc_all(378, "Solution")
+    brute, opt = h.lc_pair(378, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for sol in (b, o):
         assert sol.kthSmallest([[1, 5, 9], [10, 11, 13], [12, 13, 15]], 8) == 13

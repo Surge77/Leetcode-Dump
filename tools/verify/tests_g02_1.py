@@ -104,7 +104,7 @@ def _(h):
     def run(sol, ns, schedule):
         return [[iv.start, iv.end] for iv in sol.employeeFreeTime(build(ns, schedule))]
 
-    nsb, nso = h.lc_all(759, "Solution")
+    nsb, nso = h.lc_pair(759, "Solution")
     assert run(opt, nso, [[[1, 2], [5, 6]], [[1, 3]], [[4, 10]]]) == [[3, 4]]
     assert run(opt, nso, [[[1, 3], [6, 7]], [[2, 4]], [[2, 5], [9, 12]]]) == [[5, 6], [7, 9]]
     for _ in range(300):

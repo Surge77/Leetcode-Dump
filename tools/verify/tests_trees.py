@@ -60,7 +60,7 @@ def random_bst_like(rng):
 
 @case(1373)
 def _(h):
-    brute, opt = h.lc_all(1373, "Solution")
+    brute, opt = h.lc_pair(1373, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for sol in (b, o):
         assert sol.maxSumBST(build_tree([1, 4, 3, 2, 4, 2, 5, None, None, None, None, None, None, 4, 6])) == 20
@@ -87,7 +87,7 @@ def _(h):
 
 @case(2385)
 def _(h):
-    brute, opt = h.lc_all(2385, "Solution")
+    brute, opt = h.lc_pair(2385, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for sol in (b, o):
         assert sol.amountOfTime(build_tree([1, 5, 3, None, 4, 10, 6, 9, 2]), 3) == 4
@@ -140,7 +140,7 @@ def tree_from_levels(levels):
 
 @case(2471)
 def _(h):
-    brute, opt = h.lc_all(2471, "Solution")
+    brute, opt = h.lc_pair(2471, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for sol in (b, o):
         assert sol.minimumOperations(build_tree([1, 4, 3, 7, 6, 8, 5, None, None, None, None, 9, None, 10])) == 3
@@ -193,7 +193,7 @@ def assert_linked(levels):
 
 @case(116)
 def _(h):
-    brute, opt = h.lc_all(116, "Solution")
+    brute, opt = h.lc_pair(116, "Solution")
     for ns in (brute, opt):
         sol, node_cls = ns["Solution"](), ns["Node"]
         assert sol.connect(None) is None

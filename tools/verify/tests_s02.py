@@ -15,7 +15,7 @@ TRAVERSAL_EXAMPLE = [1, 2, 3, 4, 5, None, 8, None, None, 6, 7, 9]
 
 
 def both(h, num, name="Solution"):
-    brute, opt = h.lc_all(num, name)
+    brute, opt = h.lc_pair(num, name)
     return brute[name](), opt[name]()
 
 
@@ -88,7 +88,7 @@ def next_format(root):
 
 @case(117)
 def _(h):
-    brute_ns, opt_ns = h.lc_all(117, "Solution")
+    brute_ns, opt_ns = h.lc_pair(117, "Solution")
     for ns in (brute_ns, opt_ns):
         root = to_next_nodes(ns["Node"], [1, 2, 3, 4, 5, None, 7])
         assert ns["Solution"]().connect(root) is root
@@ -200,7 +200,7 @@ def drain(cls, root):
 
 @case(173)
 def _(h):
-    brute_ns, opt_ns = h.lc_all(173, "BSTIterator")
+    brute_ns, opt_ns = h.lc_pair(173, "BSTIterator")
     brute_cls, opt_cls = brute_ns["BSTIterator"], opt_ns["BSTIterator"]
     ops = ["next", "next", "hasNext", "next", "hasNext", "next", "hasNext", "next", "hasNext"]
     for cls in (brute_cls, opt_cls):
@@ -259,7 +259,7 @@ def _(h):
 
 @case(297)
 def _(h):
-    brute_ns, opt_ns = h.lc_all(297, "Codec")
+    brute_ns, opt_ns = h.lc_pair(297, "Codec")
     codecs = (brute_ns["Codec"], opt_ns["Codec"])
     for codec in codecs:
         for vals in ([1, 2, 3, None, None, 4, 5], [], [-1000], [1, None, -2, 3]):

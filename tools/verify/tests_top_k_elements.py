@@ -7,7 +7,7 @@ from tests_b10 import timed_call
 
 @case(767)
 def _(h):
-    brute, opt = h.lc_all(767, "Solution")
+    brute, opt = h.lc_pair(767, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
 
     def valid(s, out):  # same letters, no two equal neighbours

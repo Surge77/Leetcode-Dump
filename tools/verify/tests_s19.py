@@ -13,7 +13,7 @@ R = random.Random(1919)
 
 
 def both(h, num):
-    brute, opt = h.lc_all(num, "Solution")
+    brute, opt = h.lc_pair(num, "Solution")
     return brute["Solution"](), opt["Solution"]()
 
 
@@ -105,7 +105,7 @@ def _(h):
     assert opt.maxProfit([1, 2, 3, 4, 5]) == 4
     assert opt.maxProfit([7, 6, 4, 3, 1]) == 0
     assert opt.maxProfit([5]) == 0
-    k2 = h.lc_all(188, "Solution")[1]["Solution"]()
+    k2 = h.lc_pair(188, "Solution")[1]["Solution"]()
     for _ in range(400):
         prices = [R.randint(0, 15) for _ in range(R.randint(1, 12))]
         got = opt.maxProfit(prices)

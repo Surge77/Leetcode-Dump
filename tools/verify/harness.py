@@ -127,7 +127,12 @@ def lc_path(num):
     raise FileNotFoundError(f"{num}: expected 1 file, found {hits}")
 
 
+SHOWN: dict = {}  # {note: python blocks} while a check runs on another solution of the note (tests_middle.py)
+
+
 def blocks_of(path):
+    if Path(path) in SHOWN:
+        return SHOWN[Path(path)]
     text = Path(path).read_text(encoding="utf-8")
     return [textwrap.dedent(body) for _, body in CODE_RE.findall(text)]
 
@@ -156,6 +161,14 @@ def lc_all(num, name):
     if not found:
         raise ValueError(f"{num}: no block defines {name}")
     return found
+
+
+def lc_pair(num, name):
+    """(brute force, optimized) namespaces of note <num>, whatever stands between them."""
+    found = lc_all(num, name)
+    if len(found) < 2:
+        raise ValueError(f"{num}: expected a brute force and an optimized solution")
+    return found[0], found[-1]
 
 
 def run_program(code, stdin_text):

@@ -13,7 +13,7 @@ R = random.Random(25)
 
 
 def both(h, num, name="Solution"):
-    brute, opt = h.lc_all(num, name)
+    brute, opt = h.lc_pair(num, name)
     return brute[name](), opt[name]()
 
 

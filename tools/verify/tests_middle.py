@@ -18,7 +18,8 @@ sys.path.insert(0, str(REPO / "tools"))
 import walkthrough  # noqa: E402
 
 R = random.Random(2026_12_24)
-TOO_LARGE = {"1696", "2338", "DP07", "DP42"}  # O(n * k), O(n * max), 10^5 calls deep, O(n^2): the notes say so
+# Quadratic solutions, and a recursion that would be 10^5 calls deep (DP07). The notes say so.
+TOO_LARGE = {"1696", "2338", "DP07", "DP42", "DP46", "GFG01", "GFG08"}
 KNOWN_TO_THEIR_CHECK = {"912"}  # the note's own check already runs the middle solution
 
 

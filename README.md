@@ -19,7 +19,7 @@ approach works, and CI runs its brute-force and optimized Python solutions on ev
 | LeetCode notes | 528 (111 easy, 292 medium, 125 hard) in 27 pattern folders |
 | Sheet coverage | NeetCode 150 150/150; LeetCode Top Interview 150 150/150; Striver A2Z DSA Sheet (LeetCode problems) 232/232; Grind 169 169/169; LeetCode 75 75/75 |
 | Infosys mock problems | 30 across 10 timed tests |
-| Automated checks | 2556 |
+| Automated checks | 2604 |
 <!-- /generated:stats -->
 
 ## What the site adds to the notes

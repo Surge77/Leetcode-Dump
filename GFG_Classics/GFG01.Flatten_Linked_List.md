@@ -94,20 +94,38 @@ class Solution:
 
 ## Code, line by line
 
+**In words:** Every node in the upper row is the beginning of a sorted chain. First separate these chains by cutting the links between them. Then combine them in pairs, as in merge sort: two sorted chains become one by always taking the smaller first node. After each round, only half as many chains are left, until there is only one. Every node is handled once per round. With `n` chains and `N` nodes in total, the time is O(N log n), and only links are changed.
+
 No pattern template fits this solution, so every key line is explained.
 
 **Optimized solution**
 
 | Line | Why it is written this way |
 |---|---|
+| `chains = []` | The first node of each chain. |
+| `while head:` | Go along the upper row. |
+| `chains.append(head)` | This node begins a chain. |
+| `nxt = head.next` | Save the next chain before cutting. |
 | `head.next = None` | Cut the `next` link so every head becomes a standalone sorted chain. The next head was saved in `nxt` first, because after the cut it can no longer be reached. The result then carries no stale `next` pointers. |
+| `head = nxt` | Go on with the saved chain. |
 | `while len(chains) > 1:` | Each round merges neighbouring chains, halving their number. It stops at one chain. `> 1` and not `> 0`, because the last chain has nothing left to merge with. |
 | `for i in range(0, len(chains) - 1, 2)` | Pairs `(0, 1)`, `(2, 3)` and so on. The stop value `len(chains) - 1` guarantees `chains[i + 1]` exists, so with an odd count the last chain is not paired. |
 | `if len(chains) % 2:` | With an odd count the last chain had no partner. It is carried into the next round unchanged, otherwise it would be dropped and its nodes lost. |
+| `merged.append(chains[-1])` | Take the last chain into the next round. |
+| `chains = merged` | Go on with the combined chains. |
+| `return chains[0] if chains else None` | The only chain left, or nothing for an empty list. |
 | `if a.data > b.data:` | Swap so that `a` is the chain with the smaller first node. That node is the head of the result, so no dummy node is needed. |
+| `a, b = b, a` | Swap the two chains. |
 | `head = tail = a` | `head` stays fixed to be returned, `tail` moves along the merged result. Both start at the smaller first node. |
-| `a = a.bottom` | That first node is already placed. Without stepping past it, the loop would compare it again and could link it to itself. |
-| `tail.bottom = a or b` | When one chain runs out, hang the rest of the other. It is already sorted, so no loop is needed. One of the two is `None`, so `or` picks the one that is left. |
+| `a = a.bottom` | Go on in the first chain. Before the loop, this skips the node that is already the head of the result. |
+| `while a and b:` | Continue while both chains have nodes left. |
+| `if a.data <= b.data:` | The node of the first chain comes next. |
+| `tail.bottom = a` | Attach the node of the first chain. |
+| `tail.bottom = b` | Attach the node of the second chain. |
+| `b = b.bottom` | Go on in the second chain. |
+| `tail = tail.bottom` | The new node is now the end of the result. |
+| `tail.bottom = a or b` | When one chain is finished, attach the rest of the other. It is already sorted, so no loop is needed. One of the two is `None`, so `or` takes the one that is left. |
+| `return head` | The first node of the combined chain. |
 
 **Brute force**
 

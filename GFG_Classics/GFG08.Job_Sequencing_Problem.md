@@ -87,19 +87,32 @@ class Solution:
 
 ## Code, line by line
 
+**In words:** Take the jobs with the highest profit first. Put each job into the latest free slot before its deadline, because then the earlier slots stay free for jobs with closer deadlines. If there is no free slot, leave the job out. To find the latest free slot quickly, every taken slot points to the one before it. Following these pointers leads to a free slot, and the way is shortened each time. So apart from the sorting, which takes O(n log n), every job needs almost constant time.
+
 No pattern template fits this solution, so every key line is explained.
 
 **Optimized solution**
 
 | Line | Why it is written this way |
 |---|---|
+| `n = len(deadline)` | The number of jobs. |
 | `free = list(range(n + 1))` | `free[t]` points to the latest free slot at or before `t`. Every slot starts pointing at itself, meaning free. Slot 0 means no slot. `n` jobs can never use more than `n` slots, so indexes 0 to `n` are enough. |
+| `root = t` | Begin at the slot that was asked for. |
 | `while free[root] != root:` | Follow the pointers until a slot that points at itself: that slot is still free. A taken slot points down to `slot - 1`, so this skips taken ones. |
+| `root = free[root]` | This slot is taken, so go to an earlier one. |
+| `while t != root:` | Go along the same way a second time. |
+| `nxt = free[t]` | Save the next slot before the pointer changes. |
 | `free[t] = root` | Path compression. Every slot passed on the way now points straight at the answer, so later lookups are almost instant. |
+| `t = nxt` | Go on to the saved slot. |
+| `return root` | The latest free slot, or 0 if there is none. |
+| `count = total = 0` | No job has been placed yet. |
 | `for i in sorted(range(n), key=lambda i: -profit[i]):` | The greedy order: highest profit first. It sorts job indexes, so the deadline can be looked up by the same index. The minus sign makes the sort descending. |
 | `slot = latest(min(deadline[i], n))` | A deadline can be larger than `n`, but only `n` slots matter, so clamp it to keep the index valid. |
 | `if slot > 0:` | 0 is the sentinel for no free slot at or before the deadline, so the job is skipped. Otherwise it is taken. |
 | `free[slot] = slot - 1` | Mark the slot taken by pointing it at `slot - 1`. A later lookup that lands here falls through to the next free slot below. This is the union step. |
+| `count += 1` | One more job is done. |
+| `total += profit[i]` | Add the profit of this job. |
+| `return [count, total]` | The number of jobs and their total profit. |
 
 **Brute force**
 

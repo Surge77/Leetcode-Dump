@@ -13,7 +13,7 @@ R = random.Random(26)
 
 
 def both(h, num, name="Solution"):
-    brute, opt = h.lc_all(num, name)
+    brute, opt = h.lc_pair(num, name)
     return brute[name](), opt[name]()
 
 
@@ -220,7 +220,7 @@ def _(h):
 
 @case(211)
 def _(h):
-    brute_ns, opt_ns = h.lc_all(211, "WordDictionary")
+    brute_ns, opt_ns = h.lc_pair(211, "WordDictionary")
     wd = opt_ns["WordDictionary"]()
     for w in ("bad", "dad", "mad"):
         wd.addWord(w)

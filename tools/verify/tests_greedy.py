@@ -7,7 +7,7 @@ from tests_b10 import timed_call
 
 @case(871)
 def _(h):
-    brute, opt = h.lc_all(871, "Solution")
+    brute, opt = h.lc_pair(871, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.minRefuelStops(1, 1, []) == 0
     assert o.minRefuelStops(100, 1, [[10, 100]]) == -1
@@ -35,7 +35,7 @@ def _(h):
 
 @case(1642)
 def _(h):
-    brute, opt = h.lc_all(1642, "Solution")
+    brute, opt = h.lc_pair(1642, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.furthestBuilding([4, 2, 7, 6, 9, 14, 12], 5, 1) == 4
     assert o.furthestBuilding([4, 12, 2, 7, 3, 18, 20, 3, 19], 10, 2) == 7

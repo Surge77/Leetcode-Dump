@@ -14,7 +14,7 @@ def examples(o, method, pairs):
 
 @case(1039)
 def _(h):
-    brute, opt = h.lc_all(1039, "Solution")
+    brute, opt = h.lc_pair(1039, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     examples(o, "minScoreTriangulation", [(([1, 2, 3],), 6), (([3, 7, 4, 5],), 144), (([1, 3, 1, 4, 1, 5],), 13)])
     for _ in range(300):
@@ -26,7 +26,7 @@ def _(h):
 
 @case(664)
 def _(h):
-    brute, opt = h.lc_all(664, "Solution")
+    brute, opt = h.lc_pair(664, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     examples(o, "strangePrinter", [(("aaabbb",), 2), (("aba",), 2)])
     for _ in range(300):
@@ -40,7 +40,7 @@ def _(h):
 
 @case(375)
 def _(h):
-    brute, opt = h.lc_all(375, "Solution")
+    brute, opt = h.lc_pair(375, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     examples(o, "getMoneyAmount", [((10,), 16), ((1,), 0), ((2,), 1)])
     for n in range(1, 13):  # every small n, so the upper-half shortcut is checked exhaustively
@@ -57,7 +57,7 @@ def _(h):
 
 @case(1335)
 def _(h):
-    brute, opt = h.lc_all(1335, "Solution")
+    brute, opt = h.lc_pair(1335, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     examples(o, "minDifficulty", [(([6, 5, 4, 3, 2, 1], 2), 7), (([9, 9, 9], 4), -1), (([1, 1, 1], 3), 3)])
     for _ in range(300):
@@ -72,7 +72,7 @@ def _(h):
 
 @case(877)
 def _(h):
-    brute, opt = h.lc_all(877, "Solution")
+    brute, opt = h.lc_pair(877, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     examples(o, "stoneGame", [(([5, 3, 4, 5],), True), (([3, 7, 2, 3],), True)])
     for _ in range(300):
@@ -88,7 +88,7 @@ def _(h):
 
 @case(1140)
 def _(h):
-    brute, opt = h.lc_all(1140, "Solution")
+    brute, opt = h.lc_pair(1140, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     examples(o, "stoneGameII", [(([2, 7, 9, 4, 4],), 10), (([1, 2, 3, 4, 5, 100],), 104)])
     for _ in range(300):
@@ -102,7 +102,7 @@ def _(h):
 
 @case(486)
 def _(h):
-    brute, opt = h.lc_all(486, "Solution")
+    brute, opt = h.lc_pair(486, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     examples(o, "predictTheWinner", [(([1, 5, 2],), False), (([1, 5, 233, 7],), True)])
     for _ in range(300):
@@ -114,7 +114,7 @@ def _(h):
 
 @case(1510)
 def _(h):
-    brute, opt = h.lc_all(1510, "Solution")
+    brute, opt = h.lc_pair(1510, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     examples(o, "winnerSquareGame", [((1,), True), ((2,), False), ((4,), True)])
     for n in range(1, 26):
@@ -129,7 +129,7 @@ def _(h):
 
 @case(1250)
 def _(h):
-    brute, opt = h.lc_all(1250, "Solution")
+    brute, opt = h.lc_pair(1250, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     examples(o, "isGoodArray", [(([12, 5, 7, 23],), True), (([29, 6, 10],), True), (([3, 6],), False)])
     for _ in range(300):

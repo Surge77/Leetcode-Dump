@@ -7,7 +7,7 @@ from tests_b10 import timed_call
 
 @case(645)
 def _(h):
-    brute, opt = h.lc_all(645, "Solution")
+    brute, opt = h.lc_pair(645, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.findErrorNums([1, 2, 2, 4]) == [2, 3]
     assert o.findErrorNums([1, 1]) == [1, 2]
@@ -30,7 +30,7 @@ def _(h):
 
 @case(442)
 def _(h):
-    brute, opt = h.lc_all(442, "Solution")
+    brute, opt = h.lc_pair(442, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert sorted(o.findDuplicates([4, 3, 2, 7, 8, 2, 3, 1])) == [2, 3]
     assert o.findDuplicates([1, 1, 2]) == [1] and o.findDuplicates([1]) == []
@@ -56,7 +56,7 @@ def _(h):
 
 @case(997)
 def _(h):
-    brute, opt = h.lc_all(997, "Solution")
+    brute, opt = h.lc_pair(997, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.findJudge(2, [[1, 2]]) == 2
     assert o.findJudge(3, [[1, 3], [2, 3]]) == 3

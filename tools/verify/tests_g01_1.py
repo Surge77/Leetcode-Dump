@@ -165,7 +165,7 @@ def _(h):
 
 @case(588)
 def _(h):
-    brute, opt = h.lc_all(588, "FileSystem")
+    brute, opt = h.lc_pair(588, "FileSystem")
     fs = opt["FileSystem"]()
     assert fs.ls("/") == []
     fs.mkdir("/a/b/c")

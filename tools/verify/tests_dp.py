@@ -7,7 +7,7 @@ from tests_b10 import timed_call
 
 @case(887)
 def _(h):
-    brute, opt = h.lc_all(887, "Solution")
+    brute, opt = h.lc_pair(887, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.superEggDrop(1, 2) == 2
     assert o.superEggDrop(2, 6) == 3
@@ -28,7 +28,7 @@ def _(h):
 
 @case(1884)
 def _(h):
-    brute, opt = h.lc_all(1884, "Solution")
+    brute, opt = h.lc_pair(1884, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.twoEggDrop(2) == 2
     assert o.twoEggDrop(100) == 14
@@ -44,7 +44,7 @@ def _(h):
 
 @case(403)
 def _(h):
-    brute, opt = h.lc_all(403, "Solution")
+    brute, opt = h.lc_pair(403, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.canCross([0, 1, 3, 5, 6, 8, 12, 17]) is True
     assert o.canCross([0, 1, 2, 3, 4, 8, 9, 11]) is False

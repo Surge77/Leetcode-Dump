@@ -38,7 +38,7 @@ def assert_weighted(coll, model, draws=6_000):
 @case(381)
 def _(h):
     random.seed(381)  # the notes draw from the global `random`
-    brute_ns, opt_ns = h.lc_all(381, "RandomizedCollection")
+    brute_ns, opt_ns = h.lc_pair(381, "RandomizedCollection")
     for ns in (brute_ns, opt_ns):
         c = ns["RandomizedCollection"]()
         assert (c.insert(1), c.insert(1), c.insert(2)) == (True, False, True)
@@ -88,7 +88,7 @@ def _(h):
 
 @case(706)
 def _(h):
-    brute_ns, opt_ns = h.lc_all(706, "MyHashMap")
+    brute_ns, opt_ns = h.lc_pair(706, "MyHashMap")
     rng = random.Random(706)
     for _ in range(300):
         maps, model = (brute_ns["MyHashMap"](), opt_ns["MyHashMap"]()), {}

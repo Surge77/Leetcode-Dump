@@ -7,7 +7,7 @@ from tests_b10 import timed_call
 
 @case(974)
 def _(h):
-    brute, opt = h.lc_all(974, "Solution")
+    brute, opt = h.lc_pair(974, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.subarraysDivByK([4, 5, 0, -2, -3, 1], 5) == 7
     assert o.subarraysDivByK([5], 9) == 0
@@ -30,7 +30,7 @@ def _(h):
 
 @case(523)
 def _(h):
-    brute, opt = h.lc_all(523, "Solution")
+    brute, opt = h.lc_pair(523, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.checkSubarraySum([23, 2, 4, 6, 7], 6) is True
     assert o.checkSubarraySum([23, 2, 6, 4, 7], 6) is True
@@ -56,7 +56,7 @@ def _(h):
 
 @case(1074)
 def _(h):
-    brute, opt = h.lc_all(1074, "Solution")
+    brute, opt = h.lc_pair(1074, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.numSubmatrixSumTarget([[0, 1, 0], [1, 1, 1], [0, 1, 0]], 0) == 4
     assert o.numSubmatrixSumTarget([[1, -1], [-1, 1]], 0) == 5

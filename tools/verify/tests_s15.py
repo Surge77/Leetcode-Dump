@@ -12,7 +12,7 @@ R = random.Random(15)
 
 
 def both(h, num):
-    brute, opt = h.lc_all(num, "Solution")
+    brute, opt = h.lc_pair(num, "Solution")
     return brute["Solution"](), opt["Solution"]()
 
 
@@ -33,7 +33,7 @@ def _(h):
 
 @case(981)
 def _(h):
-    brute_ns, opt_ns = h.lc_all(981, "TimeMap")
+    brute_ns, opt_ns = h.lc_pair(981, "TimeMap")
     tm = opt_ns["TimeMap"]()
     tm.set("foo", "bar", 1)
     assert tm.get("foo", 1) == "bar" and tm.get("foo", 3) == "bar"

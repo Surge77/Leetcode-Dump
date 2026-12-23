@@ -18,7 +18,7 @@ def prime_list(lo, hi):
 
 @case(2584)
 def _(h):
-    brute, opt = h.lc_all(2584, "Solution")
+    brute, opt = h.lc_pair(2584, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.findValidSplit([4, 7, 8, 15, 3, 5]) == 2
     assert o.findValidSplit([4, 7, 15, 8, 3, 5]) == -1
@@ -33,7 +33,7 @@ def _(h):
 
 @case(1735)
 def _(h):
-    brute, opt = h.lc_all(1735, "Solution")
+    brute, opt = h.lc_pair(1735, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.waysToFillArray([[2, 6], [5, 1], [73, 660]]) == [4, 1, 50734910]
     assert o.waysToFillArray([[1, 1], [2, 2], [3, 3], [4, 4], [5, 5]]) == [1, 2, 3, 10, 5]
@@ -47,7 +47,7 @@ def _(h):
 
 @case(2338)
 def _(h):
-    brute, opt = h.lc_all(2338, "Solution")
+    brute, opt = h.lc_pair(2338, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.idealArrays(2, 5) == 10
     assert o.idealArrays(5, 3) == 11
@@ -59,7 +59,7 @@ def _(h):
 
 @case(862)
 def _(h):
-    brute, opt = h.lc_all(862, "Solution")
+    brute, opt = h.lc_pair(862, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.shortestSubarray([1], 1) == 1
     assert o.shortestSubarray([1, 2], 4) == -1
@@ -75,7 +75,7 @@ def _(h):
 
 @case(1438)
 def _(h):
-    brute, opt = h.lc_all(1438, "Solution")
+    brute, opt = h.lc_pair(1438, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.longestSubarray([8, 2, 4, 7], 4) == 2
     assert o.longestSubarray([10, 1, 2, 4, 7, 2], 5) == 4
@@ -91,7 +91,7 @@ def _(h):
 
 @case(1499)
 def _(h):
-    brute, opt = h.lc_all(1499, "Solution")
+    brute, opt = h.lc_pair(1499, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.findMaxValueOfEquation([[1, 3], [2, 0], [5, 10], [6, -10]], 1) == 4
     assert o.findMaxValueOfEquation([[0, 0], [3, 0], [9, 2]], 3) == 3
@@ -108,7 +108,7 @@ def _(h):
 
 @case(1696)
 def _(h):
-    brute, opt = h.lc_all(1696, "Solution")
+    brute, opt = h.lc_pair(1696, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.maxResult([1, -1, -2, 4, -7, 3], 2) == 7
     assert o.maxResult([10, -5, -2, 4, 0, 3], 3) == 17
@@ -123,7 +123,7 @@ def _(h):
 
 @case(2272)
 def _(h):
-    brute, opt = h.lc_all(2272, "Solution")
+    brute, opt = h.lc_pair(2272, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.largestVariance("aababbb") == 3
     assert o.largestVariance("abcde") == 0
@@ -137,7 +137,7 @@ def _(h):
 
 @case(2328)
 def _(h):
-    brute, opt = h.lc_all(2328, "Solution")
+    brute, opt = h.lc_pair(2328, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.countPaths([[1, 1], [3, 4]]) == 8
     assert o.countPaths([[1], [2]]) == 3

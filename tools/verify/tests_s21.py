@@ -12,7 +12,7 @@ R = random.Random(21)
 
 
 def both(h, num, name="Solution"):
-    brute, opt = h.lc_all(num, name)
+    brute, opt = h.lc_pair(num, name)
     return brute[name](), opt[name]()
 
 
@@ -95,7 +95,7 @@ def _(h):
 
 @case(2013)
 def _(h):
-    brute_ns, opt_ns = h.lc_all(2013, "DetectSquares")
+    brute_ns, opt_ns = h.lc_pair(2013, "DetectSquares")
     ds = opt_ns["DetectSquares"]()
     for p in ([3, 10], [11, 2], [3, 2]):
         ds.add(p)

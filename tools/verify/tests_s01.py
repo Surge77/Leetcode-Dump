@@ -16,7 +16,7 @@ DEFAULT_RECURSION_LIMIT = 1000
 
 
 def both(h, num):
-    brute, opt = h.lc_all(num, "Solution")
+    brute, opt = h.lc_pair(num, "Solution")
     return brute["Solution"](), opt["Solution"]()
 
 

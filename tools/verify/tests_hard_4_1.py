@@ -9,7 +9,7 @@ R = random.Random(941)
 
 @case(718)
 def _(h):
-    brute, opt = h.lc_all(718, "Solution")
+    brute, opt = h.lc_pair(718, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.findLength([1, 2, 3, 2, 1], [3, 2, 1, 4, 7]) == 3
     assert o.findLength([0, 0, 0, 0, 0], [0, 0, 0, 0, 0]) == 5
@@ -24,7 +24,7 @@ def _(h):
 
 @case(1316)
 def _(h):
-    brute, opt = h.lc_all(1316, "Solution")
+    brute, opt = h.lc_pair(1316, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.distinctEchoSubstrings("abcabcabc") == 3
     assert o.distinctEchoSubstrings("leetcodeleetcode") == 2
@@ -47,7 +47,7 @@ def random_path(n, length):
 
 @case(1923)
 def _(h):
-    brute, opt = h.lc_all(1923, "Solution")
+    brute, opt = h.lc_pair(1923, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.longestCommonSubpath(5, [[0, 1, 2, 3, 4], [2, 3, 4], [4, 0, 1, 2, 3]]) == 2
     assert o.longestCommonSubpath(3, [[0], [1], [2]]) == 0
@@ -74,7 +74,7 @@ def calls(n_calls, coord, max_len):
 
 @case(715)
 def _(h):
-    brute, opt = h.lc_all(715, "RangeModule")
+    brute, opt = h.lc_pair(715, "RangeModule")
     m = opt["RangeModule"]()
     m.addRange(10, 20)
     m.removeRange(14, 16)
@@ -96,7 +96,7 @@ def _(h):
 
 @case(732)
 def _(h):
-    brute, opt = h.lc_all(732, "MyCalendarThree")
+    brute, opt = h.lc_pair(732, "MyCalendarThree")
     m = opt["MyCalendarThree"]()
     got = [m.book(s, e) for s, e in [(10, 20), (50, 60), (10, 40), (5, 15), (5, 10), (25, 55)]]
     assert got == [1, 1, 2, 3, 3, 3], got
@@ -121,7 +121,7 @@ def _(h):
 
 @case(1395)
 def _(h):
-    brute, opt = h.lc_all(1395, "Solution")
+    brute, opt = h.lc_pair(1395, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.numTeams([2, 5, 3, 4, 1]) == 3
     assert o.numTeams([2, 1, 3]) == 0
@@ -137,7 +137,7 @@ def _(h):
 
 @case(1521)
 def _(h):
-    brute, opt = h.lc_all(1521, "Solution")
+    brute, opt = h.lc_pair(1521, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.closestToTarget([9, 12, 3, 7, 15], 5) == 2
     assert o.closestToTarget([1000000, 1000000, 1000000], 1) == 999999
@@ -166,7 +166,7 @@ def random_graph(n, extra):
 
 @case(1489)
 def _(h):
-    brute, opt = h.lc_all(1489, "Solution")
+    brute, opt = h.lc_pair(1489, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
 
     def norm(res):
@@ -187,7 +187,7 @@ def _(h):
 
 @case(2360)
 def _(h):
-    brute, opt = h.lc_all(2360, "Solution")
+    brute, opt = h.lc_pair(2360, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.longestCycle([3, 3, 4, 2, 3]) == 3
     assert o.longestCycle([2, -1, 3, 1]) == -1

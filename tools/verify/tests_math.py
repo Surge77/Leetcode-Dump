@@ -8,7 +8,7 @@ from tests_b10 import timed_call
 
 @case(60)
 def _(h):
-    brute, opt = h.lc_all(60, "Solution")
+    brute, opt = h.lc_pair(60, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.getPermutation(3, 3) == "213"
     assert o.getPermutation(4, 9) == "2314"

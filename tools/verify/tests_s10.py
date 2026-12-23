@@ -12,7 +12,7 @@ R = random.Random(10_010)
 
 
 def both(h, num):
-    brute, opt = h.lc_all(num, "Solution")
+    brute, opt = h.lc_pair(num, "Solution")
     return brute["Solution"](), opt["Solution"]()
 
 
@@ -117,7 +117,7 @@ def _(h):
 
 @case(138)
 def _(h):
-    brute_ns, opt_ns = h.lc_all(138, "Solution")
+    brute_ns, opt_ns = h.lc_pair(138, "Solution")
 
     def build(pairs, node_cls):
         nodes = [node_cls(v) for v, _ in pairs]

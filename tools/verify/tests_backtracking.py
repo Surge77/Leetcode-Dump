@@ -14,7 +14,7 @@ def is_sentence(sentence, s, words):
 
 @case(140)
 def _(h):
-    brute, opt = h.lc_all(140, "Solution")
+    brute, opt = h.lc_pair(140, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     cases = [
         ("catsanddog", ["cat", "cats", "and", "sand", "dog"], ["cats and dog", "cat sand dog"]),
@@ -77,7 +77,7 @@ def subset_reference(s):
 
 @case(301)
 def _(h):
-    brute, opt = h.lc_all(301, "Solution")
+    brute, opt = h.lc_pair(301, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for sol in (b, o):
         assert sorted(sol.removeInvalidParentheses("()())()")) == ["(())()", "()()()"]

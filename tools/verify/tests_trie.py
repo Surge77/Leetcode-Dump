@@ -9,7 +9,7 @@ R = random.Random(1707)
 
 @case(1707)
 def _(h):
-    brute, opt = h.lc_all(1707, "Solution")
+    brute, opt = h.lc_pair(1707, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for sol in (b, o):
         assert sol.maximizeXor([0, 1, 2, 3, 4], [[3, 1], [1, 3], [5, 6]]) == [3, 3, 7]

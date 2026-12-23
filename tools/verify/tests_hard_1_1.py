@@ -14,7 +14,7 @@ def distinct_prefix(n):
 
 @case(1012)
 def _(h):
-    brute, opt = h.lc_all(1012, "Solution")
+    brute, opt = h.lc_pair(1012, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for n, want in [(20, 1), (100, 10), (1000, 262)]:
         assert o.numDupDigitsAtMostN(n) == want, n
@@ -27,7 +27,7 @@ def _(h):
 
 @case(2376)
 def _(h):
-    brute, opt = h.lc_all(2376, "Solution")
+    brute, opt = h.lc_pair(2376, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for n, want in [(20, 19), (5, 5), (135, 110)]:
         assert o.countSpecialNumbers(n) == want, n
@@ -40,7 +40,7 @@ def _(h):
 
 @case(600)
 def _(h):
-    brute, opt = h.lc_all(600, "Solution")
+    brute, opt = h.lc_pair(600, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for n, want in [(5, 5), (1, 2), (2, 3)]:
         assert o.findIntegers(n) == want, n
@@ -54,7 +54,7 @@ def _(h):
 
 @case(552)
 def _(h):
-    brute, opt = h.lc_all(552, "Solution")
+    brute, opt = h.lc_pair(552, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for n, want in [(2, 8), (1, 3), (10101, 183236316)]:
         assert o.checkRecord(n) == want, n
@@ -68,7 +68,7 @@ def _(h):
 
 @case(1411)
 def _(h):
-    brute, opt = h.lc_all(1411, "Solution")
+    brute, opt = h.lc_pair(1411, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for n, want in [(1, 12), (5000, 30228214)]:
         assert o.numOfWays(n) == want, n
@@ -81,7 +81,7 @@ def _(h):
 
 @case(1125)
 def _(h):
-    brute, opt = h.lc_all(1125, "Solution")
+    brute, opt = h.lc_pair(1125, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
 
     def check(skills, people, team):
@@ -123,7 +123,7 @@ def _(h):
 
 @case(1434)
 def _(h):
-    brute, opt = h.lc_all(1434, "Solution")
+    brute, opt = h.lc_pair(1434, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for hats, want in [([[3, 4], [4, 5], [5]], 1), ([[3, 5, 1], [3, 5]], 4), ([[1, 2, 3, 4]] * 4, 24)]:
         assert o.numberWays(hats) == want, hats
@@ -137,7 +137,7 @@ def _(h):
 
 @case(526)
 def _(h):
-    brute, opt = h.lc_all(526, "Solution")
+    brute, opt = h.lc_pair(526, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for n, want in [(2, 2), (1, 1)]:
         assert o.countArrangement(n) == want, n
@@ -151,7 +151,7 @@ def _(h):
 
 @case(1931)
 def _(h):
-    brute, opt = h.lc_all(1931, "Solution")
+    brute, opt = h.lc_pair(1931, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for m, n, want in [(1, 1, 3), (1, 2, 6), (5, 5, 580986)]:
         assert o.colorTheGrid(m, n) == want, (m, n)

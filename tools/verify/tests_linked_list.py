@@ -24,7 +24,7 @@ def value_of(digits):
 
 @case(445)
 def _(h):
-    brute, opt = h.lc_all(445, "Solution")
+    brute, opt = h.lc_pair(445, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     for sol in (b, o):
         assert list_to_py(sol.addTwoNumbers(build_list([7, 2, 4, 3]), build_list([5, 6, 4]))) == [7, 8, 0, 7]

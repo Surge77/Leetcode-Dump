@@ -9,7 +9,7 @@ R = random.Random(583)
 
 @case(583)
 def _(h):
-    brute, opt = h.lc_all(583, "Solution")
+    brute, opt = h.lc_pair(583, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.minDistance("sea", "eat") == 2
     assert o.minDistance("leetcode", "etco") == 4
@@ -24,7 +24,7 @@ def _(h):
 
 @case(1463)
 def _(h):
-    brute, opt = h.lc_all(1463, "Solution")
+    brute, opt = h.lc_pair(1463, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.cherryPickup([[3, 1, 1], [2, 5, 1], [1, 5, 5], [2, 1, 1]]) == 24
     assert o.cherryPickup([[1, 0, 0, 0, 0, 0, 1], [2, 0, 0, 0, 0, 3, 0], [2, 0, 9, 0, 0, 0, 0],
@@ -39,7 +39,7 @@ def _(h):
 
 @case(730)
 def _(h):
-    brute, opt = h.lc_all(730, "Solution")
+    brute, opt = h.lc_pair(730, "Solution")
     b, o = brute["Solution"](), opt["Solution"]()
     assert o.countPalindromicSubsequences("bccb") == 6
     long_example = "abcdabcdabcdabcdabcdabcdabcdabcddcbadcbadcbadcbadcbadcbadcbadcba"

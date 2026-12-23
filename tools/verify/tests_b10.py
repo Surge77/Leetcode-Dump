@@ -7,7 +7,7 @@ import time
 from collections import deque
 from typing import Deque, Set, Tuple
 
-from harness import REPO, SHOWN, blocks_of, case, run_program
+from harness import NO_MAX_RUN, REPO, SHOWN, blocks_of, case, run_program
 
 sys.path.insert(0, str(REPO / "tools" / "judge"))
 from specs import SPECS  # noqa: E402
@@ -51,13 +51,13 @@ def timed(opt, inp, limit):
 
 def timed_call(fn, limit):
     """Run fn once at max constraints; print the time, enforce `limit` only with VERIFY_TIMING=1."""
-    if SHOWN:  # a middle solution (tests_middle.py) is checked for its answers, not for its speed
+    if NO_MAX_RUN & SHOWN.keys():
         return
     t = time.perf_counter()
     fn()
     dt = time.perf_counter() - t
     print(f"    max-constraint run: {dt:.2f}s")
-    if os.environ.get("VERIFY_TIMING") == "1":
+    if os.environ.get("VERIFY_TIMING") == "1" and not SHOWN:  # the limit belongs to the optimized solution
         assert dt < limit, dt
 
 

@@ -128,6 +128,7 @@ def lc_path(num):
 
 
 SHOWN: dict = {}  # {note: python blocks} while a check runs on another solution of the note (tests_middle.py)
+NO_MAX_RUN: set = set()  # notes whose shown solution is too slow or too deep for the largest input
 
 
 def blocks_of(path):

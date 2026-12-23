@@ -3,14 +3,14 @@
 A note may show a middle step with code of its own, such as `## Code Snippet (Memoization)`. For each one, the note's
 random check runs again with the middle solution in the place of the optimized one: `N-brute` compares it with the
 brute force on small inputs, and a note without that check has its comparison in `N`. LeetCode's official examples
-run on it as well. Max-size runs are left out, because a middle solution may be too slow for them.
+run on it as well. The largest input has no time limit here, and TOO_LARGE lists the solutions that cannot run on it.
 One note: `python tools/verify/verify.py 300-middle`.
 """
 import random
 import sys
 
 import harness
-from harness import CASES, REPO, SHOWN, case, ns_from
+from harness import CASES, NO_MAX_RUN, REPO, SHOWN, case, ns_from
 from tests_official import DATA, SPECIAL, run_design, run_function
 
 sys.path.insert(0, str(REPO / "tools"))
@@ -18,6 +18,7 @@ sys.path.insert(0, str(REPO / "tools"))
 import walkthrough  # noqa: E402
 
 R = random.Random(2026_12_24)
+TOO_LARGE = {"1696", "2338", "DP07", "DP42"}  # O(n * k), O(n * max), 10^5 calls deep, O(n^2): the notes say so
 KNOWN_TO_THEIR_CHECK = {"912"}  # the note's own check already runs the middle solution
 
 
@@ -86,4 +87,6 @@ for _path in walkthrough.all_paths():
     _key, _text = walkthrough.key_of(_path), _path.read_text(encoding="utf-8")
     _found = middles(_text)
     if _found and _key not in KNOWN_TO_THEIR_CHECK:
+        if _key in TOO_LARGE:
+            NO_MAX_RUN.add(_path)
         make(_key, _path, _found, walkthrough.python_blocks(_text)[0])

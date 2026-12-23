@@ -39,10 +39,6 @@ Given an integer array `arr` and a number `k`, count the contiguous subarrays wh
 
 XOR cancels itself (`x ^ x = 0`), so `prefix[j] ^ prefix[i]` is the XOR of `arr[i..j-1]`. That equals `k` exactly when `prefix[i] = prefix[j] ^ k`. At each position, the number of earlier prefixes with that value is the number of subarrays that end at the current element; summing over all positions counts every subarray exactly once. The empty prefix (value `0`) starts in the map, so subarrays that begin at index `0` are included.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 `arr = [4, 2, 2, 6, 4]`, `k = 6`; `seen` starts as `{0: 1}`:
@@ -142,7 +138,3 @@ Builds on the [Prefix Sum & Difference Arrays template](../Prefix_Sum/README.md#
 | `acc = 0` | A fresh XOR for every start index `i`. |
 | `for j in range(i, len(arr)):` | `j` starts at `i`, not `i + 1`, because the single element `arr[i]` is a subarray. |
 | `acc ^= arr[j]` | Extend the subarray by one element. A running XOR makes each extension O(1) instead of recomputing from `i`. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

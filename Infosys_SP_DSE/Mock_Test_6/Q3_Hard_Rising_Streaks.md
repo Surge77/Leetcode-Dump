@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 3
 
-**Status:** Needs review
-
 ## Problem Statement
 
 Given an array `A` of `N` integers and an integer `K`, count the **strictly increasing subsequences of length exactly `K`** (choose indices `i₁ < i₂ < … < i_K` with `A[i₁] < A[i₂] < … < A[i_K]`). Print the count modulo `10⁹ + 7`.

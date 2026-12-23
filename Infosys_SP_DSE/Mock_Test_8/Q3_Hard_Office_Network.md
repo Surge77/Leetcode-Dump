@@ -1,8 +1,6 @@
 # Mock 8 · Q3 (Hard): Office Network
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 8, Question 3
-**Status:** Needs review
-
 ## Problem Statement
 
 A company has `N` offices connected by `N − 1` roads so that every office can reach every other one (the network is a tree). Road `i` joins offices `u` and `v` and is `w` kilometres long. Office `j` has `P[j]` employees.

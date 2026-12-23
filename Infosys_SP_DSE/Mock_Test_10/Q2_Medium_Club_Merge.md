@@ -1,8 +1,6 @@
 # Mock 10 · Q2 (Medium): Club Merge
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 10, Question 2
-**Status:** Needs review
-
 ## Problem Statement
 
 A college has `N` students, each initially in a club of their own. Over the semester `M` friendships form, one at a time. When students `u` and `v` become friends, their two clubs (if different) merge into one club.

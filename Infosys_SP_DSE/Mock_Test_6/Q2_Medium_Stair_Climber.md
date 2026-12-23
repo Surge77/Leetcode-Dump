@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 2
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A robot climbs a staircase of `N` steps. In one move it climbs exactly `s` steps, where `s` is one of `K` allowed step sizes. Count the different move sequences that end exactly on step `N`, modulo `10⁹ + 7`.

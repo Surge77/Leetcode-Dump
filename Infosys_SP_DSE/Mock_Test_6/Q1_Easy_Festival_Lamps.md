@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 6, Question 1
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A street has lamps numbered `1..N`. You are given `K` distinct primes `p[1..K]`. Lamp `x` is switched **on** if `x` is divisible by **at least one** of the primes.

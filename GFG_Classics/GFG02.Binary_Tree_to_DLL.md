@@ -42,10 +42,6 @@ Turn a binary tree into a doubly linked list in place, reusing the same nodes: `
 
 In-order visits a node after its whole left subtree and before its right subtree, so two nodes visited one after the other are exactly neighbours in the list. Linking each node to `prev` as it is visited builds the list in one pass. Overwriting pointers is safe: `cur.left` is no longer needed once the left subtree is done, and `cur.right` is only overwritten at the next visit, by which time the walk has already moved into that right subtree.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 `root = [10, 20, 30, 40, 60]`, in-order visits:
@@ -157,7 +153,3 @@ Builds on the [Trees & BST template](../Trees/README.md#template) (block D); onl
 | `nodes.append(node)` | Placed between the two recursive calls, which is what makes it in-order: left subtree, the node, then the right subtree. |
 | `node.left = nodes[i - 1] if i else None` | The first node has no predecessor. Without the `if i`, `nodes[-1]` would wrap around to the last node. |
 | `node.right = nodes[i + 1] if i + 1 < len(nodes) else None` | The last node has no successor, and `nodes[i + 1]` would be out of range. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

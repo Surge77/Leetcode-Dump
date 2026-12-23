@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 import trace_code
-import trace_quiz
+import trace_values
 import trace_run
 
 harness = trace_run.harness
@@ -66,7 +66,7 @@ def uses_memo(func):
 
 
 def text(value):
-    shown = trace_quiz.fmt(trace_run.Recorder().plain(value), {})
+    shown = trace_values.fmt(trace_run.Recorder().plain(value), {})
     return shown if len(shown) <= MAX_LABEL else shown[:MAX_LABEL - 1] + "…"
 
 

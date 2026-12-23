@@ -18,7 +18,7 @@ from notebook import sql_problems
 from notebook.model import REPO, taxonomy
 
 CARD_HEAD = "| At a glance | |"
-META_RE = re.compile(r"^\*\*(Link|Status|Theory|Lecture):\*\* ")
+META_RE = re.compile(r"^\*\*(Link|Theory|Lecture):\*\* ")
 SHORT_SHEETS = {"LeetCode Top Interview 150": "Top Interview 150",
                 "Striver A2Z DSA Sheet (LeetCode problems)": "Striver A2Z"}
 SHOWN_COMPANIES = 6

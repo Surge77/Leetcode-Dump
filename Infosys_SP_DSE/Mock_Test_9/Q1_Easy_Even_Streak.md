@@ -1,8 +1,6 @@
 # Mock 9 · Q1 (Easy): Even Streak
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 9, Question 1
-**Status:** Needs review
-
 ## Problem Statement
 
 A fitness app logs the number of steps a user walked on each of `N` days. The coach likes even step counts and will tolerate **at most `K` odd** days in a streak.

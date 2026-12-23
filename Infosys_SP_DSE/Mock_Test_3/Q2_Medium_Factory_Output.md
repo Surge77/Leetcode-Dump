@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 3, Question 2
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A factory has `K` machines that all start at time `0`. Machine `i` first needs `W[i]` minutes to warm up, then produces one item every `P[i]` minutes. So by time `T` it has produced `⌊(T - W[i]) / P[i]⌋` items if `T ≥ W[i]`, and `0` otherwise.

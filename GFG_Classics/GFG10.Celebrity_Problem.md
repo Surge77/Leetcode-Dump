@@ -39,10 +39,6 @@ At a party of `n` people, `mat[i][j] = 1` means person `i` knows person `j`. A c
 
 If `a` knows `b`, then `a` is not the celebrity, since celebrities know nobody. If `a` does not know `b`, then `b` is not the celebrity, since everyone must know the celebrity. Either way one person is discarded for good, so after `n − 1` questions one candidate is left. The questions never confirm anyone, they only rule people out, so the survivor still has to be checked: its row must be all zeros (apart from the diagonal) and its column all ones.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 `mat = [[1, 1, 0], [0, 1, 0], [0, 1, 1]]`:
@@ -144,7 +140,3 @@ Builds on the [Two Pointers template](../Two_Pointers/README.md#template) (block
 | `for c in range(n):` | Test each person as the possible celebrity. |
 | `not mat[c][i] and mat[i][c]` | `c` must not know `i`, and `i` must know `c`. `if i != c` skips the diagonal, where a person may be marked as knowing themselves. |
 | `return -1` | Reached only after every person failed the test, so there is no celebrity. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

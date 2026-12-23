@@ -11,7 +11,7 @@ State 0 has None: the player shows how to start instead.
 """
 import ast
 
-import trace_quiz
+import trace_values
 
 MAX_VALUE = 30
 MAX_QUOTE = 40
@@ -23,7 +23,7 @@ def short(text, limit=MAX_VALUE):
 
 
 def value(v, nodes):
-    return short(trace_quiz.fmt(v, nodes))
+    return short(trace_values.fmt(v, nodes))
 
 
 def quote(code_lines, line):
@@ -83,7 +83,7 @@ def narrate(code, func, steps, returned):
     """[None, sentence for state 1, ..., sentence for the end] for a run recorded by trace_run.record."""
     if not steps:
         return []
-    lines, by_line, all_states = code.split("\n"), trace_quiz.statements(func), trace_quiz.states(steps)
+    lines, by_line, all_states = code.split("\n"), trace_values.statements(func), trace_values.states(steps)
     out: list[str | None] = [None]
     looped = set()
     for k in range(1, len(steps) + 1):
@@ -107,7 +107,7 @@ def narrate(code, func, steps, returned):
             looped.add(line)
             continue
         said = changes(steps[k], before, after_nodes, before_nodes)
-        targets = trace_quiz.target_names(node) if node is not None else []
+        targets = trace_values.target_names(node) if node is not None else []
         if said:
             out.append(f"Line {line}{quote(lines, line)}: " + ", ".join(said[:MAX_CHANGES]) +
                        (" and more" if len(said) > MAX_CHANGES else "") + ".")

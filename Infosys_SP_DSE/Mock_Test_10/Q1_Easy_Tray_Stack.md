@@ -1,8 +1,6 @@
 # Mock 10 · Q1 (Easy): Tray Stack
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 10, Question 1
-**Status:** Needs review
-
 ## Problem Statement
 
 A canteen keeps a stack of trays. You must process `Q` operations in order:

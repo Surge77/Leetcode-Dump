@@ -40,10 +40,6 @@ You have jobs, each with a deadline and a profit. Every job takes exactly one un
 
 Taking jobs in descending profit and keeping each one that still fits is optimal because the sets of jobs that can all meet their deadlines form a matroid: whenever one feasible set is larger than another, some job of the larger can be added to the smaller. For such structures, greedy by weight is optimal. Placing a job in the latest free slot before its deadline is safe: it leaves the earlier slots, the ones that jobs with tighter deadlines can still use, as open as possible. Union-find points each taken slot at `slot - 1`, so the next lookup falls through to the next free slot below.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 `deadline = [3, 1, 2, 2]`, `profit = [50, 10, 20, 30]`; `free = [0, 1, 2, 3, 4]` (`free[t]` is the latest free slot at or before `t`, `0` meaning none):
@@ -165,7 +161,3 @@ No pattern template fits this solution, so every key line is explained.
 | `for mask in range(1 << n):` | Every subset of jobs is a mask. The feasible ones are checked below, and the best profit is kept. |
 | `slots = sorted(deadline[i] for i in picked)` | Deadlines in increasing order, which is the order a feasible schedule must serve them in: tightest deadline first. |
 | `if all(d >= k for k, d in enumerate(slots, 1)):` | `enumerate(slots, 1)` starts at 1: the k-th job in deadline order finishes at time k, so it needs a deadline of at least k. If every job passes, a schedule exists. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 7, Question 3
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A festival ground is a grid of `H` rows and `W` columns. A lantern carrier starts at the top-left cell `(1, 1)` and must reach the bottom-right cell `(H, W)`, moving only **down** or **right** one cell at a time. `K` cells are fenced off and cannot be entered.

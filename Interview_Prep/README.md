@@ -48,8 +48,8 @@ Then, by the role you are interviewing for:
 Candidates shortlisted from the online test ([Infosys_SP_DSE](../Infosys_SP_DSE/README.md)) have a technical
 interview followed by an HR round. Public candidate reports from 2025 and 2026 describe the technical round as:
 
-* Two easy-to-medium algorithm problems solved live on a shared screen. Practise them aloud from the notes still
-  marked `Needs review`, using the [mock interview protocol](Mock_Interview.md).
+* Two easy-to-medium algorithm problems solved live on a shared screen. Practise explaining them aloud with the
+  [mock interview protocol](Mock_Interview.md).
 * OOP concepts with code: [OOP](OOP/README.md).
 * Database theory and SQL queries: [SQL](SQL/README.md) and [DBMS](DBMS/README.md).
 * Operating system basics, occasionally: [Operating Systems](OS/README.md).

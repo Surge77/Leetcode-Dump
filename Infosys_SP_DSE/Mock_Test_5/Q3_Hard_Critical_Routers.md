@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 5, Question 3
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A network has `N` routers and `M` two-way links. A router is **critical** if switching it off (together with its links) increases the number of connected groups among the remaining routers.

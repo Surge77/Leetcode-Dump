@@ -57,7 +57,6 @@
 
 /* Full code: the code on top at full width, its lines wrapped, nothing scrolled inside it. */
 .md-typeset .nb-trace__wide { margin-left: auto; }
-.md-typeset .nb-trace__head .nb-quiz-toggle { margin-left: 0; }  /* the head's buttons sit together, right */
 .md-typeset .nb-trace__wide[aria-pressed="true"] { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); }
 .md-typeset .nb-trace--wide .nb-trace__body { grid-template-columns: minmax(0, 1fr); }
 .md-typeset .nb-trace--wide .nb-tc {

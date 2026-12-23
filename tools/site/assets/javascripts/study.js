@@ -1,22 +1,11 @@
 /* LeetCode-Dump study features (zensical.toml extra_javascript), copied into site_src/ by build_site.py.
  *
- * Practice mode: on a note, a toggle in the header row blurs the sections that give the answer away; click a
- *   blurred section to reveal it. The choice is remembered (localStorage).
  * Dry-run stepper: every table under "Dry Run" gets Step / Previous / Next / Show all, one row at a time.
  * Problem lists: tables with a "Problem" column sort by a header click, and a filter box narrows the rows.
  * Runs on every page load, including Zensical's instant navigation (document$).
  */
 (function () {
   "use strict";
-
-  var ANSWER_SECTIONS = ["Recognition Signal", "Approach Ladder", "Why It Works", "Dry Run", "Bugs to Watch",
-    "Follow-ups & Variations", "Solutions", "Code, line by line", "Approach", "Solution",
-    "Dialect Differences", "Traps",
-    /* extra sections of the older notes */
-    "Common Misconceptions", "Key Takeaways", "Interview Tips", "Complexity", "Edge Cases", "Example Walkthrough",
-    "Alternative Data Structures", "Further Notes", "Notes on the First Draft", "More Related Problems"];
-  var ANSWER_STARTS = ["Code Snippet", "Test Trace Example", "Decision Guide", "5 Whys", "Alternative: "];
-  var PRACTICE_KEY = "nb-practice";
 
   function headingText(h) {
     return h.textContent.replace(/¶/g, "").trim();
@@ -36,51 +25,6 @@
     if (cls) node.className = cls;
     if (text) node.textContent = text;
     return node;
-  }
-
-  /* ---------- practice mode ---------- */
-
-  function applyPractice(content, on) {
-    content.classList.toggle("nb-practice", on);
-    var button = content.querySelector(".nb-practice-toggle");
-    if (button) {
-      button.setAttribute("aria-pressed", on ? "true" : "false");
-      button.textContent = on ? "Practice mode: on" : "Practice mode";
-    }
-  }
-
-  function setupPractice(content) {
-    var meta = content.querySelector(".nb-meta > p");
-    if (!meta || meta.querySelector(".nb-practice-toggle")) return;
-    content.querySelectorAll("h2").forEach(function (h2) {
-      var name = headingText(h2);
-      var hide = ANSWER_SECTIONS.indexOf(name) !== -1 ||
-        ANSWER_STARTS.some(function (start) { return name.indexOf(start) === 0; });
-      if (!hide) return;
-      var parts = sectionOf(h2);
-      parts.forEach(function (part) {
-        part.classList.add("nb-hide");
-        part.addEventListener("click", function (event) {
-          if (!content.classList.contains("nb-practice") || part.classList.contains("nb-shown")) return;
-          event.preventDefault();
-          event.stopPropagation();
-          parts.forEach(function (p) { p.classList.add("nb-shown"); });
-        }, true);
-      });
-    });
-    var button = el("button", "nb-practice-toggle", "Practice mode");
-    button.type = "button";
-    button.title = "Blur the answer sections; click a blurred section to reveal it";
-    button.addEventListener("click", function () {
-      var on = !content.classList.contains("nb-practice");
-      try { localStorage.setItem(PRACTICE_KEY, on ? "1" : "0"); } catch (e) { /* private mode */ }
-      content.querySelectorAll(".nb-shown").forEach(function (p) { p.classList.remove("nb-shown"); });
-      applyPractice(content, on);
-    });
-    meta.appendChild(button);
-    var stored = "0";
-    try { stored = localStorage.getItem(PRACTICE_KEY) || "0"; } catch (e) { /* private mode */ }
-    applyPractice(content, stored === "1");
   }
 
   /* ---------- dry-run stepper ---------- */
@@ -189,7 +133,7 @@
     var box = el("div", "nb-filter");
     var input = el("input");
     input.type = "search";
-    input.placeholder = "Filter problems: e.g. medium dp, or review";
+    input.placeholder = "Filter problems: e.g. medium dp";
     input.setAttribute("aria-label", "Filter the problems on this page");
     var count = el("span", "nb-filter-count");
     box.appendChild(input);
@@ -215,7 +159,6 @@
   function init() {
     var content = document.querySelector(".md-content");
     if (!content) return;
-    setupPractice(content);
     setupDryRun(content);
     setupLists(content);
   }

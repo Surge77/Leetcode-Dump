@@ -31,7 +31,7 @@ class RewriteLinksTest(unittest.TestCase):
         self.assertEqual(self.rewrite("[home](../README.md#start)", "DP/README.md"), "[home](../index.md#start)")
 
     def test_files_outside_the_site_point_to_github(self):
-        self.assertEqual(self.rewrite("[t](tools/review.py)", "README.md"), f"[t]({GH}/blob/master/tools/review.py)")
+        self.assertEqual(self.rewrite("[t](tools/new_note.py)", "README.md"), f"[t]({GH}/blob/master/tools/new_note.py)")
         self.assertEqual(self.rewrite("[d](tools)", "README.md"), f"[d]({GH}/tree/master/tools)")
 
     def test_the_sites_own_images_are_served_by_the_site(self):
@@ -50,14 +50,6 @@ class StageTest(unittest.TestCase):
     def test_difficulty_becomes_a_tag(self):
         text = "---\ndifficulty: Hard\ntags: [dp-1d, trie]\n---\n\n# 1. X\n"
         self.assertTrue(build_site.add_difficulty_tag(text).startswith("---\ndifficulty: Hard\ntags: [dp-1d, trie, hard]\n"))
-
-    def test_an_unconfirmed_solved_note_shows_re_check(self):
-        for line in ("**Status:** Solved", "**Status:**  Solved ", "**Status:** Solved\t"):
-            text = f"---\ndifficulty: Easy\ntags: [dp-1d]\n---\n\n# 1. T\n\n{line}\n\n## Problem Statement\n\nx\n"
-            page = build_site.render(text, Path("DP/1.T.md"), set(), recheck=True)
-            self.assertIn("Re-check", page, repr(line))
-            self.assertNotIn("Solved", page, repr(line))
-            self.assertNotIn("Re-check", build_site.render(text, Path("DP/1.T.md"), set()))
 
     def test_stage_skips_tooling_and_renames_the_readme(self):
         with tempfile.TemporaryDirectory() as tmp:

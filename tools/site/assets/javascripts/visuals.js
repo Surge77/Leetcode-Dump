@@ -1,7 +1,7 @@
 /* Visuals switch (zensical.toml extra_javascript, after the players): on a note with a pointer animation, a call
- * tree, the brute force vs optimized box or a bug replay, a "Visuals" toggle in the header row next to Practice mode. Off folds
- * each of them to a one-line bar, so the note reads as text and code; a bar opens just that one. The choice is
- * remembered for every note (localStorage).
+ * tree, the brute force vs optimized box or a bug replay, a "Visuals" toggle in the header row. Off folds each of
+ * them to a one-line bar, so the note reads as text and code; a bar opens just that one. The choice is remembered
+ * for every note (localStorage).
  */
 (function () {
   "use strict";
@@ -52,7 +52,7 @@
     items.forEach(function (item) { item.bar = bar(item); });
     var button = document.createElement("button");
     button.type = "button";
-    button.className = "nb-practice-toggle nb-visuals-toggle";
+    button.className = "nb-visuals-toggle";
     button.title = "Fold the animation, call tree and brute force vs optimized boxes to one line each";
     button.addEventListener("click", function () {
       var on = button.getAttribute("aria-pressed") !== "true";

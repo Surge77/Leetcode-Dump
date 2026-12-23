@@ -1,6 +1,6 @@
-/* "Which algorithm?" on the Practice page: the flowchart from tools/site/flowchart.json, one question at a time,
+/* The "Which algorithm?" page (tools/site/flowchart_page.py): the flowchart from tools/site/flowchart.json, one question at a time,
  * ending at the patterns to try with example notes; and the constraints calculator, which turns the size of the
- * input into the slowest running time that still fits. Loads after practice.js and shares its data loader.
+ * input into the slowest running time that still fits.
  *
  * The calculator uses the usual rule of thumb: about 10^8 simple steps a second in C++ or Java, about 10^7 in
  * Python, and judges a solution by its steps for the given n.
@@ -60,8 +60,8 @@
     return (s / Math.pow(10, e)).toFixed(1).replace(/\.0$/, "") + " × 10^" + e;
   }
 
-  function buildFlow(box, data) {
-    var flow = data.flow, trail = [], pat = flow.patterns;
+  function buildFlow(box, flow) {
+    var trail = [], pat = flow.patterns;
     var crumbs = el("ol", "nb-flow__trail"), stage = el("div", "nb-flow__stage");
     box.textContent = "";
     box.appendChild(crumbs);
@@ -184,8 +184,10 @@
       if (box.dataset.nbBuilt) return;
       box.dataset.nbBuilt = "1";
       box.textContent = "Loading…";
-      var load = root.NBPractice ? root.NBPractice.load : function (src) { return fetch(src).then(function (r) { return r.json(); }); };
-      load(box.dataset.src).then(function (data) { buildFlow(box, data); })
+      fetch(box.dataset.src).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (flow) { buildFlow(box, flow); })
         .catch(function () { box.textContent = "The flowchart could not be loaded."; });
     });
     document.querySelectorAll(".nb-budget").forEach(function (box) {

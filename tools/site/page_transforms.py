@@ -1,7 +1,7 @@
 """Site-only rewrites of a staged page (tools/site/build_site.py); the repo's Markdown stays as GitHub shows it.
 
-* meta_header: the `**Link:**`, `**Status:**`, `**Theory:**` and `**Lecture:**` lines under a note's title, which
-  Markdown would run together into one line, become one row of chips: difficulty, status, then the links.
+* meta_header: the `**Link:**`, `**Theory:**` and `**Lecture:**` lines under a note's title, which Markdown would run
+  together into one line, become one row: a difficulty chip, then the links.
 * escape_numbered_bullets: a safety net for pages the linter does not check. `* 740. Delete and Earn` is a bullet
   holding an ordered list that starts at 740 (the theme numbers it "a."); notes write `740\\.` already.
 * github_alerts: GitHub's alert blocks (`> [!TIP]` then `> ` lines), which the notes use for Recognition Signal,
@@ -11,13 +11,12 @@
 import re
 
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
-META_RE = re.compile(r"^\*\*(Link|Status|Theory|Lecture):\*\* (.+)$")
+META_RE = re.compile(r"^\*\*(Link|Theory|Lecture):\*\* (.+)$")
 FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 DIFFICULTY_RE = re.compile(r"^difficulty: (Easy|Medium|Hard)$", re.M)
 BULLET_NUMBER_RE = re.compile(r"^(\s*[*+-]\s+)(\d+)\.(?=\s)")
 ALERT_RE = re.compile(r"^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$")
 ADMONITIONS = {"NOTE": "note", "TIP": "tip", "IMPORTANT": "info", "WARNING": "warning", "CAUTION": "danger"}
-STATUS_CHIPS = {"Solved": "solved", "Re-check": "review", "Needs review": "review"}
 
 
 def code_lines(lines):
@@ -80,11 +79,6 @@ def meta_header(text):
     difficulty = DIFFICULTY_RE.search(front.group(1)) if front else None
     if difficulty:
         items.append(chip(difficulty.group(1).lower(), difficulty.group(1)))
-    status = fields.get("Status", "").strip()
-    if status in STATUS_CHIPS:
-        items.append(chip(STATUS_CHIPS[status], status))
-    elif status:  # a free-form status (e.g. a template's "Memorise ...") stays readable
-        items.append(f'<span class="nb-meta__item">Status: {status}</span>')
     for key in ("Link", "Lecture", "Theory"):
         if key in fields:
             label = "" if key == "Link" else f"{key}: "

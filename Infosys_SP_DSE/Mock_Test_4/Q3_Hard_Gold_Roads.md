@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 3
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A kingdom has `N` cities connected by `M` **one-way** roads. City `i` holds `G[i]` gold. A traveller may start in any city and follow roads as long as they like, visiting cities any number of times. The gold of a city is collected only once.

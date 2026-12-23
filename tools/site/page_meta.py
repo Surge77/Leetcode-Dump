@@ -2,7 +2,7 @@
 
 * describe: a one-sentence description per page, written into its front matter; tools/site/theme/main.html turns it
   into the description and Open Graph tags. Without it every page shared the site's one description.
-* trim_search: keeps solutions, tables and personal sections out of the search index (`data-search-exclude`). The
+* trim_search: keeps solutions, tables and repeated sections out of the search index (`data-search-exclude`). The
   index holds what a reader would search for: statements, signals, reasoning, bugs, concept pages.
 """
 import json
@@ -18,8 +18,8 @@ STATEMENTS = ("Problem Statement", "Problem", "One-Minute Answer")  # where a pa
 NOT_PROSE = ("#", "|", "<", ">", "*[", "```", "!!!", "???", "===", "---", "[![", "**Link", "**Status", "**Subject",
              "**Theory", "**Lecture", "**Sheets")
 LIST_ITEM_RE = re.compile(r"^\s*(?:[*+-]|\d+\.)\s")
-# Sections that repeat code, trace numbers or hold a reader's own notes.
-UNSEARCHED = {"Solutions", "Solution", "Pandas", "Code, line by line", "Dry Run", "Test Cases", "My Attempts",
+# Sections that repeat code or other sections, or hold trace numbers.
+UNSEARCHED = {"Solutions", "Solution", "Pandas", "Code, line by line", "Dry Run", "Test Cases",
               "Say It Out Loud", "Related", "Clarifying Questions", "At a glance", "Example"}
 
 

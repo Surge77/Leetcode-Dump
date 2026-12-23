@@ -1,6 +1,6 @@
 """Parse a note and enforce the note format.
 
-Every LeetCode note starts with front matter, then its title, link and status:
+Every LeetCode note starts with front matter, then its title and link:
 
     ---
     difficulty: Medium
@@ -10,14 +10,11 @@ Every LeetCode note starts with front matter, then its title, link and status:
     # 139. Word Break
 
     **Link:** [LeetCode 139](https://leetcode.com/problems/word-break/)
-    **Status:** Needs review
 
 * `difficulty` is Easy, Medium or Hard; `tags` are 1-4 slugs from tools/taxonomy.json, and at least one must be
   in the note's folder's `tags_any` list.
-* The status is exactly `Solved` or `Needs review`.
-* The note has every section of LeetcodeTemplates/ActiveTemplate.md (REQUIRED_SECTIONS), including the two
-  personal ones, `## Say It Out Loud` and `## My Attempts`.
-* No emoji: headings, status and prose are plain text.
+* The note has every section of LeetcodeTemplates/ActiveTemplate.md (REQUIRED_SECTIONS).
+* No emoji: headings and prose are plain text.
 * The link line is exactly `**Link:** [LeetCode N](https://leetcode.com/problems/<slug>/)`, the title is
   LeetCode's (its slug is the link's), and the file name spells the title (punctuation aside).
 * Related problems that have a note here are links, not "(in this repo)" text.
@@ -33,20 +30,17 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 TAXONOMY_FILE = REPO / "tools" / "taxonomy.json"
 SKIP_DIRS = {"LeetcodeTemplates", "Infosys_SP_DSE", "Interview_Prep", "tools", ".github", ".githooks",
-             "practice", "exports", "site", "site_src", "docs_src",
+             "site", "site_src", "docs_src",
              "SQL_Problems"}  # SQL notes have their own format: tools/notebook/sql_problems.py
 FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 FIELD_RE = re.compile(r"^([a-z_]+): (.+)$")
 HEADER_RE = re.compile(r"^# (\d+)\. (.+)$", re.M)
-STATUS_RE = re.compile(r"^\*\*Status:\*\* (.*)$", re.M)
 LINK_RE = re.compile(r"^\*\*Link:\*\* .*https://leetcode\.com/problems/([\w-]+)", re.M)
 LINK_LINE_RE = re.compile(r"^\*\*Link:\*\* \[LeetCode (\d+)\]\(https://leetcode\.com/problems/[\w-]+/\)$", re.M)
-STATUSES = {"Solved": "solved", "Needs review": "review"}
 DIFFICULTIES = ("Easy", "Medium", "Hard")
-PERSONAL_SECTIONS = ("Say It Out Loud", "My Attempts")
 REQUIRED_SECTIONS = ("Problem Statement", "Recognition Signal", "Clarifying Questions", "Approach Ladder",
                      "Why It Works", "Dry Run", "Test Cases", "Bugs to Watch", "Follow-ups & Variations",
-                     "Related") + PERSONAL_SECTIONS
+                     "Related")
 MAX_TAGS = 4
 EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF☀-➿⭐⭕]")  # pictographs and dingbats
 NUMBER_BULLET_RE = re.compile(r"^\s*[*+-]\s+(\d+)\.\s", re.M)
@@ -66,7 +60,6 @@ class Note:
     number: int
     title: str
     difficulty: str
-    status: str  # "solved" or "review"
     tags: tuple = ()
     slug: str = ""
 
@@ -162,9 +155,6 @@ def parse(path):
         errors.append(f"header number {header.group(1)} != file number {file_number}")
     elif title_letters(path.name.split(".", 1)[1][:-3]) != title_letters(header.group(2)):
         errors.append(f"file name does not spell the title {header.group(2).strip()!r}: rename the file")
-    statuses = STATUS_RE.findall(body)
-    if len(statuses) != 1 or statuses[0].strip() not in STATUSES:
-        errors.append(f"need exactly one status line, one of {list(STATUSES)}; found {statuses}")
     link = LINK_RE.search(body)
     if not link:
         errors.append("missing '**Link:**' line with a leetcode.com/problems/ URL")
@@ -189,9 +179,7 @@ def parse(path):
     if errors or header is None or link is None:
         return None, [f"{rel}: {e}" for e in errors]
     assert isinstance(tags, list) and isinstance(difficulty, str)
-    note = Note(path, file_number, header.group(2).strip(), difficulty, STATUSES[statuses[0].strip()],
-                tuple(tags), link.group(1))
-    return note, []
+    return Note(path, file_number, header.group(2).strip(), difficulty, tuple(tags), link.group(1)), []
 
 
 def load_notes():

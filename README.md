@@ -6,9 +6,8 @@
 **LeetCode notes whose code is tested like software.** Every note explains how to recognise the pattern and why the
 approach works, and CI runs its brute-force and optimized Python solutions on every push.
 
-**[Today's problems](https://surge77.github.io/Leetcode-Dump/today/)** ·
-**[Train spotting the pattern](https://surge77.github.io/Leetcode-Dump/practice/)** ·
-**[Browse all notes](https://surge77.github.io/Leetcode-Dump/INDEX/)**
+**[Browse all notes](https://surge77.github.io/Leetcode-Dump/INDEX/)** ·
+**[Which algorithm does a problem need?](https://surge77.github.io/Leetcode-Dump/which-algorithm/)**
 
 [![The Dry Run player steps through a binary search: the next line is highlighted and the lo, hi and mid pointers move over the array until the target is found](tools/site/assets/images/dry-run.gif)](https://surge77.github.io/Leetcode-Dump/Binary_Search/704.Binary_Search/#dry-run)
 
@@ -18,8 +17,6 @@ approach works, and CI runs its brute-force and optimized Python solutions on ev
 | | |
 |---|---|
 | LeetCode notes | 527 (110 easy, 292 medium, 125 hard) in 27 pattern folders |
-| Progress | 0 solved with a logged review, 89 marked solved earlier and being re-checked, 438 to do |
-| Practice log | no reviews logged yet; accepted submissions on [LeetCode](https://leetcode.com/u/Surge77/) are logged nightly |
 | Sheet coverage | NeetCode 150 150/150; LeetCode Top Interview 150 150/150; Striver A2Z DSA Sheet (LeetCode problems) 232/232; Grind 169 169/169; LeetCode 75 75/75 |
 | Infosys mock problems | 30 across 10 timed tests |
 | Automated checks | 2485 |
@@ -32,12 +29,10 @@ The [site](https://surge77.github.io/Leetcode-Dump/) shows the same Markdown, pl
 | Feature | What it does |
 |---|---|
 | **Dry Run player** | Plays the optimized solution of most array, string, linked list, grid and binary search notes step by step: the line about to run, the pointers, and every variable as it changes. |
-| **Quiz me** | On about 400 notes, stops that run before key lines, asks what happens next (is this test True, what does this variable hold now, what is returned), then scores you. |
 | **Call tree** | On about 120 recursive solutions, draws each call as it is made and its value as it returns. Calls a memo answers are grey, and work plain recursion repeats is dashed. |
 | **Bug replay** | On Binary Search notes, runs the correct code beside a copy with one listed bug (`lo < hi` for `lo <= hi`, `hi = mid` for `mid - 1`, ...) and stops where they split: 45 bugs, each checked to really fail. |
 | **Brute force vs optimized** | Counts the steps both solutions take on the note's input and, on about 300 notes, charts their time as the input doubles. |
-| [**Practice page**](https://surge77.github.io/Leetcode-Dump/practice/) | *Which pattern?* hides a problem's title and asks for its pattern. *Which algorithm?* is a flowchart from the problem's shape to the pattern, with a calculator that turns the input size into the running time to aim for. |
-| [**Today page**](https://surge77.github.io/Leetcode-Dump/today/) | The day's problems from the spaced-repetition drill described [below](#practice-workflow). |
+| [**Which algorithm?**](https://surge77.github.io/Leetcode-Dump/which-algorithm/) | A flowchart from the problem's shape to the pattern to try, with a calculator that turns the input size into the running time to aim for. |
 
 **Visuals: off** in a note's header folds the animations and charts to one-line bars when you only want the text and code.
 
@@ -56,11 +51,7 @@ The [site](https://surge77.github.io/Leetcode-Dump/) shows the same Markdown, pl
 ## Who wrote what
 
 Most notes, the SQL solutions and the `Interview_Prep/` pages were drafted with an AI assistant (Claude) and are held
-to the checks above. A note's **Status** line says whether I have solved the problem myself: `Needs review` means not
-yet, and `Solved` means I have. I marked 89 notes `Solved` before the practice log existed, so nothing here proves
-those; the numbers above and the lists count them as `Re-check` until a logged review confirms each one. My accepted
-LeetCode submissions are logged as reviews every night, and each one adds a dated line to the note's **My Attempts**
-section.
+to the checks above.
 
 ## Contents
 
@@ -74,7 +65,7 @@ section.
 | [`SQL_Problems/`](SQL_Problems/README.md) | LeetCode's Top SQL 50 plus seven classics, each solved in MySQL, PostgreSQL, SQL Server, Oracle and Pandas and checked on all five engines. |
 | [`Interview_Prep/`](Interview_Prep/README.md) | CS fundamentals (DBMS, SQL, OOP, operating systems, networks, system design) as one note per topic, plus low-level design, language internals, projects and behavioral questions. |
 | [`LeetcodeTemplates/`](LeetcodeTemplates/ActiveTemplate.md) | The note templates (DSA, [SQL](LeetcodeTemplates/SqlTemplate.md), [concept](LeetcodeTemplates/ConceptTemplate.md)). |
-| `tools/` | The drill, note linter and index generator, verification harness, mock judge and site builder. |
+| `tools/` | The note linter and index generator, verification harness, mock judge and site builder. |
 
 ## Requirements
 
@@ -88,55 +79,8 @@ section.
 git clone https://github.com/Surge77/Leetcode-Dump.git
 cd Leetcode-Dump
 git config core.hooksPath .githooks   # pre-commit: note format and generated files
-python tools/review.py                # today's problems
+python tools/verify/verify.py 322     # run one note's checks
 ```
-
-## Practice workflow
-
-`tools/review.py` picks three problems a day: due reviews first, then new problems. One slot is kept for a new
-problem until every NeetCode 150 problem has been started. New problems come from the NeetCode 150, topic by topic
-and easiest first, then from the rest of the repository. It shows only the title, difficulty and link, because recognising the pattern is part of the exercise. The site's
-[Today page](https://surge77.github.io/Leetcode-Dump/today/) shows the same list.
-
-1. Solve each problem on LeetCode without opening the note. Every night at midnight (India time) the
-   `leetcode-sync` workflow runs `python tools/review.py sync`: each new accepted submission becomes a passing
-   review of its note (one per note per day), and a problem without a note is logged as a cold solve. The
-   result goes to one pull request, `chore(progress): sync accepted LeetCode submissions`, which the workflow
-   keeps adding to until it is merged. To sync by hand, run `python tools/review.py sync` (the first run takes
-   `--user NAME`, which is saved in `tools/review_state.json`).
-2. Or solve it in a separate file, then judge the file with the note's checks and record the result:
-
-   ```bash
-   python tools/review.py check 322 my_322.py --log --mins 24
-   ```
-
-   The verdict uses the official examples, the note's own test cases, a comparison against the brute force on
-   random inputs, and the time limit at maximum input size. To record a problem solved elsewhere, use
-   `python tools/review.py log 322 ok --mins 24` (grades: `fail`, `hard`, `ok`, `easy`).
-3. Once a week, run a pattern quiz (`quiz`), a debugging drill (`debug`), and solve one problem you have not seen
-   before, logged with `cold`.
-4. If you can explain an approach but cannot write its code, read the pattern page's numbered template
-   (each line with what it does and why) and the note's **Code, line by line** table, which explains the
-   lines where this problem differs from the template. Then run `python tools/review.py blanks 322`: it cuts
-   the key expressions out of the verified solution for you to fill in and judge with `check`.
-
-Reviews are spaced 1, 3, 7, 16, 35, 75, 150 and 300 days apart. Two passing reviews in a row mark a note
-`Solved`; a failed review marks it `Needs review` again. Progress is stored in `tools/review_state.json`, which
-is meant to be committed.
-
-Other commands:
-
-| Command | Purpose |
-|---|---|
-| `review.py today --sheet grind` | Work through another sheet (`neetcode`, `grind`, `"top interview"`, `striver`, `"leetcode 75"`). |
-| `review.py today --all` | Draw new problems from every note, with exam-heavy topics three times as often. |
-| `review.py today --company google` | Limit picks to problems reported for one company. |
-| `review.py today --topic monotonic-stack` | Limit picks to one folder or tag. |
-| `review.py plan --by 2027-06-01` | Daily load needed to finish the NeetCode 150 by a date (`--all`: every note). |
-| `review.py stats` | Weakest topics, reasons for failed reviews, solve time against targets. |
-| `export_anki.py` | Export every note as an Anki deck (`exports/leetcode-dump-anki.tsv`). |
-
-All commands live in `tools/`; `--help` lists the options of each.
 
 ## Infosys mock tests
 
@@ -162,8 +106,7 @@ Every push and pull request runs the following, and the same jobs run weekly:
 | Mock judge against its reference solutions | `python tools/judge/judge.py --self-test` |
 | Site build in strict mode | `python tools/site/build_site.py && zensical build --strict -f zensical.site.toml` |
 
-`verify.py` enforces the time limits only when `VERIFY_TIMING=1` is set, because CI runners vary in speed. The
-drill's `check` command always enforces them.
+`verify.py` enforces the time limits only when `VERIFY_TIMING=1` is set, because CI runners vary in speed.
 
 ## Contributing
 

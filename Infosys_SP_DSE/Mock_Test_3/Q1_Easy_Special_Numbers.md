@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 3, Question 1
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A number is *special* if it has **exactly three** positive divisors (for example, `4` has divisors `1, 2, 4`).

@@ -10,13 +10,11 @@ What staging changes, so the same Markdown reads well on GitHub and on the site:
 * Notes get a chip header, warning boxes and literal problem numbers in lists (page_transforms.py); SQL notes get
   engine tabs and real example tables (sql_page.py); assets/ is copied in for the styles they use.
 * zensical.site.toml is zensical.toml plus a nav in numeric and learning order (nav.py).
-* A Today page with the drill's picks for the day is added (today_page.py); it exists only on the site.
-* A Practice page trains spotting the pattern a problem needs, and has the "which algorithm?" flowchart and a
-  constraints calculator (practice_page.py, practice_data.py); site only. (The Metro map it replaced is kept
-  on the archive/metro-map branch.)
+* A "Which algorithm?" page with a flowchart and a constraints calculator is added (flowchart_page.py); it exists
+  only on the site.
 * Notes whose solution has arrays, a linked list or a lo/hi pair to draw get a pointer animation under their
-  Dry Run heading (trace_page.py, recorded by trace_run.py), with a quiz mode (trace_quiz.py); a note with
-  nothing to draw still gets the player, code and variables only, when its run makes a quiz.
+  Dry Run heading (trace_page.py, recorded by trace_run.py); a note with nothing to draw still gets the player,
+  code and variables only, unless its run is very short.
 * Notes whose brute force or optimized solution recurses get a call tree under Dry Run too (tree_page.py,
   recorded by tree_run.py).
 * Notes listed in tools/bug_replay.json get a bug replay at the end of Bugs to Watch: the correct code next to a
@@ -35,15 +33,14 @@ from pathlib import Path
 from urllib.parse import unquote
 
 import bug_page
+import flowchart_page
 import nav
 import page_meta
 import page_transforms
-import practice_page
 import race_page
 import race_pool
 import sql_page
 import study_pages
-import today_page
 import trace_page
 import tree_page
 
@@ -52,7 +49,7 @@ OUT = REPO / "site_src"
 ASSETS = Path(__file__).resolve().parent / "assets"
 IMAGES = Path("tools/site/assets/images")
 GITHUB = "https://github.com/Surge77/Leetcode-Dump"
-SKIP_TOP = {"tools", "LeetcodeTemplates", ".github", ".githooks", ".git", ".idea", ".claude", ".vscode", "practice", "exports", "site",
+SKIP_TOP = {"tools", "LeetcodeTemplates", ".github", ".githooks", ".git", ".idea", ".claude", ".vscode", "site",
             "site_src"}
 SKIP_NAMES = {"CLAUDE.md", "CLAUDE.local.md"}
 LINK_RE = re.compile(r"(\]\()(?!https?://|#|mailto:)([^()\s]*?(?:\([^()\s]*\)[^()\s]*?)*)(#[^)\s]*)?(\))")
@@ -109,41 +106,27 @@ def add_difficulty_tag(text, extra=()):
                            text, count=1)
 
 
-SOLVED_RE = re.compile(r"^(\*\*Status:\*\* +)Solved(?=[ \t]*$)", re.M)  # model.parse() also allows spaces around it
 GENERATED_PAGES = {"INDEX.md", "SHEETS.md", "TAGS.md", "COMPANIES.md"}
 
 
-def recheck_pages(repo=REPO):
-    """Pages of the notes marked Solved before the drill existed that no logged review has confirmed yet."""
-    from notebook import model
-    from notebook.render import progress
-    return {n.path.relative_to(repo) for n in model.load_notes()[0] if progress(n) == "recheck"}
-
-
 def pattern_cards():
-    """[(title, link, notes, solved)] per pattern folder in learning order, then SQL_Problems, for the home page."""
+    """[(title, link, number of notes)] per pattern folder in learning order, then SQL_Problems, for the home page."""
     from notebook import model, sql_problems
-    from notebook.render import progress
     notes, _ = model.load_notes()
     out = []
     for folder, info in model.taxonomy()["folders"].items():
-        mine = [n for n in notes if n.folder == folder]
-        if mine:
-            out.append((info["title"], f"{folder}/README.md", len(mine),
-                        sum(progress(n) == "solved" for n in mine)))
+        count = sum(n.folder == folder for n in notes)
+        if count:
+            out.append((info["title"], f"{folder}/README.md", count))
     sql, _ = sql_problems.load()
     if sql:
-        out.append(("SQL Problems", "SQL_Problems/README.md", len(sql), sum(n.status == "solved" for n in sql)))
+        out.append(("SQL Problems", "SQL_Problems/README.md", len(sql)))
     return out
 
 
-def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=None, bugs=None,
-           recheck=False):
+def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=None, bugs=None):
     """A page's Markdown as the site shows it; `trace` is the note's pointer animation, `race` its brute force
-    vs optimized measurements, `calls` its call tree and `bugs` its bug replays, if it has them. `recheck` shows a
-    note's "Solved" as "Re-check" (recheck_pages)."""
-    if recheck:
-        text = SOLVED_RE.sub(r"\1Re-check", text, count=1)
+    vs optimized measurements, `calls` its call tree and `bugs` its bug replays, if it has them."""
     codes = race_page.solution_codes(text)  # before the solutions become tabs
     about = page_meta.describe(text)
     text = rewrite_links(text, rel, staged, repo)
@@ -168,7 +151,6 @@ def stage(repo=REPO, out=OUT):
     files = sources(repo)
     staged = {p.relative_to(repo) for p in files}
     cards = pattern_cards() if repo == REPO else []
-    recheck = recheck_pages(repo) if repo == REPO else set()
     traces = trace_page.all_traces(repo) if repo == REPO else {}
     trees = tree_page.all_trees(repo, json.loads(trace_page.EXAMPLES.read_text(encoding="utf-8"))) \
         if repo == REPO else {}
@@ -178,7 +160,7 @@ def stage(repo=REPO, out=OUT):
     for path in files:
         rel = path.relative_to(repo)
         text = render(path.read_text(encoding="utf-8").replace("\r\n", "\n"), rel, staged, repo, cards,
-                      traces.get(rel), races.get(rel), trees.get(rel), bugs.get(rel), rel in recheck)
+                      traces.get(rel), races.get(rel), trees.get(rel), bugs.get(rel))
         dest = out / staged_name(rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8", newline="\n")
@@ -188,8 +170,7 @@ def stage(repo=REPO, out=OUT):
 
 def main():
     count = stage()
-    today_page.write(OUT)
-    practice_page.write(OUT)
+    flowchart_page.write(OUT)
     config = nav.write_config(OUT, REPO)
     print(f"staged {count} pages into {OUT.relative_to(REPO)}/; now run `zensical build --clean -f {config.name}`")
     return 0

@@ -1,8 +1,6 @@
 # Mock 9 · Q3 (Hard): Gem Splitter
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 9, Question 3
-**Status:** Needs review
-
 ## Problem Statement
 
 A courier can carry gems with a total weight of at most `W`. There are `N` gems; gem `i` weighs `w[i]` and is worth `v[i]`. Each gem is either taken whole or left behind.

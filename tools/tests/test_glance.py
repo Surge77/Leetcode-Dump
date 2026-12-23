@@ -17,8 +17,6 @@ tags: [dp-1d]
 
 **Link:** [LeetCode 198](https://leetcode.com/problems/house-robber/)
 
-**Status:** Needs review
-
 ## Approach Ladder
 
 | Step | Idea | Time | Space |
@@ -31,7 +29,7 @@ tags: [dp-1d]
 class CardTest(unittest.TestCase):
     def test_the_card_goes_under_the_header_and_regenerating_is_stable(self):
         once = glance.with_card(TEXT, [("Aim for", "O(n) time · O(1) space")])
-        self.assertIn("**Status:** Needs review\n\n| At a glance | |\n| --- | --- |\n| **Aim for** |", once)
+        self.assertIn("house-robber/)\n\n| At a glance | |\n| --- | --- |\n| **Aim for** |", once)
         self.assertEqual(glance.with_card(once, [("Aim for", "O(n) time · O(1) space")]), once)
         changed = glance.with_card(once, [("Aim for", "O(1) time · O(1) space")])
         self.assertEqual(changed.count(glance.CARD_HEAD), 1)

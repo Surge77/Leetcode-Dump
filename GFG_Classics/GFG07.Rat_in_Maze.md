@@ -41,10 +41,6 @@ Both are exponential; the number of simple corner-to-corner paths grows quickly 
 
 Every valid answer is a simple path in the grid, and the DFS builds each simple path one step at a time: it extends the current path by every legal move, then removes the cell again, so the state is the same before and after each try. A path that reaches the destination is recorded and the search backs out. Because the moves are tried in alphabetical order, of any two answers the one with the smaller letter at their first difference is found first, which is the lexicographic order.
 
-## Say It Out Loud
-
-*Yours to write once you have solved it unaided: the approach in about 30 seconds, as you would explain it to an interviewer.*
-
 ## Dry Run
 
 `maze = [[1, 0, 0, 0], [1, 1, 0, 1], [1, 1, 0, 0], [0, 1, 1, 1]]`; the first path found (cells are `(row, col)`):
@@ -175,7 +171,3 @@ Builds on the [Backtracking template](../Backtracking/README.md#template) (block
 | `stack = [(0, 0, "", frozenset([(0, 0)]))]` | Each stack entry carries its own path string and its own set of used cells, so branches cannot affect each other. That is why no undo is needed, but memory grows with the number of paths. |
 | `used \| {(nr, nc)}` | A new set for each branch: the old cells plus the new one. Changing the shared set would leak one branch into another. |
 | `return sorted(paths)` | A stack pops branches in an order that mixes the moves, so the answers arrive unsorted. The optimized version avoids this by trying moves alphabetically. |
-
-## My Attempts
-
-*One line per attempt, e.g. `2026-12-01 · 24 min · ok · missed the empty input`.*

@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 7, Question 1
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A street has `N` lamps numbered `1..N`, all starting at brightness 0. The city runs `M` boosts; boost `i` adds `v` to the brightness of every lamp from `l` to `r` (inclusive).

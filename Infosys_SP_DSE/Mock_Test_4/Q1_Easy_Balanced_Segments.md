@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 4, Question 1
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A sensor log is a binary string `S` of length `N` (`1` = signal, `0` = silence). A contiguous segment is *balanced* if it contains the same number of `0`s and `1`s.

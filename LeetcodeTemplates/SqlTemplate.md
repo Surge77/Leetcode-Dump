@@ -7,8 +7,6 @@ order: any
 
 **Link:** [LeetCode {{number}}](https://leetcode.com/problems/{{slug}}/)
 
-**Status:** Needs review
-
 **Theory:** [{{theory_title}}](../Interview_Prep/SQL/{{theory}})
 
 <!-- Created by `python tools/new_note.py sql N`. order: any (rows compared as a set) | required (the problem
@@ -83,7 +81,3 @@ def solution(table_name: pd.DataFrame) -> pd.DataFrame:
 ## Say It Out Loud
 
 How you would explain the query to an interviewer, in two sentences.
-
-## My Attempts
-
-* YYYY-MM-DD: dialect, result (Accepted / Wrong Answer), what went wrong.

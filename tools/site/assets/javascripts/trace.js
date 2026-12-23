@@ -5,7 +5,6 @@
  * trace-nodes.js) and every other variable, the ones that just changed flashing. Below: restart, back,
  * play/pause, forward, a scrubber and the speed. Arrow keys step, space plays, Home restarts.
  * Each step holds only the variables that changed; the full state of every step is rebuilt once here.
- * A run with questions (data.quiz) gets a "Quiz me" button: trace-quiz.js stops the player on each one.
  * "Full code" stacks the code above the drawing at full width, with no scrolling inside it; the choice is
  * remembered for every note (localStorage). Under the drawing, "What just happened" says in words what the last
  * line did (data.say, from tools/site/trace_say.py); "?" opens the key to the drawing (trace-help.js).
@@ -67,7 +66,7 @@
       return new D.ArrayView(spec, k * 2);
     });
 
-    var Q = window.NBTraceQuiz, quiz = null, H = window.NBTraceHelp;
+    var H = window.NBTraceHelp;
     var head = D.el("div", "nb-trace__head");
     var wide = D.el("button", "nb-tb nb-trace__wide", "Full code");
     wide.type = "button";
@@ -115,18 +114,11 @@
       render();
     });
     setWide(stored(WIDE_KEY) === "1");
-    if (Q && data.quiz && data.quiz.length) {
-      quiz = Q.create(data, { el: D.el, fmt: D.fmt, states: all, controls: [play, fwd],
-                              go: function (k) { go(k); }, stop: function () { stop(); } });
-      head.appendChild(quiz.toggle);
-      head.appendChild(quiz.tally);
-    }
-
     box.textContent = "";
     box.tabIndex = 0;
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", "Animated run of the optimized solution");
-    [head].concat(help ? [help.panel] : [], [body, say], quiz ? [quiz.panel, bar, quiz.live] : [bar])
+    [head].concat(help ? [help.panel] : [], [body, say, bar])
       .forEach(function (n) { box.appendChild(n); });
 
     var at = 0, timer = null, rate = 1;
@@ -157,10 +149,9 @@
       back.disabled = restart.disabled = at === 0;
       fwd.disabled = at === all.length - 1;
       if (at === all.length - 1) stop();
-      if (quiz && quiz.render(at)) stop();
     }
 
-    function go(k) { at = Math.max(0, Math.min(all.length - 1, quiz ? quiz.clamp(at, k) : k)); render(); }
+    function go(k) { at = Math.max(0, Math.min(all.length - 1, k)); render(); }
 
     function stop() {
       if (timer) clearInterval(timer);
@@ -192,7 +183,6 @@
       if (timer) { stop(); start(); }
     });
     box.addEventListener("keydown", function (event) {
-      if (quiz && quiz.key(event, at)) return event.preventDefault();
       if (event.target.tagName === "BUTTON" && (event.key === " " || event.key === "Enter")) return;  /* press it */
       if (event.target.tagName === "INPUT" && event.key !== " ") return;
       var keys = { ArrowRight: fwd, ArrowLeft: back, Home: restart, " ": play };

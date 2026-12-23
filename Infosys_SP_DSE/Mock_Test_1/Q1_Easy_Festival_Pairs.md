@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 1
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A shop packs festival hampers. There are `N` gift boxes; box `i` weighs `A[i]` grams. Two **different** boxes can be paired into one hamper only if their total weight is divisible by `K`.

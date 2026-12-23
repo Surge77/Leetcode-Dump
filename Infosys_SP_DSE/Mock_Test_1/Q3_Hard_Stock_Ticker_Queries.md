@@ -2,8 +2,6 @@
 
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 1, Question 3
 
-**Status:** Needs review
-
 ## Problem Statement
 
 A trading desk records the profit `A[i]` (possibly negative) of each of `N` days. It must answer `Q` operations of two types:

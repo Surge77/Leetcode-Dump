@@ -9,7 +9,7 @@ Split into halves, solve each recursively, combine; meet in the middle enumerate
 
 ## Core idea
 
-`T(n) = 2T(n/2) + O(n)` gives O(n log n). Meet in the middle enumerates all subset sums of each half, sorts both lists, and joins them with two pointers (or sorts one and binary-searches it for each sum of the other): O(2^(n/2) · n).
+`T(n) = 2T(n/2) + O(n)` gives O(n log n). The [master method](../Interview_Prep/Complexity.md#recursion-the-master-method) finds the time for other splits. Meet in the middle enumerates all subset sums of each half, sorts both lists, and joins them with two pointers (or sorts one and binary-searches it for each sum of the other): O(2^(n/2) · n).
 
 ## Template
 

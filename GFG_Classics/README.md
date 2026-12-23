@@ -1,6 +1,6 @@
 # GFG Classics: Sheet Problems Not on LeetCode
 
-Eleven problems that the popular Indian DSA sheets (Striver's A2Z, Love Babbar's 450, Apna College's 375, Arsh Goyal's sheet and AlgoPrep's 151) keep asking for, but that have no free LeetCode version. Most appear in three or more of those sheets. Each note uses the usual template: problem statement, recognition signal, approach ladder, dry run, a brute force and an optimized solution, both checked by `python tools/verify/verify.py GFG01` (and so on) in `tools/verify/tests_gfg_classics.py`.
+Twelve problems that the popular Indian DSA sheets (Striver's A2Z, Love Babbar's 450, Apna College's 375, Arsh Goyal's sheet and AlgoPrep's 151) keep asking for, but that have no free LeetCode version. Most appear in three or more of those sheets. Each note uses the usual template: problem statement, recognition signal, approach ladder, dry run, a brute force and an optimized solution, both checked by `python tools/verify/verify.py GFG01` (and so on) in `tools/verify/tests_gfg_classics.py`.
 
 Like [DP_Classics](../DP_Classics/README.md), these notes are not LeetCode problems, so INDEX.md and the sheets do not list them. This page is their index.
 
@@ -19,6 +19,7 @@ Sheet codes: S = Striver A2Z, B = Love Babbar 450, A = Apna College 375, R = Ars
 | GFG 9 | [Fractional Knapsack](GFG09.Fractional_Knapsack.md) | greedy by value per weight | S A B P | [DP 19. 0/1 Knapsack](../DP_Classics/DP19.Zero_One_Knapsack.md) |
 | GFG 10 | [Celebrity Problem](GFG10.Celebrity_Problem.md) | elimination with two pointers | S A R B | [997. Find the Town Judge](../Arrays_and_Hashing/997.Find_the_Town_Judge.md) |
 | GFG 11 | [Count Subarrays with XOR](GFG11.Count_Subarrays_with_XOR.md) | prefix XOR with a count map | S | [560. Subarray Sum Equals K](../Prefix_Sum/560.Subarray_Sum_Equals_K.md) |
+| GFG 12 | [Huffman Encoding](GFG12.Huffman_Encoding.md) | greedy with a min-heap: join the two smallest | B | [1046. Last Stone Weight](../Top_K_Elements/1046.Last_Stone_Weight.md) |
 
 ## How to use it
 

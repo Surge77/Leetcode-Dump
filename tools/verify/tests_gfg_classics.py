@@ -2,7 +2,7 @@
 
 Each note's last python block is the reference; every check runs the judge's examples and the note's
 Test Cases, compares the brute force with the optimized solution on random inputs, and makes one
-max-size run. GFG06-GFG11 are in tests_gfg_classics_2.py, which reuses the helpers below.
+max-size run. GFG06-GFG12 are in tests_gfg_classics_2.py, which reuses the helpers below.
 """
 import random
 from pathlib import Path

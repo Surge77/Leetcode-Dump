@@ -14,7 +14,7 @@ A heap gives the min (or max) in O(1) and updates in O(log n). Keep a **min-heap
 
 ## Template
 
-Every line that matters is numbered; the table under each block says what it does and why it is written that way. Python's `heapq` is a min-heap: the smallest item is always `heap[0]`.
+Every line that matters is numbered; the table under each block says what it does and why it is written that way. Blocks A to C use a heap, block D builds one. Python's `heapq` is a min-heap: the smallest item is always `heap[0]`.
 
 ### A. A heap of size k: keep the k best (Kth Largest Element in an Array, K Closest Points to Origin)
 
@@ -159,6 +159,73 @@ assert finder.median() == 3.0
 | 2 | enters `low` and pushes 5 out into `high` | {2} | {5} | 3.5 |
 | 8 | passes straight through `low` into `high`; `high` is too big, so line 5 moves 5 | {2, 5} | {8} | 5.0 |
 | 1 | enters `low` and pushes 5 out into `high` | {1, 2} | {5, 8} | 3.5 |
+
+### D. The heap itself, written by hand (what `heapq` does)
+
+"Implement a heap" is a question of its own, and in a language without one you need it for every problem above. A heap is a list read as a tree, level by level: the children of index `i` are `2i + 1` and `2i + 2`, and its parent is `(i - 1) // 2`. The only rule is that no parent is larger than its children.
+
+```python
+class MinHeap:
+    def __init__(self, items=()):
+        self.a = list(items)
+        for i in reversed(range(len(self.a) // 2)):  # (1)
+            self._down(i)
+
+    def push(self, x):
+        a = self.a
+        a.append(x)  # (2)
+        i = len(a) - 1
+        while i > 0 and a[i] < a[(i - 1) // 2]:  # (3)
+            parent = (i - 1) // 2
+            a[i], a[parent] = a[parent], a[i]
+            i = parent
+
+    def pop(self):
+        a = self.a
+        a[0], a[-1] = a[-1], a[0]  # (4)
+        smallest = a.pop()
+        self._down(0)  # (5)
+        return smallest
+
+    def _down(self, i):
+        a = self.a
+        while 2 * i + 1 < len(a):  # (6)
+            child = 2 * i + 1
+            if child + 1 < len(a) and a[child + 1] < a[child]:  # (7)
+                child += 1
+            if not a[child] < a[i]:  # (8)
+                return
+            a[i], a[child] = a[child], a[i]
+            i = child
+
+
+heap = MinHeap([5, 3, 8, 1, 2])
+assert heap.a == [1, 2, 8, 3, 5]
+heap.push(0)
+assert heap.a == [0, 2, 1, 3, 5, 8]
+assert [heap.pop() for _ in range(6)] == [0, 1, 2, 3, 5, 8]  # popping everything sorts: heap sort
+```
+
+| # | What it does | Why it is written this way |
+|---|---|---|
+| 1 | Build: repair every node that has children, from the last one up to the root | The second half of the list are leaves, which are heaps already. Going backward means both children of `i` are in order when `i` is repaired. It is O(n), not O(n log n): most nodes are near the bottom and can only move a step or two. |
+| 2 | Put the new value at the end | That keeps the tree full, with no gaps in the list. Only the path from there up to the root can be wrong now. |
+| 3 | Move it up while it is smaller than its parent | It stops at the root, or at a parent that is not larger. The tree has log n levels, so a push is O(log n). |
+| 4 | Swap the root with the last value, then remove the last | Removing the end of a list is O(1). Removing index 0 would shift every value and break all the parent and child positions. |
+| 5 | The value now at the root is probably too large: move it down | Everything below the root is still in order, so only this one value has to find its place, in O(log n). |
+| 6 | Is there a left child? | A node without a left child has no right child either, because the levels are filled from the left. |
+| 7 | Take the smaller of the two children | It becomes the parent of the other one. If the larger child moved up, it would stand above a smaller value. |
+| 8 | No child is smaller: the place is found | It stops at an equal value too, since swapping equal values changes nothing. Only `<` is used, as in `heapq`, so any objects that define `<` work. |
+
+### Trace: `push(0)` and then `pop()` on `[1, 2, 8, 3, 5]`
+
+| step | list | what happens |
+|---|---|---|
+| push 0 | `[1, 2, 8, 3, 5, 0]` | at the end, index 5; its parent is index 2 |
+| up | `[1, 2, 0, 3, 5, 8]` | 0 < 8: swap; now at index 2, parent index 0 |
+| up | `[0, 2, 1, 3, 5, 8]` | 0 < 1: swap; at the root, done |
+| pop | `[8, 2, 1, 3, 5]` | the root and the last value swapped, 0 removed |
+| down | `[1, 2, 8, 3, 5]` | the children are 2 and 1: swap with the smaller one; index 2 has no children, done |
 
 ### The slots each problem fills in
 

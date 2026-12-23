@@ -128,17 +128,22 @@ def _(h):
 
 @case(912)
 def _(h):
-    brute, opt = both(h, 912)
-    assert opt.sortArray([5, 2, 3, 1]) == [1, 2, 3, 5]
-    assert opt.sortArray([5, 1, 1, 2, 0, 0]) == [0, 0, 1, 1, 2, 5]
+    brute, quick, opt = (ns["Solution"]() for ns in h.lc_all(912, "Solution"))
     for _ in range(300):
         nums = [R.randint(-5, 5) for _ in range(R.randint(1, 20))]
-        assert brute.sortArray(nums[:]) == opt.sortArray(nums[:]) == sorted(nums), nums
+        assert brute.sortArray(nums[:]) == sorted(nums), nums
     n = 5 * 10**4
-    for big in ([R.randint(-n, n) for _ in range(n)], [3] * n, list(range(n, 0, -1))):
-        assert opt.sortArray(big[:]) == sorted(big)
     big = [R.randint(-n, n) for _ in range(n)]
-    timed_call(lambda: opt.sortArray(big[:]), 3)
+    for fast in (quick, opt):
+        assert fast.sortArray([5, 2, 3, 1]) == [1, 2, 3, 5]
+        assert fast.sortArray([5, 1, 1, 2, 0, 0]) == [0, 0, 1, 1, 2, 5]
+        for _ in range(300):
+            nums = [R.randint(-5, 5) for _ in range(R.randint(1, 20))]
+            assert fast.sortArray(nums[:]) == sorted(nums), nums
+        for hard in ([3] * n, list(range(n)), list(range(n, 0, -1))):  # slow for a quicksort with a fixed pivot
+            assert fast.sortArray(hard[:]) == sorted(hard)
+        timed_call(lambda: fast.sortArray(big[:]), 3)
+        assert fast.sortArray(big[:]) == sorted(big)
 
 
 @case(1752)

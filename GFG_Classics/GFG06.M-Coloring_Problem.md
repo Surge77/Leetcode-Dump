@@ -160,7 +160,7 @@ All four placed, so `True`. For the triangle with `m = 2`: vertices `0, 1` get `
 * Return the coloring? → Keep the `color` array when `place` returns `True`.
 * Fewest colors (the chromatic number)? → Try `m = 1, 2, 3, ...` until it works.
 * Exactly two colors? → Just a bipartite check: BFS or DFS in `O(V + E)`, as in 785 and 886.
-* Bigger graphs? → The problem is NP-hard for `m ≥ 3`; real tools use heuristics such as DSATUR (color the most constrained vertex first).
+* Bigger graphs? → The problem is [NP-hard](../Interview_Prep/Complexity.md#p-np-and-np-hard) for `m ≥ 3`; real tools use heuristics such as DSATUR (color the most constrained vertex first).
 
 ## Related
 

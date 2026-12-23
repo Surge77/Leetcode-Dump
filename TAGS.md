@@ -54,7 +54,7 @@ Arrays. 41 problems.
 
 ## hashing
 
-Hashing. 70 problems.
+Hashing. 71 problems.
 
 | # | Problem | Difficulty | Folder |
 |---|---|---|---|
@@ -69,6 +69,7 @@ Hashing. 70 problems.
 | 496 | [Next Greater Element I](Stack/496.Next_Greater_Element_I.md) | Easy | Stack |
 | 645 | [Set Mismatch](Arrays_and_Hashing/645.Set_Mismatch.md) | Easy | Arrays and Hashing |
 | 653 | [Two Sum IV - Input is a BST](Trees/653.Two_Sum_IV_-_Input_is_a_BST.md) | Easy | Trees |
+| 706 | [Design HashMap](Design/706.Design_HashMap.md) | Easy | Design |
 | 1207 | [Unique Number of Occurrences](Arrays_and_Hashing/1207.Unique_Number_of_Occurrences.md) | Easy | Arrays and Hashing |
 | 1394 | [Find Lucky Integer in an Array](Arrays_and_Hashing/1394.Find_Lucky_Integer_in_an_Array.md) | Easy | Arrays and Hashing |
 | 1399 | [Count Largest Group](Arrays_and_Hashing/1399.Count_Largest_Group.md) | Easy | Arrays and Hashing |
@@ -1475,13 +1476,14 @@ Palindromes. 11 problems.
 
 ## design
 
-Design. 26 problems.
+Design. 27 problems.
 
 | # | Problem | Difficulty | Folder |
 |---|---|---|---|
 | 225 | [Implement Stack using Queues](Design/225.Implement_Stack_using_Queues.md) | Easy | Design |
 | 232 | [Implement Queue using Stacks](Design/232.Implement_Queue_using_Stacks.md) | Easy | Design |
 | 703 | [Kth Largest Element in a Stream](Top_K_Elements/703.Kth_Largest_Element_in_a_Stream.md) | Easy | Top K Elements |
+| 706 | [Design HashMap](Design/706.Design_HashMap.md) | Easy | Design |
 | 933 | [Number of Recent Calls](Design/933.Number_of_Recent_Calls.md) | Easy | Design |
 | 146 | [LRU Cache](Design/146.LRU_Cache.md) | Medium | Design |
 | 155 | [Min Stack](Design/155.Min_Stack.md) | Medium | Design |

@@ -1,7 +1,9 @@
 """The `## Code, line by line` section: rendering, parsing, validation, placement, and the repo-wide check."""
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools"))
@@ -111,6 +113,61 @@ class ProblemsTest(unittest.TestCase):
         fits = [*ENTRY["optimized"], *[row] * (40 - len(ENTRY["optimized"]))]
         self.assertEqual(self.problems(optimized=fits), [])
         self.assertIn("optimized: 41 rows, expected 2-40", self.problems(optimized=[*fits, row]))
+
+
+MIDDLE = NOTE.replace("## Code Snippet (Optimized)", """## Code Snippet (Two Pointers)
+
+```python
+class Solution:
+    def f(self, nums):
+        left = 0
+        return left
+```
+
+## Code Snippet (Optimized)""")
+MIDDLE_ROWS = [["left = 0", "The first index is where the search begins."],
+               ["return left", "The pointer stands on the answer now."]]
+
+
+class OtherSolutionTest(unittest.TestCase):
+    """A solution between the brute force and the optimized one may have its own table."""
+    ENTRY = {**ENTRY, "other": {"Two Pointers": MIDDLE_ROWS}}
+
+    def problems(self, rows, name="Two Pointers"):
+        return wt.problems(MIDDLE, {**ENTRY, "other": {name: rows}})
+
+    def test_round_trip_between_the_other_two_tables(self):
+        text = wt.with_section(MIDDLE, wt.render(self.ENTRY))
+        self.assertEqual(wt.parse(text), self.ENTRY)
+        places = [text.index(f"**{name}**") for name in ("Optimized solution", "Two Pointers", "Brute force")]
+        self.assertEqual(places, sorted(places))
+
+    def test_it_is_optional(self):
+        self.assertEqual(wt.problems(MIDDLE, ENTRY), [])
+
+    def test_every_line_needs_a_row_from_its_own_block(self):
+        self.assertEqual(self.problems(MIDDLE_ROWS), [])
+        self.assertEqual(self.problems(MIDDLE_ROWS * 2), [])
+        self.assertIn("Two Pointers: no row explains `return left`", self.problems(MIDDLE_ROWS[:1]))
+        stray = [*MIDDLE_ROWS, ["seen = {}", "This line is only in the optimized block."]]
+        self.assertEqual(self.problems(stray), ["Two Pointers: `seen = {}` is not part of one line of the Two Pointers code"])
+
+    def test_apply_keeps_a_table_the_entry_does_not_mention(self):
+        with tempfile.TemporaryDirectory() as folder:
+            note = Path(folder) / "9.Example.md"
+            note.write_text(wt.with_section(MIDDLE, wt.render(self.ENTRY)), encoding="utf-8")
+            brute = [["left = 0", "This line is not in the brute force."]]
+            with mock.patch.object(wt, "by_key", return_value={"9": note}):
+                self.assertEqual(wt.apply({"9": ENTRY}), {})
+                self.assertEqual(wt.parse(note.read_text(encoding="utf-8")), self.ENTRY)
+                self.assertIn("9", wt.apply({"9": {**ENTRY, "brute": brute}}))  # a wrong entry writes nothing
+            self.assertEqual(wt.parse(note.read_text(encoding="utf-8")), self.ENTRY)
+
+    def test_the_name_must_be_a_solution_of_the_note(self):
+        self.assertEqual(self.problems(MIDDLE_ROWS, "Heap"),
+                         ["Heap: the note has no python block under '## Code Snippet (Heap)'"])
+        self.assertEqual(self.problems(MIDDLE_ROWS, "Brute force"),
+                         ["Brute force: this name belongs to another table, rename the solution"])
 
 
 class SectionIssuesTest(unittest.TestCase):

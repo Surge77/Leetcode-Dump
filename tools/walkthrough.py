@@ -9,6 +9,9 @@ Each row quotes part of one line of the note's optimized (last) or brute-force (
 that is not there is rejected, so a table can never drift from the code it explains. Every line of the optimized code
 needs a row. The solution as a whole is explained in the note's `## How It Works` section, before the code.
 
+A solution between the two, such as `## Code Snippet (Quicksort)`, may have a table as well: "other": {"Quicksort": rows}.
+It follows the rules of the optimized one. `apply` keeps the tables an entry does not mention.
+
     python tools/walkthrough.py manifest out.json DP Greedy    # what a writer needs for each note of those folders
     python tools/walkthrough.py validate rows.json             # report problems, write nothing
     python tools/walkthrough.py apply rows.json                # validate, then write the valid sections
@@ -31,6 +34,7 @@ CLASSIC_FOLDERS = {"DP_Classics": "DP", "GFG_Classics": "GFG"}
 HOW = "How It Works"
 HOW_WORDS = 25  # its first paragraph walks through the whole solution, so it cannot be shorter
 ROWS = {"optimized": (2, 40), "brute": (1, 6)}
+EVERY_LINE = ROWS["optimized"]  # the limits of a table that explains every line
 DOCSTRING_RE = re.compile(r'^[ \t]*""".*?"""', re.S | re.M)
 # Lines that need no row: imports, signatures, a bare else, comments, closing brackets.
 PLAIN_LINE_RE = re.compile(r"(?:from|import|class|def|#)\b|#|@|else:|[\])}]+$")
@@ -38,10 +42,18 @@ HEADINGS = {"optimized": "**Optimized solution**", "brute": "**Brute force**"}
 CODE_RE = re.compile(r"^([ \t]*)```python[ \t]*\n(.*?)^\1```", re.S | re.M)
 SECTION_RE = re.compile(rf"^## {re.escape(TITLE)}\n.*?(?=^## |\Z)", re.S | re.M)
 ROW_RE = re.compile(r"^\| `(.+?)` \| (.+) \|$")
+TABLE_RE = re.compile(r"^\*\*(.+)\*\*$", re.M)  # the name above each table
+SNIPPET_RE = re.compile(r"^## Code Snippet \(([^\n]+)\)\n(.*?)(?=^## |\Z)", re.S | re.M)
 
 
 def python_blocks(text):
     return [textwrap.dedent(body) for _, body in CODE_RE.findall(text)]
+
+
+def named_blocks(text):
+    """{name: last python block} of the `## Code Snippet (name)` sections."""
+    blocks = {name: python_blocks(body) for name, body in SNIPPET_RE.findall(text)}
+    return {name: found[-1] for name, found in blocks.items() if found}
 
 
 def squash(s):
@@ -54,31 +66,28 @@ def escape(cell):
 
 def render(entry):
     parts = [f"## {TITLE}"]
-    for kind in ("optimized", "brute"):
-        parts += ["", HEADINGS[kind], "", "| Line | Why it is written this way |", "|---|---|"]
-        parts += [f"| `{escape(code.strip())}` | {escape(why.strip())} |" for code, why in entry[kind]]
+    others = [(f"**{name}**", rows) for name, rows in entry.get("other", {}).items()]
+    for heading, rows in [(HEADINGS["optimized"], entry["optimized"]), *others, (HEADINGS["brute"], entry["brute"])]:
+        parts += ["", heading, "", "| Line | Why it is written this way |", "|---|---|"]
+        parts += [f"| `{escape(code.strip())}` | {escape(why.strip())} |" for code, why in rows]
     return "\n".join(parts) + "\n"
 
 
 def parse(text):
-    """The note's section as {"optimized", "brute"}, or None when it has none."""
+    """The note's section as {"optimized", "brute"} and "other" if it has more tables, or None without a section."""
     match = SECTION_RE.search(text)
     if not match:
         return None
     section = match.group(0)
-    entry = {}
-    for kind in ("optimized", "brute"):
-        start = section.find(HEADINGS[kind])
-        rows = []
-        if start != -1:
-            for line in section[start:].split("\n")[1:]:
-                if line.startswith("**"):
-                    break
-                row = ROW_RE.match(line)
-                if row:
-                    rows.append([row.group(1).replace("\\|", "|"), row.group(2).replace("\\|", "|")])
-        entry[kind] = rows
-    return entry
+    pieces = TABLE_RE.split(section)  # [before the first table, name, table, name, table, ...]
+    tables = {name: table_rows(table) for name, table in zip(pieces[1::2], pieces[2::2])}
+    entry = {kind: tables.pop(heading.strip("*"), []) for kind, heading in HEADINGS.items()}
+    return {**entry, "other": tables} if tables else entry
+
+
+def table_rows(table):
+    rows = filter(None, map(ROW_RE.match, table.split("\n")))
+    return [[cell.replace("\\|", "|") for cell in row.groups()] for row in rows]
 
 
 def unexplained(code, rows):
@@ -95,19 +104,32 @@ def problems(text, entry):
     blocks = python_blocks(text)
     if len(blocks) < 2:
         return ["needs a brute-force and an optimized python block"]
-    code = {"optimized": blocks[-1], "brute": blocks[0]}
-    out += [f"optimized: no row explains `{line}`" for line in unexplained(code["optimized"], entry["optimized"])]
-    for kind, (low, high) in ROWS.items():
-        rows = entry.get(kind) or []
-        if not low <= len(rows) <= high:
-            out.append(f"{kind}: {len(rows)} rows, expected {low}-{high}")
-        lines = [squash(line) for line in code[kind].splitlines()]
-        for quote, why in rows:
-            q = squash(quote)
-            if "`" in quote or not q or not any(q in line for line in lines):
-                out.append(f"{kind}: `{quote}` is not part of one line of the {kind} code")
-            if len(why.split()) < 4:
-                out.append(f"{kind}: the explanation of `{quote}` is too short")
+    out += table_problems("optimized", blocks[-1], entry.get("optimized") or [], EVERY_LINE)
+    out += table_problems("brute", blocks[0], entry.get("brute") or [], ROWS["brute"])
+    named = named_blocks(text)
+    for name, rows in entry.get("other", {}).items():
+        if f"**{name}**" in HEADINGS.values():
+            out.append(f"{name}: this name belongs to another table, rename the solution")
+        elif name in named:
+            out += table_problems(name, named[name], rows, EVERY_LINE)
+        else:
+            out.append(f"{name}: the note has no python block under '## Code Snippet ({name})'")
+    return out
+
+
+def table_problems(kind, code, rows, limits):
+    """What is wrong with the rows that explain one block of code."""
+    low, high = limits
+    out = [f"{kind}: no row explains `{line}`" for line in unexplained(code, rows)] if limits == EVERY_LINE else []
+    if not low <= len(rows) <= high:
+        out.append(f"{kind}: {len(rows)} rows, expected {low}-{high}")
+    lines = [squash(line) for line in code.splitlines()]
+    for quote, why in rows:
+        q = squash(quote)
+        if "`" in quote or not q or not any(q in line for line in lines):
+            out.append(f"{kind}: `{quote}` is not part of one line of the {kind} code")
+        if len(why.split()) < 4:
+            out.append(f"{kind}: the explanation of `{quote}` is too short")
     return out
 
 
@@ -166,6 +188,9 @@ def apply(entries, write=True):
             skipped[key] = ["no such note"]
             continue
         text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+        others = dict((parse(text) or {}).get("other", {}))
+        others.update(entry.get("other", {}))
+        entry = {**entry, "other": others} if others else entry
         issues = problems(text, entry)
         if issues:
             skipped[key] = issues

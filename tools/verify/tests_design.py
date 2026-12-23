@@ -84,3 +84,43 @@ def _(h):
         c.remove(v)
     c.insert(7)
     assert c.pos == {7: {0}}, len(c.pos)
+
+
+@case(706)
+def _(h):
+    brute_ns, opt_ns = h.lc_all(706, "MyHashMap")
+    rng = random.Random(706)
+    for _ in range(300):
+        maps, model = (brute_ns["MyHashMap"](), opt_ns["MyHashMap"]()), {}
+        keys = [rng.choice((rng.randint(0, 8), 17 * rng.randint(0, 8), rng.randint(0, 10**6))) for _ in range(12)]
+        for _ in range(rng.randint(1, 60)):
+            op, key, value = rng.choice("pppgr"), rng.choice(keys), rng.randint(0, 9)
+            if op == "p":
+                model[key] = value
+                assert [m.put(key, value) for m in maps] == [None, None]
+            elif op == "r":
+                model.pop(key, None)
+                assert [m.remove(key) for m in maps] == [None, None]
+            assert [m.get(key) for m in maps] == [model.get(key, -1)] * 2, (op, key)
+        assert maps[1].size == len(model)
+
+    def fill(keys):
+        m = opt_ns["MyHashMap"]()
+        for key in keys:
+            m.put(key, key + 1)
+        assert all(m.get(key) == key + 1 for key in keys)
+        assert len(keys) == m.size <= len(m.buckets)  # it grew
+        return max(map(len, m.buckets))  # the longest search
+
+    assert fill(rng.sample(range(10**6 + 1), 5_000)) <= 12
+    assert fill(range(5_000)) == 1
+    assert fill(range(0, 10**6, 1_024)) <= 12  # an even number of buckets would put many of these into one
+    timed_call(lambda: fill(rng.sample(range(10**6 + 1), 5_000)), 1)  # 10^4 calls: 5,000 put and 5,000 get
+
+    def one_bucket():  # the worst case: 869 keys that all land in one of the 1,151 buckets
+        m = opt_ns["MyHashMap"]()
+        for i in range(869):
+            m.put(1_151 * i, i)
+        assert max(map(len, m.buckets)) == 869
+        assert all(m.get(1_151 * 868) == 868 for _ in range(9_131))
+    timed_call(one_bucket, 5)

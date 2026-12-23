@@ -21,7 +21,7 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 **Questions to prepare:**
 * Why an LSM tree instead of a B-tree? (Write-heavy workloads: sequential writes and batching vs read amplification. Know write, read and space amplification.)
 * How does recovery work after a crash mid-write? What does the WAL guarantee, and when is `fsync` called? ("Every fsync proven load-bearing": how did you prove it?)
-* What do Bloom filters save, and how do you size them (bits per key vs false-positive rate)?
+* What do [Bloom filters](System_Design/13_Bloom_Filters.md) save, and how do you size them (bits per key vs false-positive rate)?
 * Leveled vs size-tiered compaction: what does each cost?
 * The latency defect the open-loop benchmark found (WAL rotation fsyncing while holding the DB mutex): how you found it and the fix.
 * Why the benchmark figures are reported as *not* meeting the 5% CV gate. (A strong honesty story: you published what actually ran.)

@@ -39,7 +39,7 @@ After **each** friendship, print the current number of clubs and the size of the
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m10q2.py`.
 2. Judge it: `python tools/judge/judge.py M10Q2 my_m10q2.py` — sample, random and max-size tests with

@@ -6,12 +6,12 @@
 
 Structural patterns are about **composing objects** so they fit together without tight coupling. **Adapter** wraps a
 class with an incompatible interface so it can be used where another interface is expected (a third-party payment SDK
-behind your `PaymentGateway`). **Decorator** wraps an object that has the same interface to add behaviour (caching,
+behind your `PaymentGateway`). **Decorator** wraps an object that has the same interface to add behavior (caching,
 logging, retries) without subclassing, and decorators stack. **Facade** offers one simple entry point to a complex
 subsystem (`checkout()` hiding inventory, payment and shipping). **Proxy** stands in for another object with the same
 interface to control access: lazy loading, access checks, remote calls, or caching. **Composite** treats individual
 objects and groups uniformly as a tree (files and folders, menu items and submenus). The tell-tale difference between
-Adapter, Decorator and Proxy is intent: change the interface, add behaviour, or control access.
+Adapter, Decorator and Proxy is intent: change the interface, add behavior, or control access.
 
 ## Core Idea
 
@@ -132,7 +132,7 @@ class Main {
 ### Q: Adapter vs Decorator vs Proxy?
 
 All three wrap another object. An adapter converts an interface into a different one the client expects, without
-changing behaviour. A decorator keeps the same interface and adds behaviour around calls, and several can be layered. A
+changing behavior. A decorator keeps the same interface and adds behavior around calls, and several can be layered. A
 proxy keeps the same interface and controls access to the real object: creating it lazily, checking permissions,
 caching, or forwarding to a remote server. The difference is intent, which is what interviewers listen for.
 

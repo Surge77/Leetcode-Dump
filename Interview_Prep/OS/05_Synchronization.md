@@ -119,7 +119,7 @@ variable).
 
 A mutex is a lock with ownership: the thread that locks it must unlock it, which enables deadlock detection and
 priority inheritance. A binary semaphore has values 0 and 1 and no owner, so one thread can signal another, which
-makes it a signalling tool as much as a lock. A counting semaphore allows up to `n` holders, for pools of identical
+makes it a signaling tool as much as a lock. A counting semaphore allows up to `n` holders, for pools of identical
 resources.
 
 *Follow-ups:* what is priority inversion (a high-priority thread waits for a lock held by a low-priority thread that

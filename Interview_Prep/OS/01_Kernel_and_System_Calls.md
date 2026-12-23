@@ -115,7 +115,7 @@ and macOS use a microkernel-style design but keep many services in kernel space 
 
 ### Q: Interrupts vs traps?
 
-An interrupt is asynchronous and comes from hardware: a timer, disk or network card signalling that something
+An interrupt is asynchronous and comes from hardware: a timer, disk or network card signaling that something
 happened. A trap is synchronous and caused by the running instruction: a deliberate system call, or a fault such as
 a page fault or division by zero. Both save the CPU state and enter the kernel through the interrupt vector table.
 

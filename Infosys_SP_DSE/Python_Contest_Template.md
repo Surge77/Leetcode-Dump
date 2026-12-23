@@ -1,15 +1,15 @@
 # Python Contest Template (Infosys SP / DSE)
 
-**Status:** Memorise — you should be able to type this from memory before the exam.
+**Status:** Memorize — you should be able to type this from memory before the exam.
 
 Infosys questions are full programs: you read raw input from **stdin** and print to **stdout** (no LeetCode-style `class Solution`). Every helper below is a building block that appears in this repo's solutions.
 
 ## What Each Block Is For
 
-| Block | Use it for | Practised in |
+| Block | Use it for | Practiced in |
 |---|---|---|
 | `read_tokens` | Fast input — read everything once, split on whitespace | every mock test |
-| `sieve`, `smallest_prime_factors`, `factorize` | Primes, prime factorisation, divisor counts | 204, 2521, Special Numbers |
+| `sieve`, `smallest_prime_factors`, `factorize` | Primes, prime factorization, divisor counts | 204, 2521, Special Numbers |
 | `mod_inv`, `Combinatorics.ncr` | Counting answers "mod 10⁹+7", binomials | 62, 1359, 1922 |
 | `DSU` | Connectivity, components, Kruskal | 684, 1319, 1584 |
 | `dijkstra`, `bfs_grid`, `topo_order` | Shortest paths, grids, dependencies | 743, 994, 207, Toll Pass |

@@ -6,7 +6,7 @@
 
 * **Difficulty Level:** Hard (Q3 slot)
 * **Main Approach:** (1) BFS from `S` and from every treasure → walking distance between every pair of key points. (2) Held–Karp DP: `dp[mask][i]` = fewest steps to collect the treasures in `mask`, standing on treasure `i`.
-* **Core Concept:** BFS distances + bitmask DP (travelling-salesman path)
+* **Core Concept:** BFS distances + bitmask DP (traveling-salesman path)
 * **When to Use This Pattern?** "Visit all K special cells/cities" with `K ≤ 15` — the small `K` is the signal.
 * **Mistakes to Avoid:**
   * Trying all `K!` orders — 12! ≈ 4.8·10⁸ (fine only for partial score).

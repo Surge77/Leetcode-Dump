@@ -54,7 +54,7 @@ WHERE name <> TRIM(name) OR SUBSTR(name, 1, 1) <> UPPER(SUBSTR(name, 1, 1));
 | 5   | [rohan mehta ] | 12  | 11          |
 
 The brackets make the trailing space visible. To repair the first letter, `UPPER(SUBSTR(TRIM(name), 1, 1)) ||
-SUBSTR(TRIM(name), 2)`; Oracle and PostgreSQL also have `INITCAP`, which capitalises every word.
+SUBSTR(TRIM(name), 2)`; Oracle and PostgreSQL also have `INITCAP`, which capitalizes every word.
 
 ### Masking phone numbers
 

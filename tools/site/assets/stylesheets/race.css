@@ -1,6 +1,6 @@
 /* "Brute force vs optimized" at the end of a note's Approach Ladder (tools/site/race_page.py): step bars on the
    note's own input, a log-log chart of time as n doubles, and the numbers. Brute force takes the first pointer
-   colour of the animation, optimized the second. */
+   color of the animation, optimized the second. */
 
 .md-typeset .nb-race {
   --nb-brute: #e8590c;

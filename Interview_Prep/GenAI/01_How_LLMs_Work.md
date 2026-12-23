@@ -144,7 +144,7 @@ into near one-hot outputs and tiny gradients).
 ### Q: Pretraining vs fine-tuning vs RLHF?
 
 Pretraining teaches general language, knowledge and reasoning patterns from massive unlabeled text by next-token
-prediction. Supervised fine-tuning teaches a format and behaviour (follow instructions, chat, call tools) from curated
+prediction. Supervised fine-tuning teaches a format and behavior (follow instructions, chat, call tools) from curated
 examples. RLHF or other preference optimization tunes the model toward answers people prefer and away from harmful
 ones, using comparisons rather than fixed answers.
 

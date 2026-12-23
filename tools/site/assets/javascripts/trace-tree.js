@@ -2,7 +2,7 @@
  * note's recursive solution, inside the `.nb-calls` box tools/site/tree_page.py puts under its Dry Run heading.
  *
  * Each step is one event: a call starts (its node appears, the calls still open are the active path), a call
- * returns (its value shows under it and flows up), or a memo answers a call at once (a grey node: the branch
+ * returns (its value shows under it and flows up), or a memo answers a call at once (a gray node: the branch
  * that is never explored). A dashed node returns a value already computed by an earlier call with the same
  * arguments: plain recursion solving it again. With two recursive solutions, tabs switch between them.
  * Arrow keys step, space plays, Home restarts.

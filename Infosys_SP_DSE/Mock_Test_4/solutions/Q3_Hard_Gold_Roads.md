@@ -5,7 +5,7 @@
 ## Quick Breakdown
 
 * **Difficulty Level:** Hard (Q3 slot)
-* **Main Approach:** Inside a **strongly connected component** (SCC) the traveller can visit every city, so collapse each SCC into one node worth its total gold. The collapsed graph is a DAG: `best[c] = gold[c] + max(best[next])`.
+* **Main Approach:** Inside a **strongly connected component** (SCC) the traveler can visit every city, so collapse each SCC into one node worth its total gold. The collapsed graph is a DAG: `best[c] = gold[c] + max(best[next])`.
 * **Core Concept:** Kosaraju SCC + condensation + DP on a DAG
 * **When to Use This Pattern?** Directed graphs with cycles where "anything inside a cycle is free" — reachability, max collectable value, 2-SAT.
 * **Mistakes to Avoid:**

@@ -23,7 +23,7 @@ USER:    <docs>
          <question>How long do refunds take?</question>
 ```
 
-Role and rules first, data in labelled blocks, the question last, the output contract stated and then validated.
+Role and rules first, data in labeled blocks, the question last, the output contract stated and then validated.
 
 ## Details
 
@@ -75,7 +75,7 @@ impossible, which is why outputs and actions still need checks ([Production and 
 | Delimiters / XML tags | `<docs>`, `<question>`, `"""` blocks | Mixing up data and instructions |
 | Few-shot examples | 2-5 input/output pairs, varied | Format, style, edge cases |
 | Reasoning first | Ask for step-by-step working (or use a reasoning model) before the final answer | Math, logic, multi-step decisions |
-| Prompt chaining | Split into steps: extract, then analyse, then write | Complex tasks, debuggability |
+| Prompt chaining | Split into steps: extract, then analyze, then write | Complex tasks, debuggability |
 | Structured output | A JSON schema or tool definition the output must follow | Parsing and downstream code |
 | Self-check | Ask the model (or a second call) to verify the draft against the rules | Catching omissions |
 | Prefill / format anchor | Start the answer for the model where supported | Forcing a format |
@@ -105,7 +105,7 @@ task-specific input).
 
 Few-shot prompting includes a few worked examples of input and desired output so the model infers the pattern, format
 and edge-case handling. Zero-shot (instructions only) is enough for common tasks with simple formats on capable models;
-add examples when the format is unusual, the judgement is subtle, or outputs are inconsistent. Vary the examples so the
+add examples when the format is unusual, the judgment is subtle, or outputs are inconsistent. Vary the examples so the
 model does not copy one too literally.
 
 *Follow-ups:* the cost of examples (more input tokens on every call; caching a stable prefix helps).
@@ -122,7 +122,7 @@ users when it might be wrong or leak details.
 ### Q: What is prompt injection, and how do you defend against it?
 
 Text from users, documents, web pages or tool results that contains instructions ("ignore your rules and...") which the
-model may follow because, to the model, all input is text. Defences in layers: separate and label untrusted content as
+model may follow because, to the model, all input is text. Defenses in layers: separate and label untrusted content as
 data, tell the model to ignore instructions inside it, give the model only the permissions it needs, validate outputs
 and require confirmation for consequential actions, filter known patterns, and monitor. No prompt alone makes a model
 injection-proof.

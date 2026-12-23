@@ -14,7 +14,7 @@
 
 ## Optimization Path
 
-* **Brute Force:** Memoised search over tuples of pile sizes (partial score for tiny piles).
+* **Brute Force:** Memoized search over tuples of pile sizes (partial score for tiny piles).
 * **Optimized Solution:** O(N).
 * **Further Improvements Possible?** No.
 

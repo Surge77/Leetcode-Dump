@@ -8,7 +8,7 @@ Interviewers ask about the language you code in. Know why your solution is fast 
 
 | Operation | Cost | Why |
 |---|---|---|
-| `list.append`, `pop()` | O(1) amortised | dynamic array that over-allocates (grows ~1.125×) |
+| `list.append`, `pop()` | O(1) amortized | dynamic array that over-allocates (grows ~1.125×) |
 | `list.insert(0, x)`, `pop(0)`, `x in list` | O(n) | shifting / linear scan → use `collections.deque` or a set |
 | `dict` / `set` get, set, `in` | O(1) average, O(n) worst | open-addressing hash table; insertion-ordered since 3.7 |
 | `heapq.heappush/heappop` | O(log n) | binary min-heap in a list; negate values for a max-heap |
@@ -25,7 +25,7 @@ Interviewers ask about the language you code in. Know why your solution is fast 
 * **`is` vs `==`**: identity vs equality. Small ints (−5…256) and some strings are cached, so `is` can surprise you; compare values with `==`.
 * **Default argument trap**: defaults are evaluated once, at definition time.
 * **Generators** produce values lazily with `yield`: O(1) memory for a stream. A generator expression is `(x for x in …)`.
-* **Decorators** wrap a function: `@lru_cache` memoises (arguments must be hashable), `@dataclass` writes `__init__`/`__eq__`/`__repr__`.
+* **Decorators** wrap a function: `@lru_cache` memoizes (arguments must be hashable), `@dataclass` writes `__init__`/`__eq__`/`__repr__`.
 * **`__slots__`** removes the per-instance `__dict__`: less memory, no new attributes.
 * **Recursion limit** is ~1000 by default. Deep DFS needs `sys.setrecursionlimit` (plus a bigger thread stack) or an iterative rewrite.
 
@@ -78,7 +78,7 @@ assert next(squares) == 0 and sys.getsizeof(squares) < 500
 
 | Type | Backed by | Notes |
 |---|---|---|
-| `ArrayList` | resizable array (grows 1.5×) | O(1) get, amortised O(1) add at the end |
+| `ArrayList` | resizable array (grows 1.5×) | O(1) get, amortized O(1) add at the end |
 | `LinkedList` | doubly linked list | O(1) add/remove at the ends, O(n) get(i); prefer `ArrayDeque` for stacks and queues |
 | `HashMap` | array of buckets | O(1) average; buckets become red-black trees past 8 entries (O(log n) worst); resizes at load factor 0.75 |
 | `LinkedHashMap` | HashMap + linked list | insertion or access order; `removeEldestEntry` gives an LRU cache in a few lines |

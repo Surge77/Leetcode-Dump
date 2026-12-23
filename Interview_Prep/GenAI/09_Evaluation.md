@@ -97,7 +97,7 @@ The last example is why averages are not enough: a prompt change can lift the ov
   output; ask for reasoning before the score, and structured output.
 * Prefer **pairwise comparisons** or **pass/fail with criteria** over vague 1-10 scores.
 * **Calibrate:** label a sample by hand and measure judge-human agreement before trusting it.
-* Watch for judge biases: favouring longer answers, the first option shown, or its own model family's style; randomize
+* Watch for judge biases: favoring longer answers, the first option shown, or its own model family's style; randomize
   order and use a different model for judging where possible.
 * Run judges at temperature 0 with pinned versions so scores are comparable over time.
 
@@ -129,7 +129,7 @@ Treat prompts and model versions as code: version them, and run the evaluation s
 category against the stored baseline with tolerances; block merges that regress, and promote the new scores as the
 baseline when they improve. Also track cost and latency, since a "better" model can be too slow or expensive.
 
-*Follow-ups:* why per category and not the average (an average can rise while one important behaviour breaks).
+*Follow-ups:* why per category and not the average (an average can rise while one important behavior breaks).
 
 ## Gotchas
 

@@ -5,7 +5,7 @@
 ## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
-* **Main Approach:** Shortest path where every move costs **0** (onto land) or **1** (into water). Use a **0-1 BFS**: a deque where 0-cost neighbours go to the **front** and 1-cost neighbours to the **back**. The deque then pops cells in non-decreasing distance, like Dijkstra without a heap.
+* **Main Approach:** Shortest path where every move costs **0** (onto land) or **1** (into water). Use a **0-1 BFS**: a deque where 0-cost neighbors go to the **front** and 1-cost neighbors to the **back**. The deque then pops cells in non-decreasing distance, like Dijkstra without a heap.
 * **Core Concept:** 0-1 BFS (shortest paths with edge weights in {0, 1})
 * **When to Use This Pattern?** Grids or graphs where moves are "free" or "cost one": min walls to break, min direction changes, min cells to flip.
 * **Mistakes to Avoid:**
@@ -14,13 +14,13 @@
 
 ## Optimization Path
 
-* **Brute Force:** repeat "relax every cell from its neighbours" until nothing changes (Bellman–Ford) — O((RC)²).
+* **Brute Force:** repeat "relax every cell from its neighbors" until nothing changes (Bellman–Ford) — O((RC)²).
 * **Dijkstra with a heap:** O(RC log RC).
 * **Optimized Solution:** 0-1 BFS — O(RC).
 
 ## Solution Breakdown
 
-* **Optimal Approach:** `dist[S] = 0`; pop from the left; for each neighbour `cost = 1 if water else 0`; if it improves, `appendleft` for cost 0, `append` for cost 1.
+* **Optimal Approach:** `dist[S] = 0`; pop from the left; for each neighbor `cost = 1 if water else 0`; if it improves, `appendleft` for cost 0, `append` for cost 1.
 * **Why This Works?** The deque always holds distances `d` (front) and `d + 1` (back) only, so cells leave it in non-decreasing distance order — the same invariant Dijkstra's heap provides.
 * **Edge Cases Considered:**
   * `S` and `T` on the same island → 0.

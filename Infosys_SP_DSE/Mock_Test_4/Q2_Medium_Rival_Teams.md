@@ -35,7 +35,7 @@ If no valid split exists, print `-1`. Otherwise print the **minimum possible dif
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m4q2.py`.
 2. Judge it: `python tools/judge/judge.py M4Q2 my_m4q2.py` — sample, random and max-size tests with

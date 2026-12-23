@@ -38,7 +38,7 @@ You are given `T` queries. For each query `N`, print how many special numbers li
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m3q1.py`.
 2. Judge it: `python tools/judge/judge.py M3Q1 my_m3q1.py` — sample, random and max-size tests with

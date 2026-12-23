@@ -31,7 +31,7 @@ Given an array `A` of `N` integers and an integer `K`, count the **strictly incr
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m6q3.py`.
 2. Judge it: `python tools/judge/judge.py M6Q3 my_m6q3.py` — sample, random and max-size tests with

@@ -34,7 +34,7 @@ Print the length of the longest run of consecutive days that contains at most `K
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m9q1.py`.
 2. Judge it: `python tools/judge/judge.py M9Q1 my_m9q1.py` — sample, random and max-size tests with

@@ -5,9 +5,9 @@
 ## Quick Breakdown
 
 * **Difficulty Level:** Medium (Q2 slot)
-* **Main Approach:** "Maximise the minimum gap" → **binary search on the gap `D`**. For a fixed `D`, greedily seat a student at the first seat, then at the next seat at least `D` further, and so on; `D` is feasible iff at least `K` students fit. Feasibility is monotone in `D`, so binary-search the largest feasible `D`.
+* **Main Approach:** "Maximize the minimum gap" → **binary search on the gap `D`**. For a fixed `D`, greedily seat a student at the first seat, then at the next seat at least `D` further, and so on; `D` is feasible iff at least `K` students fit. Feasibility is monotone in `D`, so binary-search the largest feasible `D`.
 * **Core Concept:** binary search on the answer + greedy check
-* **When to Use This Pattern?** "Maximise the minimum …" / "minimise the maximum …" with a cheap yes/no test for a candidate value.
+* **When to Use This Pattern?** "Maximize the minimum …" / "minimize the maximum …" with a cheap yes/no test for a candidate value.
 * **Mistakes to Avoid:**
   * Forgetting to sort the seat positions.
   * An infinite loop in the binary search: with `lo = mid` use `mid = (lo + hi + 1) // 2`.

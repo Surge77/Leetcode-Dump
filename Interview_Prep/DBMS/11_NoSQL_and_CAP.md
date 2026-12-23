@@ -58,7 +58,7 @@ types that merge automatically).
 
 ### Tunable consistency (Dynamo-style quorums)
 
-With `N` replicas, a write waits for `W` acknowledgements and a read queries `R` replicas. If `R + W > N`, every
+With `N` replicas, a write waits for `W` acknowledgments and a read queries `R` replicas. If `R + W > N`, every
 read set overlaps every write set, so a read sees the latest acknowledged write. `N = 3, W = 2, R = 2` is the common
 choice; `W = 1, R = 1` is fast and eventually consistent. Cassandra exposes this per query (`ONE`, `QUORUM`, `ALL`).
 

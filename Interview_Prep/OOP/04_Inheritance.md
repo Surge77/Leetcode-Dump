@@ -5,7 +5,7 @@
 ## One-Minute Answer
 
 Inheritance lets a class (the **subclass** or child) reuse and extend another (the **superclass** or parent): the
-child gets the parent's fields and methods, can add its own, and can **override** behaviour. It models an "is-a"
+child gets the parent's fields and methods, can add its own, and can **override** behavior. It models an "is-a"
 relationship (a `SavingsAccount` is an `Account`) and enables polymorphism. The forms are single, multilevel
 (A → B → C), hierarchical (one parent, many children), multiple (two parents) and hybrid. Java allows only single
 inheritance of **classes**, to avoid the **diamond problem**, but a class may implement many interfaces; Python
@@ -141,7 +141,7 @@ assert Manager("Kiran", 100, 50).annual_pay() == 1250
 assert isinstance(Manager("Kiran", 1, 1), Employee)
 ```
 
-* **Java:** single class inheritance (`extends`), multiple interfaces (`implements`). Python allows multiple inheritance and resolves methods with the MRO (C3 linearisation).
+* **Java:** single class inheritance (`extends`), multiple interfaces (`implements`). Python allows multiple inheritance and resolves methods with the MRO (C3 linearization).
 
 ## Interview Questions
 
@@ -177,7 +177,7 @@ it. In Python, `super()` returns a proxy for the next class in the MRO.
 Inheritance couples the child to the parent's implementation: a change in the parent can break every child (the
 fragile base class problem), and the child inherits methods that may not make sense for it (`Stack extends Vector`
 exposes `insertElementAt`). Composition holds a reference to another object and delegates to it, so you reuse
-behaviour through its public interface, can swap the part at runtime, and avoid deep hierarchies. Use inheritance
+behavior through its public interface, can swap the part at runtime, and avoid deep hierarchies. Use inheritance
 for a true is-a relationship where the child can stand in for the parent everywhere.
 
 *Follow-ups:* how to tell if inheritance is wrong (if the child must throw "unsupported" for an inherited method,

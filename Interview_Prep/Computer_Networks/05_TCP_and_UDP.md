@@ -8,7 +8,7 @@ Both are transport protocols that use **ports** to deliver data to the right pro
 datagrams with an 8-byte header and no guarantees: no connection, no ordering, no retransmission. That makes it fast
 and lets the application decide what matters (DNS, video calls, games, QUIC). **TCP** gives a reliable, ordered byte
 stream over an unreliable network. It opens a connection with a **three-way handshake** (SYN, SYN-ACK, ACK), numbers
-every byte with **sequence numbers**, uses **acknowledgements**, **retransmits** after a timeout or three duplicate
+every byte with **sequence numbers**, uses **acknowledgments**, **retransmits** after a timeout or three duplicate
 ACKs, controls the sending rate with a **receive window** (flow control, protecting the receiver) and a **congestion
 window** (congestion control, protecting the network), and closes each direction separately with FIN/ACK, leaving the
 closer in **TIME_WAIT**.

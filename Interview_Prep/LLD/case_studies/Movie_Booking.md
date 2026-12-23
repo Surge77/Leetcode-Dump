@@ -120,7 +120,7 @@ class Main {
 
 ### Design notes
 
-* **Entities:** City → Theatre → Screen (seat layout) → Show (time, prices) → ShowSeat (status per show) → Booking and
+* **Entities:** City → Theater → Screen (seat layout) → Show (time, prices) → ShowSeat (status per show) → Booking and
   Payment. Seat status belongs to the *show*, not the physical seat.
 * **Holds:** a temporary, expiring reservation separates "chosen" from "paid", so payment latency does not cause double
   booking or permanently locked seats.
@@ -136,7 +136,7 @@ class Main {
 ### Q: What are the requirements and core entities?
 
 Browse movies and shows by city and time, view a show's seat map, select seats, pay, receive a booking, and cancel within
-policy. Entities: Movie, Theatre, Screen, Show, Seat and per-show seat status, Hold, Booking, Payment, User. The crucial
+policy. Entities: Movie, Theater, Screen, Show, Seat and per-show seat status, Hold, Booking, Payment, User. The crucial
 non-functional requirement is that two users can never book the same seat.
 
 *Follow-ups:* where does seat status live (per show: the same physical seat is free for the 6 pm show and booked for 9 pm).
@@ -166,7 +166,7 @@ changes rows still available and verifies the count, or a unique constraint on (
 `SET NX` with expiry per seat and release of partial holds. Choose holds with timeouts so abandoned carts free seats.
 
 *Follow-ups:* optimistic vs pessimistic locking here (optimistic version checks suit low contention; a hot premiere
-favours short pessimistic holds).
+favors short pessimistic holds).
 
 ## Gotchas
 

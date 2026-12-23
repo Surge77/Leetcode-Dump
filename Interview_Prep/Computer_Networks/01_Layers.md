@@ -5,7 +5,7 @@
 ## One-Minute Answer
 
 Networking is split into layers so each solves one problem and relies only on the layer below. The **OSI model** has
-seven: physical (bits on a wire), data link (frames between neighbours, MAC addresses), network (packets across
+seven: physical (bits on a wire), data link (frames between neighbors, MAC addresses), network (packets across
 networks, IP), transport (process-to-process delivery, TCP/UDP), session, presentation and application. The
 **TCP/IP model** used on the real internet has four: link, internet, transport and application, folding OSI's top
 three into one. Going down the stack, each layer **encapsulates** the data from above by adding its own header (a
@@ -48,7 +48,7 @@ Each hop strips and rebuilds only the link layer (new MAC addresses per hop); th
 | Transport (4) | Process-to-process delivery; reliability and flow control (TCP) | Ports | Firewalls, L4 load balancers |
 | Network (3) | Routing packets across networks | IP addresses | Routers |
 | Data link (2) | Frames between directly connected nodes, error detection | MAC addresses | Switches, bridges |
-| Physical (1) | Signals on copper, fibre or radio | — | Hubs, repeaters, cables |
+| Physical (1) | Signals on copper, fiber or radio | — | Hubs, repeaters, cables |
 
 In practice TLS (encryption) and HTTP (application) cover OSI layers 5 to 7, which is why the TCP/IP model merges
 them. Mnemonic, bottom up: "Please Do Not Throw Sausage Pizza Away".
@@ -66,7 +66,7 @@ assert round(mss / (mtu + 18) * 100, 1) == 96.2   # +18 for the Ethernet header 
 ### Latency, bandwidth, throughput
 
 * **Latency:** time for one bit or message to arrive: propagation (distance / signal speed, about 5 µs per km in
-  fibre), transmission (size / bandwidth), queuing and processing.
+  fiber), transmission (size / bandwidth), queuing and processing.
 * **Bandwidth:** the capacity of the link, in bits per second.
 * **Throughput:** what you actually achieve, limited by the slowest link, congestion, and protocol overheads such as
   TCP's window (throughput ≤ window / round-trip time).

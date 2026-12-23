@@ -35,7 +35,7 @@ S.~..
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m8q2.py`.
 2. Judge it: `python tools/judge/judge.py M8Q2 my_m8q2.py` — sample, random and max-size tests with

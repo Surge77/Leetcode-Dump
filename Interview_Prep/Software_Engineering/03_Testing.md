@@ -88,7 +88,7 @@ assert outcome.wasSuccessful() and outcome.testsRun == 3
 | Integration | Several components, real infrastructure | Developers, in CI | Repository + real PostgreSQL in a container |
 | System / end-to-end | The whole deployed app through its UI or API | QA and CI, before release | Playwright: log in, add to cart, pay |
 | Acceptance (UAT) | Meets the business requirement | Product owner or users | "Pharmacist sees recall alert at billing" |
-| Regression | Previously working behaviour | Automated suite on every change | Re-run all tests |
+| Regression | Previously working behavior | Automated suite on every change | Re-run all tests |
 | Smoke / sanity | Is the build alive? / did this fix work? | After deploy / after a fix | Health check, log in |
 | Performance, load, stress | Speed and capacity | Before launch, periodically | 10,000 requests per second for 10 minutes |
 | Security | Vulnerabilities | Specialists and scanners | SQL injection, auth bypass |
@@ -103,7 +103,7 @@ assert outcome.wasSuccessful() and outcome.testsRun == 3
   lightweight working implementation (an in-memory repository), a **spy** records calls to a real object.
 * **TDD:** red (write a failing test), green (simplest code to pass), refactor (clean up with tests as a safety net).
   It drives design toward small, testable units.
-* **Good tests** are fast, independent, repeatable, self-checking and readable (Arrange-Act-Assert); they test behaviour,
+* **Good tests** are fast, independent, repeatable, self-checking and readable (Arrange-Act-Assert); they test behavior,
   not implementation details.
 
 ## Interview Questions
@@ -119,12 +119,12 @@ realistic but slow and brittle, so keep them few and focused on critical journey
 
 ### Q: What is TDD, and what are its benefits?
 
-Test-driven development writes a small failing test for the next bit of behaviour, writes just enough code to pass it,
+Test-driven development writes a small failing test for the next bit of behavior, writes just enough code to pass it,
 then refactors, in short cycles. Benefits: every line has a test, designs become modular because code must be testable,
 requirements are clarified up front, and refactoring is safe. Costs: slower at first, and tests can over-fit the
 implementation if written poorly.
 
-*Follow-ups:* TDD vs BDD (BDD writes behaviour specifications in business language, often Given-When-Then, shared with
+*Follow-ups:* TDD vs BDD (BDD writes behavior specifications in business language, often Given-When-Then, shared with
 non-developers).
 
 ### Q: What are mocks and stubs, and when should you use them?
@@ -135,7 +135,7 @@ once with this message). Use them for slow, non-deterministic or external depend
 fakes for things you own, because heavy mocking couples tests to implementation details.
 
 *Follow-ups:* why are tests with many mocks brittle (any refactor that changes call patterns breaks them even if
-behaviour is unchanged).
+behavior is unchanged).
 
 ### Q: Explain black-box and white-box testing, with boundary value analysis.
 
@@ -144,14 +144,14 @@ equivalence classes are below 500, at or above 500, and invalid negatives; bound
 500.01 because off-by-one errors cluster at limits. White-box testing designs cases from the code's structure to cover
 branches and paths.
 
-*Follow-ups:* what does 100% line coverage not guarantee (correct behaviour, untested input combinations, or missing
+*Follow-ups:* what does 100% line coverage not guarantee (correct behavior, untested input combinations, or missing
 code paths).
 
 ## Gotchas
 
 * Coverage is a measure of what ran, not of what was checked; assertions matter.
 * Tests that depend on time, randomness, order or the network become flaky; control them.
-* Testing private methods directly couples tests to implementation; test through the public behaviour.
+* Testing private methods directly couples tests to implementation; test through the public behavior.
 * Severity (impact on the system) and priority (urgency to fix) of a bug are different.
 
 ## Where I Used It

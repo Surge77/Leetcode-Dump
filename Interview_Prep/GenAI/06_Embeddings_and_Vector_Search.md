@@ -9,7 +9,7 @@ embedding model so that texts with similar **meaning** end up close together: "r
 back" are near each other even with no words in common. Similarity is usually **cosine similarity** (the angle between
 vectors; equal to the dot product when vectors are normalized). **Vector search** finds the stored vectors nearest to a
 query vector. Exact search compares against everything (fine for thousands of vectors); at millions, **approximate
-nearest neighbour (ANN)** indexes such as **HNSW** (a navigable graph) or **IVF** (clustered lists) trade a little recall
+nearest neighbor (ANN)** indexes such as **HNSW** (a navigable graph) or **IVF** (clustered lists) trade a little recall
 for huge speedups. Vector databases (pgvector, Pinecone, Qdrant, Weaviate, Chroma) store vectors with metadata for
 filtering. Embeddings power semantic search, RAG, deduplication, clustering and recommendations.
 
@@ -114,12 +114,12 @@ trained for.
 
 *Follow-ups:* why normalize vectors at insert time (so a fast dot product can replace cosine at query time).
 
-### Q: How does approximate nearest neighbour search work, and why is it needed?
+### Q: How does approximate nearest neighbor search work, and why is it needed?
 
 Exact search compares the query with every stored vector, which is too slow for millions of vectors at low latency. ANN
-indexes avoid most comparisons: HNSW builds a layered graph where each vector links to near neighbours and search greedily
+indexes avoid most comparisons: HNSW builds a layered graph where each vector links to near neighbors and search greedily
 walks toward the query; IVF clusters vectors and searches only nearby clusters. They return almost the true nearest
-neighbours (recall around 95-99%) far faster, tuned by parameters that trade speed for recall.
+neighbors (recall around 95-99%) far faster, tuned by parameters that trade speed for recall.
 
 *Follow-ups:* when is pgvector enough (millions of vectors with an HNSW index, plus the benefit of joins and transactions
 next to your relational data).

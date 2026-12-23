@@ -136,7 +136,7 @@ assert loads == ["home-feed"]                            # 20 concurrent misses,
 assert results == ["value-of-home-feed"] * 20
 ```
 
-Other defences: **jittered TTLs** (300 s plus a random 0-60 s, so keys do not expire together), refreshing a hot key
+Other defenses: **jittered TTLs** (300 s plus a random 0-60 s, so keys do not expire together), refreshing a hot key
 in the background before it expires, and serving the stale value while one request refreshes it.
 
 ### Choosing what and how to cache

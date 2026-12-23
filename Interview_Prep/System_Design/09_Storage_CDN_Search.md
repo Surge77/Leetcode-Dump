@@ -80,7 +80,7 @@ assert search("goa") == [1, 2]
 A real search engine also tokenizes and stems ("hotels" → "hotel"), stores positions for phrase queries, ranks results
 (BM25), and shards the index.
 
-### CDN behaviour worth knowing
+### CDN behavior worth knowing
 
 * **Pull CDN** (fetch from the origin on a miss) is the norm; **push** CDNs require uploading content ahead of time.
 * Caching is controlled by `Cache-Control` from the origin; per-user responses must be `private` or never cached.

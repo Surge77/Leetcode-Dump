@@ -64,7 +64,7 @@ assert.strictEqual(sendsCookie('Lax', true, 'GET', true), true);       // follow
 assert.strictEqual(sendsCookie('Strict', true, 'GET', true), false);
 ```
 
-### The defences, layer by layer
+### The defenses, layer by layer
 
 * **XSS:** let the framework escape (React escapes text by default; avoid `dangerouslySetInnerHTML`, `innerHTML` and
   `eval`); sanitize any HTML you must render (DOMPurify); set a **Content-Security-Policy** such as

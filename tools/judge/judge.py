@@ -202,7 +202,7 @@ def score(groups):
 def verdict_hint(groups):
     small_ok = all(g.passed == g.total for g in groups if g.name != "large")
     if small_ok:
-        return "correct but too slow or failing at max constraints: optimise"
+        return "correct but too slow or failing at max constraints: optimize"
     return "wrong answers on small inputs: fix correctness first"
 
 

@@ -7,7 +7,7 @@
 * **Difficulty Level:** Easy (Q1 slot)
 * **Main Approach:** Sort the weights. The heaviest remaining passenger must board some boat; pair them with the **lightest** remaining passenger if the two fit, otherwise send them alone. Two pointers from both ends.
 * **Core Concept:** greedy pairing on a sorted array (exchange argument)
-* **When to Use This Pattern?** "At most two per container, capacity limit, minimise containers" — boats, rickshaws, team pairs.
+* **When to Use This Pattern?** "At most two per container, capacity limit, minimize containers" — boats, rickshaws, team pairs.
 * **Mistakes to Avoid:**
   * Pairing the heaviest with the heaviest partner that fits is also optimal, but needs a search per passenger; the lightest partner gives the same count with a plain two-pointer walk.
   * Trying all pairings — exponential.

@@ -37,7 +37,7 @@ Find the minimum time `T` at which the machines together have produced **at leas
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m3q2.py`.
 2. Judge it: `python tools/judge/judge.py M3Q2 my_m3q2.py` — sample, random and max-size tests with

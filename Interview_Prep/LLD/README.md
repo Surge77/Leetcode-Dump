@@ -3,7 +3,7 @@
 Machine-coding rounds (common at Indian product companies) give you 60–120 minutes to build a small working system in
 clean, extensible code. LLD rounds ask for the classes and their interactions on a whiteboard. Both reward the same
 habits. This folder has the design patterns as concept notes and ten machine-coding problems as case studies, solved in
-Java (each `java` block is a runnable `class Main` that asserts its behaviour) with the original Python solutions kept
+Java (each `java` block is a runnable `class Main` that asserts its behavior) with the original Python solutions kept
 for the first three. SOLID and the four pillars are in [OOP](../OOP/README.md).
 
 **Status** is `Stub` (outline), `Draft` (written in full, not yet reviewed) or `Reviewed` (checked and rewritten in
@@ -26,10 +26,10 @@ Signals graders look for: small classes with one job, no god class, enums instea
 | **Strategy** | an algorithm varies (pricing, splitting, eviction) | `SplitStrategy.equal/exact/percent` |
 | **Factory** | creation depends on a type value | `VehicleFactory.create("car")` |
 | **Observer** | others react to an event | notify riders when a parking slot frees up |
-| **State** | behaviour depends on a lifecycle stage | order: created → paid → shipped |
+| **State** | behavior depends on a lifecycle stage | order: created → paid → shipped |
 | **Singleton** | exactly one shared instance (use sparingly; prefer injecting it) | a config or ID generator |
 | **Builder** | many optional constructor arguments | `Query.builder().where(...).limit(10)` |
-| **Decorator** | add behaviour without subclassing | caching or logging around a repository |
+| **Decorator** | add behavior without subclassing | caching or logging around a repository |
 
 ## Topics
 

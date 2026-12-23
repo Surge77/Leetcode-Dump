@@ -5,7 +5,7 @@
 ## One-Minute Answer
 
 SOLID is five design principles for classes that are easy to change. **Single responsibility:** a class has one
-reason to change. **Open/closed:** add behaviour by adding code (a new class), not by editing working code.
+reason to change. **Open/closed:** add behavior by adding code (a new class), not by editing working code.
 **Liskov substitution:** a subclass must be usable anywhere its parent is expected without surprising the caller.
 **Interface segregation:** prefer several small, focused interfaces to one fat one, so clients depend only on what
 they use. **Dependency inversion:** high-level policy should depend on abstractions, and so should the low-level
@@ -153,7 +153,7 @@ principle is from Barbara Liskov, 1987).
 
 A `Square` that extends a mutable `Rectangle` must keep both sides equal, so `setWidth` also changes the height. Code
 that sets width 5 and height 4 on a `Rectangle` and expects area 20 gets 16 from a `Square`. The subclass broke the
-parent's postcondition, so substituting it changed program behaviour. Make the shapes immutable, or do not relate
+parent's postcondition, so substituting it changed program behavior. Make the shapes immutable, or do not relate
 them by inheritance.
 
 *Follow-ups:* other examples (a read-only collection that extends a mutable one and throws on `add`; a `Penguin`
@@ -161,8 +161,8 @@ that extends `Bird` with `fly()`).
 
 ### Q: How does the open/closed principle show up with the strategy pattern?
 
-The class that varies (pricing, notification channel, payment method) depends on an interface; each behaviour is
-its own implementation. Adding a behaviour means adding a class and registering it, while the existing, tested
+The class that varies (pricing, notification channel, payment method) depends on an interface; each behavior is
+its own implementation. Adding a behavior means adding a class and registering it, while the existing, tested
 classes stay untouched, so they are closed for modification and open for extension.
 
 *Follow-ups:* where does the `if` go then (into one factory or a map from key to strategy, built at startup).
@@ -180,7 +180,7 @@ others.
 
 * SOLID applied blindly produces an interface for every class and five-line classes nobody can follow; apply it
   where change actually happens.
-* Liskov is about behaviour, not types; the compiler cannot catch it.
+* Liskov is about behavior, not types; the compiler cannot catch it.
 * Dependency inversion is not the same as dependency injection: inversion is the design rule, injection is one way
   to supply the implementation.
 * "Single responsibility" means one reason to change, not one method.

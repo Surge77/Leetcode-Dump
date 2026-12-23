@@ -3,7 +3,7 @@
 **Link:** Original Infosys SP/DSE-style practice problem — Mock Test 8, Question 3
 ## Problem Statement
 
-A company has `N` offices connected by `N − 1` roads so that every office can reach every other one (the network is a tree). Road `i` joins offices `u` and `v` and is `w` kilometres long. Office `j` has `P[j]` employees.
+A company has `N` offices connected by `N − 1` roads so that every office can reach every other one (the network is a tree). Road `i` joins offices `u` and `v` and is `w` kilometers long. Office `j` has `P[j]` employees.
 
 The company will hold an all-hands meeting at **one** office. Its *travel cost* is the sum, over all employees, of the distance they travel: `Σ P[j] · dist(j, meeting office)`.
 
@@ -41,7 +41,7 @@ Print the minimum travel cost and the office that achieves it. If several office
 
 ---
 
-## Practise & Judge
+## Practice & Judge
 
 1. Write your solution as a stdin → stdout program, e.g. `my_m8q3.py`.
 2. Judge it: `python tools/judge/judge.py M8Q3 my_m8q3.py` — sample, random and max-size tests with

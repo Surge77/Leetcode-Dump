@@ -77,7 +77,7 @@ replaceable; frameworks such as Spring do the wiring, but the idea needs no fram
   only computes totals and taxes. Low: a `Utils` class that formats dates, sends email and parses CSV.
 * **Coupling** is how much a class depends on the internals of others. Tight: reaching through objects
   (`order.getCustomer().getAddress().getCity()`), sharing mutable globals, depending on concrete classes. Loose:
-  depending on a small interface, passing data rather than objects with behaviour.
+  depending on a small interface, passing data rather than objects with behavior.
 * The **Law of Demeter** ("talk only to your immediate friends") reduces coupling: ask `order.shippingCity()`
   instead of walking the chain.
 * Aim for high cohesion and low coupling together; they are two views of the same goal: changes stay local.
@@ -85,14 +85,14 @@ replaceable; frameworks such as Spring do the wiring, but the idea needs no fram
 ### Composition vs inheritance
 
 Inheritance reuses a parent's implementation and fixes the relationship at compile time. Composition reuses
-behaviour by holding and delegating to another object, chosen at runtime (the strategy pattern). Prefer
+behavior by holding and delegating to another object, chosen at runtime (the strategy pattern). Prefer
 composition unless the subclass really is a substitutable subtype; see [Inheritance](04_Inheritance.md).
 
 ### Frequently asked follow-ups
 
 | Question | Short answer |
 |---|---|
-| Composition vs inheritance? | Composition = "has-a" (an object holds other objects); inheritance = "is-a". Prefer composition when you only need to reuse behaviour — it keeps classes loosely coupled. |
+| Composition vs inheritance? | Composition = "has-a" (an object holds other objects); inheritance = "is-a". Prefer composition when you only need to reuse behavior — it keeps classes loosely coupled. |
 
 ## Interview Questions
 
@@ -118,8 +118,8 @@ change without rippling into others.
 
 Inheritance is an "is-a" relationship fixed at compile time; the child depends on the parent's implementation and
 inherits everything. Composition is a "has-a" relationship: the object holds collaborators behind interfaces and
-delegates to them, so behaviour can be swapped at runtime and nothing irrelevant is inherited. Default to
-composition; use inheritance for genuine subtypes that honour the parent's contract.
+delegates to them, so behavior can be swapped at runtime and nothing irrelevant is inherited. Default to
+composition; use inheritance for genuine subtypes that honor the parent's contract.
 
 *Follow-ups:* which design patterns are built on composition (strategy, decorator, composite, adapter).
 

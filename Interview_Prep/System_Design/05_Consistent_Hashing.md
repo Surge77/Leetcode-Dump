@@ -86,7 +86,7 @@ assert all(ring.lookup(k) == before[k] for k in keys)       # removing d restore
 ### Details that come up
 
 * **Virtual nodes** (vnodes, tokens): 100-256 points per physical node smooth the distribution and spread a failed
-  node's load across all the others instead of dumping it on one neighbour. Give a machine with twice the capacity
+  node's load across all the others instead of dumping it on one neighbor. Give a machine with twice the capacity
   twice the vnodes.
 * **Replication on the ring:** store a key on the next R distinct physical nodes clockwise (Dynamo, Cassandra), so
   a node failure loses no data.
@@ -112,7 +112,7 @@ move. In a cache cluster that means a near-total miss storm on the database; in 
 Hash each server's id onto a ring of hash values and hash each key onto the same ring; a key belongs to the first
 server clockwise. A new server takes over only the keys between its predecessor and itself; a removed server's keys
 go to its successor. With one point per server, arcs and so loads are very uneven, and a failed server's load lands on
-a single neighbour. Virtual nodes give each server many points scattered around the ring, which averages out arc sizes
+a single neighbor. Virtual nodes give each server many points scattered around the ring, which averages out arc sizes
 and spreads failover load over every server.
 
 *Follow-ups:* how do you weight a stronger machine (give it proportionally more virtual nodes).

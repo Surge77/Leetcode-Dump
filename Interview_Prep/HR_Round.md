@@ -12,7 +12,7 @@ invent experience.
 * **Honest and positive:** no criticism of a previous employer, college or teammates; turn gaps and weaknesses into what
   you did about them.
 * **Company-aware:** know what the company does, its main products or clients, the role's location and the training
-  model (for example a long training programme at a large service company).
+  model (for example a long training program at a large service company).
 * **Consistent with your resume:** HR checks the same dates, CGPA and projects the technical panel saw.
 
 ## "Tell me about yourself" (60-90 seconds)

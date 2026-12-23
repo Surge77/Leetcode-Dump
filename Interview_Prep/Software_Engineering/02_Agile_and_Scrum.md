@@ -4,7 +4,7 @@
 
 ## One-Minute Answer
 
-**Agile** is a set of values (from the 2001 Agile Manifesto) that favour individuals and interactions, working
+**Agile** is a set of values (from the 2001 Agile Manifesto) that favor individuals and interactions, working
 software, customer collaboration and responding to change, delivered through short iterations and continuous feedback.
 **Scrum** is the most common Agile framework: work happens in fixed **sprints** (usually two weeks); the **Product
 Owner** owns and orders the **product backlog**; the **Scrum Master** coaches the process and removes impediments; the

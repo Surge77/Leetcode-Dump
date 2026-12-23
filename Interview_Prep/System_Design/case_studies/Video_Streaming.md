@@ -11,7 +11,7 @@ packages them for **HLS/DASH** with manifests, generates thumbnails, and marks t
 downloads the manifest, then fetches segments from a **CDN**, using **adaptive bitrate (ABR)** to pick the quality that
 fits the current bandwidth and buffer, switching between segments without stalling. Metadata (titles, owners, status)
 lives in a database; views and likes go through queues into analytics. Bandwidth and storage dominate cost, so the CDN
-and encoding efficiency are the design's centre.
+and encoding efficiency are the design's center.
 
 ## Core Idea
 

@@ -99,7 +99,7 @@ analytics dashboards, malicious-link detection.
 
 With 100 M new URLs a month, writes are about 40 per second; at 100:1, redirects are about 4,000 per second, peaking
 near 10,000. Storage over five years: about 6 billion rows of about 500 bytes, roughly 3 TB, which fits a sharded
-key-value store easily. Reads dominate, so the design centres on caching the redirect path.
+key-value store easily. Reads dominate, so the design centers on caching the redirect path.
 
 *Follow-ups:* how much cache (the hottest 20% of URLs serve most traffic; caching a day's hot set is tens of GB).
 

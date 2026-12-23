@@ -128,7 +128,7 @@ independence), and adding a column does not break applications that read through
 ## Gotchas
 
 * Putting the relationship's attributes on an entity: a loan's due date belongs to the loan, not to the member.
-* Modelling M:N as a comma-separated column (`author_ids = "3,7"`). It cannot be indexed, joined or constrained.
+* Modeling M:N as a comma-separated column (`author_ids = "3,7"`). It cannot be indexed, joined or constrained.
 * Confusing cardinality (how many) with participation (must it exist at all).
 * A weak entity is not just "an entity with a foreign key"; it is one whose identity depends on the owner.
 

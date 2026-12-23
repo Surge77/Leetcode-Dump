@@ -7,7 +7,7 @@
 A router forwards each packet by looking up the destination IP in its **forwarding table** and choosing the entry
 with the **longest matching prefix**. Tables are filled by **routing protocols**: inside one organization, **link-
 state** protocols (OSPF: every router learns the whole topology and runs Dijkstra) or **distance-vector** protocols
-(RIP: routers share distance estimates with neighbours, Bellman-Ford style); between organizations, **BGP**, a
+(RIP: routers share distance estimates with neighbors, Bellman-Ford style); between organizations, **BGP**, a
 path-vector protocol driven by policy. **NAT** lets many private hosts share one public IP by rewriting addresses and
 ports at the edge. **DHCP** hands a joining host its IP, mask, gateway and DNS server through Discover, Offer,
 Request, Acknowledge. **ICMP** carries errors and diagnostics; `ping` uses echo requests and `traceroute` relies on
@@ -80,7 +80,7 @@ assert distance_vector("u") == dijkstra("u")          # same answer, reached by 
 
 | | Link state (OSPF, IS-IS) | Distance vector (RIP) | Path vector (BGP) |
 |---|---|---|---|
-| What is shared | Each router floods its own links to everyone | Each router sends its distance table to neighbours | Full AS paths to each prefix |
+| What is shared | Each router floods its own links to everyone | Each router sends its distance table to neighbors | Full AS paths to each prefix |
 | Algorithm | Dijkstra on the full map | Bellman-Ford, distributed | Policy, then shortest AS path |
 | Convergence | Fast | Slow; **count-to-infinity** after failures (split horizon and poisoned reverse help) | Slow, policy-driven |
 | Scope | Inside one network (intra-AS) | Small networks | Between networks (inter-AS): the internet |
@@ -158,7 +158,7 @@ when nothing more specific does.
 
 In link-state routing each router floods the state of its own links, so every router has the full map and computes
 shortest paths with Dijkstra: fast convergence, more memory and CPU. In distance-vector routing each router only tells
-its neighbours its current distances, and they update with Bellman-Ford: simple, but slow to converge and prone to
+its neighbors its current distances, and they update with Bellman-Ford: simple, but slow to converge and prone to
 count-to-infinity. RIP is distance vector (hop count, max 15), OSPF is link state, and BGP is a path-vector protocol
 used between autonomous systems, choosing routes by policy.
 

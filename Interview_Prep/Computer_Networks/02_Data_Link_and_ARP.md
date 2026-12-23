@@ -37,7 +37,7 @@ the packet to the router.
 ```
 
 The **MTU** of 1500 bytes is the payload limit; larger IP packets are fragmented or dropped (with "fragmentation
-needed" sent back so the sender can lower its packet size). Jumbo frames (9000 bytes) exist inside data centres.
+needed" sent back so the sender can lower its packet size). Jumbo frames (9000 bytes) exist inside data centers.
 
 ### How a switch learns
 
@@ -91,7 +91,7 @@ assert parity("1011001") == 0 and parity("1011011") == 1  # a single flipped bit
   detected while still sending (hence the 64-byte minimum frame).
 * Full-duplex switched Ethernet gives each link its own channel in each direction, so collisions cannot happen.
 * **CSMA/CA** (Wi-Fi): a radio cannot hear while it transmits, so it avoids collisions instead: wait for a quiet
-  channel plus a random backoff, and require an acknowledgement for every frame.
+  channel plus a random backoff, and require an acknowledgment for every frame.
 
 ### Rapid-fire
 
@@ -105,7 +105,7 @@ assert parity("1011001") == 0 and parity("1011011") == 1  # a single flipped bit
 ### Q: What is a MAC address, and how does ARP map an IP to one?
 
 A MAC address is a 48-bit link-layer address identifying a network interface on the local network. To send an IP
-packet to a neighbour (or to the gateway), a host needs the neighbour's MAC, so it broadcasts an ARP request "who has
+packet to a neighbor (or to the gateway), a host needs the neighbor's MAC, so it broadcasts an ARP request "who has
 this IP?"; the owner replies with its MAC, and the sender caches the answer for a few minutes. IPv6 does the same with
 Neighbor Discovery over multicast.
 

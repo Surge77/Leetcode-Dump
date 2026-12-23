@@ -14,7 +14,7 @@ Reference pages for the rounds of a software engineering interview loop other th
 | AI / LLM engineering | Prompting, tool use, RAG, agents, evaluation | [GenAI](GenAI/README.md) |
 | Engineering practices | SDLC, Agile, testing, Git, CI/CD, Linux | [Software Engineering](Software_Engineering/README.md) |
 | Projects | A deep dive into work you built | [Projects.md](Projects.md) |
-| Behavioral | Ownership, failure, conflict and judgement | [Behavioral.md](Behavioral.md) |
+| Behavioral | Ownership, failure, conflict and judgment | [Behavioral.md](Behavioral.md) |
 | HR | Motivation, fit, logistics (relocation, bond, shifts) | [HR_Round.md](HR_Round.md) |
 
 ## CS Fundamentals
@@ -48,7 +48,7 @@ Then, by the role you are interviewing for:
 Candidates shortlisted from the online test ([Infosys_SP_DSE](../Infosys_SP_DSE/README.md)) have a technical
 interview followed by an HR round. Public candidate reports from 2025 and 2026 describe the technical round as:
 
-* Two easy-to-medium algorithm problems solved live on a shared screen. Practise explaining them aloud with the
+* Two easy-to-medium algorithm problems solved live on a shared screen. Practice explaining them aloud with the
   [mock interview protocol](Mock_Interview.md).
 * OOP concepts with code: [OOP](OOP/README.md).
 * Database theory and SQL queries: [SQL](SQL/README.md) and [DBMS](DBMS/README.md).
@@ -72,7 +72,7 @@ and [HR_Round.md](HR_Round.md). LeetCode's Top SQL 50 has its own notes in
 ## Live-coding habits
 
 * Restate the problem and confirm the input and output format before writing code.
-* State the brute force and its complexity first, then optimise.
+* State the brute force and its complexity first, then optimize.
 * Walk through a small example and one edge case (empty input, a single element, duplicates) before calling the
   solution done.
 * Use clear variable names. The interviewer reads the code as you type it.

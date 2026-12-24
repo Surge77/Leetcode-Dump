@@ -9,7 +9,6 @@
 - [ ] `python -m unittest discover -s tools/tests`
 - [ ] `python tools/judge/judge.py --self-test`
 - [ ] `npx pyright`
-- [ ] `python tools/verify/java_check.py`, if a Java solution changed
 
 ## Notes and content
 

@@ -67,7 +67,7 @@ class FrontMatterTest(unittest.TestCase):
         late = self.GOOD.replace("(Trie)", "(Other)").replace("(Optimized)", "(Trie)").replace("(Other)", "(Optimized)")
         self.assert_order_error(late, "the last python block must be the one under '## Code Snippet (Optimized)'")
         java = self.GOOD.replace("## Code, line", "## Code Snippet (Java)\n\n```java\n```\n\n## Code, line")
-        self.assertEqual(order.order_errors(java), [], "Java may follow the optimized Python")
+        self.assert_order_error(java, "no solution may follow '## Code Snippet (Optimized)'")
 
     def test_the_template_and_every_note_follow_the_order(self):
         paths = [REPO / "LeetcodeTemplates" / "ActiveTemplate.md", *REPO.glob("DP_Classics/DP*.md"),

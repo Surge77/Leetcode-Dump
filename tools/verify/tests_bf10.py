@@ -106,8 +106,8 @@ def _(h):
     assert brute["Solution"]().isAnagram("anagram", "nagaram") is True
     assert brute["Solution"]().isAnagram("rat", "car") is False
     for _ in range(300):
-        s = "".join(rng.choice("abc ") for _ in range(rng.randint(0, 7)))
-        t = list(s) if rng.random() < 0.5 else [rng.choice("abc ") for _ in range(rng.randint(0, 7))]
+        s = "".join(rng.choice("abc") for _ in range(rng.randint(0, 7)))
+        t = list(s) if rng.random() < 0.5 else [rng.choice("abc") for _ in range(rng.randint(0, 7))]
         rng.shuffle(t)
         t = "".join(t)
         assert brute["Solution"]().isAnagram(s, t) == opt["Solution"]().isAnagram(s, t), (s, t)

@@ -46,4 +46,6 @@ def code_errors(text):
         return [f"the first solution must be '## {BRUTE}', not '## {names[0]}'"]
     if python[-1:] != [OPTIMIZED]:
         return [f"the last python block must be the one under '## {OPTIMIZED}': the note explains that one"]
+    if names[-1] != OPTIMIZED:
+        return [f"no solution may follow '## {OPTIMIZED}', but '## {names[-1]}' does: notes are in Python only"]
     return []

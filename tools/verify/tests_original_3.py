@@ -241,7 +241,6 @@ def _(h):
             assert len(got) == best and got == got[::-1] and got in s, (s, got)
 
 
-# ---------------- notes that were Java-only (Python versions added) ----------------
 @case(121)
 def _(h):
     for S in solvers(121):

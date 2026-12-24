@@ -19,7 +19,7 @@ approach works, and CI runs its brute-force and optimized Python solutions on ev
 | LeetCode notes | 528 (111 easy, 292 medium, 125 hard) in 27 pattern folders |
 | Sheet coverage | NeetCode 150 150/150; LeetCode Top Interview 150 150/150; Striver A2Z DSA Sheet (LeetCode problems) 232/232; Grind 169 169/169; LeetCode 75 75/75 |
 | Infosys mock problems | 30 across 10 timed tests |
-| Automated checks | 2668 |
+| Automated checks | 2669 |
 <!-- /generated:stats -->
 
 ## What the site adds to the notes
@@ -70,7 +70,7 @@ to the checks above.
 ## Requirements
 
 * Python 3.11 or newer. The tooling uses the standard library only.
-* A JDK, only to run `tools/verify/java_check.py` locally.
+* A JDK and Node.js, only for the unit tests that run the Java and JavaScript in `Interview_Prep/` (skipped without them).
 * The packages in `requirements-docs.txt`, only to build the site locally.
 
 ## Getting started
@@ -101,7 +101,6 @@ Every push and pull request runs the following, and the same jobs run weekly:
 |---|---|
 | Note format, links and generated files | `python tools/build_index.py --check` |
 | Every solution against its checks | `python tools/verify/verify.py` |
-| Java solutions against the official examples | `python tools/verify/java_check.py` |
 | Unit tests for the tooling | `python -m unittest discover -s tools/tests` |
 | Mock judge against its reference solutions | `python tools/judge/judge.py --self-test` |
 | Site build in strict mode | `python tools/site/build_site.py && zensical build --strict -f zensical.site.toml` |

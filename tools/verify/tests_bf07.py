@@ -121,7 +121,11 @@ def _(h):
     for _ in range(TRIALS):
         n = R.randint(2, 9)
         edges = [[i, R.randrange(i)] for i in range(1, n)]
-        edges += [R.sample(range(n), 2) for _ in range(R.randint(0, 5))]
+        for a, b in [R.sample(range(n), 2) for _ in range(R.randint(0, 5))]:
+            if [a, b] not in edges and [b, a] not in edges:  # the problem has no repeated connections
+                edges.append([a, b])
         got = sorted(map(sorted, brute.criticalConnections(n, [e[:] for e in edges])))
         want = sorted(map(sorted, opt.criticalConnections(n, [e[:] for e in edges])))
         assert got == want, (n, edges)
+    chain = [[i, i + 1] for i in range(99_999)]
+    assert len(opt.criticalConnections(100_000, chain)) == 99_999

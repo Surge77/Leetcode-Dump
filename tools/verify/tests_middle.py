@@ -20,6 +20,11 @@ import walkthrough  # noqa: E402
 R = random.Random(2026_12_24)
 # Quadratic solutions, and a recursion that would be 10^5 calls deep (DP07). The notes say so.
 TOO_LARGE = {"1696", "2338", "DP07", "DP42", "DP46", "GFG01", "GFG08"}
+# Recursive tree and grid solutions: as deep as the largest input, and the notes say so. The calls are plain Python
+# functions, so a high limit is safe here (no `lru_cache` and no generator between two of them).
+DEEP = {"110", "112", "114", "124", "130", "200", "236", "297", "417", "450", "530", "543", "701", "834", "98", "1020",
+        "1192", "1372", "1448"}
+DEEP_LIMIT = 400_000
 KNOWN_TO_THEIR_CHECK = {"912"}  # the note's own check already runs the middle solution
 
 
@@ -61,10 +66,13 @@ def compare(key, brute, code):
 def rerun(key, path, brute, code):
     """The note's own check, with this solution in the place of the optimized one."""
     own = f"{key}-brute" if f"{key}-brute" in CASES else int(key) if key.isdigit() else key
+    limit = sys.getrecursionlimit()
     SHOWN[path] = [brute, code]
     try:
+        sys.setrecursionlimit(DEEP_LIMIT if key in DEEP else limit)
         CASES[own](harness)
     finally:
+        sys.setrecursionlimit(limit)
         del SHOWN[path]
 
 

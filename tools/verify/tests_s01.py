@@ -8,7 +8,7 @@ pass only because verify.py raised it.
 import random
 import sys
 
-from harness import TreeNode, build_tree, case, tree_to_list
+from harness import SHOWN, TreeNode, build_tree, case, tree_to_list
 from tests_b10 import timed_call
 
 R = random.Random(9401)
@@ -89,7 +89,12 @@ def leaf_sums(root):
 
 
 def with_default_limit(fn):
-    """Run fn under LeetCode's default recursion limit, then restore verify.py's."""
+    """Run fn under Python's default recursion limit, then restore verify.py's.
+
+    A recursive solution shown by tests_middle.py keeps its own limit: its note says that it can be too deep.
+    """
+    if SHOWN:
+        return fn()
     old = sys.getrecursionlimit()
     sys.setrecursionlimit(DEFAULT_RECURSION_LIMIT)
     try:

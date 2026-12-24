@@ -56,16 +56,16 @@ Trace on `[3, 2, 2, 1]`, `limit = 3`, sorted to `[1, 2, 2, 3]`:
 import heapq
 
 
-def min_refuel_stops(target, fuel, stations):  # stations: (position, litres) by position; 1 litre = 1 km
+def min_refuel_stops(target, fuel, stations):  # stations: (position, liters) by position; 1 liter = 1 km
     passed = []  # (1)
     stops = 0
-    for pos, litres in list(stations) + [(target, 0)]:  # (2)
+    for pos, liters in list(stations) + [(target, 0)]:  # (2)
         while fuel < pos:  # (3)
             if not passed:  # (4)
                 return -1
             fuel += -heapq.heappop(passed)  # (5)
             stops += 1
-        heapq.heappush(passed, -litres)  # (6)
+        heapq.heappush(passed, -liters)  # (6)
     return stops
 
 

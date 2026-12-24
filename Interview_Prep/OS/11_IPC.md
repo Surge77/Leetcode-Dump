@@ -1,6 +1,6 @@
 # Inter-Process Communication
 
-**Subject:** Operating Systems · **Status:** Draft · **Asked by:** both
+**Subject:** Operating Systems · **Asked by:** both
 
 ## One-Minute Answer
 

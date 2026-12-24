@@ -98,16 +98,12 @@ The CS-fundamentals subjects in `Interview_Prep/` (`DBMS`, `SQL`, `OOP`, `OS`, `
 `03.Topic.md` would be read as LeetCode note 3. Every note follows `LeetcodeTemplates/ConceptTemplate.md`:
 
 1. Create it with `python tools/new_note.py concept <Subject> NN "Title" --asked service|product|both`. The
-   command writes a `Stub` and adds its row to the subject README.
-2. Fill in the sections and set **Status** to `Draft`:
+   command writes the outline and adds its row to the subject README.
+2. Fill in every section. The lint fails while a `Not written yet.` or `Not answered yet.` placeholder is left:
    * the one-minute answer, core idea and details, with worked examples;
    * at least three `### Q:` interview questions with answers and follow-ups;
    * gotchas, where the author used the concept, related notes and sources.
-
-   A `Draft` may not keep any `Not written yet.` or `Not answered yet.` placeholders.
-3. `Reviewed` means the author has checked the note and rewritten it in their own words. The README's status
-   column must match the note's.
-4. Code blocks are checked:
+3. Code blocks are checked:
    * Java blocks must be a self-contained `class Main` that asserts its claims (run with `java -ea`).
    * Python blocks run as they are.
    * JavaScript blocks (fence `javascript`) run with Node.js as CommonJS and assert with `require('node:assert')`;

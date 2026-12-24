@@ -66,7 +66,7 @@ def concept_file_name(nn, title):
 
 
 def scaffold_concept(subject, nn, title, asked="both", repo=REPO):
-    """Create a Stub concept note and list it in the subject README; return its path. SystemExit on bad input."""
+    """Create a concept note with placeholders and list it in the subject README; return its path. SystemExit on bad input."""
     if subject not in SUBJECTS:
         raise SystemExit(f"subject must be one of {SUBJECTS}")
     if asked not in ASKED_BY:
@@ -88,7 +88,7 @@ def scaffold_concept(subject, nn, title, asked="both", repo=REPO):
     if not rows:  # check before writing anything, so a failure leaves no unlisted note behind
         raise SystemExit(f"{readme.relative_to(repo).as_posix()} has no topic table")
     after = max((i for i in rows if lines[i][2:4] < f"{nn:02d}"), default=rows[0] - 1)
-    lines.insert(after + 1, f"| {nn:02d} | [{title}]({note.name}) | Stub | {asked} |")
+    lines.insert(after + 1, f"| {nn:02d} | [{title}]({note.name}) | {asked} |")
     heading = lines[0].removeprefix("# ")
     note.write_text(fill(CONCEPT_TEMPLATE, {"title": title, "subject": heading, "asked": asked}),
                     encoding="utf-8", newline="\n")
@@ -160,15 +160,15 @@ def sql_main(argv):
 
 
 def concept_main(argv):
-    p = argparse.ArgumentParser(prog="new_note.py concept", description="Create a Stub concept note.")
+    p = argparse.ArgumentParser(prog="new_note.py concept", description="Create a concept note.")
     p.add_argument("subject", choices=SUBJECTS)
     p.add_argument("nn", type=int, help="two-digit position in the subject (01, 02, ...)")
     p.add_argument("title")
     p.add_argument("--asked", default="both", choices=ASKED_BY)
     args = p.parse_args(argv)
     note = scaffold_concept(args.subject, args.nn, args.title, args.asked)
-    print(f"created {note.relative_to(REPO).as_posix()} (Stub) and listed it in the subject README\n"
-          "next: write it, set Status to Draft, then `python tools/build_index.py --check`")
+    print(f"created {note.relative_to(REPO).as_posix()} and listed it in the subject README\n"
+          "next: replace every placeholder, then `python tools/build_index.py --check`")
     return 0
 
 

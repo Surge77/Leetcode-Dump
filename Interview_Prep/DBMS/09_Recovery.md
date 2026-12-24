@@ -1,6 +1,6 @@
 # Recovery and the Write-Ahead Log
 
-**Subject:** DBMS · **Status:** Draft · **Asked by:** product
+**Subject:** DBMS · **Asked by:** product
 
 ## One-Minute Answer
 

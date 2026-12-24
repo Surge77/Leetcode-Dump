@@ -1,6 +1,6 @@
 # Authentication: Sessions, JWT and OAuth
 
-**Subject:** Web and Full-Stack Fundamentals · **Status:** Draft · **Asked by:** both
+**Subject:** Web and Full-Stack Fundamentals · **Asked by:** both
 
 ## One-Minute Answer
 

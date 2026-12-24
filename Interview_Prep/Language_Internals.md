@@ -59,7 +59,7 @@ assert grid == [[9, 0, 0], [0, 0, 0]]
 
 
 @lru_cache(maxsize=None)
-def ways(n):  # memoised recursion: O(n) instead of O(2^n)
+def ways(n):  # memoized recursion: O(n) instead of O(2^n)
     return 1 if n <= 1 else ways(n - 1) + ways(n - 2)
 
 

@@ -1,6 +1,6 @@
 # Agile and Scrum
 
-**Subject:** Software Engineering Practices · **Status:** Draft · **Asked by:** service
+**Subject:** Software Engineering Practices · **Asked by:** service
 
 ## One-Minute Answer
 

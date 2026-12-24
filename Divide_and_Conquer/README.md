@@ -153,7 +153,7 @@ assert min_abs_diff([1, 2, 3], -7) == 7
 | 2 | Every existing subset, with and without `x` | The list doubles per element: 2^m sums for m elements. The comprehension is built before `+=` extends the list, so it reads the old one. |
 | 3 | Split the numbers in half | 2^40 subsets is too many; two lists of 2^20 are small. |
 | 4 | All sums of each half, sorted | Sorted order is what lets one pass over both lists join them. |
-| 5 | `i` at the smallest left sum, `j` at the largest right sum | The two pointers walk towards each other; together they visit the best partner of every left sum. |
+| 5 | `i` at the smallest left sum, `j` at the largest right sum | The two pointers walk toward each other; together they visit the best partner of every left sum. |
 | 6 | Stop when either pointer runs off its list | |
 | 7 | Compare this combined sum to the goal | One side's subset plus the other side's subset is a subsequence of the whole array. |
 | 8 | Too small: only a bigger left sum can help | A smaller right sum would be even further below. |

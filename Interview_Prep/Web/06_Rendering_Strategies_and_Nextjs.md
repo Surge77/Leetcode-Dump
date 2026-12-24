@@ -1,6 +1,6 @@
 # CSR, SSR, SSG and Next.js
 
-**Subject:** Web and Full-Stack Fundamentals · **Status:** Draft · **Asked by:** product
+**Subject:** Web and Full-Stack Fundamentals · **Asked by:** product
 
 ## One-Minute Answer
 

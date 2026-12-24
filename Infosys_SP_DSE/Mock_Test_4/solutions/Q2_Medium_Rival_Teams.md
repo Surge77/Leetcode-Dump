@@ -84,22 +84,22 @@ def main() -> None:
         adj[u].append(v)
         adj[v].append(u)
 
-    colour = [-1] * (n + 1)
+    color = [-1] * (n + 1)
     reach = 1  # bit a set <=> team A can have exactly a students
     for start in range(1, n + 1):
-        if colour[start] != -1:
+        if color[start] != -1:
             continue
-        colour[start] = 0
+        color[start] = 0
         sides = [1, 0]
         q = deque([start])
         while q:
             u = q.popleft()
             for v in adj[u]:
-                if colour[v] == -1:
-                    colour[v] = 1 - colour[u]
-                    sides[colour[v]] += 1
+                if color[v] == -1:
+                    color[v] = 1 - color[u]
+                    sides[color[v]] += 1
                     q.append(v)
-                elif colour[v] == colour[u]:
+                elif color[v] == color[u]:
                     print(-1)  # odd cycle of rivals
                     return
         reach = (reach << sides[0]) | (reach << sides[1])  # this component adds x or y to team A

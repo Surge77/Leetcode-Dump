@@ -1,6 +1,6 @@
 # Promises and async/await
 
-**Subject:** Web and Full-Stack Fundamentals · **Status:** Draft · **Asked by:** both
+**Subject:** Web and Full-Stack Fundamentals · **Asked by:** both
 
 ## One-Minute Answer
 

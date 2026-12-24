@@ -94,15 +94,15 @@ class Solution:
         for u, row in enumerate(adj):  # treat every edge as two-way
             for w in row:
                 nbrs[w].add(u)
-        if any(u in nbrs[u] for u in range(v)):  # a self-loop can never be coloured
+        if any(u in nbrs[u] for u in range(v)):  # a self-loop can never be colored
             return False
-        color = [0] * v  # 0 = not coloured yet; colours are 1..m
+        color = [0] * v  # 0 = not colored yet; colors are 1..m
 
-        def place(u, used):  # used = how many distinct colours appear so far
+        def place(u, used):  # used = how many distinct colors appear so far
             if u == v:
                 return True
             banned = {color[w] for w in nbrs[u]}
-            for c in range(1, min(m, used + 1) + 1):  # at most one brand-new colour
+            for c in range(1, min(m, used + 1) + 1):  # at most one brand-new color
                 if c not in banned:
                     color[u] = c
                     if place(u + 1, max(used, c)):

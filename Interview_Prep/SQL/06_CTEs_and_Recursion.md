@@ -1,6 +1,6 @@
 # CTEs and Recursive Queries
 
-**Subject:** SQL · **Status:** Draft · **Asked by:** product
+**Subject:** SQL · **Asked by:** product
 
 ## One-Minute Answer
 

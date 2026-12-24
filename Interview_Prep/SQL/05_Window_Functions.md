@@ -1,13 +1,13 @@
 # Window Functions
 
-**Subject:** SQL · **Status:** Draft · **Asked by:** both
+**Subject:** SQL · **Asked by:** both
 
 ## One-Minute Answer
 
 A window function computes a value for each row from a set of related rows (its window) **without collapsing**
 them the way `GROUP BY` does. The syntax is `func() OVER (PARTITION BY ... ORDER BY ... frame)`: `PARTITION BY`
 splits rows into independent groups, `ORDER BY` orders rows within each partition, and the frame (`ROWS BETWEEN
-...`) picks which neighbouring rows an aggregate sees. Ranking: `ROW_NUMBER` gives 1, 2, 3, 4 even on ties; `RANK`
+...`) picks which neighboring rows an aggregate sees. Ranking: `ROW_NUMBER` gives 1, 2, 3, 4 even on ties; `RANK`
 gives 1, 2, 2, 4; `DENSE_RANK` gives 1, 2, 2, 3. `LAG` and `LEAD` read the previous or next row. Running totals,
 top-N per group, N-th highest, and day-over-day change are all one window function each. Window functions run
 after `WHERE`/`GROUP BY`/`HAVING`, so to filter on one you wrap the query in a subquery or CTE.

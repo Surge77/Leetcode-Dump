@@ -1,6 +1,6 @@
 # TCP and UDP
 
-**Subject:** Computer Networks · **Status:** Draft · **Asked by:** both
+**Subject:** Computer Networks · **Asked by:** both
 
 ## One-Minute Answer
 

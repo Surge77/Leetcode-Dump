@@ -1,6 +1,6 @@
 # The Relational Model and Keys
 
-**Subject:** DBMS · **Status:** Draft · **Asked by:** service
+**Subject:** DBMS · **Asked by:** service
 
 ## One-Minute Answer
 

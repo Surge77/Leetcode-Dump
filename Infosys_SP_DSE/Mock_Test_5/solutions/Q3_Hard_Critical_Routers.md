@@ -21,7 +21,7 @@
 
 ## Solution Breakdown
 
-* **Optimal Approach:** Iterative DFS keeping `(node, parent, next neighbour index)`. On finishing child `v` of `u`: `low[u] = min(low[u], low[v])`; if `u` is not the root and `low[v] ≥ disc[u]`, mark `u`. Count root children separately.
+* **Optimal Approach:** Iterative DFS keeping `(node, parent, next neighbor index)`. On finishing child `v` of `u`: `low[u] = min(low[u], low[v])`; if `u` is not the root and `low[v] ≥ disc[u]`, mark `u`. Count root children separately.
 * **Why This Works?** `low[v] ≥ disc[u]` means nothing in `v`'s subtree reaches above `u` without passing through `u`, so removing `u` disconnects that subtree. The root has no ancestors, so it matters only if it joins two separate subtrees.
 * **Edge Cases Considered:**
   * Isolated routers (never critical).
@@ -120,7 +120,7 @@ def main() -> None:
         timer += 1
         disc[root] = low[root] = timer
         root_children = 0
-        stack = [(root, 0, 0)]  # (node, parent, next neighbour index)
+        stack = [(root, 0, 0)]  # (node, parent, next neighbor index)
         while stack:
             u, parent, i = stack[-1]
             if i < len(adj[u]):

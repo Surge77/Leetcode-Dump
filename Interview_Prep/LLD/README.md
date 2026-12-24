@@ -6,8 +6,7 @@ habits. This folder has the design patterns as concept notes and ten machine-cod
 Java (each `java` block is a runnable `class Main` that asserts its behavior) with the original Python solutions kept
 for the first three. SOLID and the four pillars are in [OOP](../OOP/README.md).
 
-**Status** is `Stub` (outline), `Draft` (written in full, not yet reviewed) or `Reviewed` (checked and rewritten in
-the author's own words). Every note follows [the concept template](../../LeetcodeTemplates/ConceptTemplate.md).
+Every note follows [the concept template](../../LeetcodeTemplates/ConceptTemplate.md).
 
 ## The Approach (say it out loud)
 
@@ -33,25 +32,23 @@ Signals graders look for: small classes with one job, no god class, enums instea
 
 ## Topics
 
-| # | Topic | Status | Asked by |
-|---|---|---|---|
-| 01 | [Creational Patterns](01_Creational_Patterns.md) | Draft | product |
-| 02 | [Structural Patterns](02_Structural_Patterns.md) | Draft | product |
-| 03 | [Behavioral Patterns](03_Behavioral_Patterns.md) | Draft | product |
+| # | Topic | Asked by |
+|---|---|---|
+| 01 | [Creational Patterns](01_Creational_Patterns.md) | product |
+| 02 | [Structural Patterns](02_Structural_Patterns.md) | product |
+| 03 | [Behavioral Patterns](03_Behavioral_Patterns.md) | product |
 
 ## Case Studies
 
-| Case study | Status |
-|---|---|
-| [Parking Lot](case_studies/Parking_Lot.md) | Draft |
-| [Splitwise (Expense Sharing)](case_studies/Splitwise.md) | Draft |
-| [In-Memory Key-Value Store with TTL](case_studies/KV_Store_TTL.md) | Draft |
-| [Elevator System](case_studies/Elevator.md) | Draft |
-| [Movie Ticket Booking](case_studies/Movie_Booking.md) | Draft |
-| [Vending Machine](case_studies/Vending_Machine.md) | Draft |
-| [Library Management](case_studies/Library.md) | Draft |
-| [Snake and Ladder](case_studies/Snake_and_Ladder.md) | Draft |
-| [Logger and Rate Limiter](case_studies/Logger_and_Rate_Limiter.md) | Draft |
-| [Tic-Tac-Toe (N x N)](case_studies/Tic_Tac_Toe.md) | Draft |
+* [Parking Lot](case_studies/Parking_Lot.md)
+* [Splitwise (Expense Sharing)](case_studies/Splitwise.md)
+* [In-Memory Key-Value Store with TTL](case_studies/KV_Store_TTL.md)
+* [Elevator System](case_studies/Elevator.md)
+* [Movie Ticket Booking](case_studies/Movie_Booking.md)
+* [Vending Machine](case_studies/Vending_Machine.md)
+* [Library Management](case_studies/Library.md)
+* [Snake and Ladder](case_studies/Snake_and_Ladder.md)
+* [Logger and Rate Limiter](case_studies/Logger_and_Rate_Limiter.md)
+* [Tic-Tac-Toe (N x N)](case_studies/Tic_Tac_Toe.md)
 
 For each problem: write the class list in 5 minutes, then code the core flow in 45, then talk through extensions.

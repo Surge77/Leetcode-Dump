@@ -1,6 +1,6 @@
 # Case Study: Tic-Tac-Toe (N x N)
 
-**Subject:** Low-Level Design and Machine Coding · **Status:** Draft · **Asked by:** both
+**Subject:** Low-Level Design and Machine Coding · **Asked by:** both
 
 ## One-Minute Answer
 

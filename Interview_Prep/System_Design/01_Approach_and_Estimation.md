@@ -1,6 +1,6 @@
 # Approach and Back-of-the-Envelope Estimation
 
-**Subject:** System Design · **Status:** Draft · **Asked by:** both
+**Subject:** System Design · **Asked by:** both
 
 ## One-Minute Answer
 

@@ -1,6 +1,6 @@
 # Isolation Levels and Anomalies
 
-**Subject:** DBMS · **Status:** Draft · **Asked by:** both
+**Subject:** DBMS · **Asked by:** both
 
 ## One-Minute Answer
 

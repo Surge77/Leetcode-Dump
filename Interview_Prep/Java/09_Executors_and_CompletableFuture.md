@@ -1,6 +1,6 @@
 # Executors, Futures and Virtual Threads
 
-**Subject:** Core Java · **Status:** Draft · **Asked by:** product
+**Subject:** Core Java · **Asked by:** product
 
 ## One-Minute Answer
 

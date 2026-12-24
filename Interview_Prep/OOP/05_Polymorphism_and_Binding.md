@@ -1,6 +1,6 @@
 # Polymorphism and Binding
 
-**Subject:** OOP · **Status:** Draft · **Asked by:** service
+**Subject:** OOP · **Asked by:** service
 
 ## One-Minute Answer
 
@@ -101,7 +101,7 @@ class Circle(Shape):
 
 
 shapes = [Rectangle(2, 3), Circle(1)]
-assert [round(s.area(), 2) for s in shapes] == [6, 3.14]  # same call, different behaviour
+assert [round(s.area(), 2) for s in shapes] == [6, 3.14]  # same call, different behavior
 ```
 
 * **Runtime polymorphism** = method **overriding** (the call is resolved by the object's actual type).

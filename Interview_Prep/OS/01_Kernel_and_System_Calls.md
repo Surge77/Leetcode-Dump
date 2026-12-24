@@ -1,6 +1,6 @@
 # Kernel, System Calls and OS Structure
 
-**Subject:** Operating Systems · **Status:** Draft · **Asked by:** service
+**Subject:** Operating Systems · **Asked by:** service
 
 ## One-Minute Answer
 

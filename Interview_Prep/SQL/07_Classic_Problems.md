@@ -1,6 +1,6 @@
 # Classic Interview Problems
 
-**Subject:** SQL · **Status:** Draft · **Asked by:** service
+**Subject:** SQL · **Asked by:** service
 
 ## One-Minute Answer
 

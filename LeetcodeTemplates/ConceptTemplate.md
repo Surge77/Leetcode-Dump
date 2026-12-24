@@ -1,6 +1,6 @@
 # {{title}}
 
-**Subject:** {{subject}} · **Status:** Stub · **Asked by:** {{asked}}
+**Subject:** {{subject}} · **Asked by:** {{asked}}
 
 ## One-Minute Answer
 

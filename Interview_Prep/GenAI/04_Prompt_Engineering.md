@@ -1,6 +1,6 @@
 # Prompt Engineering
 
-**Subject:** GenAI and LLM Fundamentals · **Status:** Draft · **Asked by:** both
+**Subject:** GenAI and LLM Fundamentals · **Asked by:** both
 
 ## One-Minute Answer
 

@@ -1,6 +1,6 @@
 # TCP Congestion Control
 
-**Subject:** Computer Networks · **Status:** Draft · **Asked by:** product
+**Subject:** Computer Networks · **Asked by:** product
 
 ## One-Minute Answer
 

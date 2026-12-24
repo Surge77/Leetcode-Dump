@@ -1,6 +1,6 @@
 # File Systems and Disk Scheduling
 
-**Subject:** Operating Systems · **Status:** Draft · **Asked by:** product
+**Subject:** Operating Systems · **Asked by:** product
 
 ## One-Minute Answer
 

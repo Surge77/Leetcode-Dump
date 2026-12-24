@@ -1,6 +1,6 @@
 # Subqueries and EXISTS
 
-**Subject:** SQL · **Status:** Draft · **Asked by:** both
+**Subject:** SQL · **Asked by:** both
 
 ## One-Minute Answer
 

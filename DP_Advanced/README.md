@@ -20,7 +20,7 @@ Every line that matters is numbered; the table under each block says what it doe
 
 ### A. 1-D DP plus "what did I pick last" (Ninja's Training)
 
-This shape covers most Infosys Q3 problems: plain 1-D DP, plus one extra thing the rule needs to remember.
+This shape is plain 1-D DP, plus one extra thing the rule needs to remember.
 
 ```python
 def ninja_training(points):  # points[day][task]; never the same task two days in a row

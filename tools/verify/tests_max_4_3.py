@@ -7,7 +7,7 @@ import string
 from math import comb
 
 from harness import TreeNode, case, lc
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(403)
 

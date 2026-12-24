@@ -6,7 +6,7 @@ import random
 from math import lcm
 
 from harness import TreeNode, case, lc
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(404)
 MOD = 10**9 + 7

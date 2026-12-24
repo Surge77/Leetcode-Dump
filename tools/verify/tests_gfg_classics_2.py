@@ -8,7 +8,7 @@ from functools import lru_cache
 from itertools import combinations
 
 from harness import case
-from tests_b10 import timed_call
+from timing import timed_call
 from tests_gfg_classics import pair
 
 R = random.Random(2026_12_08)

@@ -4,7 +4,7 @@ import random
 from itertools import product
 
 from harness import case
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(101)
 

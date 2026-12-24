@@ -1,11 +1,11 @@
 """Check every solution in the repo.
 
     python tools/verify/verify.py            # all checks
-    python tools/verify/verify.py 322 M1Q3   # selected checks
+    python tools/verify/verify.py 322 DP19   # selected checks
     python tools/verify/verify.py --where 322  # which tests_*.py file and line holds a check
 
-Set VERIFY_TIMING=1 to also enforce the max-constraint timing limits of the
-mock tests (off by default: CI machines vary in speed).
+Set VERIFY_TIMING=1 to also enforce the time limits of the runs at
+maximum constraints (off by default: CI machines vary in speed).
 """
 import importlib
 import inspect

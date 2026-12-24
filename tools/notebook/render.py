@@ -128,14 +128,11 @@ def render_stats(notes):
     for name, sheet in sheets().items():
         numbers = {num for topic in sheet["topics"] for num in topic["problems"]}
         coverage.append(f"{name} {len(numbers & numbers_here)}/{len(numbers)}")
-    mocks = sorted((REPO / "Infosys_SP_DSE").glob("Mock_Test_*/Q*.md"))
-    tests = len({p.parent for p in mocks})
     return "\n".join([
         STATS_START, "| | |", "|---|---|",
         f"| LeetCode notes | {len(notes)} ({counts['Easy']} easy, {counts['Medium']} medium, {counts['Hard']} hard) "
         f"in {folders} pattern folders |",
         f"| Sheet coverage | {'; '.join(coverage)} |",
-        f"| Infosys mock problems | {len(mocks)} across {tests} timed tests |",
         f"| Automated checks | {check_count()} |",
         STATS_END,
     ])

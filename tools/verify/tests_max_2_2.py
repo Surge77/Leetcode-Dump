@@ -6,7 +6,7 @@ import random
 from collections import deque
 
 from harness import build_list, case, list_to_py, lc
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(202)
 

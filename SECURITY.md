@@ -7,8 +7,8 @@ Only the `master` branch is maintained. There are no released versions.
 ## Scope
 
 The repository contains study notes and local command-line tooling; nothing is deployed except the static site
-on GitHub Pages. One tool executes code you give it: `tools/judge/judge.py` runs your program against the mock
-tests, in a separate process with a time limit but not in a sandbox. Only run solution files you wrote or trust.
+on GitHub Pages. `tools/verify/verify.py` runs the code in the notes without a sandbox, so read a change to a note
+before you run its checks.
 
 ## Reporting a vulnerability
 

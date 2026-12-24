@@ -2,7 +2,7 @@
 import random
 
 from harness import build_list, case, list_to_py
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(445)
 

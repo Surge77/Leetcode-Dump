@@ -16,7 +16,7 @@ import re
 import tomllib
 
 REFERENCE_PAGES = ("INDEX.md", "SHEETS.md", "TAGS.md", "COMPANIES.md")
-EXTRA_FOLDERS = ("DP_Classics", "GFG_Classics", "SQL_Problems", "Interview_Prep", "Infosys_SP_DSE")
+EXTRA_FOLDERS = ("DP_Classics", "GFG_Classics", "SQL_Problems", "Interview_Prep")
 CONFIG_NAME = "zensical.site.toml"
 BUNDLES = {"extra_css": "stylesheets/site.css", "extra_javascript": "javascripts/site.js"}
 

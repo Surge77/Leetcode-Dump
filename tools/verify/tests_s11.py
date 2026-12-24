@@ -5,7 +5,7 @@ Pointer-returning problems are checked by node identity; mutating problems get a
 import random
 
 from harness import build_list, case, list_to_py, ListNode
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(1111)
 

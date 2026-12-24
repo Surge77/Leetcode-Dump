@@ -26,7 +26,6 @@ The pre-commit hook runs `tools/build_index.py --check` on the staged snapshot. 
 | `INDEX.md`, `SHEETS.md`, `TAGS.md`, `COMPANIES.md` | Generated. Do not edit. |
 | `tools/verify/` | Verification harness and checks (`tests_*.py`), plus `official_examples.json`. |
 | `tools/notebook/` | Note model, linter, link maintenance and page generators. |
-| `tools/judge/` | Offline judge for the Infosys mock problems. |
 | `tools/site/` | Stages the Markdown for the static site (`zensical.toml`). |
 
 ## Note format
@@ -122,7 +121,6 @@ A change is ready when all of these pass:
 python tools/build_index.py --check
 VERIFY_TIMING=1 python tools/verify/verify.py
 python -m unittest discover -s tools/tests
-python tools/judge/judge.py --self-test
 npx pyright
 ```
 

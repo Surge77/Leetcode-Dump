@@ -8,7 +8,7 @@ recursion depth is the point.
 import random
 
 from harness import TreeNode, build_tree, case, tree_to_list
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(202)
 TRAVERSAL_EXAMPLE = [1, 2, 3, 4, 5, None, 8, None, None, 6, 7, 9]

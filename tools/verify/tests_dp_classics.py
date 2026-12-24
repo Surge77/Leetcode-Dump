@@ -7,7 +7,7 @@ import random
 from pathlib import Path
 
 from harness import REPO, blocks_of, case, ns_from
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(2026_12_06)
 FOLDER = REPO / "DP_Classics"

@@ -31,7 +31,7 @@ from notebook.order import order_errors
 
 REPO = Path(__file__).resolve().parents[2]
 TAXONOMY_FILE = REPO / "tools" / "taxonomy.json"
-SKIP_DIRS = {"LeetcodeTemplates", "Infosys_SP_DSE", "Interview_Prep", "tools", ".github", ".githooks",
+SKIP_DIRS = {"LeetcodeTemplates", "Interview_Prep", "tools", ".github", ".githooks",
              "site", "site_src", "docs_src",
              "SQL_Problems"}  # SQL notes have their own format: tools/notebook/sql_problems.py
 FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n", re.S)

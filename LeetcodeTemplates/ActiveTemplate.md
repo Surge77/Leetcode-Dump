@@ -38,6 +38,9 @@ step, and where the answer comes from. Short sentences, 4 to 6 of them.
 
 If the reader could still ask "but why is that correct?", answer it in a second short paragraph.
 
+With a solution between the two, explain that one first, in a paragraph that opens with its name in bold. The optimal
+one follows and opens with "**Optimized solution.**".
+
 ## Code Snippet (Brute Force)
 
 ```python

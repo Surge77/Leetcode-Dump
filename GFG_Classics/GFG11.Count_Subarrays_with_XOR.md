@@ -69,6 +69,14 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `acc = 0` | A fresh XOR for every start index `i`. |
+| `for j in range(i, len(arr)):` | `j` starts at `i`, not `i + 1`, because the single element `arr[i]` is a subarray. |
+| `acc ^= arr[j]` | Extend the subarray by one element. A running XOR makes each extension O(1) instead of recomputing from `i`. |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -80,14 +88,6 @@ class Solution:
 | `count += seen.get(prefix ^ k, 0)` | The key line, with `^` in place of subtraction. A subarray ending here has XOR `k` when `prefix ^ earlier == k`. XOR undoes itself, so that means `earlier == prefix ^ k`. `.get(..., 0)` because a missing key means zero earlier prefixes. |
 | `seen[prefix] = seen.get(prefix, 0) + 1` | Stored after counting. Storing first would let this prefix pair with itself, which counts an empty subarray when `k = 0`. |
 | `return count` | The number of subarrays with XOR `k`. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `acc = 0` | A fresh XOR for every start index `i`. |
-| `for j in range(i, len(arr)):` | `j` starts at `i`, not `i + 1`, because the single element `arr[i]` is a subarray. |
-| `acc ^= arr[j]` | Extend the subarray by one element. A running XOR makes each extension O(1) instead of recomputing from `i`. |
 
 ## Dry Run
 

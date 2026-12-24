@@ -33,9 +33,9 @@ An undirected graph has `V` vertices numbered `0..V-1`, given as an adjacency li
 
 ## How It Works
 
-Color the vertices one after another. For each vertex, find out which colors its neighbors already have, and try only the others. If a color works, go on with the next vertex. If a later vertex cannot be colored at all, take the color back and try the next one. Colors that have not been used yet are all equivalent, so it is enough to try one new color. When every vertex has a color, the answer is yes.
-
 **Backtracking** gives the vertices their colors one after another. Before a color is used, look at the neighbors that already have one. If a neighbor has the same color, this choice can never work, so nothing after it is tried. The brute force notices such a mistake only when all vertices have a color. If no color fits, go back and change the vertex before. The optimized solution also avoids trying the same picture with exchanged colors.
+
+**Optimized solution.** Color the vertices one after another. For each vertex, find out which colors its neighbors already have, and try only the others. If a color works, go on with the next vertex. If a later vertex cannot be colored at all, take the color back and try the next one. Colors that have not been used yet are all equivalent, so it is enough to try one new color. When every vertex has a color, the answer is yes.
 
 ## Code Snippet (Brute Force)
 
@@ -115,6 +115,33 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `for colors in product(range(m), repeat=len(adj)):` | Every assignment of `m` colors to the vertices, `m^V` of them. `repeat=len(adj)` gives one color slot per vertex. |
+| `if all(colors[u] != colors[w] for u, w in edges):` | An assignment is valid when the two ends of every edge differ. Even one equal pair rejects it. |
+| `return False` | Only reached after every assignment has failed, so no coloring with `m` colors exists. |
+
+**Backtracking**
+
+| Line | Why it is written this way |
+|---|---|
+| `near = [set(row) for row in adj]` | The neighbors of each vertex. |
+| `for u, row in enumerate(adj):` | Go through every edge of the input. |
+| `for v in row:` | v is a neighbor of u. |
+| `near[v].add(u)` | So u is a neighbor of v too, even if the input lists the edge only once. |
+| `colors = [-1] * len(adj)` | One entry for each vertex. |
+| `if u == len(adj):` | Every vertex has a color that fits. |
+| `return True` | One valid coloring is enough. |
+| `for color in range(m):` | Try every color for this vertex. |
+| `if all(v != u and colors[v] != color for v in near[u]):` | No neighbor has this color; a vertex that is its own neighbor can never get one. |
+| `colors[u] = color` | Choose it for now. |
+| `if paint(u + 1):` | Can all later vertices be colored? |
+| `colors[u] = -1` | No color worked, so take it away again before going back. |
+| `return False` | An earlier vertex must change its color. |
+| `return paint(0)` | Begin with the first vertex. |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -136,33 +163,6 @@ class Solution:
 | `if place(u + 1, max(used, c)):` | Can all later vertices be colored as well? The number of used colors only grows if `c` is a new one. |
 | `color[u] = 0` | It did not work out, so take the color back before the next try. |
 | `return place(0, 0)` | Start at vertex 0 with no colors used yet. |
-
-**Backtracking**
-
-| Line | Why it is written this way |
-|---|---|
-| `near = [set(row) for row in adj]` | The neighbors of each vertex. |
-| `for u, row in enumerate(adj):` | Go through every edge of the input. |
-| `for v in row:` | v is a neighbor of u. |
-| `near[v].add(u)` | So u is a neighbor of v too, even if the input lists the edge only once. |
-| `colors = [-1] * len(adj)` | One entry for each vertex. |
-| `if u == len(adj):` | Every vertex has a color that fits. |
-| `return True` | One valid coloring is enough. |
-| `for color in range(m):` | Try every color for this vertex. |
-| `if all(v != u and colors[v] != color for v in near[u]):` | No neighbor has this color; a vertex that is its own neighbor can never get one. |
-| `colors[u] = color` | Choose it for now. |
-| `if paint(u + 1):` | Can all later vertices be colored? |
-| `colors[u] = -1` | No color worked, so take it away again before going back. |
-| `return False` | An earlier vertex must change its color. |
-| `return paint(0)` | Begin with the first vertex. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `for colors in product(range(m), repeat=len(adj)):` | Every assignment of `m` colors to the vertices, `m^V` of them. `repeat=len(adj)` gives one color slot per vertex. |
-| `if all(colors[u] != colors[w] for u, w in edges):` | An assignment is valid when the two ends of every edge differ. Even one equal pair rejects it. |
-| `return False` | Only reached after every assignment has failed, so no coloring with `m` colors exists. |
 
 ## Dry Run
 

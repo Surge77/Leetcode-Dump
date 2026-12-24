@@ -84,6 +84,14 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `seen.append((col, depth, node.data))` | Depth is recorded as well as the column, because DFS order is not depth order: a deeper node can be reached before a shallower one in the same column. |
+| `for col in sorted({c for c, _, _ in seen}):` | The distinct columns, sorted so the view comes out from left to right. |
+| `if c == col and (best is None or depth < best[0]):` | Strictly shallower replaces the current best. On equal depth the first one seen stays, and preorder visits the left one first, which matches BFS. |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -101,14 +109,6 @@ class Solution:
 | `if node.right:` | The same check for the right child. |
 | `queue.append((node.right, col + 1))` | A right child is one column to the right. |
 | `return [top[c] for c in range(min(top), max(top) + 1)]` | Each child is one column from its parent, so the columns have no gaps. Walking from the smallest to the largest column lists them left to right without sorting. `+ 1` because `range` excludes its end. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `seen.append((col, depth, node.data))` | Depth is recorded as well as the column, because DFS order is not depth order: a deeper node can be reached before a shallower one in the same column. |
-| `for col in sorted({c for c, _, _ in seen}):` | The distinct columns, sorted so the view comes out from left to right. |
-| `if c == col and (best is None or depth < best[0]):` | Strictly shallower replaces the current best. On equal depth the first one seen stays, and preorder visits the left one first, which matches BFS. |
 
 ## Dry Run
 

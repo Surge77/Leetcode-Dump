@@ -9,8 +9,9 @@ Each row quotes part of one line of the note's optimized (last) or brute-force (
 that is not there is rejected, so a table can never drift from the code it explains. Every line of the optimized code
 needs a row. The solution as a whole is explained in the note's `## How It Works` section, before the code.
 
-A solution between the two, such as `## Code Snippet (Quicksort)`, may have a table as well: "other": {"Quicksort": rows}.
-It follows the rules of the optimized one. `apply` keeps the tables an entry does not mention.
+A solution between the two, such as `## Code Snippet (Quicksort)`, needs a table as well: "other": {"Quicksort": rows}.
+It follows the rules of the optimized one. `apply` keeps the tables an entry does not mention. The tables stand in the
+order of the code: brute force, the solutions in between, optimized.
 
     python tools/walkthrough.py manifest out.json DP Greedy    # what a writer needs for each note of those folders
     python tools/walkthrough.py validate rows.json             # report problems, write nothing
@@ -26,13 +27,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from notebook import how  # noqa: E402
 from notebook.model import REPO, note_paths  # noqa: E402
 
 TITLE = "Code, line by line"
 # Non-LeetCode notes (DPnn / GFGnn): keyed by that prefix and number.
 CLASSIC_FOLDERS = {"DP_Classics": "DP", "GFG_Classics": "GFG"}
-HOW = "How It Works"
-HOW_WORDS = 25  # its first paragraph walks through the whole solution, so it cannot be shorter
 ROWS = {"optimized": (2, 40), "brute": (1, 6)}
 EVERY_LINE = ROWS["optimized"]  # the limits of a table that explains every line
 DOCSTRING_RE = re.compile(r'^[ \t]*""".*?"""', re.S | re.M)
@@ -56,6 +56,12 @@ def named_blocks(text):
     return {name: found[-1] for name, found in blocks.items() if found}
 
 
+def middle_names(text):
+    """The names of the solutions between the first and the last python block, in the order of the code."""
+    blocks = python_blocks(text)
+    return [name for name, code in named_blocks(text).items() if code not in (blocks[0], blocks[-1])] if blocks else []
+
+
 def squash(s):
     return " ".join(s.split())
 
@@ -67,7 +73,7 @@ def escape(cell):
 def render(entry):
     parts = [f"## {TITLE}"]
     others = [(f"**{name}**", rows) for name, rows in entry.get("other", {}).items()]
-    for heading, rows in [(HEADINGS["optimized"], entry["optimized"]), *others, (HEADINGS["brute"], entry["brute"])]:
+    for heading, rows in [(HEADINGS["brute"], entry["brute"]), *others, (HEADINGS["optimized"], entry["optimized"])]:
         parts += ["", heading, "", "| Line | Why it is written this way |", "|---|---|"]
         parts += [f"| `{escape(code.strip())}` | {escape(why.strip())} |" for code, why in rows]
     return "\n".join(parts) + "\n"
@@ -83,6 +89,12 @@ def parse(text):
     tables = {name: table_rows(table) for name, table in zip(pieces[1::2], pieces[2::2])}
     entry = {kind: tables.pop(heading.strip("*"), []) for kind, heading in HEADINGS.items()}
     return {**entry, "other": tables} if tables else entry
+
+
+def parse_order(text):
+    """The names above the tables of the section, from top to bottom."""
+    match = SECTION_RE.search(text)
+    return TABLE_RE.findall(match.group(0)) if match else []
 
 
 def table_rows(table):
@@ -175,7 +187,7 @@ def manifest(folders):
         blocks = python_blocks(text)
         out.append({"number": key_of(path), "title": text.split("\n# ", 1)[1].split("\n")[0],
                     "folder": folder, "approach_ladder": section_text(text, "Approach Ladder"),
-                    "how_it_works": section_text(text, HOW), "brute": blocks[0], "optimized": blocks[-1]})
+                    "how_it_works": section_text(text, how.TITLE), "brute": blocks[0], "optimized": blocks[-1]})
     return out
 
 
@@ -190,6 +202,8 @@ def apply(entries, write=True):
         text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
         others = dict((parse(text) or {}).get("other", {}))
         others.update(entry.get("other", {}))
+        order = list(named_blocks(text))
+        others = dict(sorted(others.items(), key=lambda item: order.index(item[0]) if item[0] in order else -1))
         entry = {**entry, "other": others} if others else entry
         issues = problems(text, entry)
         if issues:
@@ -202,10 +216,14 @@ def apply(entries, write=True):
 
 def section_issues(text):
     """Everything wrong with how a note explains its solution: in words before the code, then line by line."""
-    first = section_text(text, HOW).split("\n\n")[0]
-    issues = [] if len(first.split()) >= HOW_WORDS else [f"## {HOW} must walk through the whole solution in words"]
-    entry = parse(text)
-    return issues + (problems(text, entry) if entry else [f"missing ## {TITLE}"])
+    middle, entry = middle_names(text), parse(text)
+    issues = how.issues(section_text(text, how.TITLE), middle)
+    if not entry:
+        return [*issues, f"missing ## {TITLE}"]
+    issues += [f"{name}: no table under ## {TITLE}" for name in middle if name not in entry.get("other", {})]
+    if parse_order(text) != ["Brute force", *middle, "Optimized solution"]:
+        issues.append(f"## {TITLE}: the tables must stand in the order of the code")
+    return issues + problems(text, entry)
 
 
 def check():

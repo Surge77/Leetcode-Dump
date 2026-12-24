@@ -93,6 +93,14 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `stack = [(0, 0, "", frozenset([(0, 0)]))]` | Each stack entry carries its own path string and its own set of used cells, so branches cannot affect each other. That is why no undo is needed, but memory grows with the number of paths. |
+| `used \| {(nr, nc)}` | A new set for each branch: the old cells plus the new one. Changing the shared set would leak one branch into another. |
+| `return sorted(paths)` | A stack pops branches in an order that mixes the moves, so the answers arrive unsorted. The optimized version avoids this by trying moves alphabetically. |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -116,14 +124,6 @@ class Solution:
 | `seen[r][c] = False` | The un-choose step, after all four moves were tried. Once the walk leaves this cell, other paths may pass through it again. Forget it and answers go missing. |
 | `walk(0, 0)` | Begin in the first cell. |
 | `return paths` | All paths in alphabetical order. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `stack = [(0, 0, "", frozenset([(0, 0)]))]` | Each stack entry carries its own path string and its own set of used cells, so branches cannot affect each other. That is why no undo is needed, but memory grows with the number of paths. |
-| `used \| {(nr, nc)}` | A new set for each branch: the old cells plus the new one. Changing the shared set would leak one branch into another. |
-| `return sorted(paths)` | A stack pops branches in an order that mixes the moves, so the answers arrive unsorted. The optimized version avoids this by trying moves alphabetically. |
 
 ## Dry Run
 

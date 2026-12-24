@@ -89,6 +89,15 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `trees = [(weight, i, [""]) for i, weight in enumerate(f)]` | Instead of real nodes, a tree is the list of its codes. A single character has an empty code so far. |
+| `trees.sort()` | Sorting everything again for each step is the slow part, O(n log n) every time. Only the two smallest are needed. |
+| `codes = ["0" + code for code in left[2]] + ["1" + code for code in right[2]]` | Joining puts one more step above every leaf: a 0 in front of the codes on the left, a 1 on the right. |
+| `return [code or "0" for code in trees[0][2]]` | A single character still has an empty code, so it gets "0". |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -108,15 +117,6 @@ class Solution:
 | `walk(right, code + "1")` | Then the right side, with a 1 for the step. |
 | `walk(heap[0], "")` | The only tree left in the heap is the whole tree. The path to its root is empty. |
 | `return codes` | One code for each character, from the leftmost leaf to the rightmost. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `trees = [(weight, i, [""]) for i, weight in enumerate(f)]` | Instead of real nodes, a tree is the list of its codes. A single character has an empty code so far. |
-| `trees.sort()` | Sorting everything again for each step is the slow part, O(n log n) every time. Only the two smallest are needed. |
-| `codes = ["0" + code for code in left[2]] + ["1" + code for code in right[2]]` | Joining puts one more step above every leaf: a 0 in front of the codes on the left, a 1 on the right. |
-| `return [code or "0" for code in trees[0][2]]` | A single character still has an empty code, so it gets "0". |
 
 ## Dry Run
 

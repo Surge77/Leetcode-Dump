@@ -17,8 +17,6 @@ What staging changes, so the same Markdown reads well on GitHub and on the site:
   code and variables only, unless its run is very short.
 * Notes whose brute force or optimized solution recurses get a call tree under Dry Run too (tree_page.py,
   recorded by tree_run.py).
-* Notes listed in tools/bug_replay.json get a bug replay at the end of Bugs to Watch: the correct code next to a
-  copy with one bug, stepped together to where they split (bug_page.py, bug_run.py).
 * Every page gets a description for search engines and link previews, and its solutions, tables and personal
   sections stay out of the site's search index (page_meta.py); tools/site/theme/ holds the template overrides.
 * Notes whose brute force and optimized solutions both run on that input get "Brute force vs optimized" at the
@@ -32,7 +30,6 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-import bug_page
 import flowchart_page
 import nav
 import page_meta
@@ -124,9 +121,9 @@ def pattern_cards():
     return out
 
 
-def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=None, bugs=None):
+def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=None):
     """A page's Markdown as the site shows it; `trace` is the note's pointer animation, `race` its brute force
-    vs optimized measurements, `calls` its call tree and `bugs` its bug replays, if it has them."""
+    vs optimized measurements and `calls` its call tree, if it has them."""
     codes = race_page.solution_codes(text)  # before the solutions become tabs
     about = page_meta.describe(text)
     text = rewrite_links(text, rel, staged, repo)
@@ -136,7 +133,7 @@ def render(text, rel, staged, repo=REPO, cards=(), trace=None, race=None, calls=
         text = page_transforms.transform(add_difficulty_tag(text))
     text = tree_page.inject(study_pages.code_annotations(study_pages.solution_tabs(text)), calls)
     text = trace_page.label_written(trace_page.inject(text, trace))  # under the heading, so above the call tree
-    text = bug_page.inject(race_page.inject(text, race, codes), bugs)
+    text = race_page.inject(text, race, codes)
     if rel == Path("README.md"):
         text = study_pages.dashboard(text, list(cards))
     if not (rel.parent == Path(".") and rel.name in GENERATED_PAGES):
@@ -154,13 +151,11 @@ def stage(repo=REPO, out=OUT):
     traces = trace_page.all_traces(repo) if repo == REPO else {}
     trees = tree_page.all_trees(repo, json.loads(trace_page.EXAMPLES.read_text(encoding="utf-8"))) \
         if repo == REPO else {}
-    bugs = bug_page.all_bugs(repo, json.loads(trace_page.EXAMPLES.read_text(encoding="utf-8"))) \
-        if repo == REPO else {}
     races = race_pool.all_races(repo) if repo == REPO else {}
     for path in files:
         rel = path.relative_to(repo)
         text = render(path.read_text(encoding="utf-8").replace("\r\n", "\n"), rel, staged, repo, cards,
-                      traces.get(rel), races.get(rel), trees.get(rel), bugs.get(rel))
+                      traces.get(rel), races.get(rel), trees.get(rel))
         dest = out / staged_name(rel)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8", newline="\n")

@@ -12,17 +12,15 @@ repo_name = "Surge77/Leetcode-Dump"
 docs_dir = "site_src"
 site_dir = "site"
 # Chips, SQL example tables and the wider column (tools/site/assets/, copied in by build_site.py); the
-# pointer animation's styles, the call tree's and the bug replay's; brute force vs optimized; the "Which
-# algorithm?" page's.
+# pointer animation's styles and the call tree's; brute force vs optimized; the "Which algorithm?" page's.
 extra_css = ["stylesheets/extra.css", "stylesheets/trace.css", "stylesheets/trace-nodes.css",
-  "stylesheets/trace-guide.css", "stylesheets/trace-tree.css", "stylesheets/bug.css", "stylesheets/race.css",
-  "stylesheets/flowchart.css"]
+  "stylesheets/trace-guide.css", "stylesheets/trace-tree.css", "stylesheets/race.css", "stylesheets/flowchart.css"]
 # The dry-run stepper and sortable problem lists (tools/site/assets/javascripts/study.js); the pointer animation
 # (trace-draw.js and trace-nodes.js draw, trace-help.js explains, trace.js plays; in that order); the call tree
-# (trace-tree.js); the bug replay (bug.js); the Visuals switch that folds them (visuals.js, after them); the
-# "Which algorithm?" page (flowchart.js).
+# (trace-tree.js); the Visuals switch that folds them (visuals.js, after them); the "Which
+# algorithm?" page (flowchart.js).
 extra_javascript = ["javascripts/study.js", "javascripts/trace-draw.js", "javascripts/trace-nodes.js",
-  "javascripts/trace-help.js", "javascripts/trace.js", "javascripts/trace-tree.js", "javascripts/bug.js",
+  "javascripts/trace-help.js", "javascripts/trace.js", "javascripts/trace-tree.js",
   "javascripts/visuals.js", "javascripts/flowchart.js"]
 
 [project.theme]

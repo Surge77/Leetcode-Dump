@@ -23,7 +23,7 @@ TOO_LARGE = {"1696", "2338", "DP07", "DP42", "DP46", "GFG01", "GFG08"}
 # Recursive tree and grid solutions: as deep as the largest input, and the notes say so. The calls are plain Python
 # functions, so a high limit is safe here (no `lru_cache` and no generator between two of them).
 DEEP = {"110", "112", "114", "124", "130", "200", "236", "297", "417", "450", "530", "543", "701", "834", "98", "1020",
-        "1192", "1372", "1448"}
+        "1192", "1372", "1448", "309", "322", "714", "1235"}
 DEEP_LIMIT = 400_000
 KNOWN_TO_THEIR_CHECK = {"912"}  # the note's own check already runs the middle solution
 

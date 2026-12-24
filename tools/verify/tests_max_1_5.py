@@ -6,7 +6,7 @@ import random
 from collections import Counter
 
 from harness import case, lc
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(105)
 MOD = 10**9 + 7

@@ -58,7 +58,7 @@ class RunnerTest(unittest.TestCase):
         self.assertIsNotNone(message)
         self.assertIn("expected [0, 0], got [0, 1]", message or "")
 
-    def test_every_note_case_is_registered_for_the_attempt_judge(self):
+    def test_every_note_case_is_registered(self):
         import harness
         self.assertIn("1-notes", harness.CASES)
 

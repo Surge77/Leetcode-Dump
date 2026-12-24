@@ -8,7 +8,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter
 
 from harness import case, lc
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(203)
 MOD = 10**9 + 7

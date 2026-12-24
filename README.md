@@ -18,8 +18,7 @@ approach works, and CI runs its brute-force and optimized Python solutions on ev
 |---|---|
 | LeetCode notes | 528 (111 easy, 292 medium, 125 hard) in 27 pattern folders |
 | Sheet coverage | NeetCode 150 150/150; LeetCode Top Interview 150 150/150; Striver A2Z DSA Sheet (LeetCode problems) 232/232; Grind 169 169/169; LeetCode 75 75/75 |
-| Infosys mock problems | 30 across 10 timed tests |
-| Automated checks | 2669 |
+| Automated checks | 2635 |
 <!-- /generated:stats -->
 
 ## What the site adds to the notes
@@ -45,7 +44,6 @@ The [site](https://surge77.github.io/Leetcode-Dump/) shows the same Markdown, pl
 | Time limits | The optimized solution is timed on inputs at the problem's maximum constraints. |
 | Five SQL engines | The `sql-check` workflow runs every SQL note on MySQL, PostgreSQL, SQL Server and Oracle (containers pinned by digest) and its Pandas version. |
 | Generated files | INDEX, SHEETS, TAGS, COMPANIES, every pattern page's problem ladder and the numbers above are generated; CI fails when one is stale or a note breaks the format. |
-| Mock judge | `tools/judge/` scores a stdin/stdout solution to an Infosys mock out of 100 on small and maximum-size tests, as the exam does. |
 
 ## Who wrote what
 
@@ -60,11 +58,10 @@ to the checks above.
 | [`INDEX.md`](INDEX.md) | Every note, grouped by folder. Also by sheet ([`SHEETS.md`](SHEETS.md)), tag ([`TAGS.md`](TAGS.md)) and company ([`COMPANIES.md`](COMPANIES.md)). |
 | [`DP_Classics/`](DP_Classics/README.md) | Striver's DP series (DP 1-56) mapped lecture by lecture to notes, plus notes for its 16 GeeksforGeeks-only problems (0/1 knapsack, matrix chain multiplication, boolean parenthesization...). |
 | [`GFG_Classics/`](GFG_Classics/README.md) | Twelve GeeksforGeeks-only problems from the popular Indian DSA sheets (tree views, flatten a linked list, m-coloring, job sequencing, fractional knapsack, Huffman coding, celebrity...). |
-| [`Infosys_SP_DSE/`](Infosys_SP_DSE/README.md) | Ten mock tests of original stdin/stdout problems, with reference solutions and an offline judge. |
 | [`SQL_Problems/`](SQL_Problems/README.md) | LeetCode's Top SQL 50 plus seven classics, each solved in MySQL, PostgreSQL, SQL Server, Oracle and Pandas and checked on all five engines. |
 | [`Interview_Prep/`](Interview_Prep/README.md) | CS fundamentals (DBMS, SQL, OOP, operating systems, networks, system design) as one note per topic, plus low-level design, language internals, projects and behavioral questions. |
 | [`LeetcodeTemplates/`](LeetcodeTemplates/ActiveTemplate.md) | The note templates (DSA, [SQL](LeetcodeTemplates/SqlTemplate.md), [concept](LeetcodeTemplates/ConceptTemplate.md)). |
-| `tools/` | The note linter and index generator, verification harness, mock judge and site builder. |
+| `tools/` | The note linter and index generator, verification harness and site builder. |
 
 ## Requirements
 
@@ -81,17 +78,6 @@ git config core.hooksPath .githooks   # pre-commit: note format and generated fi
 python tools/verify/verify.py 322     # run one note's checks
 ```
 
-## Infosys mock tests
-
-```bash
-python tools/judge/paper.py                   # random paper: one easy, medium and hard problem
-python tools/judge/judge.py M1Q2 my_q2.py     # score a solution out of 100
-python tools/judge/paper.py --final           # held-out mocks 8 to 10, for the final week
-```
-
-Small tests are worth 50 points and maximum-size tests 50, so a correct brute force scores about half, as in the
-real exam. See [`Infosys_SP_DSE/README.md`](Infosys_SP_DSE/README.md) for the exam format and a topic map.
-
 ## Verification
 
 Every push and pull request runs the following, and the same jobs run weekly:
@@ -101,7 +87,6 @@ Every push and pull request runs the following, and the same jobs run weekly:
 | Note format, links and generated files | `python tools/build_index.py --check` |
 | Every solution against its checks | `python tools/verify/verify.py` |
 | Unit tests for the tooling | `python -m unittest discover -s tools/tests` |
-| Mock judge against its reference solutions | `python tools/judge/judge.py --self-test` |
 | Site build in strict mode | `python tools/site/build_site.py && zensical build --strict -f zensical.site.toml` |
 
 `verify.py` enforces the time limits only when `VERIFY_TIMING=1` is set, because CI runners vary in speed.

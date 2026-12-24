@@ -44,8 +44,7 @@ Then, by the role you are interviewing for:
 
 ## Infosys SP / DSE technical interview
 
-Candidates shortlisted from the online test ([Infosys_SP_DSE](../Infosys_SP_DSE/README.md)) have a technical
-interview followed by an HR round. Public candidate reports from 2025 and 2026 describe the technical round as:
+Candidates shortlisted from the online test have a technical interview followed by an HR round. Public candidate reports from 2025 and 2026 describe the technical round as:
 
 * Two easy-to-medium algorithm problems solved live on a shared screen. Practice explaining them aloud with the
   [mock interview protocol](Mock_Interview.md).

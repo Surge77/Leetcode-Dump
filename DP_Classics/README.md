@@ -8,7 +8,6 @@ Notes in this folder are not LeetCode problems, so INDEX.md and the sheets do no
 
 1. Watch the lecture, then solve the problem on its judge before opening the note.
 2. Read the note's Approach Ladder: Striver's order (recursion → memoization → tabulation → space optimization) is the same ladder.
-3. Lectures 14-24 (subsets and knapsack) and 48-54 (partition DP) are the two blocks that matter most for the Infosys SP/DSE medium and hard slots.
 
 ## Which DP is it?
 

@@ -1,7 +1,7 @@
 # Notice
 
 The [MIT License](LICENSE) covers the material that is original to this repository: the notes' explanations,
-the solutions, the tooling in `tools/`, the mock problems in `Infosys_SP_DSE/`, the notes in `DP_Classics/` and
+the solutions, the tooling in `tools/`, the notes in `DP_Classics/` and
 the pages in `Interview_Prep/`.
 
 It does not cover material that belongs to others:

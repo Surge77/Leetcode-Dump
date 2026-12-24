@@ -44,7 +44,7 @@ def _(h):
     b, o = brute["Solution"](), opt["Solution"]()
     # 1. LeetCode's examples:   assert o.method(example_input) == expected
     # 2. Random inputs:         for _ in range(300): assert b.method(x) == o.method(x), x
-    # 3. One max-size run:      timed_call(lambda: o.method(big_input), 2)  (from tests_b10)
+    # 3. One max-size run:      timed_call(lambda: o.method(big_input), 2)  (from timing)
     raise NotImplementedError("write the checks for #{number}, then delete this line")
 '''
 

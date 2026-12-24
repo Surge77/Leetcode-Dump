@@ -74,7 +74,7 @@ class MermaidTest(unittest.TestCase):
 
     def test_the_diagram_pages_exist(self):
         names = {p.relative_to(REPO).as_posix() for p in self.pages}
-        self.assertLessEqual({"Infosys_SP_DSE/README.md", "DP_Classics/README.md"}, names)
+        self.assertLessEqual({"DP_Classics/README.md"}, names)
 
     def test_the_site_config_declares_the_mermaid_fence(self):
         config = tomllib.loads((REPO / "zensical.toml").read_text(encoding="utf-8"))

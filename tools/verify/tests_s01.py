@@ -9,7 +9,7 @@ import random
 import sys
 
 from harness import SHOWN, TreeNode, build_tree, case, tree_to_list
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(9401)
 DEFAULT_RECURSION_LIMIT = 1000

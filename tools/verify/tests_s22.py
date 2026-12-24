@@ -7,7 +7,7 @@ methods mutate them.
 import random
 
 from harness import case, build_tree, tree_to_list, find_node
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(22)
 

@@ -4,8 +4,6 @@ Every check loads the ```python blocks straight out of a note, executes them,
 and compares the result with a brute force or a known answer, so a note can
 never drift away from code that actually works.
 """
-import contextlib
-import io
 import os
 import re
 import sys
@@ -170,15 +168,3 @@ def lc_pair(num, name):
     if len(found) < 2:
         raise ValueError(f"{num}: expected a brute force and an optimized solution")
     return found[0], found[-1]
-
-
-def run_program(code, stdin_text):
-    old_stdin = sys.stdin
-    sys.stdin = io.TextIOWrapper(io.BytesIO(stdin_text.encode()))
-    out = io.StringIO()
-    try:
-        with contextlib.redirect_stdout(out):
-            exec(compile(code, "<prog>", "exec"), {"__name__": "__main__"})
-    finally:
-        sys.stdin = old_stdin
-    return out.getvalue().strip()

@@ -5,7 +5,7 @@ The optimized solution must finish inside the limit; VERIFY_TIMING=1 enforces it
 import random
 
 from harness import build_list, case, lc, list_to_py
-from tests_b10 import timed_call
+from timing import timed_call
 
 R = random.Random(101)
 

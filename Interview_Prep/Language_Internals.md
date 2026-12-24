@@ -27,7 +27,7 @@ Interviewers ask about the language you code in. Know why your solution is fast 
 * **Generators** produce values lazily with `yield`: O(1) memory for a stream. A generator expression is `(x for x in …)`.
 * **Decorators** wrap a function: `@lru_cache` memoizes (arguments must be hashable), `@dataclass` writes `__init__`/`__eq__`/`__repr__`.
 * **`__slots__`** removes the per-instance `__dict__`: less memory, no new attributes.
-* **Recursion limit** is ~1000 by default. Deep DFS needs `sys.setrecursionlimit` (plus a bigger thread stack) or an iterative rewrite.
+* **Recursion limit** is ~1000 by default. Deep DFS needs `sys.setrecursionlimit` (plus a bigger thread stack) or an iterative rewrite; see [Deep recursion](#deep-recursion).
 
 ```python
 import sys
@@ -68,9 +68,34 @@ squares = (i * i for i in range(10**9))  # a generator: nothing is computed yet
 assert next(squares) == 0 and sys.getsizeof(squares) < 500
 ```
 
+### Deep recursion
+
+A higher recursion limit alone is not enough: very deep calls can still use up the thread's stack and crash the program. So raise the limit and run the function in a thread with a bigger stack.
+
+```python
+import sys
+import threading
+
+
+def depth(n):
+    return 0 if n == 0 else 1 + depth(n - 1)
+
+
+result = []
+old_limit = sys.getrecursionlimit()
+old_stack = threading.stack_size(1 << 27)  # 128 MB for threads started from here on
+sys.setrecursionlimit(1 << 20)
+worker = threading.Thread(target=lambda: result.append(depth(200_000)))
+worker.start()
+worker.join()
+threading.stack_size(old_stack)
+sys.setrecursionlimit(old_limit)
+assert result == [200_000]  # far beyond the default limit of 1000
+```
+
 ### Contest and interview idioms
 
-`from collections import Counter, defaultdict, deque` · `heapq.nlargest(k, xs)` · `bisect.bisect_left(sorted_xs, x)` · `itertools.accumulate` (prefix sums), `combinations`, `permutations`, `product` · `math.gcd`, `math.comb`, `pow(a, b, mod)`, `pow(a, -1, mod)` (modular inverse) · `sys.stdin.readline` for fast input. Full template: [Python_Contest_Template.md](../Infosys_SP_DSE/Python_Contest_Template.md).
+`from collections import Counter, defaultdict, deque` · `heapq.nlargest(k, xs)` · `bisect.bisect_left(sorted_xs, x)` · `itertools.accumulate` (prefix sums), `combinations`, `permutations`, `product` · `math.gcd`, `math.comb`, `pow(a, b, mod)`, `pow(a, -1, mod)` (modular inverse) · `sys.stdin.readline` for fast input.
 
 ## Python and Java Compared (a common question)
 

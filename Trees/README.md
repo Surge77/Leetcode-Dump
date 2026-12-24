@@ -64,7 +64,7 @@ assert diameter(t) == 3 and diameter(TreeNode(1)) == 0 and diameter(None) == 0
 | 3 | 0 | 0 | 2 | 1 |
 | 1 | 2 | 1 | 3 | 3 |
 
-The longest path is 4, 2, 1, 3: **3** edges. Balanced Binary Tree, Binary Tree Maximum Path Sum and Maximum Sum BST have the same shape; the notes here run it without recursion (an `order` list built from the root, then `for node in reversed(order)` with `height = {None: 0}`) so deep trees cannot overflow the stack.
+The longest path is 4, 2, 1, 3: **3** edges. Balanced Binary Tree, Binary Tree Maximum Path Sum and Maximum Sum BST have the same shape. The notes of the first two show the recursion first, and their optimized solution runs without it (an `order` list built from the root, then `for node in reversed(order)` with `height = {None: 0}`), so deep trees cannot overflow the stack.
 
 ### B. Carry state down with an explicit stack (Path Sum)
 

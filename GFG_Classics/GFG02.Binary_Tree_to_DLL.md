@@ -37,6 +37,8 @@ The list must hold the nodes in inorder, so walk through the tree in this order 
 
 Overwriting the links is safe. When a node is handled, its left subtree is already finished. Its `right` link is changed only when the next node is handled, and by then the walk has already used it.
 
+Every node is put onto the stack once and taken from it once. So the two loops together take O(n). The stack never holds more than one way down the tree, which is O(h).
+
 ## Code Snippet (Brute Force)
 
 ```python

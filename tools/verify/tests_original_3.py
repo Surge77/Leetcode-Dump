@@ -151,7 +151,7 @@ def _(h):
     for S in solvers(150):
         assert S.evalRPN(["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"]) == 22
         for _ in range(300):
-            tokens, depth = [str(R.randint(-9, 9))], 1
+            tokens = [str(R.randint(-9, 9))]
             for _ in range(R.randint(0, 5)):
                 tokens.append(str(R.choice([x for x in range(-9, 10) if x != 0])))
                 tokens.append(R.choice("+-*/"))

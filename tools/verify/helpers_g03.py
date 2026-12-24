@@ -2,7 +2,7 @@
 """
 import random
 
-from harness import build_tree, case
+from harness import case
 from timing import timed_call
 
 R = random.Random(303)

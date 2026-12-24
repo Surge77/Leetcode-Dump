@@ -30,7 +30,6 @@ The [site](https://surge77.github.io/Leetcode-Dump/) shows the same Markdown, pl
 |---|---|
 | **Dry Run player** | Plays the optimized solution of most array, string, linked list, grid and binary search notes step by step: the line about to run, the pointers, and every variable as it changes. |
 | **Call tree** | On about 120 recursive solutions, draws each call as it is made and its value as it returns. Calls a memo answers are gray, and work plain recursion repeats is dashed. |
-| **Bug replay** | On Binary Search notes, runs the correct code beside a copy with one listed bug (`lo < hi` for `lo <= hi`, `hi = mid` for `mid - 1`, ...) and stops where they split: 45 bugs, each checked to really fail. |
 | **Brute force vs optimized** | Counts the steps both solutions take on the note's input and, on about 300 notes, charts their time as the input doubles. |
 | [**Which algorithm?**](https://surge77.github.io/Leetcode-Dump/which-algorithm/) | A flowchart from the problem's shape to the pattern to try, with a calculator that turns the input size into the running time to aim for. |
 

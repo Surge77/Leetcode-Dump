@@ -1,5 +1,5 @@
 """Read a recorded run (trace_run.py): its values as text, the state before each step, and what each line changes.
-Used by the narration (trace_say.py), the bug replay (bug_run.py) and the call tree (tree_run.py).
+Used by the narration (trace_say.py) and the call tree (tree_run.py).
 """
 import ast
 

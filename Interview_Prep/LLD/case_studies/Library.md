@@ -1,6 +1,6 @@
 # Case Study: Library Management
 
-**Subject:** Low-Level Design and Machine Coding · **Status:** Draft · **Asked by:** service
+**Subject:** Low-Level Design and Machine Coding · **Asked by:** service
 
 ## One-Minute Answer
 
@@ -16,7 +16,7 @@ companies as much as a machine-coding one.
 
 ```mermaid
 classDiagram
-    Library --> Book : catalogue
+    Library --> Book : catalog
     Book "1" --> "*" BookCopy
     Member "1" --> "*" Loan
     Loan --> BookCopy

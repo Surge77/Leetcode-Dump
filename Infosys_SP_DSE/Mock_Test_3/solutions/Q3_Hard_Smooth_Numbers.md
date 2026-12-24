@@ -61,8 +61,8 @@ MOD = 10**9 + 7
 
 def smooth(x: int, d: int) -> bool:
     s = str(x)
-    no_equal_neighbours = all(a != b for a, b in zip(s, s[1:]))
-    return no_equal_neighbours and sum(map(int, s)) % d == 0
+    no_equal_neighbors = all(a != b for a, b in zip(s, s[1:]))
+    return no_equal_neighbors and sum(map(int, s)) % d == 0
 
 
 def main() -> None:

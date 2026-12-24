@@ -1,6 +1,6 @@
 # NoSQL and the CAP Theorem
 
-**Subject:** DBMS · **Status:** Draft · **Asked by:** both
+**Subject:** DBMS · **Asked by:** both
 
 ## One-Minute Answer
 

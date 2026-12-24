@@ -1,6 +1,6 @@
 # Modern Java (8 to 21)
 
-**Subject:** Core Java · **Status:** Draft · **Asked by:** both
+**Subject:** Core Java · **Asked by:** both
 
 ## One-Minute Answer
 

@@ -2,24 +2,24 @@
 
 Writing queries on the spot. Every query runs against the shared schema below (the first `sql` block of this README); every `sql` block in a topic page is a query and must be followed by a `**Result**` Markdown table holding SQLite's real output. Do not put a schema in a topic page, and `tools/verify` re-runs them all in CI (`python tools/verify/verify.py SQL`).
 
-**Status** is `Stub` (outline, plus any material migrated from the old single page), `Draft` (written in full, not yet reviewed) or `Reviewed` (checked and rewritten in the author's own words). Every note follows [the concept template](../../LeetcodeTemplates/ConceptTemplate.md).
+Every note follows [the concept template](../../LeetcodeTemplates/ConceptTemplate.md).
 
 ## Topics
 
-| # | Topic | Status | Asked by |
-|---|---|---|---|
-| 01 | [Logical Execution Order and NULLs](01_Execution_Order_and_NULLs.md) | Draft | both |
-| 02 | [Joins](02_Joins.md) | Draft | service |
-| 03 | [Aggregation, GROUP BY and HAVING](03_Aggregation.md) | Draft | service |
-| 04 | [Subqueries and EXISTS](04_Subqueries_and_EXISTS.md) | Draft | both |
-| 05 | [Window Functions](05_Window_Functions.md) | Draft | both |
-| 06 | [CTEs and Recursive Queries](06_CTEs_and_Recursion.md) | Draft | product |
-| 07 | [Classic Interview Problems](07_Classic_Problems.md) | Draft | service |
-| 08 | [DDL, Constraints, Indexes and Transactions](08_DDL_Constraints_Transactions.md) | Draft | service |
-| 09 | [SQL Basics: Command Families, Filters and Set Operators](09_Basics_Filters_and_Set_Operators.md) | Draft | service |
-| 10 | [Built-in Functions and Dialect Differences](10_Functions_and_Dialects.md) | Draft | service |
-| 11 | [Support and Troubleshooting Queries](11_Support_Troubleshooting.md) | Draft | service |
-| 12 | [Changing Data Safely, Errors and Slow Queries](12_Safe_Changes_and_Errors.md) | Draft | service |
+| # | Topic | Asked by |
+|---|---|---|
+| 01 | [Logical Execution Order and NULLs](01_Execution_Order_and_NULLs.md) | both |
+| 02 | [Joins](02_Joins.md) | service |
+| 03 | [Aggregation, GROUP BY and HAVING](03_Aggregation.md) | service |
+| 04 | [Subqueries and EXISTS](04_Subqueries_and_EXISTS.md) | both |
+| 05 | [Window Functions](05_Window_Functions.md) | both |
+| 06 | [CTEs and Recursive Queries](06_CTEs_and_Recursion.md) | product |
+| 07 | [Classic Interview Problems](07_Classic_Problems.md) | service |
+| 08 | [DDL, Constraints, Indexes and Transactions](08_DDL_Constraints_Transactions.md) | service |
+| 09 | [SQL Basics: Command Families, Filters and Set Operators](09_Basics_Filters_and_Set_Operators.md) | service |
+| 10 | [Built-in Functions and Dialect Differences](10_Functions_and_Dialects.md) | service |
+| 11 | [Support and Troubleshooting Queries](11_Support_Troubleshooting.md) | service |
+| 12 | [Changing Data Safely, Errors and Slow Queries](12_Safe_Changes_and_Errors.md) | service |
 
 Reading order for support, operations and analyst roles, where the interview asks for basic SQL: 09, 10, 01, 02, 03,
 04, 07, 11, 12, then 08. Of 05, the ranking functions are enough; 06 is rarely asked.

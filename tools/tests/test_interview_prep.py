@@ -141,9 +141,9 @@ class RunnableExamplesTest(unittest.TestCase):
         self.assertFalse(run_java("class Other {}", ".")[0])
 
 
-STUB = """# Deadlocks
+OUTLINE = """# Deadlocks
 
-**Subject:** Operating Systems · **Status:** Stub · **Asked by:** service
+**Subject:** Operating Systems · **Asked by:** service
 
 ## One-Minute Answer
 
@@ -181,9 +181,9 @@ Galvin, ch. 8.
 """
 
 
-def draft(questions=3):
+def written(questions=3):
     qs = "\n\n".join(f"### Q: Question {i}?\n\nAn answer." for i in range(questions))
-    text = STUB.replace("Status:** Stub", "Status:** Draft").replace("Not written yet.", "Written.")
+    text = OUTLINE.replace("Not written yet.", "Written.")
     return re.sub(r"### Q: State the four conditions\.\n\nNot answered yet\.", qs, text)
 
 
@@ -192,63 +192,67 @@ class ConceptLintTest(unittest.TestCase):
         self.assertEqual(concepts.concept_errors(), [])
         self.assertGreater(len(concepts.concept_paths()), 50)
 
-    def test_a_stub_may_hold_placeholders(self):
-        self.assertEqual(concepts.note_errors("x.md", STUB), [])
-
-    def test_a_draft_needs_questions_and_no_placeholders(self):
-        self.assertEqual(concepts.note_errors("x.md", draft()), [])
-        errors = concepts.note_errors("x.md", draft(questions=2))
+    def test_a_note_needs_questions_and_no_placeholders(self):
+        self.assertEqual(concepts.note_errors("x.md", written()), [])
+        errors = concepts.note_errors("x.md", written(questions=2))
         self.assertTrue(any("at least 3" in e for e in errors), errors)
-        errors = concepts.note_errors("x.md", draft() + "\nNot answered yet.\n")
-        self.assertTrue(any("placeholder" in e for e in errors), errors)
+        for text in (OUTLINE, written() + "\nNot answered yet.\n"):
+            errors = concepts.note_errors("x.md", text)
+            self.assertTrue(any("placeholder" in e for e in errors), errors)
+
+    def test_no_page_carries_a_progress_label(self):
+        for page in concepts.concept_paths() + sorted(PREP.glob("*/README.md")):
+            with self.subTest(page=page.name):
+                text = page.read_text(encoding="utf-8")
+                self.assertIsNone(re.search(r"\*\*Status:?\*\*:? |\| (Status|Draft|Stub|Reviewed) \|", text))
 
     def test_format_errors_are_reported(self):
         self.assertTrue(any("missing section(s) Gotchas" in e
-                            for e in concepts.note_errors("x.md", STUB.replace("## Gotchas", "## Traps"))))
-        swapped = STUB.replace("## Core Idea", "## TMP").replace("## One-Minute Answer", "## Core Idea")
+                            for e in concepts.note_errors("x.md", OUTLINE.replace("## Gotchas", "## Traps"))))
+        swapped = OUTLINE.replace("## Core Idea", "## TMP").replace("## One-Minute Answer", "## Core Idea")
         swapped = swapped.replace("## TMP", "## One-Minute Answer")
         self.assertTrue(any("order" in e for e in concepts.note_errors("x.md", swapped)))
-        self.assertTrue(any("status" in e for e in concepts.note_errors("x.md", STUB.replace("Stub", "Done"))))
-        self.assertTrue(any("emoji" in e for e in concepts.note_errors("x.md", STUB + "✅\n")))
-        self.assertTrue(any("Subject" in e for e in concepts.note_errors("x.md", STUB.replace("**Subject:**", "S:"))))
+        self.assertTrue(any("Asked by" in e for e in concepts.note_errors("x.md", written().replace("service", "me"))))
+        self.assertTrue(any("emoji" in e for e in concepts.note_errors("x.md", OUTLINE + "✅\n")))
+        unnamed = OUTLINE.replace("**Subject:**", "S:")
+        self.assertTrue(any("Subject" in e for e in concepts.note_errors("x.md", unnamed)))
 
-    def test_the_readme_must_list_every_note_with_its_status(self):
+    def test_the_readme_must_list_every_note(self):
         with tempfile.TemporaryDirectory(dir=REPO) as tmp:
             folder = Path(tmp)
             note = folder / "07_Deadlocks.md"
-            note.write_text(STUB, encoding="utf-8")
+            note.write_text(OUTLINE, encoding="utf-8")
             readme = folder / "README.md"
-            readme.write_text("| 07 | [Deadlocks](07_Deadlocks.md) | Stub | service |\n", encoding="utf-8")
-            self.assertEqual(concepts.readme_errors(folder, {note: "Stub"}), [])
-            self.assertIn("as Stub, the note says Draft", concepts.readme_errors(folder, {note: "Draft"})[0])
-            self.assertIn("does not list", concepts.readme_errors(folder, {folder / "08_X.md": "Stub"})[0])
+            readme.write_text("| 07 | [Deadlocks](07_Deadlocks.md) | service |\n", encoding="utf-8")
+            self.assertEqual(concepts.readme_errors(folder, [note]), [])
+            self.assertIn("does not list", concepts.readme_errors(folder, [folder / "08_X.md"])[0])
             note.unlink()
-            self.assertIn("does not exist", concepts.readme_errors(folder, {})[0])
+            self.assertIn("does not exist", concepts.readme_errors(folder, [])[0])
 
     def test_misnamed_files_are_reported_not_skipped(self):
         with tempfile.TemporaryDirectory(dir=REPO) as tmp:
             folder = Path(tmp)
             for name in ("README.md", "01_Fine.md", "3_Topic.md", "04.Dotted.md"):
-                (folder / name).write_text(STUB, encoding="utf-8")
+                (folder / name).write_text(OUTLINE, encoding="utf-8")
             errors = concepts.misnamed(folder)
             self.assertEqual([e.split(":")[0].rsplit("/", 1)[1] for e in errors], ["04.Dotted.md", "3_Topic.md"])
 
 
 class ConceptScaffoldTest(unittest.TestCase):
-    def test_creates_a_stub_and_lists_it_in_order(self):
+    def test_creates_an_outline_and_lists_it_in_order(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             folder = repo / "Interview_Prep" / "OS"
             folder.mkdir(parents=True)
             (folder / "README.md").write_text(
-                "# Operating Systems\n\n| # | Topic | Status | Asked by |\n|---|---|---|---|\n"
-                "| 01 | [A](01_A.md) | Stub | both |\n| 03 | [C](03_C.md) | Stub | both |\n", encoding="utf-8")
+                "# Operating Systems\n\n| # | Topic | Asked by |\n|---|---|---|\n"
+                "| 01 | [A](01_A.md) | both |\n| 03 | [C](03_C.md) | both |\n", encoding="utf-8")
             note = new_note.scaffold_concept("OS", 2, "Processes & Threads!", "service", repo=repo)
             self.assertEqual(note.name, "02_Processes_Threads.md")
             text = note.read_text(encoding="utf-8")
             self.assertTrue(text.startswith("# Processes & Threads!\n\n**Subject:** Operating Systems · "
-                                            "**Status:** Stub · **Asked by:** service\n"), text)
-            self.assertEqual(concepts.note_errors("n.md", text), [])
+                                            "**Asked by:** service\n"), text)
+            self.assertTrue(all("placeholder" in e or "at least" in e for e in concepts.note_errors("n.md", text)))
             rows = [line for line in (folder / "README.md").read_text(encoding="utf-8").split("\n")
                     if line.startswith("| 0")]
             self.assertEqual([r[2:4] for r in rows], ["01", "02", "03"])

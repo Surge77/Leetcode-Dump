@@ -1,6 +1,6 @@
 # Case Study: Snake and Ladder
 
-**Subject:** Low-Level Design and Machine Coding · **Status:** Draft · **Asked by:** service
+**Subject:** Low-Level Design and Machine Coding · **Asked by:** service
 
 ## One-Minute Answer
 

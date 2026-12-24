@@ -1,6 +1,6 @@
 # Case Study: Video Streaming (YouTube-Style)
 
-**Subject:** System Design · **Status:** Draft · **Asked by:** product
+**Subject:** System Design · **Asked by:** product
 
 ## One-Minute Answer
 

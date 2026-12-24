@@ -1,6 +1,6 @@
 # Git and Code Review
 
-**Subject:** Software Engineering Practices · **Status:** Draft · **Asked by:** both
+**Subject:** Software Engineering Practices · **Asked by:** both
 
 ## One-Minute Answer
 

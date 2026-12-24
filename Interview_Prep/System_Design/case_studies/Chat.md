@@ -1,6 +1,6 @@
 # Case Study: Chat (1:1 and Groups)
 
-**Subject:** System Design · **Status:** Draft · **Asked by:** product
+**Subject:** System Design · **Asked by:** product
 
 ## One-Minute Answer
 

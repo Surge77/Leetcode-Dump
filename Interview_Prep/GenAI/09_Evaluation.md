@@ -1,6 +1,6 @@
 # Evaluating LLM Systems
 
-**Subject:** GenAI and LLM Fundamentals · **Status:** Draft · **Asked by:** product
+**Subject:** GenAI and LLM Fundamentals · **Asked by:** product
 
 ## One-Minute Answer
 

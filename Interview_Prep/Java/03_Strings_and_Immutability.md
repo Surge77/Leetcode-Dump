@@ -1,6 +1,6 @@
 # Strings and Immutable Classes
 
-**Subject:** Core Java · **Status:** Draft · **Asked by:** service
+**Subject:** Core Java · **Asked by:** service
 
 ## One-Minute Answer
 

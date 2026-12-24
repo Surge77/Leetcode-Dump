@@ -1,6 +1,6 @@
 # Query Processing and Join Algorithms
 
-**Subject:** DBMS · **Status:** Draft · **Asked by:** product
+**Subject:** DBMS · **Asked by:** product
 
 ## One-Minute Answer
 

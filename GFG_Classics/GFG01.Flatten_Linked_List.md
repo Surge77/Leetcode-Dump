@@ -55,7 +55,7 @@ class Solution:
         for a, b in zip(nodes, nodes[1:]):
             a.bottom = b
         if nodes:
-            nodes[-1].bottom = None  # the largest node still points at an old neighbour
+            nodes[-1].bottom = None  # the largest node still points at an old neighbor
         return nodes[0] if nodes else None
 ```
 
@@ -98,7 +98,7 @@ class Solution:
             nxt = head.next
             head.next = None
             head = nxt
-        while len(chains) > 1:  # merge neighbours: n chains, then n / 2, then n / 4 ...
+        while len(chains) > 1:  # merge neighbors: n chains, then n / 2, then n / 4 ...
             merged = [self.merge(chains[i], chains[i + 1]) for i in range(0, len(chains) - 1, 2)]
             if len(chains) % 2:
                 merged.append(chains[-1])

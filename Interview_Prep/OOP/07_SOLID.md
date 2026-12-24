@@ -1,6 +1,6 @@
 # SOLID Principles
 
-**Subject:** OOP · **Status:** Draft · **Asked by:** both
+**Subject:** OOP · **Asked by:** both
 
 ## One-Minute Answer
 

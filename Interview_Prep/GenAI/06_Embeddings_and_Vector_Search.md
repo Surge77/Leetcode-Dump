@@ -1,6 +1,6 @@
 # Embeddings and Vector Search
 
-**Subject:** GenAI and LLM Fundamentals · **Status:** Draft · **Asked by:** product
+**Subject:** GenAI and LLM Fundamentals · **Asked by:** product
 
 ## One-Minute Answer
 
@@ -18,7 +18,7 @@ filtering. Embeddings power semantic search, RAG, deduplication, clustering and 
 ```text
 "How do I get my money back?"  --embed-->  [0.12, -0.40, 0.88, ...]   query vector
                                                   |
-                    nearest neighbours by cosine similarity (illustrative scores)
+                    nearest neighbors by cosine similarity (illustrative scores)
                                                   v
    0.91  "Refunds are issued within 7 days of a return."
    0.47  "Orders ship within 2 business days."
@@ -61,7 +61,7 @@ assert abs(sum(x * y for x, y in zip(na, nb)) - cosine(a, b)) < 1e-12   # normal
 
 
 def top_k(query, vectors, k):
-    """Exact nearest neighbours: O(n x d) per query, fine for thousands of vectors."""
+    """Exact nearest neighbors: O(n x d) per query, fine for thousands of vectors."""
     return sorted(vectors, key=lambda name: -cosine(query, vectors[name]))[:k]
 
 

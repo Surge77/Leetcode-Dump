@@ -1,6 +1,6 @@
 # The OSI and TCP/IP Layers
 
-**Subject:** Computer Networks · **Status:** Draft · **Asked by:** service
+**Subject:** Computer Networks · **Asked by:** service
 
 ## One-Minute Answer
 

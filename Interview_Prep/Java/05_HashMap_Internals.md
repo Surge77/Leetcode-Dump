@@ -1,6 +1,6 @@
 # HashMap and ConcurrentHashMap Internals
 
-**Subject:** Core Java · **Status:** Draft · **Asked by:** both
+**Subject:** Core Java · **Asked by:** both
 
 ## One-Minute Answer
 

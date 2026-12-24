@@ -1,6 +1,6 @@
 # Case Study: Movie Ticket Booking
 
-**Subject:** Low-Level Design and Machine Coding · **Status:** Draft · **Asked by:** product
+**Subject:** Low-Level Design and Machine Coding · **Asked by:** product
 
 ## One-Minute Answer
 
@@ -19,7 +19,7 @@ stateDiagram-v2
     [*] --> Available
     Available --> Held : hold(seats) by user, expires in 5 min
     Held --> Booked : payment succeeded before expiry
-    Held --> Available : payment failed / cancelled / hold expired
+    Held --> Available : payment failed / canceled / hold expired
     Booked --> Available : cancellation (refund policy)
 ```
 

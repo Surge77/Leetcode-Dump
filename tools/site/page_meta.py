@@ -15,7 +15,7 @@ NOTE_TITLE_RE = re.compile(r"^# (?:(\d+)|(?:DP|GFG)\d+)\. (.+)$", re.M)
 DIFFICULTY_RE = re.compile(r"\A---\n(?:.*\n)*?difficulty: (\w+)\n")
 FRONT_RE = re.compile(r"\A---\n(.*?\n)---\n", re.S)
 STATEMENTS = ("Problem Statement", "Problem", "One-Minute Answer")  # where a page says what it is about
-NOT_PROSE = ("#", "|", "<", ">", "*[", "```", "!!!", "???", "===", "---", "[![", "**Link", "**Status", "**Subject",
+NOT_PROSE = ("#", "|", "<", ">", "*[", "```", "!!!", "???", "===", "---", "[![", "**Link", "**Subject",
              "**Theory", "**Lecture", "**Sheets")
 LIST_ITEM_RE = re.compile(r"^\s*(?:[*+-]|\d+\.)\s")
 # Sections that repeat code or other sections, or hold trace numbers.

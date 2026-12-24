@@ -1,6 +1,6 @@
 # Case Study: Notification System
 
-**Subject:** System Design · **Status:** Draft · **Asked by:** product
+**Subject:** System Design · **Asked by:** product
 
 ## One-Minute Answer
 

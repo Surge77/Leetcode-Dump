@@ -1,6 +1,6 @@
 # Routing, NAT, DHCP and ICMP
 
-**Subject:** Computer Networks · **Status:** Draft · **Asked by:** service
+**Subject:** Computer Networks · **Asked by:** service
 
 ## One-Minute Answer
 
@@ -62,7 +62,7 @@ def dijkstra(src):
     return dist
 
 
-# Distance vector (RIP-like): repeat "my distance = min over neighbours of link + their distance" until stable.
+# Distance vector (RIP-like): repeat "my distance = min over neighbors of link + their distance" until stable.
 def distance_vector(src):
     dist = {n: (0 if n == src else float("inf")) for n in links}
     for _ in range(len(links) - 1):

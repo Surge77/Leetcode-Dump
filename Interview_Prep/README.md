@@ -23,9 +23,7 @@ Reference pages for the rounds of a software engineering interview loop other th
 Each subject is a folder with one note per topic, all in the same layout ([the concept
 template](../LeetcodeTemplates/ConceptTemplate.md)): a one-minute answer to say aloud, the core idea, details with
 worked examples, interview questions with follow-ups, gotchas, where the author used it, related notes and sources.
-A note's **Status** is `Stub` (outline, plus any material migrated from the old single pages), `Draft` (written in
-full, not yet reviewed) or `Reviewed` (checked and rewritten in the author's own words). Each subject's README
-lists its notes with their status.
+Each subject's README lists its notes.
 
 Reading order, by how often fresher interviews ask each subject:
 

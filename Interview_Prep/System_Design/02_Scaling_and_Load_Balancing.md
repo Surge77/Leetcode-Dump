@@ -1,6 +1,6 @@
 # Scaling and Load Balancing
 
-**Subject:** System Design · **Status:** Draft · **Asked by:** both
+**Subject:** System Design · **Asked by:** both
 
 ## One-Minute Answer
 

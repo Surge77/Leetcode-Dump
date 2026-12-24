@@ -1,6 +1,6 @@
 # Encapsulation and Access Modifiers
 
-**Subject:** OOP · **Status:** Draft · **Asked by:** service
+**Subject:** OOP · **Asked by:** service
 
 ## One-Minute Answer
 

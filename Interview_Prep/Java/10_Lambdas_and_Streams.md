@@ -1,6 +1,6 @@
 # Lambdas and Streams
 
-**Subject:** Core Java · **Status:** Draft · **Asked by:** both
+**Subject:** Core Java · **Asked by:** both
 
 ## One-Minute Answer
 

@@ -1,6 +1,6 @@
 # Case Study: In-Memory Key-Value Store with TTL
 
-**Subject:** Low-Level Design and Machine Coding · **Status:** Draft · **Asked by:** product
+**Subject:** Low-Level Design and Machine Coding · **Asked by:** product
 
 ## One-Minute Answer
 

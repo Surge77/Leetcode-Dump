@@ -1,6 +1,6 @@
-# Language Internals: Python and Java
+# Language Internals: Python
 
-Interviewers ask about the language you code in. Know why your solution is fast or slow in it. The Python blocks run as-is (`python -m unittest tools/tests/test_interview_prep.py` executes them).
+Interviewers ask about the language you code in. Know why your solution is fast or slow in it. Java has its own notes, starting with [the JVM and memory](Java/01_JVM_and_Memory.md). The Python blocks run as-is (`python -m unittest tools/tests/test_interview_prep.py` executes them).
 
 ## Python
 
@@ -72,42 +72,7 @@ assert next(squares) == 0 and sys.getsizeof(squares) < 500
 
 `from collections import Counter, defaultdict, deque` · `heapq.nlargest(k, xs)` · `bisect.bisect_left(sorted_xs, x)` · `itertools.accumulate` (prefix sums), `combinations`, `permutations`, `product` · `math.gcd`, `math.comb`, `pow(a, b, mod)`, `pow(a, -1, mod)` (modular inverse) · `sys.stdin.readline` for fast input. Full template: [Python_Contest_Template.md](../Infosys_SP_DSE/Python_Contest_Template.md).
 
-## Java
-
-### Collections and their costs
-
-| Type | Backed by | Notes |
-|---|---|---|
-| `ArrayList` | resizable array (grows 1.5×) | O(1) get, amortized O(1) add at the end |
-| `LinkedList` | doubly linked list | O(1) add/remove at the ends, O(n) get(i); prefer `ArrayDeque` for stacks and queues |
-| `HashMap` | array of buckets | O(1) average; buckets become red-black trees past 8 entries (O(log n) worst); resizes at load factor 0.75 |
-| `LinkedHashMap` | HashMap + linked list | insertion or access order; `removeEldestEntry` gives an LRU cache in a few lines |
-| `TreeMap` / `TreeSet` | red-black tree | O(log n), sorted, `floorKey`/`ceilingKey` |
-| `PriorityQueue` | binary heap | min-heap by default; `new PriorityQueue<>(Comparator.reverseOrder())` for max |
-| `ConcurrentHashMap` | segmented / CAS buckets | thread-safe without locking the whole map |
-
-### The questions that come up
-
-* **`equals` and `hashCode`**: override both or neither. Equal objects must have equal hash codes, or `HashMap` lookups fail.
-* **`String` is immutable** and interned literals share memory; build strings in loops with `StringBuilder`. `==` compares references, `.equals` compares content.
-* **JVM memory**: heap (objects, garbage collected: young generation with eden and survivors, then old) vs stack (frames and locals, one per thread) vs metaspace (class metadata). The default collector is G1; ZGC is the low-pause option.
-* **Autoboxing**: `Integer` caches −128…127, so `==` on boxed values outside that range compares references; use `.equals`. Boxing in hot loops costs allocations.
-* **`final` vs `finally` vs `finalize`**: can't reassign or override / always runs after `try` / deprecated GC hook.
-* **Checked vs unchecked exceptions**: must declare or catch (`IOException`) vs runtime (`NullPointerException`).
-* **Interfaces vs abstract classes**: a class implements many interfaces (default methods since Java 8) but extends one class (which can hold state and constructors).
-* **Concurrency**: `synchronized` (intrinsic lock), `volatile` (visibility, not atomicity), `AtomicInteger` (CAS), `ExecutorService` thread pools, `CompletableFuture`. Java 21 virtual threads make blocking I/O cheap at high concurrency.
-* **Pass-by-value**: Java always passes by value; for objects the value is the reference, so you can mutate the object but not rebind the caller's variable.
-
-```java
-// LRU cache in Java: the access-ordered LinkedHashMap does the bookkeeping.
-class LRU<K, V> extends LinkedHashMap<K, V> {
-    private final int capacity;
-    LRU(int capacity) { super(16, 0.75f, true); this.capacity = capacity; }
-    @Override protected boolean removeEldestEntry(Map.Entry<K, V> eldest) { return size() > capacity; }
-}
-```
-
-## Comparing Them (a common question)
+## Python and Java Compared (a common question)
 
 | | Python | Java |
 |---|---|---|

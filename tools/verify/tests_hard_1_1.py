@@ -7,11 +7,6 @@ from tests_b10 import timed_call
 R = random.Random(911)
 
 
-def distinct_prefix(n):
-    """Brute count of integers in [1, n] whose digits are all different."""
-    return sum(1 for x in range(1, n + 1) if len(set(str(x))) == len(str(x)))
-
-
 @case(1012)
 def _(h):
     brute, opt = h.lc_pair(1012, "Solution")

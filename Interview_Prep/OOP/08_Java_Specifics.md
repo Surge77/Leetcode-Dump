@@ -185,6 +185,8 @@ try-with-resources need (an `AutoCloseable`; it closes it even on exceptions, in
 
 ## Gotchas
 
+* Java always passes by value. For an object, the value is the reference: a method can change the object, but it
+  cannot make the caller's variable point to another one.
 * `final List<String> xs = new ArrayList<>();` can still be modified; only the reference is fixed.
 * Comparing strings with `==` sometimes "works" for literals and fails for runtime strings.
 * Overloading `equals(Point p)` instead of overriding `equals(Object o)` silently breaks collections; use
@@ -200,7 +202,7 @@ Not used in a project yet as a standalone exercise; [ledger-engine](https://gith
 
 * [OOP index](README.md)
 * Previous: [SOLID Principles](07_SOLID.md)
-* [Language Internals](../Language_Internals.md) for collections and their costs.
+* [The Collections Framework](../Java/04_Collections_Framework.md) for collections and their costs.
 
 ## Sources
 

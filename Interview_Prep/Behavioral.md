@@ -1,6 +1,6 @@
 # Behavioral Round
 
-Every company runs one, and at Amazon it carries as much weight as coding. You need **8–10 true stories**, each told in about two minutes, that can be bent to fit most questions. Write them once, here, and rehearse them aloud.
+Every company runs one, and at Amazon it carries as much weight as coding. You need **8–10 true stories**, each told in about two minutes, that can be bent to fit most questions. One good story usually covers three or four of the themes below. Write them once, in a private file, and rehearse them aloud.
 
 ## The STAR Shape
 
@@ -25,31 +25,6 @@ Common mistakes: a long setup and a one-line action; "we" throughout, so the int
 | **Deadlines** | A time you had too much to do. What did you cut? |
 | **Customer focus** | A time you changed course because of user feedback. |
 | **Why us / why this role** | Prepare 3 reasons specific to the company, not generic praise. |
-
-## Story Bank (fill in; one row per story)
-
-Write each story once in full below the table, then map it to every theme it can answer. One good story usually covers 3–4 themes.
-
-| # | Story (short name) | Ownership | Failure | Conflict | Ambiguity | Learning | Trade-off | Quality | Deadline |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | |
-| 2 | | | | | | | | | |
-| 3 | | | | | | | | | |
-| 4 | | | | | | | | | |
-| 5 | | | | | | | | | |
-| 6 | | | | | | | | | |
-| 7 | | | | | | | | | |
-| 8 | | | | | | | | | |
-
-### Story template (copy for each)
-
-* **Name:**
-* **Situation:**
-* **Task:**
-* **Action:** (3–5 steps, with *why* for each)
-* **Result:** (a number, a decision, an outcome)
-* **What I'd do differently:**
-* **Answers these themes:**
 
 ## Where to Find Your Stories
 

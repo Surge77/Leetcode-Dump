@@ -1,6 +1,5 @@
 import random
 from itertools import permutations, product
-from math import gcd
 
 from harness import case
 

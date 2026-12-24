@@ -15,8 +15,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from notebook import concepts, glance, links, pages, render, sql_problems  # noqa: E402
-from notebook.model import (DIFFICULTIES, HEADER_RE, REPO, Note, load_notes,  # noqa: E402,F401
-                            note_paths, parse, taxonomy)
+from notebook.model import HEADER_RE, REPO, load_notes, note_paths  # noqa: E402
 from notebook.render import STATS_END, STATS_START, render_stats  # noqa: E402,F401
 
 README = REPO / "README.md"

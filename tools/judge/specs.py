@@ -49,11 +49,6 @@ def path_edges(n):
     return [f"{i} {i + 1}" for i in range(1, n)]
 
 
-def tree_edges(rng, n):
-    """Random tree on 1..n: vertex i attaches to a random earlier vertex."""
-    return [f"{rng.randint(1, i - 1)} {i}" for i in range(2, n + 1)]
-
-
 SPECS = {}
 
 

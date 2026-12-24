@@ -10,7 +10,7 @@ Reference pages for the rounds of a software engineering interview loop other th
 | System design | Building blocks, trade-offs and capacity estimates | [System Design](System_Design/README.md) |
 | CS fundamentals | Databases, operating systems, networks | [DBMS](DBMS/README.md), [Operating Systems](OS/README.md), [Computer Networks](Computer_Networks/README.md) |
 | SQL | Writing queries on the spot | [SQL](SQL/README.md) (every query is verified on SQLite) |
-| Language | Core Java in depth; why Python or Java code is fast or slow | [Core Java](Java/README.md), [Language_Internals.md](Language_Internals.md) |
+| Language | Core Java in depth; why Python code is fast or slow | [Core Java](Java/README.md), [Language_Internals.md](Language_Internals.md) |
 | Full-stack / frontend | JavaScript, browsers, React, Next.js, auth | [Web](Web/README.md) |
 | AI / LLM engineering | Prompting, tool use, RAG, agents, evaluation | [GenAI](GenAI/README.md) |
 | Engineering practices | SDLC, Agile, testing, Git, CI/CD, Linux | [Software Engineering](Software_Engineering/README.md) |

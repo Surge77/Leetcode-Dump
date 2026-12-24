@@ -186,4 +186,5 @@ Because W is a number in the input and not the size of the input. Writing W down
 
 * [Quicksort and merge sort](../Divide_and_Conquer/912.Sort_an_Array.md)
 * [Divide and Conquer](../Divide_and_Conquer/README.md) for the pattern behind the master method
-* [Language Internals](Language_Internals.md) for the cost of Python's and Java's own operations
+* [Language Internals](Language_Internals.md) for the cost of Python's own operations, and
+  [the Collections Framework](Java/04_Collections_Framework.md) for Java's

@@ -109,10 +109,6 @@ def title_letters(text):
     return re.sub(r"[^A-Za-z0-9]", "", text)
 
 
-def render_front_matter(difficulty, tags):
-    return f"---\ndifficulty: {difficulty}\ntags: [{', '.join(tags)}]\n---\n"
-
-
 def check_tags(tags, folder):
     """Format errors for a note's tags in `folder` (empty list when fine)."""
     tax = taxonomy()

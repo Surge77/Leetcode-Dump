@@ -23,10 +23,6 @@ def random_tree_edges(n):
     return [[labels[R.randrange(i)], labels[i]] for i in range(1, n)]
 
 
-def grid_neighbours(r, c):
-    return ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1))
-
-
 def serpentine(size, open_to_border):
     """Snake of 'O's winding through the interior: one region, ~size²/2 cells long."""
     board = [["X"] * size for _ in range(size)]

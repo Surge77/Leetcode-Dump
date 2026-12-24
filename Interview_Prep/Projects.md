@@ -1,6 +1,6 @@
 # Project Deep Dives
 
-"Walk me through a project" is in almost every round, and the follow-ups go as deep as you let them. For each project, know the **one decision that matters**, **the numbers**, **what broke**, and **what you'd change**. The facts below come from each project's public README; the blanks are yours to fill.
+"Walk me through a project" is in almost every round, and the follow-ups go as deep as you let them. For each project, know the **one decision that matters**, **the numbers**, **what broke**, and **what you'd change**. The facts below come from each project's public README.
 
 ## The 2-Minute Shape
 
@@ -26,8 +26,6 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 * The latency defect the open-loop benchmark found (WAL rotation fsyncing while holding the DB mutex): how you found it and the fix.
 * Why the benchmark figures are reported as *not* meeting the 5% CV gate. (A strong honesty story: you published what actually ran.)
 
-**My story notes:** *(the hardest bug; what you'd change; time it took)*
-
 ## CollabBoard: real-time collaborative whiteboard with AI
 
 **Pitch:** an infinite canvas where several people draw together with live cursors, plus AI that generates diagrams from a prompt and summarizes the board. Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind v4 · Auth.js v5 (Google + GitHub OAuth) · Liveblocks for real-time sync · deployed on Vercel.
@@ -40,8 +38,6 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 * How do you test two-client real-time behavior? (Two-client E2E tests.)
 * How does the AI feature turn a prompt into shapes, and what stops it from producing garbage?
 * What would change at 1,000 users per board?
-
-**My story notes:** *(a production incident or bug and what you changed so it can't recur; the license decision as a "trade-off" story)*
 
 ## Citewise: answers from your PDFs, with the page to prove it (RAG)
 
@@ -83,13 +79,3 @@ Then expect: *why this database / library?*, *what happens when X fails?*, *how 
 **Numbers to quote:** 60 golden cases in 5 categories; demo accuracy 0.8667; a full offline run takes 1.3 s and costs $0; a sabotaged target drops accuracy to 0.0 and the gate exits 1; **judge–human agreement 92.2%** over 90 labels (±1 tolerance; faithfulness 93.3%, correctness 83.3%, relevance 100%). Four seeded flaws pass every rule check and are caught only by the judge's faithfulness score.
 
 **Questions to prepare:** how you calibrated the judge against human labels and why ±1 tolerance; why rule checks *and* a judge; judge bias and variance (temperature 0, JSON mode, pinned models); how a baseline gets "promoted"; how this plugs into CI.
-
-## Template for Another Project
-
-* **Pitch (one sentence):**
-* **Stack:**
-* **The decision that matters:**
-* **Numbers:**
-* **What broke and what I changed:**
-* **What I'd do next:**
-* **Questions I expect:**

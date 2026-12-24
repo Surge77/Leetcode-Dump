@@ -25,15 +25,6 @@ DRY_RUN_RE = re.compile(r"^## Dry Run\s*$", re.M)
 WINDOW_PAIRS = (("left", "right"), ("l", "r"), ("lo", "hi"), ("low", "high"), ("start", "end"))
 
 
-def index_name(node):
-    """The variable an index is built on: `i`, `i + 1`, `right - k`; None for anything else."""
-    if isinstance(node, ast.Name):
-        return node.id
-    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub)) and isinstance(node.left, ast.Name):
-        return node.left.id if isinstance(node.right, (ast.Constant, ast.Name)) else None
-    return None
-
-
 def index_label(node):
     """`i` for nums[i], `i - 1` for nums[i - 1] (a constant offset); None for anything else, such as i + k."""
     if isinstance(node, ast.Name):

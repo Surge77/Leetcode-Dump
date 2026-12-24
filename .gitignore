@@ -34,10 +34,6 @@ bin/
 ### Python ###
 __pycache__/
 
-### Scratch output of the removed practice drill, still in older clones ###
-/practice/
-/exports/
-
 ### Site build output ###
 /site/
 /site_src/

@@ -75,6 +75,14 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `if weight > capacity:` | Whole items that do not fit cannot be the base of a bag. Only subsets that fit are tried. |
+| `for j in range(n):` | An optimal bag splits at most one item, so try each item outside the subset as the split one. |
+| `part = min(Fraction(1), Fraction(capacity - weight, wt[j]))` | The share of item `j` that fits in the leftover room, at most 1 (the whole item). `Fraction` keeps the comparison exact, with no float error. |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -87,14 +95,6 @@ class Solution:
 | `total += val[i] * take / wt[i]` | The share `take / wt[i]` of the item's value. When the whole item is taken this is exactly `val[i]`. |
 | `room -= take` | Use up that weight. It reaches 0 right after a split item, which stops the loop at the next check. |
 | `return round(total, 6)` | The problem wants six decimals. Rounding only once at the end keeps rounding error from piling up. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `if weight > capacity:` | Whole items that do not fit cannot be the base of a bag. Only subsets that fit are tried. |
-| `for j in range(n):` | An optimal bag splits at most one item, so try each item outside the subset as the split one. |
-| `part = min(Fraction(1), Fraction(capacity - weight, wt[j]))` | The share of item `j` that fits in the leftover room, at most 1 (the whole item). `Fraction` keeps the comparison exact, with no float error. |
 
 ## Dry Run
 

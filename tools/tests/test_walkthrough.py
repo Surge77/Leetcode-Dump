@@ -52,8 +52,8 @@ class RenderParseTest(unittest.TestCase):
         self.assertIn(r"`if x \| 1 == 3:`", text, "a pipe inside a table cell is escaped")
         self.assertEqual(wt.parse(text), ENTRY)
 
-    def test_the_section_starts_with_the_table_of_the_optimized_solution(self):
-        self.assertTrue(wt.render(ENTRY).startswith("## Code, line by line\n\n**Optimized solution**\n\n| Line |"))
+    def test_the_section_starts_with_the_table_of_the_brute_force(self):
+        self.assertTrue(wt.render(ENTRY).startswith("## Code, line by line\n\n**Brute force**\n\n| Line |"))
 
     def test_a_note_without_the_section_parses_to_none(self):
         self.assertIsNone(wt.parse(NOTE))
@@ -130,7 +130,7 @@ MIDDLE_ROWS = [["left = 0", "The first index is where the search begins."],
 
 
 class OtherSolutionTest(unittest.TestCase):
-    """A solution between the brute force and the optimized one may have its own table."""
+    """A solution between the brute force and the optimized one has its own table."""
     ENTRY = {**ENTRY, "other": {"Two Pointers": MIDDLE_ROWS}}
 
     def problems(self, rows, name="Two Pointers"):
@@ -139,11 +139,13 @@ class OtherSolutionTest(unittest.TestCase):
     def test_round_trip_between_the_other_two_tables(self):
         text = wt.with_section(MIDDLE, wt.render(self.ENTRY))
         self.assertEqual(wt.parse(text), self.ENTRY)
-        places = [text.index(f"**{name}**") for name in ("Optimized solution", "Two Pointers", "Brute force")]
+        places = [text.index(f"**{name}**") for name in ("Brute force", "Two Pointers", "Optimized solution")]
         self.assertEqual(places, sorted(places))
 
-    def test_it_is_optional(self):
-        self.assertEqual(wt.problems(MIDDLE, ENTRY), [])
+    def test_it_is_known_by_its_heading(self):
+        self.assertEqual(wt.middle_names(MIDDLE), ["Two Pointers"])
+        self.assertEqual(wt.middle_names(NOTE), [])
+        self.assertEqual(wt.middle_names("no code"), [])
 
     def test_every_line_needs_a_row_from_its_own_block(self):
         self.assertEqual(self.problems(MIDDLE_ROWS), [])
@@ -185,6 +187,21 @@ class SectionIssuesTest(unittest.TestCase):
     def test_the_first_paragraph_alone_must_walk_through_the_solution(self):
         self.assertEqual(self.issues(EXPLAINED.replace(HOW, f"Use a map.\n\n{HOW}")), [self.WORDS])
         self.assertEqual(self.issues(EXPLAINED.replace(HOW, f"{HOW}\n\nWhy it is right.")), [])
+
+    def test_a_solution_in_between_needs_words_and_a_table(self):
+        note = MIDDLE.replace("## Code Snippet (Brute Force)", "## How It Works\n\n**Two pointers.** "
+                              f"{HOW}\n\n**Optimized solution.** {HOW}\n\n## Code Snippet (Brute Force)")
+        full = wt.with_section(note, wt.render({**ENTRY, "other": {"Two Pointers": MIDDLE_ROWS}}))
+        self.assertNotEqual(note, MIDDLE)
+        self.assertEqual(self.issues(note)[0], "Two Pointers: no table under ## Code, line by line")
+        self.assertIn("## How It Works has no paragraph that opens with **two pointers**",
+                      wt.section_issues(full.replace("**Two pointers.**", "It")))
+
+    def test_the_tables_stand_in_the_order_of_the_code(self):
+        good = wt.with_section(EXPLAINED, wt.render(ENTRY))
+        swapped = good.replace("**Brute force**", "**X**").replace("**Optimized solution**", "**Brute force**")
+        swapped = swapped.replace("**X**", "**Optimized solution**")
+        self.assertIn("## Code, line by line: the tables must stand in the order of the code", wt.section_issues(swapped))
 
 
 class RepoTest(unittest.TestCase):

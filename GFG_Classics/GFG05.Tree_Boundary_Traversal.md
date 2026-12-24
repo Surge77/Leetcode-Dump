@@ -109,6 +109,14 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `if node is None or is_leaf(node):` | Stops at a leaf and returns nothing. Leaves belong to the leaf part, and listing them here as well would repeat them. |
+| `return [node.data] + left_edge(node.left or node.right)` | The node's own value goes first, since the left edge is listed top to bottom. It continues to the left child, or to the right child when there is no left one. |
+| `return right_edge(node.right or node.left) + [node.data]` | The recursive call comes first and the node's own value last, so the list is already bottom to top and no reverse is needed. |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -138,14 +146,6 @@ class Solution:
 | `if node.left:` | The left child exists. |
 | `stack.append(node.left)` | The left child lies on top, so it comes first. |
 | `return [root.data] + left + leaves + right[::-1]` | The root, the left edge from top to bottom, the leaves from left to right, and the right edge from bottom to top. The right edge was collected from the top, so it is reversed. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `if node is None or is_leaf(node):` | Stops at a leaf and returns nothing. Leaves belong to the leaf part, and listing them here as well would repeat them. |
-| `return [node.data] + left_edge(node.left or node.right)` | The node's own value goes first, since the left edge is listed top to bottom. It continues to the left child, or to the right child when there is no left one. |
-| `return right_edge(node.right or node.left) + [node.data]` | The recursive call comes first and the node's own value last, so the list is already bottom to top and no reverse is needed. |
 
 ## Dry Run
 

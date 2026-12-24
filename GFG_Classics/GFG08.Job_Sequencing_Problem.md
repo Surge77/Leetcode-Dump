@@ -31,11 +31,11 @@ You have jobs, each with a deadline and a profit. Every job takes exactly one un
 
 ## How It Works
 
-Take the jobs with the highest profit first. Put each job into the latest free slot before its deadline, because then the earlier slots stay free for jobs with closer deadlines. If there is no free slot, leave the job out. To find the latest free slot quickly, every taken slot points to the one before it. Following these pointers leads to a free slot, and the way is shortened each time. So apart from the sorting, which takes O(n log n), every job needs almost constant time.
+**Scan for a free slot** shows the greedy idea in its simplest form. Take the jobs with the highest profit first. Do each one as late as its deadline allows, because then the earlier slots stay free for other jobs. To find the slot, go backwards from the deadline until one is free. If there is none, the job is left out. Every job already placed earns at least as much, so nobody has to leave. The scan can take O(n) for each job, which is too slow for 100,000 jobs with late deadlines. Union-find jumps to the free slot directly.
+
+**Optimized solution.** Take the jobs with the highest profit first. Put each job into the latest free slot before its deadline, because then the earlier slots stay free for jobs with closer deadlines. If there is no free slot, leave the job out. To find the latest free slot quickly, every taken slot points to the one before it. Following these pointers leads to a free slot, and the way is shortened each time. So apart from the sorting, which takes O(n log n), every job needs almost constant time.
 
 Why take the highest profit first? Suppose a best plan leaves out the job with the highest profit. Then this job can take the place of another job in a slot before its deadline, and the total does not get smaller. So there is always a best plan that contains it, and the same thought works for the jobs after it.
-
-**Scan for a free slot** shows the greedy idea in its simplest form. Take the jobs with the highest profit first. Do each one as late as its deadline allows, because then the earlier slots stay free for other jobs. To find the slot, go backwards from the deadline until one is free. If there is none, the job is left out. Every job already placed earns at least as much, so nobody has to leave. The scan can take O(n) for each job, which is too slow for 100,000 jobs with late deadlines. Union-find jumps to the free slot directly.
 
 ## Code Snippet (Brute Force)
 
@@ -112,6 +112,30 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `for mask in range(1 << n):` | Every subset of jobs is a mask. The feasible ones are checked below, and the best profit is kept. |
+| `slots = sorted(deadline[i] for i in picked)` | Deadlines in increasing order, which is the order a feasible schedule must serve them in: tightest deadline first. |
+| `if all(d >= k for k, d in enumerate(slots, 1)):` | `enumerate(slots, 1)` starts at 1: the k-th job in deadline order finishes at time k, so it needs a deadline of at least k. If every job passes, a schedule exists. |
+
+**Scan for a Free Slot**
+
+| Line | Why it is written this way |
+|---|---|
+| `jobs = sorted(zip(profit, deadline), reverse=True)` | The job with the highest profit comes first. |
+| `taken = [False] * (max(deadline) + 1)` | One entry for each time slot; slot 0 is not used. |
+| `count = total = 0` | Number of jobs and their profit. |
+| `for gain, last in jobs:` | Decide for each job in this order. |
+| `for slot in range(last, 0, -1):` | From the latest allowed slot down to the first. |
+| `if not taken[slot]:` | This slot is still free. |
+| `taken[slot] = True` | The job is done here. |
+| `count += 1` | One more job is done. |
+| `total += gain` | Its profit is added as well. |
+| `break` | Each job is done only once. |
+| `return [count, total]` | The two numbers the problem asks for. |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -134,30 +158,6 @@ class Solution:
 | `count += 1` | One more job is done. |
 | `total += profit[i]` | Add the profit of this job. |
 | `return [count, total]` | The number of jobs and their total profit. |
-
-**Scan for a Free Slot**
-
-| Line | Why it is written this way |
-|---|---|
-| `jobs = sorted(zip(profit, deadline), reverse=True)` | The job with the highest profit comes first. |
-| `taken = [False] * (max(deadline) + 1)` | One entry for each time slot; slot 0 is not used. |
-| `count = total = 0` | Number of jobs and their profit. |
-| `for gain, last in jobs:` | Decide for each job in this order. |
-| `for slot in range(last, 0, -1):` | From the latest allowed slot down to the first. |
-| `if not taken[slot]:` | This slot is still free. |
-| `taken[slot] = True` | The job is done here. |
-| `count += 1` | One more job is done. |
-| `total += gain` | Its profit is added as well. |
-| `break` | Each job is done only once. |
-| `return [count, total]` | The two numbers the problem asks for. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `for mask in range(1 << n):` | Every subset of jobs is a mask. The feasible ones are checked below, and the best profit is kept. |
-| `slots = sorted(deadline[i] for i in picked)` | Deadlines in increasing order, which is the order a feasible schedule must serve them in: tightest deadline first. |
-| `if all(d >= k for k, d in enumerate(slots, 1)):` | `enumerate(slots, 1)` starts at 1: the k-th job in deadline order finishes at time k, so it needs a deadline of at least k. If every job passes, a schedule exists. |
 
 ## Dry Run
 

@@ -68,8 +68,9 @@ This creates the note from the template and appends a failing `@case(2999)` stub
    `N-official` checks the optimized one, `N-official-brute` every block before it.
 4. Write the "Code, line by line" section as JSON and add it with `python tools/walkthrough.py apply rows.json` (the
    format is at the top of that file). Every line of the optimized code needs a row that says why it is there. A
-   solution between the brute force and the optimized one can have a table of its own. The solution as a whole is
-   explained before the code, in "How It Works".
+   solution between the brute force and the optimized one needs a table of its own. The solutions as a whole are
+   explained before the code, in "How It Works". Everything goes from the simple solution to the best one: the code, the
+   tables, and the paragraphs of "How It Works" (`tools/notebook/how.py` checks this).
 5. For a tree, grid or graph problem, run `python tools/pictures.py`: it draws the example from the note's own input. A
    grid or graph needs one line in `SPECS` (`tools/notebook/pictures.py`) that says how to read it.
 6. Run the checks below, then `python tools/build_index.py` to regenerate the indexes.

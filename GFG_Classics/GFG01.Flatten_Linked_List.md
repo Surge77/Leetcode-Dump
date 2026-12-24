@@ -33,9 +33,9 @@ A list of lists: `n` head nodes are chained through `next`, and under each head 
 
 ## How It Works
 
-Every node in the upper row is the beginning of a sorted chain. First separate these chains by cutting the links between them. Then combine them in pairs, as in merge sort: two sorted chains become one by always taking the smaller first node. After each round, only half as many chains are left, until there is only one. Every node is handled once per round. With `n` chains and `N` nodes in total, the time is O(N log n), and only links are changed.
-
 **Merge one by one** uses that every chain is already sorted. Begin with an empty result, and merge the next chain into it, like in merge sort. The result grows, and each merge goes through it again. With `n` chains the first nodes are visited up to `n` times, so the time is O(N × n) for `N` nodes in total. For 10,000 chains this is too slow. The optimized solution uses the same merge, but it joins chains of similar length.
+
+**Optimized solution.** Every node in the upper row is the beginning of a sorted chain. First separate these chains by cutting the links between them. Then combine them in pairs, as in merge sort: two sorted chains become one by always taking the smaller first node. After each round, only half as many chains are left, until there is only one. Every node is handled once per round. With `n` chains and `N` nodes in total, the time is O(N log n), and only links are changed.
 
 ## Code Snippet (Brute Force)
 
@@ -124,6 +124,36 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `head.next = None` | Detach each head from the row so only `bottom` links matter. `nxt` was saved before, so the walk can continue to the next head. |
+| `nodes.sort(key=lambda node: node.data)` | Sort the node objects, not just the values, so the same nodes are relinked and nothing is copied. |
+| `nodes[-1].bottom = None` | The largest node still points at whatever followed it in the old chain. Without this the result would not end where it should. |
+
+**Merge One by One**
+
+| Line | Why it is written this way |
+|---|---|
+| `result = None` | No chain has been merged yet. |
+| `while head:` | One round for each chain. |
+| `rest = head.next` | Remember the next chain before the link is cut. |
+| `head.next = None` | The result must use only the bottom links. |
+| `result = self.merge(result, head)` | The result stays sorted after every merge. |
+| `head = rest` | Go on with the next chain. |
+| `return result` | All chains in one. |
+| `if not a or b.data < a.data:` | Let a be the chain with the smaller first node. |
+| `a, b = b, a` | Only the names change, not the nodes. |
+| `first = last = a` | The smallest node begins the result. |
+| `a = a.bottom` | This node is used. |
+| `while a and b:` | Both chains still have nodes. |
+| `if b.data < a.data:` | The smaller node is always called a. |
+| `last.bottom = a` | Hang the smaller node on the result. |
+| `last = a` | It is the new end of the result. |
+| `last.bottom = a or b` | The rest of one chain is already sorted. |
+| `return first` | The beginning of the merged chain. |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -152,36 +182,6 @@ class Solution:
 | `tail = tail.bottom` | The new node is now the end of the result. |
 | `tail.bottom = a or b` | When one chain is finished, attach the rest of the other. It is already sorted, so no loop is needed. One of the two is `None`, so `or` takes the one that is left. |
 | `return head` | The first node of the combined chain. |
-
-**Merge One by One**
-
-| Line | Why it is written this way |
-|---|---|
-| `result = None` | No chain has been merged yet. |
-| `while head:` | One round for each chain. |
-| `rest = head.next` | Remember the next chain before the link is cut. |
-| `head.next = None` | The result must use only the bottom links. |
-| `result = self.merge(result, head)` | The result stays sorted after every merge. |
-| `head = rest` | Go on with the next chain. |
-| `return result` | All chains in one. |
-| `if not a or b.data < a.data:` | Let a be the chain with the smaller first node. |
-| `a, b = b, a` | Only the names change, not the nodes. |
-| `first = last = a` | The smallest node begins the result. |
-| `a = a.bottom` | This node is used. |
-| `while a and b:` | Both chains still have nodes. |
-| `if b.data < a.data:` | The smaller node is always called a. |
-| `last.bottom = a` | Hang the smaller node on the result. |
-| `last = a` | It is the new end of the result. |
-| `last.bottom = a or b` | The rest of one chain is already sorted. |
-| `return first` | The beginning of the merged chain. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `head.next = None` | Detach each head from the row so only `bottom` links matter. `nxt` was saved before, so the walk can continue to the next head. |
-| `nodes.sort(key=lambda node: node.data)` | Sort the node objects, not just the values, so the same nodes are relinked and nothing is copied. |
-| `nodes[-1].bottom = None` | The largest node still points at whatever followed it in the old chain. Without this the result would not end where it should. |
 
 ## Dry Run
 

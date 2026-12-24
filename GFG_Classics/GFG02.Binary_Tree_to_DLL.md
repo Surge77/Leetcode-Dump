@@ -81,6 +81,14 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `nodes.append(node)` | Placed between the two recursive calls, which is what makes it in-order: left subtree, the node, then the right subtree. |
+| `node.left = nodes[i - 1] if i else None` | The first node has no predecessor. Without the `if i`, `nodes[-1]` would wrap around to the last node. |
+| `node.right = nodes[i + 1] if i + 1 < len(nodes) else None` | The last node has no successor, and `nodes[i + 1]` would be out of range. |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -99,14 +107,6 @@ class Solution:
 | `prev = cur` | After linking, this node becomes the previous one for the next visit. Doing it before the links would link a node to itself. |
 | `cur = cur.right` | The right subtree comes next. This pointer is still the old one, because it is only changed when the next node is handled. |
 | `return head` | The first node visited. An empty tree never sets it, so it returns `None`. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `nodes.append(node)` | Placed between the two recursive calls, which is what makes it in-order: left subtree, the node, then the right subtree. |
-| `node.left = nodes[i - 1] if i else None` | The first node has no predecessor. Without the `if i`, `nodes[-1]` would wrap around to the last node. |
-| `node.right = nodes[i + 1] if i + 1 < len(nodes) else None` | The last node has no successor, and `nodes[i + 1]` would be out of range. |
 
 ## Dry Run
 

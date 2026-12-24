@@ -70,6 +70,14 @@ class Solution:
 
 ## Code, line by line
 
+**Brute force**
+
+| Line | Why it is written this way |
+|---|---|
+| `for c in range(n):` | Test each person as the possible celebrity. |
+| `not mat[c][i] and mat[i][c]` | `c` must not know `i`, and `i` must know `c`. `if i != c` skips the diagonal, where a person may be marked as knowing themselves. |
+| `return -1` | Reached only after every person failed the test, so there is no celebrity. |
+
 **Optimized solution**
 
 | Line | Why it is written this way |
@@ -84,14 +92,6 @@ class Solution:
 | `if i != a and (mat[a][i] or not mat[i][a]):` | Skip `a` itself (the diagonal may hold a 1). The survivor fails if it knows anyone, or if anyone does not know it. |
 | `return -1` | A real celebrity would have survived every round, so if the survivor fails, there is no celebrity at all. |
 | `return a` | The candidate has passed every check. |
-
-**Brute force**
-
-| Line | Why it is written this way |
-|---|---|
-| `for c in range(n):` | Test each person as the possible celebrity. |
-| `not mat[c][i] and mat[i][c]` | `c` must not know `i`, and `i` must know `c`. `if i != c` skips the diagonal, where a person may be marked as knowing themselves. |
-| `return -1` | Reached only after every person failed the test, so there is no celebrity. |
 
 ## Dry Run
 
